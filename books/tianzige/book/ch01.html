@@ -1,0 +1,101 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第一章 口｜田字格裡的機率</title><link rel="stylesheet" href="../assets/katex/katex.min.css"><link rel="stylesheet" href="../assets/book.css"></head><body><header class="bar"><a class="brand" href="../index.html">📘 田字格裡的機率</a><nav><a href="../index.html#toc">目錄</a><a href="../book/factcheck.html">查證清單</a></nav></header><main class="wrap"><p class="kicker">第一部　集合・第一章</p><h1><span class="zi-big">口</span>先把世界圍起來</h1><div class="box cox zi"><h3>拆字：口</h3><p>在《說文解字》裡，「口」就是嘴：「人所以言食也。象形。」說話靠它，吃飯也靠它。</p>
+<p>可是把「回」「囚」「圖」「國」攤開來看，它們外面那一圈也寫得像「口」，卻跟嘴沒有關係。那是另一個字：「囗」，讀作「圍」。《說文》說：「回也。象回帀之形。」回帀就是繞一整圈。在楷書裡，兩個字幾乎分不出來；在許慎的書裡，一個在卷二，一個在卷六，各自成部。</p>
+<p>所以這一章其實有兩個字。「囗」是把一塊地圍起來，「口」是開口說話的人。接下來要講的數學，只需要前一個。到了章末你會發現，後一個也少不了：每一個圍起來的框，都是有人開口說定的。</p>
+<p>拿方框來代表「全部」，是這本書借字形打的比方，造字的古人沒有這個意思。字的本義與我們的聯想，全書會一直分開講。</p></div><h2>一櫃子的蛋糕</h2>
+<p>1886年，英國出了一本教邏輯的小書，叫《邏輯遊戲》（<i>The Game of Logic</i>）。作者請讀者想像一個櫃子，大到能裝下全世界的蛋糕。櫃子隔成上下兩層，上層放新鮮的，下層放不新鮮的；再隔成左右兩邊，左邊放好吃的，右邊放不好吃的。每一塊蛋糕都有自己的格子，沒有一塊會掉到櫃子外面。</p>
+<p>他把櫃子裡所有東西的總和叫做「宇宙」（universe），然後興致勃勃地說，我們也可以來談一個蜥蜴的宇宙，甚至一個大黃蜂的宇宙。</p>
+<p>這位作者是牛津大學的數學講師道奇森（Charles Dodgson），寫《愛麗絲漫遊奇境》時用的筆名是路易斯·卡羅（Lewis Carroll）。</p>
+<p>卡羅對那個外框很在意。在他之前，邏輯學家文恩（John Venn）已經用互相交疊的圓圈來表示類別，就是今天課本裡的文氏圖。可是文恩的圓圈常常直接浮在白紙上。兩個圈把紙面分成四塊：只在甲裡、只在乙裡、兩個都在、兩個都不在。前三塊都有邊界，第四塊卻一路延伸到紙的外面去。卡羅後來在《符號邏輯》（1896年）裡調侃說，這一類東西在文恩寬大的統治下，一向在無限的空間裡隨意遊蕩；到了他的圖裡，才忽然驚覺自己跟別人一樣，被關進了一個有限的格子。他還把曲線換成直線，圓圈換成方格。這本書談的是方方正正的漢字，所以也跟著他，文氏圖一律畫成矩形。</p>
+<figure><img src="../assets/fig/fig1_1.png" alt="圖1-1：用矩形畫的文氏圖。左邊沒有外框，「兩者皆非」沒有邊界。右邊補上外框，四塊都有了範圍，才談得上各占多少。"><figcaption>圖1-1：用矩形畫的文氏圖。左邊沒有外框，「兩者皆非」沒有邊界。右邊補上外框，四塊都有了範圍，才談得上各占多少。</figcaption></figure>
+<p>差別只是一個方框，看起來像是版面問題。它其實決定了一件大事：「不是甲」到底指什麼？</p>
+<p>「不是貓」的東西有哪些？如果話題是寵物，答案是狗、兔子、鸚鵡。如果話題是宇宙萬物，答案還包括星期三、根號二和你的外婆。沒有外框，「不是」就沒有意義。數學家把這個外框叫做<b>宇集</b>，意思是這一次討論裡所有可能的東西。</p>
+<h2>框裡裝的是「可能」</h2>
+<p>把這個想法搬到機率來，只要換一種內容物。框裡不放蛋糕，改放「可能發生的結果」。</p>
+<p>擲一顆骰子，結果有六種。把它們全部圍起來，寫成</p>
+<div class="eq tex" data-d="1">\Omega=\{1,2,3,4,5,6\}</div>
+<p><span class="nowrap"><span class="tex">\Omega</span></span>（讀作 Omega）叫做<b>樣本空間</b>，它就是機率的宇集。框裡的每一個點，是一個不能再細分的結果。而我們平常說的「事件」，例如「擲出偶數」，是框裡的一小圈：</p>
+<div class="eq tex" data-d="1">A=\{2,4,6\},\qquad A\subset\Omega</div>
+<p>這個改寫很樸素，威力卻很大。從此以後，凡是關於「會不會發生」的話，都可以翻譯成「哪些點被圈進來」。</p>
+<p>那麼，一個框裡總共可以圈出多少個不同的事件？假設框裡有 <span class="nowrap"><span class="tex">n</span></span> 個點。要決定一個事件，就是拿著筆逐點問一次：你要不要進來？每個點有兩種答案，彼此互不干涉，所以一共有</p>
+<div class="eq tex" data-d="1">\underbrace{2\times2\times\cdots\times2}_{n\text{ 個}}=2^n</div>
+<p>種圈法。一枚硬幣的框裡有2個點，事件有4個：正面、反面、「正面或反面」，還有「什麼都沒有」。一顆骰子的框裡有6個點，事件有64個。三顆骰子的框裡有216個點，事件的數目是<span class="nowrap"><span class="tex">2^{216}</span>，</span>寫出來有66位數。</p>
+<p>「什麼都沒有」也算一個事件，叫做<b>空集合</b>，記作 <span class="nowrap"><span class="tex">\varnothing</span>。</span>它對應到絕不會發生的事，例如「一顆骰子擲出7」。有趣的是，一個空空的方框畫出來就是「口」，宇集的外框畫出來也是「口」。一個裝著所有可能，一個什麼都沒裝，長得一模一樣。光看框看不出來，要看裡面裝了什麼。</p>
+<h2>伽利略的骰子</h2>
+<p>框畫對了，有些謎題會自己解開。</p>
+<p>十七世紀初，有人拿一個賭桌上的疑惑去問伽利略。擲三顆骰子，加起來是9的組合有六種，加起來是10的組合也有六種：</p>
+<div class="scroll"><table><tr><th>總和9</th><th>排列數</th><th>總和10</th><th>排列數</th></tr><tr><td>1, 2, 6</td><td>6</td><td>1, 3, 6</td><td>6</td></tr><tr><td>1, 3, 5</td><td>6</td><td>1, 4, 5</td><td>6</td></tr><tr><td>1, 4, 4</td><td>3</td><td>2, 2, 6</td><td>3</td></tr><tr><td>2, 2, 5</td><td>3</td><td>2, 3, 5</td><td>6</td></tr><tr><td>2, 3, 4</td><td>6</td><td>2, 4, 4</td><td>3</td></tr><tr><td>3, 3, 3</td><td>1</td><td>3, 3, 4</td><td>3</td></tr><tr><td><b>合計</b></td><td><b>25</b></td><td><b>合計</b></td><td><b>27</b></td></tr></table></div>
+<p>六種對六種，應該一樣常見。可是老賭客憑長年的經驗，都覺得10比9容易出現。</p>
+<p>伽利略的回答是：你們把框裡的點數錯了。三顆骰子是三顆不同的骰子。想像它們一紅、一藍、一白，「紅1、藍2、白6」和「紅2、藍1、白6」就是兩個不同的結果。每顆有6面，所以框裡有 <span class="nowrap"><span class="tex">6\times6\times6=216</span></span> 個點，每一個點都一樣容易發生。「1, 2, 6」這個組合在框裡占了6個點，「3, 3, 3」卻只占1個。</p>
+<p>照這樣數，</p>
+<div class="eq tex" data-d="1">P(\text{總和是 }9)=\frac{25}{216}\approx11.6\%,\qquad P(\text{總和是 }10)=\frac{27}{216}=12.5\%</div>
+<p>差距是 <span class="nowrap"><span class="tex">\frac{2}{216}</span>，</span>不到1個百分點。賭客能從經驗裡察覺這麼小的差別，實在驚人。不過他們輸給伽利略的地方也在這裡：經驗告訴他們10比較常見，框告訴我們為什麼。</p>
+<p>請留意，骰子的顏色完全沒有改變物理世界。就算三顆骰子長得一模一樣，總和是10的機會還是 <span class="nowrap"><span class="tex">\frac{27}{216}</span>。</span>上色只是幫我們把點數清楚。</p>
+<h2>達朗貝爾少畫的一格</h2>
+<p>數點這件事，聰明人也會失手。</p>
+<p>1754年，法國《百科全書》第四卷登了一篇〈正面或反面〉，作者是數學家達朗貝爾（Jean le Rond d'Alembert），這套百科全書的兩位主編之一。他問：丟硬幣兩次，至少出現一次正面的機會有多大？</p>
+<p>通行的答案是四種結果裡有三種：正正、正反、反正、反反，所以是 <span class="nowrap"><span class="tex">\frac34</span>。</span>達朗貝爾不同意。他說，第一次如果就出現正面，遊戲已經結束，何必再丟第二次？所以真正的可能只有三種：</p>
+<div class="eq tex" data-d="1">\Omega=\{\text{正},\ \text{反正},\ \text{反反}\}</div>
+<p>三種裡有兩種算贏，答案應該是 <span class="nowrap"><span class="tex">\frac23</span>。</span></p>
+<p>他的框其實沒有畫錯。這三個結果彼此不重疊，合起來也沒有遺漏，是完全合格的樣本空間。錯的是下一步：他以為框裡有三個點，每個點就各占 <span class="nowrap"><span class="tex">\frac13</span>。</span>可是第一次就出現正面的機會是 <span class="nowrap"><span class="tex">\frac12</span>，</span>「反正」與「反反」則是各 <span class="nowrap"><span class="tex">\frac14</span>。</span>三個點的分量不一樣。把分量加對，</p>
+<div class="eq tex" data-d="1">P(\text{至少一次正面})=\frac12+\frac14=\frac34</div>
+<p>又回到 <span class="nowrap"><span class="tex">\frac34</span>。</span></p>
+<figure><img src="../assets/fig/fig1_2.png" alt="圖1-2：同一場遊戲的兩種畫法。左邊四格一樣大，右邊三格大小不一。只要面積畫對，兩種框的答案相同。"><figcaption>圖1-2：同一場遊戲的兩種畫法。左邊四格一樣大，右邊三格大小不一。只要面積畫對，兩種框的答案相同。</figcaption></figure>
+<p>這個故事把「畫框」和「分配分量」拆成了兩件事。1933年，蘇聯數學家柯爾莫哥洛夫（Andrey Kolmogorov）替機率論立下公理時，也是這樣分的。先有一個框 <span class="nowrap"><span class="tex">\Omega</span>，</span>再替框裡的事件分配分量 <span class="nowrap"><span class="tex">P</span>，</span>而分配的規矩只有三條：</p>
+<ol>
+<li>每個事件的分量都不是負數：<span class="nowrap"><span class="tex">P(A)\ge0</span>。</span></li>
+<li>整個框的分量是1：<span class="nowrap"><span class="tex">P(\Omega)=1</span>。</span></li>
+<li>互不重疊的事件，合起來的分量等於各自的分量相加：<span class=""><span class="tex">P(A_1\cup A_2\cup\cdots)=P(A_1)+P(A_2)+\cdots</span>。</span>就算有無限多個，只要能一個一個編號，也要成立。</li>
+</ol>
+<p>公理沒有說每個點要一樣重。「一樣重」是額外的假設，需要理由，例如骰子做得很均勻。我們在學校背的「機率等於有利的結果數除以全部的結果數」，只有在加上這個假設、而且框裡的點是有限個的時候才能用。</p>
+<p>有時候，這個假設甚至不可能成立。有人說：「隨便想一個正整數，每個數的機會都相等。」聽起來很公平，試試看分配分量。假設每個正整數都分到同樣的 <span class="nowrap"><span class="tex">p</span>。</span>如果 <span class="nowrap"><span class="tex">p&gt;0</span>，</span>無限多個 <span class="nowrap"><span class="tex">p</span></span> 加起來是無限大，超過1。如果 <span class="nowrap"><span class="tex">p=0</span>，</span>全部加起來還是0，也到不了1。不管怎麼選都違反第二條。所以這句話描述的事情不存在。下次有人要你「隨便選一個數」，他心裡一定偷偷替你畫了一個比較小的框。</p>
+<h2>一條弦，三個答案</h2>
+<p>如果框裡的點多到無法編號呢？1889年，法國數學家伯特蘭（Joseph Bertrand）在《機率論》（<i>Calcul des probabilités</i>）裡出了一道題，到今天還有人在寫論文討論。</p>
+<blockquote>在一個圓裡隨機畫一條弦。它比圓內接正三角形的邊還長的機會有多大？</blockquote>
+<p>先做一點準備。設圓的半徑是1，內接正三角形的邊長是 <span class="nowrap"><span class="tex">\sqrt3</span>。</span>如果弦到圓心的距離是 <span class="nowrap"><span class="tex">d</span>，</span>由畢氏定理，弦長是 <span class="nowrap"><span class="tex">2\sqrt{1-d^2}</span>。</span>於是</p>
+<div class="eq tex" data-d="1">2\sqrt{1-d^2}&gt;\sqrt3\iff 1-d^2&gt;\frac34\iff d&lt;\frac12</div>
+<p>弦長不長，全看它離圓心近不近。問題變成：<span class="nowrap"><span class="tex">d</span></span> 小於 <span class="nowrap"><span class="tex">\frac12</span></span> 的機會有多大？</p>
+<p><b>第一種畫法。</b>在圓周上隨機選兩點連起來。把第一點當作正三角形的一個頂點，另外兩個頂點把圓周切成三段等長的弧。第二點必須落在對面那一段，弦才夠長。答案是 <span class="nowrap"><span class="tex">\frac13</span>。</span></p>
+<p><b>第二種畫法。</b>隨機選一條半徑，在半徑上隨機選一點，過這一點畫一條垂直於半徑的弦。這一點就是弦的中點，它到圓心的距離在0到1之間均勻分布，小於 <span class="nowrap"><span class="tex">\frac12</span></span> 的機會是一半。答案是 <span class="nowrap"><span class="tex">\frac12</span>。</span></p>
+<p><b>第三種畫法。</b>在整個圓盤裡隨機選一點，當作弦的中點。這一點要落在半徑 <span class="nowrap"><span class="tex">\frac12</span></span> 的小圓裡，弦才夠長。小圓的面積是大圓的四分之一。答案是 <span class="nowrap"><span class="tex">\frac14</span>。</span></p>
+<figure><img src="../assets/fig/fig1_3.png" alt="圖1-3：三種畫法各畫150條弦。深色是比正三角形邊長的弦。第二排各取1,500條弦，標出中點的位置，虛線是半徑 \frac12 的小圓。"><figcaption>圖1-3：三種畫法各畫150條弦。深色是比正三角形邊長的弦。第二排各取1,500條弦，標出中點的位置，虛線是半徑 <span class="nowrap"><span class="tex">\frac12</span></span> 的小圓。</figcaption></figure>
+<p>三段推理都沒有算錯。請先看看圖1-3，再往下讀。</p>
+<h2>同一個方框，三種濃淡</h2>
+<p>三種畫法看的是同一個東西：弦到圓心的距離 <span class="nowrap"><span class="tex">d</span>。</span>它落在0與1之間，所以可以說三個人用的是同一個框，<span class="nowrap"><span class="tex">\Omega=[0,1]</span>。</span>不同的是，他們在框裡塗的墨濃淡不一。</p>
+<p>這種濃淡叫做<b>機率密度</b>。在某一小段 <span class="nowrap"><span class="tex">d</span></span> 附近，密度越高，弦越常出現在那裡；密度曲線底下的面積，就是機率。三種畫法的密度可以一一算出來。</p>
+<p>第二種最簡單，<span class="nowrap"><span class="tex">d</span></span> 均勻分布，墨塗得一樣濃：</p>
+<div class="eq tex" data-d="1">f_2(d)=1</div>
+<p>第三種，中點落在半徑 <span class="nowrap"><span class="tex">d</span></span> 的小圓裡的機會是面積比 <span class="nowrap"><span class="tex">\frac{\pi d^2}{\pi}=d^2</span>。</span>機率的累積是 <span class="nowrap"><span class="tex">d^2</span>，</span>密度就是它的變化率：</p>
+<div class="eq tex" data-d="1">f_3(d)=2d</div>
+<p>越靠近圓周，墨越濃。道理很直觀：外圈比內圈長，容得下更多的點。</p>
+<p>第一種稍微費事。兩點與圓心的夾角是 <span class="nowrap"><span class="tex">\varphi</span>，</span>在 <span class="nowrap"><span class="tex">0</span></span> 到 <span class="nowrap"><span class="tex">\pi</span></span> 之間均勻分布，而 <span class="nowrap"><span class="tex">d=\cos\frac{\varphi}{2}</span>。</span>所以</p>
+<div class="eq tex" data-d="1">P(\text{距離}\le d)=P\!\left(\frac{\varphi}{2}\ge\arccos d\right)=1-\frac{2}{\pi}\arccos d</div>
+<p>對 <span class="nowrap"><span class="tex">d</span></span> 求變化率，得到</p>
+<div class="eq tex" data-d="1">f_1(d)=\frac{2}{\pi\sqrt{1-d^2}}</div>
+<p>它在圓心附近最淡，靠近圓周時急遽變濃。</p>
+<p>最後，三條曲線各自計算 <span class="nowrap"><span class="tex">0</span></span> 到 <span class="nowrap"><span class="tex">\frac12</span></span> 底下的面積：</p>
+<div class="scroll"><table><tr><th>畫法</th><th>密度</th><th><span class="nowrap"><span class="tex">d</span></span> 小於 <span class="nowrap"><span class="tex">\frac12</span></span> 的機率</th></tr><tr><td>圓周上選兩點</td><td><span class="nowrap"><span class="tex">\dfrac{2}{\pi\sqrt{1-d^2}}</span></span></td><td><span class=""><span class="tex">\displaystyle\int_0^{1/2}\frac{2}{\pi\sqrt{1-x^2}}\,dx=\frac{2}{\pi}\arcsin\frac12=\frac{2}{\pi}\cdot\frac{\pi}{6}=\frac13</span></span></td></tr><tr><td>半徑上選一點</td><td><span class="nowrap"><span class="tex">1</span></span></td><td><span class="nowrap"><span class="tex">\displaystyle\int_0^{1/2}1\,dx=\frac12</span></span></td></tr><tr><td>圓盤裡選一點</td><td><span class="nowrap"><span class="tex">2d</span></span></td><td><span class=""><span class="tex">\displaystyle\int_0^{1/2}2x\,dx=\left(\frac12\right)^2=\frac14</span></span></td></tr></table></div>
+<figure><img src="../assets/fig/fig1_4.png" alt="圖1-4：同一個框 [0,1] 上的三種密度。塗色部分的面積就是三個答案。"><figcaption>圖1-4：同一個框 <span class="nowrap"><span class="tex">[0,1]</span></span> 上的三種密度。塗色部分的面積就是三個答案。</figcaption></figure>
+<p>謎底揭曉了。題目裡的「隨機」兩個字，看起來像一個完整的指示，其實只說了一半。隨機不等於均勻，就算講明要均勻，也還得說清楚是在什麼東西上均勻：在圓周上、在半徑上，還是在圓盤上。伯特蘭出這道題，正是要提醒大家，面對無限多種可能時，「每一種都一樣可能」這句話不能隨便說。</p>
+<p>事情還有後續。1973年，物理學家傑恩斯（Edwin Jaynes）寫了一篇〈適定問題〉（The Well-Posed Problem）。他說，題目沒有提到圓的大小，也沒有提到圓擺在哪裡。既然沒提，答案就不該因為圓放大、縮小或挪動位置而改變。照這個要求推下去，只剩下第二種畫法，答案是 <span class="nowrap"><span class="tex">\frac12</span>。</span>想像從遠處把很長的稻草撒向地上的圓，就接近這種情況。</p>
+<p>這個辦法很漂亮，但沒有人人信服。2015年就有學者德羅里（Alon Drory）指出，同樣的對稱要求換一種方式落實，另外兩個答案也推得出來。比較穩當的說法是：題目本身沒有唯一的答案，要先說出弦是怎麼畫出來的。</p>
+<h2>金門有多少人？</h2>
+<p>你可能覺得，日常生活裡不會有人在圓裡畫弦。那麼換一個看起來不可能有爭議的問題：金門縣有多少人？</p>
+<p>2020年11月8日零時，是台灣人口及住宅普查的標準時刻。依照行政院主計總處的普查報告，金門縣的戶籍人口是140,448人，常住人口是67,173人。</p>
+<p>兩個數字都是對的，都是政府公布的，而且是同一個時刻。前者的框是「戶籍登記在金門的人」。後者的框是「實際住在金門，已經住滿或預期住滿六個月的人」，包括外國籍人士。同一份報告還說，金門的戶籍人口裡，真正住在戶籍地的只有29.7%。</p>
+<p>這兩個框互相交疊，誰也沒有包住誰。有人設籍在金門而住在別處，有人住在金門而戶籍不在那裡。</p>
+<figure><img src="../assets/fig/fig1_5.png" alt="圖1-5：2020年普查時，金門縣的兩個「全部」。資料來源：行政院主計總處《109年人口及住宅普查》。"><figcaption>圖1-5：2020年普查時，金門縣的兩個「全部」。資料來源：行政院主計總處《109年人口及住宅普查》。</figcaption></figure>
+<p>框一換，所有除以人口的數字都跟著換。假想某一年金門有1,000件某種案件（這是為了說明而假想的數字）。除以戶籍人口，是每十萬人712件；除以常住人口，是每十萬人1,489件，差了一倍多。分子一件都沒有變。</p>
+<p>該用哪一個？要看問題是什麼。算選舉人數、算依戶籍發放的福利，看的是戶籍。估計垃圾量、用水量、急診室要準備幾張床，要看實際住在那裡的人，夏天的觀光客恐怕也得算進去。沒有一個框永遠是對的，只有合不合用。</p>
+<p>中文把「人」和「口」連起來說「人口」，數人就是數口。每數一次，都得先決定哪些口算在框裡。</p>
+<h2>明天降雨機率30%</h2>
+<p>還有一種情況更隱蔽：數字印在你眼前，框卻沒有人告訴你。</p>
+<p>2005年，心理學家蓋格瑞澤（Gerd Gigerenzer）等人發表了一項研究。他們在阿姆斯特丹、雅典、柏林、米蘭和紐約的街頭問路人：「明天降雨機率30%」是什麼意思？</p>
+<p>有人說，明天有30%的時間會下雨。有人說，這個地區有30%的地方會下雨。也有人說，在跟明天一樣的日子裡，大約十天有三天會下雨。最後這種才是氣象學的標準解釋，可是五個城市裡，只有紐約有過半數的路人選它。在歐洲的四個城市，它反而被認為是最不恰當的說法，最受歡迎的是「30%的時間」。</p>
+<p>三種回答，其實是三個不同的框。第一種框裡裝的是一天裡的時間，第二種裝的是一個地區裡的土地，第三種裝的是許許多多「像明天一樣的日子」。30%是同一個30%，但框不同，要不要帶傘的判斷也會不同。如果你以為是三成的時間，就會認定明天一定會下雨，只是下不久。</p>
+<p>研究者的結論是，專家報一個機率時，應該說清楚它指的是哪一類事件。這一類事件，統計學叫做<b>參考類別</b>。說白了，就是那個框。</p>
+<h2>開口的人</h2>
+<p>回頭看這一章，其實只有一個動作反覆出現：在計算之前，先問框在哪裡。</p>
+<p>伽利略的框裡要放216個點，不是56種組合。達朗貝爾的框沒有錯，分量卻分錯了。伯特蘭讓我們看見，連「隨機」兩個字都還不夠。金門和雨傘則說明，框不同，每個數字都可以是真的，卻不能放在一起比。</p>
+<p>這裡要小心不要走過頭。框是人選的，不表示怎麼選都行。伽利略的框是對的，因為骰子真的照那樣落下，丟得夠多次就看得出來。選框有自由，但選完之後要接受世界的檢驗，也要把選擇攤開給別人看。科學的誠實，常常不在於最後的算式有多精密，而在於第一句話說得夠不夠清楚：我說的「全部」，指的是這些。</p>
+<p>許慎把「口」解釋成「人所以言食也」，把「囗」解釋成繞一圈的形狀。今天的楷書把兩者寫得難以分辨，對我們來說倒成了一個很好的提醒。每一個框背後都有一張嘴。看到一個百分比，先別急著問它大不大，先問：是誰開的口？他把什麼圍在裡面，又把什麼留在外面？</p>
+<p>框畫好了，下一步是把東西放進去。誰在裡面，誰不在裡面？這個看似最簡單的問題，曾經讓數學的地基晃動了一次。下一章的字，是被關在框裡的人：囚。</p><nav class="pager"><a href="../index.html#toc">← 目錄</a><a href="ch02.html">第二章　囚 →</a></nav></main><footer class="foot">彬彬公益出版社・《田字格裡的機率》全書初稿（2026年12月16日）・文字 CC BY-NC-SA 4.0・離線靜態頁，不蒐集任何資料</footer><script src="../assets/katex/katex.min.js"></script><script>document.querySelectorAll(`.tex`).forEach(function(e){katex.render(e.textContent,e,{displayMode:!!e.dataset.d,throwOnError:false,strict:false})})</script></body></html>

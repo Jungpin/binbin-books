@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第 11 章 交互作用｜統計實驗設計導論</title><link rel="stylesheet" href="../assets/book.css"></head><body class="">
+<header class="bar"><a class="brand" href="../index.html">📘 統計實驗設計導論</a><nav><a href="../book/index.html">目錄</a><a href="../games/index.html">手遊</a><a href="../summary.html">成果摘要</a><a href="../about.html">授權</a></nav></header>
+<main class="wrap"><p class="kicker">第 11 章</p><h1>交互作用</h1>
+<p class="lead">迴紋針可能只對滑翔機有用，對別的機型沒差。這時「迴紋針有沒有用」就不能一句話回答。本章學畫交互作用圖、估計交互作用，並學會有交互作用時如何小心解讀主效果。</p>
+<div class="box goals"><h2>學習目標</h2>
+<ul><li>理解<b>交互作用</b>：一個因子的效果，會因另一個因子的水準而改變。</li><li>學會畫交互作用圖，並從 2^k 設計估計交互作用。</li><li>看懂三因子交互作用，並知道有交互作用時「主效果」要小心解讀。</li></ul>
+</div>
+<h2>本章的研究問題</h2>
+<ul><li>問題 A（紙直升機）：翼寬加寬有沒有用？答案是否取決於翼長？</li><li>問題 B（紙飛機）：機型、迴紋針、紙張三個因子之間有沒有交互作用？</li></ul>
+
+<div class="box cox"><h3>Cox 怎麼說</h3><p>交互作用是指一個因子的效果，要看另一個因子在哪個水準。因子設計的一大好處，就是能直接看到它；一次改一個因子則永遠看不到。</p><p class="ask">想一想：「「翼寬加寬好不好」能不能一句話回答？」</p></div>
+<h2>實驗設計</h2>
+<div class="scroll"><table><tr><th>要素</th><th>問題 A：2×2</th><th>問題 B：2³</th></tr><tr><td>因子與水準</td><td>翼長 6/10 cm × 翼寬 3/5 cm</td><td>機型 尖頭鏢/中村滑翔機 × 迴紋針 不夾/夾 × 紙張 薄紙/厚紙</td></tr><tr><td>固定條件</td><td>機身 7.5×3、一般紙、無迴紋針</td><td>尾巴「一點」、無風</td></tr><tr><td>實驗單位</td><td>一架直升機</td><td>一次投擲</td></tr><tr><td>反應變數</td><td>滯空時間（秒）</td><td>距離（m）</td></tr><tr><td>隨機化</td><td>12 架順序由 R 抽出</td><td>16 次順序由 R 抽出</td></tr><tr><td>區集</td><td>無</td><td>全班（或小組）合併時以同學為區集</td></tr><tr><td>重複數</td><td>每組合 3 架，共 12 架</td><td>每組合 2 次，共 16 次</td></tr></table></div>
+
+<h2>動手做</h2><div class="links"><a class="btn" href="../games/plane/" target="_blank">✈️ 紙飛機大冒險</a><a class="btn" href="../games/heli/" target="_blank">🚁 紙直升機實驗室</a><a class="btn" href="../sims/" target="_blank">🎲 模擬器</a></div><p class="sub">手遊與模擬器都在瀏覽器離線執行，紀錄只存在你自己的裝置上。</p>
+<p><b>觀念導讀</b>：交互作用的意義與圖示；Cox 談交互作用與主效果的解讀；三因子交互作用。</p>
+<p><b>活動一（模擬器＋紙直升機）</b></p>
+<ol><li>模擬器任務 6：找出預設的機型 × 迴紋針交互作用 0.6 m。</li><li>紙直升機問題 A：試飛塔依 R 順序做 12 架。</li><li>拿上一章問題 A 的 2³ 資料，看翼長 × 機身長的交互作用。</li></ol>
+<p><b>活動二（紙飛機大冒險＋R）</b>：問題 B，依 R 順序在機庫切換三個因子，丟 16 次；個人分析後上傳全班（或小組）合併。</p>
+
+<h2>資料紀錄表</h2>
+<ul><li>問題 A：<code>order, wing, width, time_s</code>（-1/1 編碼）</li><li>問題 B：<code>student, order, plane, clip, paper, dist_m</code>（-1/1 編碼）</li></ul>
+
+<h2>用 R 分析</h2>
+<pre>a &lt;- read.csv(&quot;CH11_A_我的.csv&quot;)
+with(a, interaction.plot(width, wing, time_s, ylab = &quot;平均滯空 (秒)&quot;))
+2 * coef(lm(time_s ~ wing * width, data = a))[-1]
+
+b &lt;- read.csv(&quot;CH11_B_我的.csv&quot;)
+fitB &lt;- lm(dist_m ~ plane * clip * paper, data = b)
+2 * coef(fitB)[-1]
+op &lt;- par(mfrow = c(1, 3))
+with(b, interaction.plot(clip,  plane, dist_m))
+with(b, interaction.plot(paper, plane, dist_m))
+with(b, interaction.plot(paper, clip,  dist_m))
+par(op)
+
+all &lt;- read.csv(&quot;CH11_全班.csv&quot;)
+summary(aov(dist_m ~ factor(student) + plane * clip * paper, data = all))</pre>
+
+<h2>練習</h2>
+<ol><li>問題 A 的交互作用圖，以及一句話：「翼寬加寬好不好」能不能一句話回答？</li><li>問題 B 的 7 個效果與三張交互作用圖，指出最明顯的交互作用並解釋。</li><li>作業：閱讀 Cox Ch.7。</li></ol>
+
+<div class="box"><h3>📝 自我測驗</h3><p>本章 20 題選擇與是非題，按下去馬上看對錯和解說，不計分也不記錄。</p><a class="btn" href="../quiz/index.html#w11">開始測驗</a></div>
+<h2>延伸閱讀</h2><ul><li>Cox 第 6 章〈因子實驗的基本觀念〉</li></ul>
+<nav class="pager"><a href="ch10.html">← 第 10 章</a><a href="index.html">目錄</a><a href="ch12.html">第 12 章 →</a></nav></main>
+<footer class="foot">彬彬公益出版社・《統計實驗設計導論》展示版 0.1（2026 年 12 月）・文字 CC BY-NC-SA 4.0，程式 MIT・離線靜態頁，不蒐集任何資料</footer></body></html>

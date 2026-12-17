@@ -1,0 +1,62 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第十二章 十｜田字格裡的機率</title><link rel="stylesheet" href="../assets/katex/katex.min.css"><link rel="stylesheet" href="../assets/book.css"></head><body><header class="bar"><a class="brand" href="../index.html">📘 田字格裡的機率</a><nav><a href="../index.html#toc">目錄</a><a href="../book/factcheck.html">查證清單</a></nav></header><main class="wrap"><p class="kicker">第三部　統計・第十二章</p><h1><span class="zi-big">十</span>四方中央</h1><div class="box cox zi"><h3>拆字：十</h3><p>《說文解字》說：「十，數之具也。一爲東西，丨爲南北，則四方中央備矣。」橫的一筆是東西，直的一筆是南北，兩筆交叉，四個方向有了，中央也有了。數到十，就算齊全。</p>
+<p>一千五百多年以後，歐洲的數學家也畫了一橫一豎，用交叉的地方當作原點，平面上每一個位置從此都有了地址。兩件事長得很像，意思卻不一樣。許慎談的是數目與方位的圓滿，不是座標。古文字學者還提醒我們，更早的甲骨文裡，「十」多半只是一豎，那一橫是後來才長出來的。</p>
+<p>所以接下來的用法是本書的想像：<b>把「十」放在一堆資料的正中央，看四個方向各站了多少人。</b> 就這麼簡單的一個動作，可以看出兩件事是不是一起變化。</p></div><h2>把十字放在九百二十八個人中間</h2>
+<p>高個子的父母，孩子也比較高嗎？1886年，英國的高爾頓（Francis Galton）發表了928個成年子女的身高，以及他們父母的身高。父母取兩人的平均；女性的身高先乘上1.08，換算成相當於男性的高度。</p>
+<p>父母的平均是173.5公分，子女的平均是172.9公分。在圖上，通過父母的平均畫一豎，通過子女的平均畫一橫，一個十字就把928個人分到四塊地裡。</p>
+<figure><img src="../assets/fig/fig12_1.png" alt="圖12-1：十字的兩筆，分別畫在兩個平均的位置。右上是兩項都高，左下是兩項都低，左上和右下是一高一低。"><figcaption>圖12-1：十字的兩筆，分別畫在兩個平均的位置。右上是兩項都高，左下是兩項都低，左上和右下是一高一低。</figcaption></figure>
+<p>右上角，父母偏高、子女也偏高，有365人。左下角，兩代都偏矮，有235人。另外兩塊是一高一矮，分別有157人和171人。兩代同一邊的共有600人，約占65%。如果父母的身高和子女完全沒有關係，這個數字大約會是一半。</p>
+<figure><img src="../assets/fig/fig12_2.png" alt="圖12-2：高爾頓的928筆資料，圓點愈大，人數愈多。十字畫在平均的位置，四個數字是四塊地裡的人數。"><figcaption>圖12-2：高爾頓的928筆資料，圓點愈大，人數愈多。十字畫在平均的位置，四個數字是四塊地裡的人數。</figcaption></figure>
+<p>只要會數數，就看得出兩代身高有關係。而且還看得出另一件事：有328個人站在「不該站」的地方。有關係，從來不是人人如此。</p>
+<h2>每個人投一票，票有大有小</h2>
+<p>數人頭有一個缺點。剛好比平均高一點點的人，和高出一大截的人，算起來都是一票。能不能讓站得愈遠的人，聲音愈大？</p>
+<p>從十字的中心量起，某個人在橫的方向離中心 <span class="nowrap"><span class="tex">x-\bar x</span>，</span>在直的方向離中心 <span class="nowrap"><span class="tex">y-\bar y</span>。</span>把兩個數字乘起來，恰好是一塊長方形的面積。右上和左下，正正得正，負負也得正；左上和右下，一正一負，乘起來是負的。於是每個人都帶來一塊地，有人加，有人減。全部加起來再除以人數，就是<b>共變異數</b>：</p>
+<div class="eq tex" data-d="1">\text{共變異數}=\frac1n\sum_{i=1}^n (x_i-\bar x)(y_i-\bar y)</div>
+<figure><img src="../assets/fig/fig12_3.png" alt="圖12-3：每個人和十字中心之間，圍出一塊長方形。藍色的加，紅色的減，最後看誰的地比較多。"><figcaption>圖12-3：每個人和十字中心之間，圍出一塊長方形。藍色的加，紅色的減，最後看誰的地比較多。</figcaption></figure>
+<p>可是面積跟單位有關。身高用公分量，共變異數是用公尺量的一萬倍，關係並沒有因此變強一萬倍。解決的辦法，是把每一邊都改用自己的標準差當尺。令 <span class="nowrap"><span class="tex">u=\frac{x-\bar x}{s_x}</span>，</span><span class="nowrap"><span class="tex">v=\frac{y-\bar y}{s_y}</span>，</span>再算 <span class="nowrap"><span class="tex">uv</span></span> 的平均，單位就消失了，這就是<b>相關係數</b> <span class="nowrap"><span class="tex">r</span>。</span></p>
+<p>很多人記得 <span class="nowrap"><span class="tex">r</span></span> 介在負一和一之間，卻不知道為什麼。其實三行就說得完。<span class="nowrap"><span class="tex">u</span></span> 和 <span class="nowrap"><span class="tex">v</span></span> 的平方，平均都是1。任何數的平方都不會小於零，所以 <span class="nowrap"><span class="tex">(u-v)^2</span></span> 的平均也不會小於零：</p>
+<div class="eq tex" data-d="1">0\le \text{平均}\,(u-v)^2=1-2r+1=2(1-r)</div>
+<p>因此 <span class="nowrap"><span class="tex">r\le1</span>。</span>換成 <span class="nowrap"><span class="tex">(u+v)^2</span>，</span>同樣得到 <span class="nowrap"><span class="tex">r\ge-1</span>。</span>而且 <span class="nowrap"><span class="tex">r=1</span></span> 的時候，每一個人的 <span class="nowrap"><span class="tex">u</span></span> 都得等於 <span class="nowrap"><span class="tex">v</span>，</span>所有的點排成一條直線，一個也不能脫隊。</p>
+<p>高爾頓的資料算出來，<span class="nowrap"><span class="tex">r</span></span> 約是0.46。它跟剛才數的人頭還有一條暗道相連。如果兩項數字的分布是標準的橢圓形鐘，十字兩側「同一邊」的比例會是</p>
+<div class="eq tex" data-d="1">\frac12+\frac{\arcsin r}{\pi}</div>
+<p>把0.46代進去，得到約65.2%；實際數人頭是64.7%。一個用面積算，一個用人頭數，兩條路走到了同一個地方。</p>
+<h2>十字形的資料，相關是零</h2>
+<p>現在做一個小實驗。假設所有的點，剛好都落在「十」字的兩筆上，一個也沒有跑到四塊空地裡。這時候 <span class="nowrap"><span class="tex">r</span></span> 是多少？</p>
+<p>站在橫筆上的人，直的距離是零；站在豎筆上的人，橫的距離是零。零乘以任何數都是零，每個人帶來的面積都是零，所以 <span class="nowrap"><span class="tex">r=0</span>。</span></p>
+<p>可是這兩項數字真的沒有關係嗎？關係大得很。只要知道一個人橫的方向離開了中心，就能斷定他直的方向一步也沒有動。<b>相關是零，只表示看不出直線的關係，不表示沒有關係。</b></p>
+<figure><img src="../assets/fig/fig12_4.png" alt="圖12-4：四種資料。右邊兩張的相關係數都是零，可是一眼就看得出，點不是隨便亂站的。"><figcaption>圖12-4：四種資料。右邊兩張的相關係數都是零，可是一眼就看得出，點不是隨便亂站的。</figcaption></figure>
+<p>生活裡這種情形不少。水澆得太少，花會枯；澆得太多，也會爛。水量和花的健康，畫出來像一座拱橋，左半邊往上，右半邊往下，加加減減，相關可能接近零。這時候若有人宣布「澆水與花的健康無關」，花會很生氣。</p>
+<p>所以看到相關係數之前，先看圖。十字只會問「是不是同一邊」，問不出橋的形狀。</p>
+<h2>回到中央，沒有人在推</h2>
+<p>高爾頓在這份資料裡還發現一件怪事。父母特別高的，也就是平均達到71英寸（約180.3公分）以上的，一共66筆，父母平均182.6公分，比大家高出9.1公分。他們的子女平均179.8公分，只比大家高出6.8公分。孩子還是高，但往中間靠了一點。高爾頓稱它為「回歸平庸」，「迴歸分析」這個名字就是這麼來的。</p>
+<p>是不是有一股力量，把人類往中間拉？再這樣下去，幾代以後大家不就一樣高了嗎？</p>
+<p>把問題倒過來問，答案就露餡了。改挑特別高的子女，71英寸以上的有136人，平均182.9公分，比大家高出10.0公分。回頭看他們的父母，平均177.3公分，只高出3.8公分。難道孩子的身高也能把父母往中間拉？時間可不會倒著走。</p>
+<figure><img src="../assets/fig/fig12_5.png" alt="圖12-5：先挑出特別高的一代，再看另一代。不論從哪一邊挑，另一邊都比較靠近中央。"><figcaption>圖12-5：先挑出特別高的一代，再看另一代。不論從哪一邊挑，另一邊都比較靠近中央。</figcaption></figure>
+<p>原因藏在 <span class="nowrap"><span class="tex">r</span></span> 裡。想用 <span class="nowrap"><span class="tex">u</span></span> 猜 <span class="nowrap"><span class="tex">v</span>，</span>最簡單的猜法是 <span class="nowrap"><span class="tex">bu</span>。</span>猜錯的平方，平均是</p>
+<div class="eq tex" data-d="1">\text{平均}\,(v-bu)^2=1-2br+b^2=(b-r)^2+1-r^2</div>
+<p><span class="nowrap"><span class="tex">b</span></span> 等於多少，錯得最少？當然是 <span class="nowrap"><span class="tex">b=r</span>。</span>只要 <span class="nowrap"><span class="tex">r</span></span> 比1小，以各自的標準差當尺，用直線猜出來的位置，就一定比原來更靠近中央。這件事不需要任何力量，只需要兩項數字沒有完全綁在一起。特別高的人，多半是遺傳加上一點好運氣；遺傳會傳下去，運氣不一定。</p>
+<p>那麼，幾代以後大家會不會一樣高？不會。把子女的身高寫成兩個部分：</p>
+<div class="eq tex" data-d="1">v=r\,u+e</div>
+<p><span class="nowrap"><span class="tex">ru</span></span> 是從父母看得出來的部分，<span class="nowrap"><span class="tex">e</span></span> 是父母解釋不了的部分。前者的變異數是 <span class="nowrap"><span class="tex">r^2</span>，</span>後者剛好是 <span class="nowrap"><span class="tex">1-r^2</span>，</span>兩個加起來還是1，一點也沒有縮小。用高爾頓的0.46來算，<span class="nowrap"><span class="tex">r^2</span></span> 約0.21，也就是說，子女身高的變異只有兩成左右能從父母的平均看出來，其餘將近八成來自別的地方。特別高的家庭往中間走了一步，同時有中等身材的家庭，生出了特別高的孩子，補上空出來的位置。臉孔換了，隊伍的寬度沒有變。</p>
+<p>這個道理常常讓人白白得意。某個路口去年車禍特別多，今年裝了照相機，車禍少了。功勞全是照相機的嗎？當初選這個路口，就是因為它去年特別倒楣；就算什麼也不裝，今年多半也會好一些。想知道照相機有沒有用，得找一批同樣倒楣、卻沒有裝照相機的路口來比。</p>
+<p>1933年，統計學教授塞克里斯特（Horace Secrist）出版了一本厚書，書名叫《平庸在商業中的勝利》。他和助手花了大約十年，把各行各業的公司按照業績分組，發現最好的一組後來退步，最差的一組後來進步，於是斷定自由競爭會讓企業愈來愈平庸，還主張政府應該保護好公司。</p>
+<p>數學家霍特林（Harold Hotelling）寫書評指出，這不過是按照某一年的成績分組，必然會看到的現象。如果企業真的愈來愈像，所有公司之間的差距應該逐年縮小，而這並沒有發生。一位統計學教授，花了十年，證明了一件不必證明的事。下次看到「最差的學校進步最多」「冠軍第二年退步」，不妨先問一句：<b>當初是怎麼挑出來的？</b></p>
+<h2>十字該畫在誰的中間</h2>
+<p>最後一個問題最容易被忽略：圖上的每一個點，代表什麼？</p>
+<p>1950年，美國社會學家羅賓遜（William S. Robinson）拿1930年的人口普查做了一個比較。先讓每一個點代表一個州，橫的是外國出生的人所占的比例，直的是不識字的比例。算出來的相關是 <span class="nowrap"><span class="tex">-0.53</span>：</span>移民愈多的州，不識字的人反而愈少。</p>
+<p>看起來，移民比本地人更會讀書？他再讓每一個點代表一個人。十歲以上的外國出生者，不識字的約占9.9%，本國出生者約3.1%。移民不識字的比例明明比較高，相關是 <span class="nowrap"><span class="tex">+0.12</span>。</span>正負號整個反了過來。</p>
+<p>怎麼會這樣？一個合理的解釋是，移民喜歡搬到工作機會多的地方，那些州的本地人，識字率本來就高。州的數字說的是州，不是人。後來有人重新核對，發現羅賓遜用的州資料有錯，修正後是 <span class="nowrap"><span class="tex">-0.46</span>，</span>不過方向沒有變。</p>
+<figure><img src="../assets/fig/fig12_6.png" alt="圖12-6：假設的資料。左圖一個點是一個地區，由左上往右下；右圖把每個地區拆開，一個點是一個人，在每個地區裡都由左下往右上。"><figcaption>圖12-6：假設的資料。左圖一個點是一個地區，由左上往右下；右圖把每個地區拆開，一個點是一個人，在每個地區裡都由左下往右上。</figcaption></figure>
+<p>正負號怎麼可能相反？用上一章的辦法就看得清楚。上一章把變異拆成群內和群間，共變異數也可以照樣拆開：</p>
+<div class="eq tex" data-d="1">\text{全部的共變}=\underbrace{\text{群內的共變}}_{\text{同一地區的人相比}}+\underbrace{\text{群間的共變}}_{\text{地區的平均相比}}</div>
+<p>把每個地區縮成一個點，等於把群內的部分整個丟掉，只留下群間的部分。在那些地區裡發生的事，再大也看不見了。兩個部分的正負號沒有義務一樣，所以州往下走，人卻可以往上走。就算兩個數字都算對了，它們回答的也是不同的問題：一個問「什麼樣的州」，一個問「什麼樣的人」。</p>
+<p>這叫做<b>區位謬誤</b>：用一群人的數字，去斷定其中某一個人。「平均所得高的縣市，支持某位候選人的比較多」，不等於「所得高的人比較支持他」。讀到這種句子，可以問四件事：</p>
+<ol>
+<li>圖上的一個點是一個人，還是一群人？</li>
+<li>十字畫在哪裡，中央是誰的平均？</li>
+<li>相關接近零，是真的沒有關係，還是關係不是直線？</li>
+<li>那些特別好或特別差的，是怎麼挑出來的？</li>
+</ol>
+<h2>十目所視</h2>
+<p>《禮記．大學》裡，曾子說：「十目所視，十手所指，其嚴乎！」十隻眼睛看著，十隻手指著，多麼嚴厲。這句話原本是提醒讀書人，獨處的時候也要謹慎。</p>
+<p>站在資料前面的人，也很需要這十隻眼睛。只從一個方向看，東西南北少了三面。許慎說得好，一橫只有東西，一豎只有南北，要兩筆都寫下去，「四方中央」才算完備。共變異數最公道的地方，就是四塊地裡的人都算數，支持的加，反對的減，誰也不能假裝沒看見對面的328個人。</p>
+<p>只是，這個「十」的筆畫太直了。它能認出直線，遇到拱橋就沒辦法。世界上有很多事情是彎的：多喝一杯水，第一杯救命，第十杯受罪；車子多省一點油，省下來的錢也不是一格一格照著走。筆畫一彎，連「平均」都會騙人。下一章，我們就去看一個彎的字：凸。</p><nav class="pager"><a href="ch11.html">← 第十一章　山</a><a href="ch13.html">第十三章　凸 →</a></nav></main><footer class="foot">彬彬公益出版社・《田字格裡的機率》全書初稿（2026年12月16日）・文字 CC BY-NC-SA 4.0・離線靜態頁，不蒐集任何資料</footer><script src="../assets/katex/katex.min.js"></script><script>document.querySelectorAll(`.tex`).forEach(function(e){katex.render(e.textContent,e,{displayMode:!!e.dataset.d,throwOnError:false,strict:false})})</script></body></html>

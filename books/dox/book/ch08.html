@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第 8 章 區集：控制不必要的變異｜統計實驗設計導論</title><link rel="stylesheet" href="../assets/book.css"></head><body class="">
+<header class="bar"><a class="brand" href="../index.html">📘 統計實驗設計導論</a><nav><a href="../book/index.html">目錄</a><a href="../games/index.html">手遊</a><a href="../summary.html">成果摘要</a><a href="../about.html">授權</a></nav></header>
+<main class="wrap"><p class="kicker">第 8 章</p><h1>區集：控制不必要的變異</h1>
+<p class="lead">換一隻手、換一根手指，紙飛機就飛得不一樣。這些差異我們不感興趣，卻會讓資料很亂。本章把操作方式當成區集，在區集內比較機型，看殘差變異能降多少。</p>
+<div class="box goals"><h2>學習目標</h2>
+<ul><li>把已知的大變異來源變成<b>區集</b>，在區集內比較處理。</li><li>比較<b>完全隨機設計（CRD）</b>與<b>隨機完全區集設計（RCBD）</b>的標準誤。</li><li>全班（或小組）合併資料時，以「同學」為區集。</li></ul>
+</div>
+<h2>本章的研究問題</h2>
+<p>三款紙飛機的平均距離有差嗎？如果把「操作方式」當區集扣掉，比較會更精確嗎？</p>
+
+<div class="box cox"><h3>Cox 怎麼說</h3><p>把彼此相似的單位分成一組，在組內比較處理，組與組之間的差異就不會算進誤差。最簡單的是配對；區集內要盡量同質，而且區集內仍要隨機。</p><p class="ask">想一想：「哪一種差異跟處理無關，卻會讓資料很亂？能不能把它變成區集？」</p></div>
+<h2>實驗設計</h2>
+<div class="scroll"><table><tr><th>要素</th><th>本章設定</th></tr><tr><td>處理</td><td>機型 3 水準：尖頭鏢、中村滑翔機、環形翼</td></tr><tr><td>固定條件</td><td>尾巴「一點」、不夾、一般紙、無風試飛場</td></tr><tr><td>區集（個人）</td><td>操作方式 4 種：慣用手食指、慣用手拇指、非慣用手食指、非慣用手拇指</td></tr><tr><td>區集（全班（或小組）合併）</td><td>同學</td></tr><tr><td>實驗單位</td><td>一次投擲</td></tr><tr><td>反應變數</td><td>距離（m）</td></tr><tr><td>隨機化</td><td>區集的先後順序隨機；<b>每個區集內</b>機型順序再隨機（受限隨機化）</td></tr><tr><td>重複數</td><td>每區集內每機型 2 次 → 每區集 6 次，共 24 次</td></tr></table></div>
+
+<h2>動手做</h2><div class="links"><a class="btn" href="../games/plane/" target="_blank">✈️ 紙飛機大冒險</a><a class="btn" href="../sims/" target="_blank">🎲 模擬器</a></div><p class="sub">手遊與模擬器都在瀏覽器離線執行，紀錄只存在你自己的裝置上。</p>
+<p><b>觀念導讀</b>：Cox 的區集原則：區集內要盡量同質；區集不是處理，不需要解釋它的效果。</p>
+<p><b>活動一（模擬器）</b>：任務 4「區集」：比較完全隨機與隨機完全區集的標準誤，按「重複 300 次」看差異。</p>
+<p><b>活動二（紙飛機大冒險＋R）</b></p>
+<ol><li>R 產生區集順序與區集內的機型順序。</li><li>換到該區集的操作方式（例如改用非慣用手拇指拉弓），丟完 6 次再換下一個區集。</li><li>個人分析後，交給老師或組長合併做「同學為區集」的分析。</li></ol>
+
+<h2>資料紀錄表</h2>
+<div class="scroll"><table><tr><th>student</th><th>block</th><th>order</th><th>plane</th><th>dist_m</th></tr></table></div>
+
+<h2>用 R 分析</h2>
+<pre>set.seed(1234)   # 改成你的任意四位數
+blocks &lt;- sample(c(&quot;慣用食指&quot;,&quot;慣用拇指&quot;,&quot;非慣用食指&quot;,&quot;非慣用拇指&quot;))
+plan &lt;- do.call(rbind, lapply(blocks, function(b)
+  data.frame(block = b, plane = sample(rep(c(&quot;尖頭鏢&quot;,&quot;中村&quot;,&quot;環形翼&quot;), 2)))))
+plan$order &lt;- 1:24; plan
+
+d &lt;- read.csv(&quot;CH08_我的.csv&quot;)
+summary(aov(dist_m ~ plane, data = d))          # 忽略區集（當成 CRD）
+summary(aov(dist_m ~ block + plane, data = d))  # RCBD
+# 比較兩個表的「殘差均方」與 plane 的 F 值
+
+# 全班（或小組）合併：同學為區集
+all &lt;- read.csv(&quot;CH08_全班.csv&quot;)
+summary(aov(dist_m ~ factor(student) + plane, data = all))
+TukeyHSD(aov(dist_m ~ factor(student) + plane, data = all), &quot;plane&quot;)</pre>
+
+<h2>練習</h2>
+<ol><li>CRD 與 RCBD 的變異數分析表，以及殘差均方降了多少。</li><li>一段話：為什麼區集內要再隨機？如果每個區集都照「尖頭鏢 → 中村 → 環形翼」丟，會有什麼問題？</li><li>作業：閱讀 Cox Ch.3。</li></ol>
+
+<div class="box"><h3>📝 自我測驗</h3><p>本章 20 題選擇與是非題，按下去馬上看對錯和解說，不計分也不記錄。</p><a class="btn" href="../quiz/index.html#w8">開始測驗</a></div>
+<h2>延伸閱讀</h2><ul><li>Cox 第 3 章〈用設計來縮小誤差〉</li></ul>
+<nav class="pager"><a href="ch07.html">← 第 7 章</a><a href="index.html">目錄</a><a href="ch09.html">第 9 章 →</a></nav></main>
+<footer class="foot">彬彬公益出版社・《統計實驗設計導論》展示版 0.1（2026 年 12 月）・文字 CC BY-NC-SA 4.0，程式 MIT・離線靜態頁，不蒐集任何資料</footer></body></html>

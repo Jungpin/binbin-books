@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模擬器｜統計實驗設計導論</title>
+<style>
+:root{--bg:#f6f7f9;--fg:#1f2937;--muted:#667085;--card:#fff;--line:#e4e7ec;--accent:#175cd3;--hot:#c4320a;--ok:#067647;--soft:#f2f4f7;--a:#175cd3;--b:#c4320a}
+@media (prefers-color-scheme: dark){:root{--bg:#111418;--fg:#e5e7eb;--muted:#9aa4b2;--card:#1a1f26;--line:#2b323c;--accent:#84adff;--hot:#fd853a;--ok:#47cd89;--soft:#1d2229;--a:#84adff;--b:#fd853a}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:14px 16px 48px}
+a{color:var(--accent)}
+h1{font-size:22px;margin:6px 0 2px}
+h2{font-size:18px;margin:0 0 6px}
+.sub{color:var(--muted);font-size:13px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.tile{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 12px;text-decoration:none;color:var(--fg)}
+.tile b{font-size:17px;display:block}
+.tile span{font-size:13px;color:var(--muted)}
+.tile em{font-style:normal;font-size:12px;color:var(--accent)}
+.step{font-weight:700;color:var(--accent);font-size:14px;margin-top:4px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
+.opt{font:inherit;text-align:left;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);padding:10px;cursor:pointer;min-height:56px}
+.opt b{display:block}
+.opt span{font-size:13px;color:var(--muted)}
+.opt.on{border-color:var(--accent)}
+.opt[data-d=B].on{border-color:var(--b)}
+.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;min-height:44px;background:var(--accent);color:#fff}
+.btn.alt{background:var(--soft);color:var(--accent)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.fig{position:relative;height:220px;background:var(--soft);border-radius:10px;overflow:hidden;margin-top:8px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:inherit}
+.big{font-size:18px;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+th{color:var(--muted);font-weight:500}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bad{color:var(--hot);font-weight:700}
+.good{color:var(--ok);font-weight:700}
+.q{border-left:4px solid var(--accent);padding:6px 12px;background:var(--soft);border-radius:0 8px 8px 0;margin-top:10px}
+.scroll{overflow-x:auto}
+@media (max-width:420px){.opts,.tiles{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+"use strict";
+{
+/* 模擬示範：每頁只示範一個觀念。網址 #pseudo、#confound… 直接開某一個示範。
+   不連任何外部網站，不存任何資料。 */
+const $=s=>document.querySelector(s);
+const FN=[{name:'機型',lv:['鏢型','滑翔']},{name:'迴紋針',lv:['無夾','加夾']},{name:'紙張',lv:['70g','100g']}];
+const EFF=[1.0,0.4,-0.3],IDC=0.6,MU=7;
+const TH=[{nm:'甲',sk:0.5,sp:0.3},{nm:'乙',sk:-0.4,sp:-0.25},{nm:'丙',sk:0.15,sp:-0.35},{nm:'丁',sk:-0.55,sp:0.1}];
+const base={f:1,n:8,m:1,k:1,alloc:'block',order:'random',unit:'plane',adjT:false,adjS:false};
+const D=[
+ {id:'pseudo',w:'第 2、7 章',t:'偽重複',k:'實驗單位是「一架飛機」，不是「一次投擲」。同一架丟很多次，只量到投擲之間的差異，漏掉了架與架之間的差異。',
+  A:{l:'一架丟 8 次',s:'每型摺 1 架，把 16 次投擲當 16 筆資料',c:{n:1,m:8,unit:'throw'}},
+  B:{l:'8 架各丟 1 次',s:'每型摺 8 架',c:{n:8,m:1}},q:'哪一種做法的 95% 區間真的有 95% 涵蓋真值？為什麼另一種的區間比較窄卻不可信？'},
+ {id:'covariate',w:'第 4 章',t:'伴隨觀測值',k:'把每次的出手速度記下來，分析時扣掉「這次丟得比較用力」的部分，誤差就變小。前提是速度不受機型影響。',
+  A:{l:'不調整',s:'4 人區集，每型 8 架',c:{k:4,adjT:true}},
+  B:{l:'以出手速度調整',s:'同樣的資料，加入速度',c:{k:4,adjT:true,adjS:true}},q:'調整後區間變窄了多少？涵蓋率有沒有變差？'},
+ {id:'confound',w:'第 5 章',t:'交絡',k:'甲只丟鏢型、乙只丟滑翔機，甲本來就丟得比較遠。機型差異和投擲者差異綁在一起，資料再多也分不開。',
+  A:{l:'一人負責一型',s:'甲丟鏢型、乙丟滑翔',c:{k:2,n:6,alloc:'confound'}},
+  B:{l:'交叉分派',s:'甲乙兩型都丟',c:{k:2,n:6,alloc:'block',adjT:true}},q:'A 的偏誤是多少？結論甚至反過來了嗎？'},
+ {id:'order',w:'第 6 章',t:'隨機化',k:'冷氣風向和手感會隨時間改變。先丟完 A 再丟 B，時間的影響就整個混進機型差異。抽籤決定順序，偏誤就不會偏向哪一邊。',
+  A:{l:'先丟完鏢型再丟滑翔',s:'系統順序',c:{order:'system'}},
+  B:{l:'抽籤決定順序',s:'隨機順序',c:{order:'random'}},q:'把著色看成「投擲順序」：A 的滑翔機都在後面丟。偏誤從哪裡來？'},
+ {id:'replication',w:'第 7 章',t:'要摺幾架？',k:'重複越多，估計越穩。先說出想看出多大的差異，再用檢出率決定要摺幾架。這裡的真實差異是 0.7 m。',
+  A:{l:'每型 3 架',s:'4 人區集',c:{n:3,k:4,adjT:true}},
+  B:{l:'每型 16 架',s:'4 人區集',c:{n:16,k:4,adjT:true}},q:'檢出率要到 80%，大約要幾架？兩種做法的區間寬度差幾倍？'},
+ {id:'block',w:'第 8 章',t:'區集',k:'投擲者之間差很多。讓每個人都丟兩種機型，分析時扣掉投擲者差異，比較就只剩機型本身。',
+  A:{l:'完全隨機',s:'隨機指派投擲者，不扣除',c:{k:4,alloc:'random'}},
+  B:{l:'以投擲者為區集',s:'每人都丟兩型，並扣除',c:{k:4,alloc:'block',adjT:true}},q:'兩種做法都沒有偏誤，差在哪裡？用多少架才能讓 A 跟 B 一樣準？'},
+ {id:'factorial',w:'第 10、11 章',t:'因子設計與交互作用',k:'只做「無夾」的單因子實驗，結論只適用於無夾。2×2 因子設計用同樣 16 架，同時估計機型、迴紋針與兩者的交互作用。',
+  A:{l:'只比機型（都不夾）',s:'每型 8 架，看機型效應',c:{f:1,n:8,k:4,adjT:true}},
+  B:{l:'機型 × 迴紋針（2×2）',s:'每組合 4 架，看交互作用',c:{f:2,n:4,k:4,adjT:true},focus:2},q:'迴紋針對兩種機型的作用一樣嗎？A 的結論能推廣到加夾的飛機嗎？'}];
+
+/* ---------- 模擬世界 ---------- */
+function rng(s){let x=(s*48271)%2147483647;if(x<=0)x+=2147483646;return()=>(x=x*16807%2147483647)/2147483647}
+function gauss(r){let u=0;while(!u)u=r();return Math.sqrt(-2*Math.log(u))*Math.cos(6.283185*r())}
+function shuffle(a,r){for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function trts(f){const a=[];for(let t=0;t<(1<<f);t++){const x=[0,0,0];for(let j=0;j<f;j++)x[j]=(t>>j)&1;a.push(x)}return a}
+const lab=(x,f)=>FN.slice(0,f).map((F,j)=>F.lv[x[j]]).join('・');
+function tmean(x){const z=x.map(v=>v-.5);return MU+EFF[0]*z[0]+EFF[1]*z[1]+EFF[2]*z[2]+IDC*z[0]*z[1]}
+const avg=a=>a.reduce((s,v)=>s+v,0)/a.length;
+function simulate(c,r){
+ const T=trts(c.f),planes=[];
+ T.forEach((x,t)=>{for(let p=0;p<c.n;p++){const w=c.alloc==='confound'?t%c.k:c.alloc==='random'?Math.floor(r()*c.k):p%c.k;planes.push({t,x,w,e:0.45*gauss(r),ys:[],ss:[]})}});
+ const th=[];planes.forEach((pl,pi)=>{for(let j=0;j<c.m;j++)th.push({pi})});
+ if(c.order==='random')shuffle(th,r);
+ const N=th.length,ph=r()*6.28;
+ th.forEach((h,i)=>{const pl=planes[h.pi],u=N>1?i/(N-1):0,T0=TH[pl.w];
+  const sp=5+T0.sp+0.45*gauss(r);
+  const y=Math.max(0.6,tmean(pl.x)+T0.sk+pl.e+1.2*u+0.25*Math.sin(9.42*u+ph)+(sp-5)+0.35*gauss(r));
+  Object.assign(h,{y,sp,w:pl.w,t:pl.t,i});pl.ys.push(y);pl.ss.push(sp)});
+ return{T,planes,th,N};
+}
+function ols(X,y){
+ const n=X.length,p=X[0].length;if(n<p)return null;
+ const A=[...Array(p)].map(()=>new Float64Array(2*p)),xy=new Float64Array(p);
+ for(let i=0;i<n;i++){const xi=X[i];for(let a=0;a<p;a++){const v=xi[a];if(!v)continue;xy[a]+=v*y[i];for(let b=0;b<p;b++)A[a][b]+=v*xi[b]}}
+ for(let a=0;a<p;a++)A[a][p+a]=1;
+ for(let c=0;c<p;c++){let pv=c;for(let r=c+1;r<p;r++)if(Math.abs(A[r][c])>Math.abs(A[pv][c]))pv=r;
+  if(Math.abs(A[pv][c])<1e-8)return null;
+  [A[c],A[pv]]=[A[pv],A[c]];const d=A[c][c];for(let j=0;j<2*p;j++)A[c][j]/=d;
+  for(let r=0;r<p;r++)if(r!==c){const g=A[r][c];if(g)for(let j=0;j<2*p;j++)A[r][j]-=g*A[c][j]}}
+ const inv=A.map(r=>Array.from(r.slice(p))),beta=inv.map(r=>r.reduce((s,v,j)=>s+v*xy[j],0));
+ let rss=0;for(let i=0;i<n;i++){let g=0;for(let a=0;a<p;a++)g+=X[i][a]*beta[a];rss+=(y[i]-g)**2}
+ return{beta,inv,rss,df:n-p};
+}
+function terms(f){const nm=[],fn=[];
+ for(let j=0;j<f;j++){nm.push(FN[j].name+'主效應');fn.push(r=>r.x[j]-.5)}
+ for(let a=0;a<f;a++)for(let b=a+1;b<f;b++){nm.push(FN[a].name+' × '+FN[b].name+' 交互作用');fn.push(r=>(r.x[a]-.5)*(r.x[b]-.5))}
+ return{nm,fn}}
+function truth(f){const{fn}=terms(f),rows=trts(f).map(x=>({x}));return ols(rows.map(r=>[1,...fn.map(g=>g(r))]),rows.map(r=>tmean(r.x))).beta.slice(1)}
+const TT=[12.71,4.30,3.18,2.78,2.57,2.45,2.36,2.31,2.26,2.23,2.20,2.18,2.16,2.14,2.13,2.12,2.11,2.10,2.09,2.09,2.08,2.07,2.07,2.06,2.06,2.06,2.05,2.05,2.05,2.04];
+const tc=d=>d<=30?TT[d-1]:1.96+2.5/d;
+function analyze(S,c){
+ const rows=c.unit==='plane'?S.planes.map(p=>({x:p.x,w:p.w,y:avg(p.ys),s:avg(p.ss)})):S.th.map(h=>({x:S.planes[h.pi].x,w:h.w,y:h.y,s:h.sp}));
+ const{nm,fn}=terms(c.f),ex=[];
+ if(c.adjT)[...new Set(rows.map(r=>r.w))].sort().slice(1).forEach(w=>ex.push(r=>r.w===w?1:0));
+ if(c.adjS){const ms=avg(rows.map(r=>r.s));ex.push(r=>r.s-ms)}
+ const F=[()=>1,...fn,...ex],o=ols(rows.map(r=>F.map(g=>g(r))),rows.map(r=>r.y));
+ if(!o)return{nm,singular:true};
+ const est=o.beta.slice(1,1+nm.length);let se=null,lo=null,hi=null;
+ if(o.df>0){const sig=Math.sqrt(o.rss/o.df);se=est.map((_,i)=>sig*Math.sqrt(o.inv[i+1][i+1]));const q=tc(o.df);lo=est.map((e,i)=>e-q*se[i]);hi=est.map((e,i)=>e+q*se[i])}
+ return{nm,est,se,lo,hi,df:o.df};
+}
+function repeat(c,fo){const tv=truth(c.f)[fo],E=[];let cov=0,pw=0,wd=0,ok=0;
+ for(let i=0;i<300;i++){const a=analyze(simulate(c,rng(1000+i*7919)),c);E.push(a.est[fo]);
+  if(a.se){ok++;wd+=a.hi[fo]-a.lo[fo];if(a.lo[fo]<=tv&&tv<=a.hi[fo])cov++;if(a.lo[fo]>0||a.hi[fo]<0)pw++}}
+ const m=avg(E);return{E,tv,bias:m-tv,sd:Math.sqrt(avg(E.map(e=>(e-m)**2))),wd:ok?wd/ok:null,cov:ok?cov/300:null,pw:ok?pw/300:null};
+}
+
+/* ---------- 畫面 ---------- */
+const f2=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(2),u2=v=>(v<0?'−':'')+Math.abs(v).toFixed(2);
+let demo=null,pick='A',seed=7,res={},S=null,colorBy='t';
+const cfgOf=d=>({...base,...demo[d].c}),focusOf=d=>demo[d].focus||0;
+
+function menu(){
+ document.title='模擬器｜統計實驗設計導論';
+ $('#app').innerHTML=`<p class="sub"><a href="../book/index.html">← 回目錄</a></p><h1>模擬示範</h1><div class="sub">每一個示範只講一個觀念：選設計、跑一次、重複 300 次。</div>
+ <div class="tiles">${D.map(d=>`<a class="tile" href="#${d.id}"><em>${d.w}</em><b>${d.t}</b><span>${d.A.l} vs ${d.B.l}</span></a>`).join('')}</div>
+ <p class="sub" style="margin-top:18px">模擬世界：基準距離 7 m；四位投擲者甲乙丙丁的實力固定不同；每架摺紙差異約 0.45 m；整場時間漂移約 +1.2 m。本頁不蒐集任何資料。</p>`;
+}
+function page(id){
+ demo=D.find(d=>d.id===id);if(!demo)return menu();
+ pick='A';res={};document.title=demo.t+'｜模擬示範';
+ $('#app').innerHTML=`<p class="sub"><a href="#">← 全部示範</a>　${demo.w}</p><h1>${demo.t}</h1>
+ <div class="box"><div>${demo.k}</div></div>
+ <div class="box"><div class="step">步驟 1　選一個設計</div>
+  <div class="opts">${['A','B'].map(d=>`<button class="opt${d==='A'?' on':''}" data-d="${d}"><b>${d}　${demo[d].l}</b><span>${demo[d].s}</span></button>`).join('')}</div>
+  <div class="step">步驟 2　跑一次</div>
+  <div class="row"><button class="btn alt" id="one">做一次實驗</button><span class="sub">著色：<a href="#" id="cb">依處理</a></span></div>
+  <div class="fig" id="floor"></div><div id="oneout" class="row"></div>
+  <div class="step">步驟 3　重複 300 次</div>
+  <div class="row"><button class="btn" id="rep">重複 300 次</button><span class="sub">兩個設計都跑過，下面就會並排比較。</span></div>
+  <div class="fig" id="hist" style="height:180px"></div>
+  <div class="scroll"><table id="cmp"></table></div>
+  <div class="q">想一想：${demo.q}</div></div>`;
+ document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{pick=b.dataset.d;document.querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===b));runOne();drawHist()});
+ $('#one').onclick=()=>{seed++;runOne()};
+ $('#rep').onclick=()=>{res[pick]=repeat(cfgOf(pick),focusOf(pick));drawHist();drawCmp()};
+ $('#cb').onclick=e=>{e.preventDefault();colorBy=colorBy==='t'?'i':colorBy==='i'?'w':'t';$('#cb').textContent={t:'依處理',i:'依投擲順序',w:'依投擲者'}[colorBy];drawFloor()};
+ runOne();drawHist();drawCmp();
+}
+function runOne(){const c=cfgOf(pick),fo=focusOf(pick);S=simulate(c,rng(seed));const a=analyze(S,c);drawFloor();
+ const nm=a.nm[fo];
+ $('#oneout').innerHTML=a.singular?'<span class="bad">資料無法分開估計這個效應。</span>':`<span>${nm}：<span class="big">${f2(a.est[fo])} m</span>　${a.se?`95% 區間 ${u2(a.lo[fo])} 至 ${u2(a.hi[fo])}`:'無法計算區間（自由度不夠）'}</span>`}
+function drawFloor(){const box=$('#floor'),c=cfgOf(pick),T=S.T,L=T.length;box.style.height=Math.max(160,L*42+46)+'px';
+ const W=box.clientWidth,H=box.clientHeight,ml=W<480?62:92,mr=12,mt=8,mb=28,lh=(H-mt-mb)/L,xmax=12,X=v=>ml+(W-ml-mr)*Math.min(v,xmax)/xmax;
+ const col=['#175cd3','#c4320a','#067647','#7a5af8'];let s='';
+ T.forEach((x,t)=>{s+=`<text x="${ml-6}" y="${mt+t*lh+lh/2+5}" text-anchor="end" font-size="13" fill="currentColor">${lab(x,c.f)}</text>`});
+ for(let v=0;v<=xmax;v+=2)s+=`<line x1="${X(v)}" x2="${X(v)}" y1="${mt}" y2="${H-mb}" stroke="#98a2b3" stroke-opacity=".35"/><text x="${X(v)}" y="${H-8}" text-anchor="middle" font-size="12" fill="#98a2b3">${v}${v===xmax?' m':''}</text>`;
+ S.th.forEach(h=>{const r=rng(h.i*131+7),yy=mt+h.t*lh+lh*(.2+.6*r()),xx=X(h.y);const cc=colorBy==='t'?col[h.t%4]:colorBy==='w'?col[h.w]:`hsl(${220-200*h.i/Math.max(1,S.N-1)} 70% 48%)`;
+  s+=`<path d="M${xx+6} ${yy}L${xx-5} ${yy-4}L${xx-2} ${yy}L${xx-5} ${yy+4}Z" fill="${cc}"/>`});
+ T.forEach((x,t)=>{const m=avg(S.th.filter(h=>h.t===t).map(h=>h.y));s+=`<line x1="${X(m)}" x2="${X(m)}" y1="${mt+t*lh+3}" y2="${mt+(t+1)*lh-3}" stroke="currentColor" stroke-width="2.5"/>`});
+ box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="color:var(--fg)">${s}</svg>`}
+function drawHist(){const box=$('#hist'),R=res[pick],W=box.clientWidth,H=box.clientHeight;
+ if(!R){box.innerHTML=`<svg viewBox="0 0 ${W} ${H}"><text x="${W/2}" y="${H/2}" text-anchor="middle" font-size="14" fill="#98a2b3">按「重複 300 次」，這裡會畫出 300 個估計值的分布</text></svg>`;return}
+ const all=[...R.E,0,R.tv];let lo=Math.min(...all),hi=Math.max(...all);const pd=(hi-lo)*.08+.05;lo-=pd;hi+=pd;
+ const nb=Math.max(16,Math.min(40,Math.floor(W/16))),bw=(hi-lo)/nb,cnt=Array(nb).fill(0);R.E.forEach(e=>cnt[Math.min(nb-1,Math.floor((e-lo)/bw))]++);
+ const cm=Math.max(...cnt),ml=10,mr=10,mt=22,mb=26,X=v=>ml+(W-ml-mr)*(v-lo)/(hi-lo),bp=(W-ml-mr)/nb,c=pick==='A'?'var(--a)':'var(--b)';
+ let s=cnt.map((n,i)=>{const h=(H-mt-mb)*n/cm;return`<rect x="${ml+i*bp+1}" y="${H-mb-h}" width="${Math.max(1,bp-2)}" height="${h}" rx="2" fill="${c}" fill-opacity=".75"/>`}).join('');
+ s+=`<line x1="${X(0)}" x2="${X(0)}" y1="${mt}" y2="${H-mb}" stroke="#98a2b3" stroke-dasharray="4 4"/><text x="${X(0)}" y="${mt-6}" text-anchor="middle" font-size="12" fill="#98a2b3">0</text>`;
+ s+=`<line x1="${X(R.tv)}" x2="${X(R.tv)}" y1="${mt}" y2="${H-mb}" stroke="var(--ok)" stroke-width="3"/><text x="${X(R.tv)}" y="${mt-6}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ok)">真值 ${f2(R.tv)}</text>`;
+ const step=hi-lo>3?1:.5;for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step)s+=`<text x="${X(v)}" y="${H-8}" text-anchor="middle" font-size="12" fill="#98a2b3">${v.toFixed(step<1?1:0)}</text>`;
+ box.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${s}</svg>`}
+function drawCmp(){const ks=['A','B'].filter(k=>res[k]);if(!ks.length){$('#cmp').innerHTML='';return}
+ const cell=(R,k)=>{const big=Math.abs(R.bias)>Math.max(.15,.5*R.sd);return`<tr><td><b>${k}</b> ${demo[k].l}</td><td class="n ${big?'bad':''}">${f2(R.bias)}</td><td class="n">${R.sd.toFixed(2)}</td><td class="n">${R.wd===null?'—':R.wd.toFixed(2)}</td><td class="n ${R.cov!==null&&R.cov<.88?'bad':'good'}">${R.cov===null?'—':Math.round(R.cov*100)+'%'}</td><td class="n">${R.pw===null?'—':Math.round(R.pw*100)+'%'}</td></tr>`};
+ $('#cmp').innerHTML=`<tr><th>設計</th><th>偏誤</th><th>估計的實際標準差</th><th>區間平均寬度</th><th>涵蓋真值</th><th>檢出率</th></tr>`+ks.map(k=>cell(res[k],k)).join('')}
+function route(){const id=location.hash.slice(1);id?page(id):menu();scrollTo(0,0)}
+addEventListener('hashchange',route);
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(demo&&$('#floor')){drawFloor();drawHist()}},150)});
+route();
+}
+</script>
+</body>
+</html>

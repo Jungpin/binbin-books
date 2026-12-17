@@ -1,0 +1,85 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第四章 日｜田字格裡的機率</title><link rel="stylesheet" href="../assets/katex/katex.min.css"><link rel="stylesheet" href="../assets/book.css"></head><body><header class="bar"><a class="brand" href="../index.html">📘 田字格裡的機率</a><nav><a href="../index.html#toc">目錄</a><a href="../book/factcheck.html">查證清單</a></nav></header><main class="wrap"><p class="kicker">第一部　集合・第四章</p><h1><span class="zi-big">日</span>一分為二</h1><div class="box cox zi"><h3>拆字：日</h3><p>「日」在《說文解字》裡的說明帶著光：「實也。太陽之精不虧。从囗一。象形。」日就是實，飽滿而不虧缺。再看「月」字，許慎說的是「闕也。大陰之精」。一個滿，一個缺，兩個字像是約好了一起解釋的。</p>
+<p>那麼中間那一橫是什麼？段玉裁的說法是，外圈畫出太陽的輪廓，裡面的「一」表示它「其中不虧」。也就是說，這一筆是用來表示<b>滿</b>的，不是用來分隔的。</p>
+<p>這一章偏要把它看成一條分隔線：一個框，中間一道橫線，上面是一邊，下面是另一邊。這是今人的聯想，不是字源。許慎的「不虧」也不會浪費。一條線把框切開以後，兩邊加起來，恰好不多也不少，正是滿的。</p></div><h2>一道線的兩邊</h2>
+<p>框是 <span class="nowrap"><span class="tex">\Omega</span>，</span>線的上方是 <span class="nowrap"><span class="tex">A</span>，</span>下方就是「不在 <span class="nowrap"><span class="tex">A</span></span> 裡」的全部，叫做 <span class="nowrap"><span class="tex">A</span></span> 的<b>補集</b>，寫成 <span class="nowrap"><span class="tex">A^c</span>。</span>談機率時，也叫餘事件。</p>
+<div class="eq tex" data-d="1">A\cup A^c=\Omega,\qquad A\cap A^c=\varnothing</div>
+<p>前一句說沒有人被漏掉，後一句說沒有人被算兩次。兩塊不重疊，合起來是整個框，所以由公理立刻得到</p>
+<div class="eq tex" data-d="1">P(A)=1-P(A^c)</div>
+<figure><img src="../assets/fig/fig4_1.png" alt="圖4-1：用集合的眼光看「日」字。「囗」是全體 \Omega，「一」是分界，上下兩塊是 A 與 A^c。最右邊提醒：線不一定畫在正中間，分成兩塊，不等於各占一半。"><figcaption>圖4-1：用集合的眼光看「日」字。「囗」是全體 <span class="nowrap"><span class="tex">\Omega</span>，</span>「一」是分界，上下兩塊是 <span class="nowrap"><span class="tex">A</span></span> 與 <span class="nowrap"><span class="tex">A^c</span>。</span>最右邊提醒：線不一定畫在正中間，分成兩塊，不等於各占一半。</figcaption></figure>
+<p>有人會說：「這件事不是發生，就是不發生，所以機會是一半一半。」前半句永遠正確，後半句卻是把線畫在正中間了。分成兩塊是一回事，兩塊一樣大是另一回事。第一章的達朗貝爾，就是在這裡跌倒的。</p>
+<p>線的用處，在於可以換邊看。「至少有一個」往往很難算，因為有一個、有兩個、有三個，情形一大堆。它的另一邊卻很單純：一個也沒有。用符號寫，</p>
+<div class="eq tex" data-d="1">(A_1\cup A_2\cup\cdots\cup A_n)^c=A_1^c\cap A_2^c\cap\cdots\cap A_n^c</div>
+<p>「並非至少有一個發生」，就是「每一個都不發生」。這叫做<b>笛摩根定律</b>。用第二章的燈來看，左邊說「不是至少一盞亮」，右邊說「每一盞都滅」，當然是同一回事。日常說話時卻常常弄錯。「不是每個人都贊成」的意思，是至少有一個人不贊成，而不是大家都不贊成。</p>
+<h2>不是滿意，就是不滿意？</h2>
+<p>換邊看之前，要先確定另一邊到底是什麼。</p>
+<p>假想一份問卷，30%的人滿意，25%不滿意，45%沒意見。有人寫「只有三成滿意」，這是事實。讀者卻很容易自己補上一句：那麼有七成的人不滿意。錯了。「滿意」的補集是「沒有說滿意的人」，裡面包括不滿意的，也包括沒意見的。語言裡的反義詞，不等於集合的補集。冷的反面是熱，「不冷」卻可以是剛剛好。</p>
+<p>「你不是朋友，就是敵人」用的也是這一招。它把中間一大塊地悄悄抹掉，再逼你選邊站。遇到這種句子，可以檢查兩件事：兩邊加起來有沒有漏掉誰？兩邊有沒有重疊？兩項都過關，才真的是一分為二。</p>
+<p>另外，補集會跟著框走。「不戴眼鏡的人」在一個班級裡是十幾個學生，在全國就是上千萬人。只說「不是 <span class="nowrap"><span class="tex">A</span></span>」而不說框在哪裡，話等於只講了一半。這是第一章的老問題，換了一邊又出現。</p>
+<h2>二十三個人</h2>
+<p>一個房間裡要有幾個人，其中有兩人同一天生日的機會才會超過一半？多數人會猜一百多，因為一年有365天，一半是183。</p>
+<p>直接算「至少有兩人同一天」，要考慮一對、兩對、三人同一天，沒完沒了。換到線的另一邊，問<b>沒有任何兩人同一天</b>。為了簡單，先不管2月29日，並假設每一天的機會相等，各人的生日互不影響。</p>
+<p>請大家一個一個走進房間。第一個人隨便哪一天都行。第二個人要避開1天，第三個人要避開2天，依此類推。所以 <span class="nowrap"><span class="tex">n</span></span> 個人的生日全不相同的機率是</p>
+<div class="eq tex" data-d="1">\frac{365}{365}\times\frac{364}{365}\times\frac{363}{365}\times\cdots\times\frac{365-n+1}{365}</div>
+<p>乘到第23個人，這個數字第一次掉到一半以下，是0.493。所以至少有兩人同一天的機率是</p>
+<div class="eq tex" data-d="1">1-0.493=0.507</div>
+<p>答案是23個人。到了50個人，機率已經是97%。</p>
+<p>直覺錯在哪裡？聽到題目，我們不知不覺想成「有沒有人跟<b>我</b>同一天」。可是題目沒有指定是誰，任何兩個人碰上都算。房間裡真正在增加的不是人數，而是<b>可以配成幾對</b>。23個人可以配成</p>
+<div class="eq tex" data-d="1">\binom{23}{2}=\frac{23\times22}{2}=253</div>
+<p>對，每一對都是一次碰上的機會。</p>
+<figure><img src="../assets/fig/fig4_2.png" alt="圖4-2：每一條線是一對人。5個人有10對，23個人有253對。人數變成四倍多，配對變成二十五倍。"><figcaption>圖4-2：每一條線是一對人。5個人有10對，23個人有253對。人數變成四倍多，配對變成二十五倍。</figcaption></figure>
+<p>這個想法還能給出一條好用的近似公式。當 <span class="nowrap"><span class="tex">x</span></span> 很小時，<span class="nowrap"><span class="tex">1-x\approx e^{-x}</span>。</span>把前面的每一個因子都換掉，指數上就出現 <span class="nowrap"><span class="tex">1+2+\cdots+(n-1)</span>，</span>剛好是配對的數目：</p>
+<div class="eq tex" data-d="1">P(\text{全不相同})\approx e^{-\frac{1+2+\cdots+(n-1)}{365}}=e^{-\binom n2/365}</div>
+<p>想讓它等於一半，需要 <span class="nowrap"><span class="tex">\binom n2\approx365\times\ln2\approx253</span>，</span>正是23個人。換成一般的說法，有 <span class="nowrap"><span class="tex">m</span></span> 種可能時，大約 <span class="nowrap"><span class="tex">1.18\sqrt m</span></span> 個人就有一半的機會撞上。關鍵在那個根號：種類多到一百倍，只要多十倍的人就會撞上。</p>
+<p>這個根號在生活裡很有用。假如一家店替每張訂單隨機配一個四位數的取貨碼，一共有一萬種，看起來綽綽有餘。可是大約120張訂單之後，就有一半的機會出現兩張同號。改成六位數，也只能撐到一千一百多張。所以，認真的系統不會只靠隨機和運氣，它會在發號碼之前先查一查有沒有人用過。</p>
+<p>如果真的要問「有沒有人跟我同一天」，另一邊就是「每個人都避開我的生日」，機率是 <span class="nowrap"><span class="tex">\bigl(\frac{364}{365}\bigr)^n</span>。</span>要讓它低於一半，除了我以外，還得有253個人。兩個253，一個數的是配對，一個數的是人，說的是同一件事：要有這麼多次碰上的機會。</p>
+<figure><img src="../assets/fig/fig4_3.png" alt="圖4-3：兩個聽起來很像的問題。「有兩人同一天」在23人時過半，「有人跟我同一天」要253人才過半。"><figcaption>圖4-3：兩個聽起來很像的問題。「有兩人同一天」在23人時過半，「有人跟我同一天」要253人才過半。</figcaption></figure>
+<p>真實的生日並不平均，有些月份出生的人比較多。這樣會讓答案變大還是變小？設第 <span class="nowrap"><span class="tex">i</span></span> 天的機率是 <span class="nowrap"><span class="tex">p_i</span>，</span>兩個人同一天的機率就是 <span class="nowrap"><span class="tex">\sum p_i^2</span>。</span>因為平方和不會是負的，</p>
+<div class="eq tex" data-d="1">0\le\sum_{i=1}^{365}\Bigl(p_i-\frac1{365}\Bigr)^2=\sum_{i=1}^{365}p_i^2-\frac1{365}</div>
+<p>所以 <span class="nowrap"><span class="tex">\sum p_i^2\ge\frac1{365}</span>。</span>只要有任何不平均，撞上的機會就會更大，而不是更小。我們用的假設，其實是最不容易撞上的情形。上面只證明了兩個人的情形，人數更多時，結論也成立。</p>
+<h2>七億分之一的巧合</h2>
+<p>生日問題不只是聚會上的遊戲。</p>
+<p>2001年，美國亞利桑那州的刑事鑑識人員在比對資料庫時，發現兩個人的DNA在9個位置上完全相同，而那兩個人並沒有親屬關係。照當時的估計，這組特徵在無關的人身上出現的機率大約是7億5,400萬分之一。資料庫裡只有65,493人。是估計錯得離譜嗎？</p>
+<p>先數有幾對。</p>
+<div class="eq tex" data-d="1">\binom{65493}{2}=2{,}144{,}633{,}778</div>
+<p>超過二十一億對。把7億5,400萬當成「一年的天數」，代進剛才的公式（兩個數都以億為單位），</p>
+<div class="eq tex" data-d="1">1-e^{-21.45/7.54}=1-e^{-2.84}\approx0.94</div>
+<p>找到這樣一對的機會有九成四。遺傳統計學家魏爾（Bruce Weir）在2007年的論文裡寫下這個計算，他的結論是，這項發現並不意外。找不到，才值得奇怪。</p>
+<p>這並不代表DNA證據不可靠。那兩個人一共比了13個位置，其他位置並沒有完全相同，所以不會被當成同一個人。真正該分清楚的，是兩個問題。「這位嫌犯碰巧符合現場跡證的機會有多大」，像是問有沒有人跟<b>我</b>同一天生日。「整個資料庫裡，有沒有任何兩個人碰巧相符」，像是問房間裡有沒有任何兩人同一天。兩個問題的答案可以相差幾億倍，而且同時都是對的。</p>
+<p>下次看到「機率只有幾億分之一的巧合」，可以先問：一共有幾對？</p>
+<p>生活裡的巧合也是這樣。在國外的車站撞見小學同學，確實讓人驚訝，因為事先指定這個人、這一天、這個車站，機會小得可憐。可是你認識的人有幾百個，去過的地方有幾十處，會讓你覺得「好巧」的事更有千百種，而你從來沒有事先說好是哪一種。一輩子都沒有遇過任何巧合，才是真正的怪事。驚喜不必打折，只是不必急著替它找一個神祕的理由。</p>
+<h2>一百年，不是每隔一百年</h2>
+<p>1654年7月29日，巴斯卡（Blaise Pascal）寫信給費馬（Pierre de Fermat），提到朋友德梅雷（Chevalier de Méré）的煩惱。一顆骰子擲4次，賭至少出現一次6點，對擲骰子的人有利。兩顆骰子擲24次，賭至少出現一次雙6，卻不利。德梅雷覺得沒有道理，因為4比6等於24比36。他為此宣稱，算術自相矛盾。</p>
+<p>換到線的另一邊，兩行就算完了：</p>
+<div class="eq tex" data-d="1">1-\Bigl(\frac56\Bigr)^4=\frac{671}{1296}\approx0.518</div>
+<div class="eq tex" data-d="1">1-\Bigl(\frac{35}{36}\Bigr)^{24}\approx0.491</div>
+<p>一個略高於一半，一個略低於一半。機會不能按比例放大，因為要乘的是另一邊。</p>
+<p>那麼，直接把機會加起來，錯在哪裡？擲24次，每次 <span class="nowrap"><span class="tex">\frac1{36}</span>，</span>相加是 <span class="nowrap"><span class="tex">\frac{24}{36}</span>，</span>也就是三分之二，比正確答案大得多。原因是有些時候雙6會出現兩次、三次，那些情形被重複計算了。一般說來，</p>
+<div class="eq tex" data-d="1">P(A_1\cup\cdots\cup A_n)\le P(A_1)+\cdots+P(A_n)</div>
+<p>這叫做<b>布爾不等式</b>。相加得到的不是答案，而是上限。不過當每一項都很小、次數也不多時，重疊的部分微不足道，上限就跟答案差不多。機率1%的事試3次，相加是3%，正確答案是2.97%。試100次，相加是100%，正確答案卻只有63%。捷徑走短程沒有問題，走遠了就會迷路。</p>
+<p>同樣的誤會，今天還在天天發生。「百年一遇的洪水」聽起來像是一百年來一次，剛來過就可以放心九十九年。它真正的意思是，<b>每一年發生的機率是1%</b>。去年來過，今年還是1%。</p>
+<p>在河邊住30年，至少遇上一次的機率是多少？假設每年的機率不變，各年互不影響，</p>
+<div class="eq tex" data-d="1">1-0.99^{30}\approx0.26</div>
+<p>超過四分之一。住滿一百年，是 <span class="nowrap"><span class="tex">1-0.99^{100}\approx0.634</span>，</span>不是100%。「平均一百年一次」的洪水，有將近四成的機會，一整個世紀都不出現。換個方向，如果有一百條互不相干的河，那麼同一年裡，至少一條發生百年洪水的機率也是63%。新聞裡年年都有「百年一遇」，不一定是天變了，也可能只是河很多。</p>
+<figure><img src="../assets/fig/fig4_4.png" alt="圖4-4：每年機率1%的洪水，住得愈久，至少遇上一次的機會愈大。"><figcaption>圖4-4：每年機率1%的洪水，住得愈久，至少遇上一次的機會愈大。</figcaption></figure>
+<p>不過，這裡的1%是從過去的紀錄估計出來的。氣候如果在改變，每年的機率就不會固定，這條曲線也要重畫。公式把假設寫得清清楚楚，好處是你知道該去懷疑哪一個。</p>
+<h2>從來沒有出過事</h2>
+<p>「這套設備用了一百次，從來沒有出過事。」所以出事的機率是0嗎？</p>
+<p>設每次出事的機率是 <span class="nowrap"><span class="tex">p</span>，</span>各次互不影響，連續 <span class="nowrap"><span class="tex">n</span></span> 次平安的機率就是 <span class="nowrap"><span class="tex">(1-p)^n</span>。</span><span class="nowrap"><span class="tex">p</span></span> 如果很大，這樣的紀錄就很難出現。我們來問：<span class="nowrap"><span class="tex">p</span></span> 要多大，連續平安的機率才會低到5%？</p>
+<div class="eq tex" data-d="1">(1-p)^n=0.05\ \Longrightarrow\ n\ln(1-p)=\ln0.05\approx-3</div>
+<p><span class="nowrap"><span class="tex">p</span></span> 很小時，<span class="nowrap"><span class="tex">\ln(1-p)\approx-p</span>，</span>於是</p>
+<div class="eq tex" data-d="1">p\approx\frac3n</div>
+<p>這叫做<b>三的法則</b>，在醫學研究裡很常用。平安了100次，可以有95%的信心說，出事的機率不超過3%，卻不能說它是0。就算真正的機率高達1%，連續100次平安的機會也還有三成七，一點都不稀奇。「從來沒有」是一份證據，它的分量取決於試過幾次。</p>
+<p>假想一種新藥，300人試用，沒有人出現某種嚴重的副作用。三的法則說，發生率的上限大約是1%。聽起來很低。但是上市以後，如果有一百萬人服用，1%就是一萬人。試驗沒有說謊，也沒有失職，它只是看不見那麼稀少的事。所以藥品上市以後，仍然需要有人繼續留意和通報。沒有看到，和沒有，中間還隔著一段距離。</p>
+<figure><img src="../assets/fig/fig4_5.png" alt="圖4-5：出事的機率不同時，連續100次平安的機會。機率1%時還有37%，到了3%附近才降到5%。"><figcaption>圖4-5：出事的機率不同時，連續100次平安的機會。機率1%時還有37%，到了3%附近才降到5%。</figcaption></figure>
+<h2>明天太陽會升起嗎？</h2>
+<p>這個字既然是「日」，就不能不提法國數學家拉普拉斯（Pierre-Simon Laplace）算過的一個問題：太陽已經升起這麼多天，明天再升起的機率是多少？</p>
+<p>他的辦法是，假裝對 <span class="nowrap"><span class="tex">p</span></span> 一無所知，從0到1的每一個值都一樣重。一件事連續發生了 <span class="nowrap"><span class="tex">n</span></span> 次，下一次再發生的機率，就是「連續 <span class="nowrap"><span class="tex">n+1</span></span> 次」除以「連續 <span class="nowrap"><span class="tex">n</span></span> 次」，兩邊各對所有的 <span class="nowrap"><span class="tex">p</span></span> 取平均：</p>
+<div class="eq tex" data-d="1">\frac{\int_0^1p^{\,n+1}\,dp}{\int_0^1p^{\,n}\,dp}=\frac{1/(n+2)}{1/(n+1)}=\frac{n+1}{n+2}</div>
+<p>他把歷史的開端放在五千年前，也就是1,826,213天，於是可以用1,826,214比1的賭注，賭明天太陽會升起。</p>
+<p>這條公式有個討喜的地方：它永遠不會給出0或1。什麼都還沒看過時，<span class="nowrap"><span class="tex">n=0</span>，</span>答案是 <span class="nowrap"><span class="tex">\frac12</span>。</span>看過一次，是 <span class="nowrap"><span class="tex">\frac23</span>。</span>平安了100次以後，下一次還會平安的機率是 <span class="nowrap"><span class="tex">\frac{101}{102}</span>，</span>換到另一邊，就是還留著大約1%給沒見過的事。</p>
+<p>這一段常常被拿來取笑。好像有人真的靠數日子，才相信明天會天亮。但是拉普拉斯緊接著寫道，對於明白日月運行道理的人來說，這個數字還要大得多，因為他知道眼前沒有什麼能讓它停下來。換句話說，公式算的是<b>除了次數以外什麼都不知道</b>的人該怎麼想。我們知道的比次數多，就該把知道的也用上。至於「一無所知」是不是就等於每個 <span class="nowrap"><span class="tex">p</span></span> 一樣重，第一章的那條弦已經警告過我們，沒有那麼簡單。</p>
+<h2>沒有叫的狗</h2>
+<p>柯南·道爾在〈銀斑駒〉裡寫過一段有名的對話。名駒在夜裡失蹤，福爾摩斯請警探留意那天晚上狗的奇怪舉動。警探說，狗在夜裡什麼也沒做。福爾摩斯回答，奇怪的就是這一點。馬廄裡養著狗，有人進來牽走了馬，狗卻沒有大叫。來的人，一定是狗很熟悉的人。</p>
+<p>我們習慣看發生了什麼。發生的事有聲音，有畫面，會上新聞。沒有發生的事安安靜靜，待在線的另一邊，等著有人想起它。這一章的每一個故事，都是走到另一邊才看清楚的：沒有人同一天生日，沒有一次擲出6點，沒有一年淹水，沒有一次出事，沒有叫的狗。</p>
+<p>所以，拿到一個數字，不妨先替它畫上中間那一橫。有三成的人答應，就有七成的人沒有答應。九成九安全，就是平均每一百次有一次不安全。兩邊說的是同一件事，聽起來卻像兩個世界。只聽一邊的人，看到的框是虧的。兩邊都看了，才算許慎說的「實」。</p>
+<p>一道橫線，把世界分成兩半。如果再添上一豎呢？兩道線交叉，框裡出現四塊地，彼此牽連，也彼此比較。機率真正的故事，要從那裡開始。下一章的字：田。</p><nav class="pager"><a href="ch03.html">← 第三章　回</a><a href="ch05.html">第五章　田 →</a></nav></main><footer class="foot">彬彬公益出版社・《田字格裡的機率》全書初稿（2026年12月16日）・文字 CC BY-NC-SA 4.0・離線靜態頁，不蒐集任何資料</footer><script src="../assets/katex/katex.min.js"></script><script>document.querySelectorAll(`.tex`).forEach(function(e){katex.render(e.textContent,e,{displayMode:!!e.dataset.d,throwOnError:false,strict:false})})</script></body></html>

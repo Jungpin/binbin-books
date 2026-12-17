@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第 4 章 如何讓實驗更精確？｜統計實驗設計導論</title><link rel="stylesheet" href="../assets/book.css"></head><body class="">
+<header class="bar"><a class="brand" href="../index.html">📘 統計實驗設計導論</a><nav><a href="../book/index.html">目錄</a><a href="../games/index.html">手遊</a><a href="../summary.html">成果摘要</a><a href="../about.html">授權</a></nav></header>
+<main class="wrap"><p class="kicker">第 4 章</p><h1>如何讓實驗更精確？</h1>
+<p class="lead">降低誤差有三條路：多做幾次、把相似的單位分成區集、或把干擾量下來事後校正。本章主講第三條路，用每次出手的力道當伴隨變數，看比較機型時標準誤能小多少。</p>
+<div class="box goals"><h2>學習目標</h2>
+<ul><li>認識降低誤差的三條路：更多重複、區集、<b>伴隨觀測值</b>。本章主講伴隨觀測值，區集留到第 8 章。</li><li>用共變量分析（ANCOVA）把「出手力道不同」造成的變異扣掉，看處理差的標準誤變小多少。</li><li>學會檢查：伴隨變數不能受處理影響。</li></ul>
+</div>
+<h2>本章的研究問題</h2>
+<p>尖頭鏢與環形翼的距離差多少？如果把每次出手的力道納入調整，估計會更精確嗎？</p>
+
+<div class="box cox"><h3>Cox 怎麼說</h3><p>有些干擾無法事先分組，但可以量下來，稱為伴隨變數，分析時用它校正就能縮小誤差。條件是伴隨變數不能被處理影響。</p><p class="ask">想一想：「這個變數會不會被處理改變？會的話就不能拿來校正。」</p></div>
+<h2>實驗設計</h2>
+<div class="scroll"><table><tr><th>要素</th><th>本章設定</th></tr><tr><td>處理</td><td>機型 2 水準：尖頭鏢、環形翼</td></tr><tr><td>固定條件</td><td>尾巴「一點」、不夾、一般紙、無風試飛場</td></tr><tr><td>實驗單位</td><td>一次投擲</td></tr><tr><td>反應變數</td><td>距離（m）</td></tr><tr><td>伴隨變數</td><td>畫面顯示的「力道」與「角度」（放手當下讀取）</td></tr><tr><td>隨機化</td><td>16 次的機型順序由 R 抽出</td></tr><tr><td>區集</td><td>無</td></tr><tr><td>重複數</td><td>每機型 8 次，共 16 次</td></tr><tr><td>特別指示</td><td>不要刻意每次都拉一樣大力，自然地拉，讓力道有高有低</td></tr></table></div>
+
+<h2>動手做</h2><div class="links"><a class="btn" href="../games/plane/" target="_blank">✈️ 紙飛機大冒險</a><a class="btn" href="../sims/" target="_blank">🎲 模擬器</a></div><p class="sub">手遊與模擬器都在瀏覽器離線執行，紀錄只存在你自己的裝置上。</p>
+<p><b>觀念導讀</b>：Cox 談伴隨觀測值：只要它和反應有關、又不受處理影響，就能用來調整。舉例：出手速度。</p>
+<p><b>活動一（模擬器）</b>：任務 5「伴隨觀測值」，比較用出手速度調整前後的標準誤；按「重複 300 次」看調整後的區間是否更窄且覆蓋率不變。</p>
+<p><b>活動二（紙飛機大冒險＋R）</b></p>
+<ol><li>R 產生順序。</li><li>每次投擲：機庫選機型 → 試飛場拉弓，放手前看清楚角度與力道 → 記下距離、角度、力道。</li><li>16 次後做 R 分析。</li></ol>
+
+<h2>資料紀錄表</h2>
+<div class="scroll"><table><tr><th>order</th><th>plane</th><th>dist_m</th><th>angle</th><th>force</th></tr></table></div>
+
+<h2>用 R 分析</h2>
+<pre>set.seed(1234)   # 改成你的任意四位數
+sample(rep(c(&quot;尖頭鏢&quot;,&quot;環形翼&quot;), each = 8))
+
+d &lt;- read.csv(&quot;CH04_我的.csv&quot;)
+plot(dist_m ~ force, data = d, col = factor(d$plane), pch = 19)
+
+m0 &lt;- lm(dist_m ~ plane, data = d)              # 不調整
+m1 &lt;- lm(dist_m ~ plane + force, data = d)      # 用力道調整
+m2 &lt;- lm(dist_m ~ plane + force + angle, data = d)
+rbind(不調整 = summary(m0)$coef[2, 1:2],
+      調整力道 = summary(m1)$coef[2, 1:2],
+      力道與角度 = summary(m2)$coef[2, 1:2])    # 比較「機型效果」與其標準誤
+
+summary(lm(force ~ plane, data = d))            # 檢查：力道有沒有受機型影響？</pre>
+
+<h2>練習</h2>
+<ol><li>三個模型的機型效果與標準誤對照表。</li><li>一段話：調整後標準誤變小了多少？為什麼？</li><li>力道是否受機型影響的檢查結果；如果有影響，還能拿它來調整嗎？</li></ol>
+
+<div class="box"><h3>📝 自我測驗</h3><p>本章 20 題選擇與是非題，按下去馬上看對錯和解說，不計分也不記錄。</p><a class="btn" href="../quiz/index.html#w4">開始測驗</a></div>
+<h2>延伸閱讀</h2><ul><li>Cox 第 3 章〈用設計來縮小誤差〉</li><li>Cox 第 4 章〈用額外的觀測值縮小誤差〉</li></ul>
+<nav class="pager"><a href="ch03.html">← 第 3 章</a><a href="index.html">目錄</a><a href="ch05.html">第 5 章 →</a></nav></main>
+<footer class="foot">彬彬公益出版社・《統計實驗設計導論》展示版 0.1（2026 年 12 月）・文字 CC BY-NC-SA 4.0，程式 MIT・離線靜態頁，不蒐集任何資料</footer></body></html>

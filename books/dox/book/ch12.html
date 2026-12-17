@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第 12 章 特殊實驗設計｜統計實驗設計導論</title><link rel="stylesheet" href="../assets/book.css"></head><body class="">
+<header class="bar"><a class="brand" href="../index.html">📘 統計實驗設計導論</a><nav><a href="../book/index.html">目錄</a><a href="../games/index.html">手遊</a><a href="../summary.html">成果摘要</a><a href="../about.html">授權</a></nav></header>
+<main class="wrap"><p class="kicker">第 12 章</p><h1>特殊實驗設計</h1>
+<p class="lead">干擾來源有兩個怎麼辦？因子多到做不完怎麼辦？本章介紹拉丁方與部分因子設計，最後跟著 Box 的紙直升機序列實驗，從篩選一路爬到反應曲面的山頂。</p>
+<div class="box goals"><h2>學習目標</h2>
+<ul><li><b>拉丁方</b>：同時用兩個方向的區集（列、行）控制變異。</li><li><b>部分因子設計</b>：因子很多時，只做一部分組合也能篩選出關鍵少數，代價是混淆（別名）。</li><li><b>序列實驗</b>簡介：篩選 → 陡升 → 反應曲面 → 確認（Box 的紙直升機流程）。</li></ul>
+</div>
+<h2>本章的研究問題</h2>
+<ul><li>問題 A（紙飛機拉丁方）：中村滑翔機的尾巴上翹 4 水準，在控制「回合（時間）」與「操作方式」兩種變異後，哪一個最遠？</li><li>問題 B（紙直升機部分因子）：8 個因子裡，哪幾個真正影響滯空時間？</li></ul>
+
+<div class="box cox"><h3>Cox 怎麼說</h3><p>拉丁方同時控制兩種干擾來源。因子太多時只做一部分組合，代價是某些效果分不開：紙直升機 8 個因子全做要 256 架，2⁸⁻⁴ 只做 16 架。</p><p class="ask">想一想：「我們放棄了哪些資訊，換到少做多少次？」</p></div>
+<h2>實驗設計</h2>
+<div class="scroll"><table><tr><th>要素</th><th>問題 A：4×4 拉丁方</th><th>問題 B：2⁸⁻⁴ 部分因子</th></tr><tr><td>處理</td><td>尾巴上翹 4 水準（不翹、一點、中等、很多）</td><td>8 因子各 2 水準：紙種、翼長、翼寬、機身長、機身寬、迴紋針、底部摺邊、機身膠帶</td></tr><tr><td>列區集</td><td>回合 1–4（時間先後；建議回合之間休息 2 分鐘）</td><td>—</td></tr><tr><td>行區集</td><td>操作方式 4 種（同第 8 章：慣用／非慣用 × 食指／拇指）</td><td>—</td></tr><tr><td>實驗單位</td><td>一次投擲</td><td>一架直升機</td></tr><tr><td>反應變數</td><td>距離（m）</td><td>滯空時間（秒）</td></tr><tr><td>隨機化</td><td>從標準拉丁方隨機排列列、行與處理代號</td><td>遊戲任務 4 的 16 架設計（產生式 E=BCD、F=ACD、G=ABC、H=ABD）</td></tr><tr><td>重複數</td><td>16 次（每處理在每列、每行各出現一次）</td><td>16 架（全因子要 256 架）</td></tr></table></div>
+
+<h2>動手做</h2><div class="links"><a class="btn" href="../games/plane/" target="_blank">✈️ 紙飛機大冒險</a><a class="btn" href="../games/heli/" target="_blank">🚁 紙直升機實驗室</a></div><p class="sub">手遊與模擬器都在瀏覽器離線執行，紀錄只存在你自己的裝置上。</p>
+<p><b>觀念導讀</b>：拉丁方的結構與限制（假設列、行、處理沒有交互作用）；部分因子與解析度 IV；簡介不完全區集；Box 的序列實驗。</p>
+<p><b>活動一（紙飛機拉丁方）</b></p>
+<ol><li>先在紙上排一個 4×4 拉丁方，再用 R 隨機化。</li><li>每回合依該列指定的四種操作方式各丟一次，尾巴上翹照方格指定。</li></ol>
+<p><b>活動二（紙直升機＋R）</b></p>
+<ol><li>紙直升機 → 任務 4「八因子篩選」：做 16 架，看半常態機率圖，送出你判斷的「關鍵少數」。</li><li>課後選做：任務 5「陡升法」與任務 6「中心複合設計」，體驗一路爬到山頂。</li><li>R 分析拉丁方資料。</li></ol>
+
+<h2>資料紀錄表</h2>
+<ul><li>問題 A：<code>round, hand, elev, dist_m</code></li><li>問題 B：任務 4 結束畫面截圖（效果排序、半常態圖、你的判斷）</li></ul>
+
+<h2>用 R 分析</h2>
+<pre># 產生隨機化的 4×4 拉丁方
+set.seed(1234)   # 改成你的任意四位數
+L &lt;- outer(0:3, 0:3, function(i, j) (i + j) %% 4) + 1   # 標準（循環）拉丁方
+L &lt;- L[sample(4), sample(4)]                            # 隨機排列列、行
+trt &lt;- sample(c(&quot;不翹&quot;,&quot;一點&quot;,&quot;中等&quot;,&quot;很多&quot;))            # 隨機對應處理
+matrix(trt[L], 4, dimnames = list(回合 = 1:4,
+       操作 = c(&quot;慣用食指&quot;,&quot;慣用拇指&quot;,&quot;非慣用食指&quot;,&quot;非慣用拇指&quot;)))
+
+d &lt;- read.csv(&quot;CH12_A_我的.csv&quot;)
+d[] &lt;- lapply(d, function(x) if (is.character(x)) factor(x) else x)
+d$round &lt;- factor(d$round)
+d$elev  &lt;- factor(d$elev)                # 尾巴若填 0–3 數字，一定要轉成因子
+summary(aov(dist_m ~ round + hand + elev, data = d))
+summary(aov(dist_m ~ elev, data = d))     # 比較：不用區集時的殘差均方</pre>
+
+<h2>練習</h2>
+<ol><li>隨機化後的拉丁方、資料與變異數分析表；兩種區集各扣掉多少變異？</li><li>任務 4 截圖，以及一段話：部分因子設計省了多少架？付出了什麼代價（哪些效果混在一起）？</li><li>選做：任務 5、6 的星星截圖。</li></ol>
+
+<div class="box"><h3>📝 自我測驗</h3><p>本章 20 題選擇與是非題，按下去馬上看對錯和解說，不計分也不記錄。</p><a class="btn" href="../quiz/index.html#w12">開始測驗</a></div>
+<h2>延伸閱讀</h2><ul><li>Cox 第 3 章〈用設計來縮小誤差〉</li><li>Cox 第 10 章〈拉丁方進階〉</li><li>Cox 第 12 章〈部分重複與交絡〉</li><li>Box &amp; Wilson (1951)：陡升法與反應曲面。</li><li>Box (1992)；Box &amp; Liu (1999)：紙直升機序列實驗。</li></ul>
+<nav class="pager"><a href="ch11.html">← 第 11 章</a><a href="index.html">目錄</a><a href="cox.html">附錄：Cox 導讀 →</a></nav></main>
+<footer class="foot">彬彬公益出版社・《統計實驗設計導論》展示版 0.1（2026 年 12 月）・文字 CC BY-NC-SA 4.0，程式 MIT・離線靜態頁，不蒐集任何資料</footer></body></html>

@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第 6 章 隨機化｜統計實驗設計導論</title><link rel="stylesheet" href="../assets/book.css"></head><body class="">
+<header class="bar"><a class="brand" href="../index.html">📘 統計實驗設計導論</a><nav><a href="../book/index.html">目錄</a><a href="../games/index.html">手遊</a><a href="../summary.html">成果摘要</a><a href="../about.html">授權</a></nav></header>
+<main class="wrap"><p class="kicker">第 6 章</p><h1>隨機化</h1>
+<p class="lead">手會越丟越熟，也會越丟越累。如果先丟完所有 A 再丟所有 B，時間的漂移就會偽裝成機型的差異。本章比較系統順序與隨機順序，並用置換檢定體會隨機化如何讓檢定有依據。</p>
+<div class="box goals"><h2>學習目標</h2>
+<ul><li>理解<b>時間漂移</b>（越丟越熟、越丟越累）如何讓系統順序產生偏誤。</li><li>理解隨機化把「看不見的偏差」變成「隨機誤差」，並讓檢定有依據。</li><li>學會在 R 產生隨機順序，並做一次<b>隨機化檢定</b>（置換檢定）。</li></ul>
+</div>
+<h2>本章的研究問題</h2>
+<p>中村滑翔機與尖頭鏢的距離差，用「先丟完 A 再丟 B」和「隨機順序」兩種排法，估計結果會不會不同？</p>
+
+<div class="box cox"><h3>Cox 怎麼說</h3><p>用抽籤決定哪個單位接受哪個處理、按什麼順序做。目的有兩個：讓未知的偏差不會系統性地偏向某一處理，並讓誤差的計算有根據。隨機化是保險，不是保證。</p><p class="ask">想一想：「如果不隨機，誰最可能從中得利？」</p></div>
+<h2>實驗設計</h2>
+<div class="scroll"><table><tr><th>要素</th><th>本章設定</th></tr><tr><td>處理</td><td>機型 2 水準：中村滑翔機、尖頭鏢</td></tr><tr><td>固定條件</td><td>尾巴「一點」、不夾、一般紙、無風試飛場</td></tr><tr><td>實驗單位</td><td>一次投擲</td></tr><tr><td>反應變數</td><td>距離（m）</td></tr><tr><td>伴隨變數</td><td>投擲序號（用來檢查漂移）</td></tr><tr><td>比較的兩種順序</td><td>S：前 10 次中村、後 10 次尖頭鏢；R：20 次隨機順序</td></tr><tr><td>隨機化</td><td>R 計畫由 R 抽出；S 與 R 哪個先做，由擲硬幣（<code>sample</code>）決定</td></tr><tr><td>重複數</td><td>每種計畫 20 次（每機型 10），共 40 次</td></tr></table></div>
+
+<h2>動手做</h2><div class="links"><a class="btn" href="../games/plane/" target="_blank">✈️ 紙飛機大冒險</a><a class="btn" href="../sims/" target="_blank">🎲 模擬器</a></div><p class="sub">手遊與模擬器都在瀏覽器離線執行，紀錄只存在你自己的裝置上。</p>
+<p><b>觀念導讀</b>：Cox 的隨機化理由；系統順序的風險；隨機化是「保險」不是「保證」。</p>
+<p><b>活動一（模擬器）</b>：任務 3「系統順序」。在漂移 +1.2 m 的世界裡，先 A 後 B 會造成多大偏差？隨機順序呢？各按「重複 300 次」比較。</p>
+<p><b>活動二（紙飛機大冒險＋R）</b></p>
+<ol><li>R 決定先做 S 還是 R 計畫，並產生 R 計畫的順序。</li><li>照順序丟完 40 次，記下序號、機型、距離。</li><li>用 R 檢查有沒有越丟越遠，並做置換檢定。</li></ol>
+
+<h2>資料紀錄表</h2>
+<div class="scroll"><table><tr><th>plan</th><th>order</th><th>plane</th><th>dist_m</th></tr><tr><td>S</td><td>1</td><td>中村</td><td>8.7</td></tr></table></div>
+
+<h2>用 R 分析</h2>
+<pre>set.seed(1234)   # 改成你的任意四位數
+sample(c(&quot;S先&quot;,&quot;R先&quot;), 1)
+sample(rep(c(&quot;中村&quot;,&quot;尖頭鏢&quot;), each = 10))   # R 計畫的順序
+
+d &lt;- read.csv(&quot;CH06_我的.csv&quot;)
+for (p in c(&quot;S&quot;,&quot;R&quot;)) {
+  x &lt;- subset(d, plan == p)
+  cat(p, &quot;計畫：機型差 =&quot;, diff(tapply(x$dist_m, x$plane, mean)), &quot;\n&quot;)
+  print(coef(lm(dist_m ~ plane + order, data = x)))   # 加入序號後的機型效果
+}
+
+# 隨機化檢定（只用 R 計畫的資料）
+x &lt;- subset(d, plan == &quot;R&quot;)
+obs &lt;- diff(tapply(x$dist_m, x$plane, mean))
+perm &lt;- replicate(5000, diff(tapply(x$dist_m, sample(x$plane), mean)))
+mean(abs(perm) &gt;= abs(obs))    # 置換檢定的 p 值
+hist(perm); abline(v = obs, col = &quot;red&quot;)</pre>
+
+<h2>練習</h2>
+<ol><li>S、R 兩計畫的機型差，以及加入序號後的估計。</li><li>序號的係數：你有沒有越丟越遠（或越丟越近）？</li><li>置換檢定的 p 值與直方圖，並和 <code>t.test</code> 的 p 值比較。</li></ol>
+
+<div class="box"><h3>📝 自我測驗</h3><p>本章 20 題選擇與是非題，按下去馬上看對錯和解說，不計分也不記錄。</p><a class="btn" href="../quiz/index.html#w6">開始測驗</a></div>
+<h2>延伸閱讀</h2><ul><li>Cox 第 5 章〈隨機化〉</li><li>Box：用隨機順序執行試驗，避免時間趨勢偽裝成因子效果。</li></ul>
+<nav class="pager"><a href="ch05.html">← 第 5 章</a><a href="index.html">目錄</a><a href="ch07.html">第 7 章 →</a></nav></main>
+<footer class="foot">彬彬公益出版社・《統計實驗設計導論》展示版 0.1（2026 年 12 月）・文字 CC BY-NC-SA 4.0，程式 MIT・離線靜態頁，不蒐集任何資料</footer></body></html>

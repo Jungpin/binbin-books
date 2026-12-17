@@ -1,0 +1,91 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第五章 田｜田字格裡的機率</title><link rel="stylesheet" href="../assets/katex/katex.min.css"><link rel="stylesheet" href="../assets/book.css"></head><body><header class="bar"><a class="brand" href="../index.html">📘 田字格裡的機率</a><nav><a href="../index.html#toc">目錄</a><a href="../book/factcheck.html">查證清單</a></nav></header><main class="wrap"><p class="kicker">第二部　機率・第五章</p><h1><span class="zi-big">田</span>四塊地，兩種看法</h1><div class="box cox zi"><h3>拆字：田</h3><p>《說文解字》這樣說「田」：「陳也。樹穀曰田。象四囗。十，阡陌之制也。」種穀子的地叫做田。字形像四個圍起來的方塊，中間的「十」是田間的道路，一縱一橫。</p>
+<p>有意思的是開頭那兩個字，「陳也」。段玉裁解釋，這個陳是陳列的意思，土地排列得整整齊齊，所以叫田。換成今天的話，田就是把東西排成行列。</p>
+<p>統計學裡也有一種最基本的排列：兩個問題，各有兩個答案，交叉起來成為四格。這種表格畫出來，就是一個「田」字。許慎當然沒有想到機率，田字和表格的相似是今人的聯想。不過「陳列整齊」這一層意思，倒是兩邊都說得通。</p></div><h2>四塊地</h2>
+<p>1912年4月，鐵達尼號撞上冰山沉沒。依照英國貿易委員會的調查報告，船上有2,201人。問兩個問題：是女性還是男性？獲救了沒有？每個人都落在其中一格：</p>
+<div class="scroll"><table><tr><th></th><th>獲救</th><th>罹難</th><th>合計</th></tr><tr><td>女性</td><td>344</td><td>126</td><td>470</td></tr><tr><td>男性</td><td>367</td><td>1,364</td><td>1,731</td></tr><tr><td>合計</td><td>711</td><td>1,490</td><td>2,201</td></tr></table></div>
+<p>上一章用一道線把框分成兩半。現在有兩道線，一橫一豎。橫線分開 <span class="nowrap"><span class="tex">A</span></span> 與 <span class="nowrap"><span class="tex">A^c</span>，</span>豎線分開 <span class="nowrap"><span class="tex">B</span></span> 與 <span class="nowrap"><span class="tex">B^c</span>。</span>四塊地互不重疊，合起來是整個框：</p>
+<div class="eq tex" data-d="1">P(A\cap B)+P(A\cap B^c)+P(A^c\cap B)+P(A^c\cap B^c)=1</div>
+<figure><img src="../assets/fig/fig5_1.png" alt="圖5-1：用集合的眼光看「田」字。「十」的橫線分開 A 與 A^c，豎線分開 B 與 B^c，框裡出現四塊地。右邊是鐵達尼號的四塊地，以人數表示。"><figcaption>圖5-1：用集合的眼光看「田」字。「十」的橫線分開 <span class="nowrap"><span class="tex">A</span></span> 與 <span class="nowrap"><span class="tex">A^c</span>，</span>豎線分開 <span class="nowrap"><span class="tex">B</span></span> 與 <span class="nowrap"><span class="tex">B^c</span>，</span>框裡出現四塊地。右邊是鐵達尼號的四塊地，以人數表示。</figcaption></figure>
+<p>單獨一塊地的分量，叫做<b>聯合機率</b>，例如女性而且獲救的占 <span class="nowrap"><span class="tex">\frac{344}{2201}</span>。</span>整排或整欄加起來寫在表格邊上的，叫做<b>邊際機率</b>，例如獲救的占 <span class="nowrap"><span class="tex">\frac{711}{2201}</span>，</span>大約三分之一。名字取得很老實，它就寫在邊上。</p>
+<h2>橫著看，直著看</h2>
+<p>女性獲救的多不多？只看「女性」那一橫排，470人裡有344人，</p>
+<div class="eq tex" data-d="1">\frac{344}{470}\approx73.2\%</div>
+<p>獲救的人多半是女性嗎？這次只看「獲救」那一直欄，711人裡有344人，</p>
+<div class="eq tex" data-d="1">\frac{344}{711}\approx48.4\%</div>
+<p>女性有七成三獲救，男性只有兩成一。可是走下救援船的人裡，男性反而比女性多。兩句話都對，因為船上的男性本來就多出太多。</p>
+<figure><img src="../assets/fig/fig5_2.png" alt="圖5-2：同樣的344人，除以橫排是73.2%，除以直欄是48.4%。"><figcaption>圖5-2：同樣的344人，除以橫排是73.2%，除以直欄是48.4%。</figcaption></figure>
+<p>這就是<b>條件機率</b>。「已知 <span class="nowrap"><span class="tex">B</span></span> 發生」的意思，是把目光收進 <span class="nowrap"><span class="tex">B</span></span> 那一塊，其他的地暫時不看，再問 <span class="nowrap"><span class="tex">A</span></span> 在裡面占多少：</p>
+<div class="eq tex" data-d="1">P(A\mid B)=\frac{P(A\cap B)}{P(B)},\qquad P(B)&gt;0</div>
+<p>那一豎讀作「在……的條件下」。豎線後面的，是新的框。第二章的三個囚犯、第三章層層相套的框，用的都是這個動作，現在它有了正式的名字。</p>
+<p>要當心的是，<span class="nowrap"><span class="tex">P(A\mid B)</span></span> 和 <span class="nowrap"><span class="tex">P(B\mid A)</span></span> 的分子一樣，分母不同。設 <span class="nowrap"><span class="tex">A</span></span> 是女性，<span class="nowrap"><span class="tex">B</span></span> 是獲救，前者是「獲救者裡有多少女性」，後者是「女性裡有多少獲救」。寫起來只是左右對調，意思完全不同。日常語言常常把分母藏起來，兩句話就混在一起了。</p>
+<h2>同一塊地，寫兩次</h2>
+<p>左上角那塊地，可以橫著算，也可以直著算。橫著算，是先有 <span class="nowrap"><span class="tex">A</span>，</span>再問其中的 <span class="nowrap"><span class="tex">B</span>。</span>直著算，是先有 <span class="nowrap"><span class="tex">B</span>，</span>再問其中的 <span class="nowrap"><span class="tex">A</span>。</span>地只有一塊，所以兩種算法必須相等：</p>
+<div class="eq tex" data-d="1">P(A)\,P(B\mid A)=P(A\cap B)=P(B)\,P(A\mid B)</div>
+<p>兩邊除以 <span class="nowrap"><span class="tex">P(B)</span>，</span>就得到</p>
+<div class="eq tex" data-d="1">P(A\mid B)=\frac{P(A)\,P(B\mid A)}{P(B)}</div>
+<p>這就是<b>貝氏定理</b>。名字來自英國牧師貝葉斯（Thomas Bayes），他的論文在他過世後，由朋友普萊斯（Richard Price）整理，1763年發表。許多人覺得它高深，其實它只是說，同一塊地不管從哪一邊量，大小都一樣。</p>
+<p>分母 <span class="nowrap"><span class="tex">P(B)</span></span> 是一整欄，由上下兩塊地拼成，所以</p>
+<div class="eq tex" data-d="1">P(B)=P(A)\,P(B\mid A)+P(A^c)\,P(B\mid A^c)</div>
+<p>這叫做<b>全機率公式</b>。它也說明了一件事：整體的比例，是各組比例的加權平均，權重是各組的大小。獲救率73.2%和21.2%，平均起來不是47%，而是32.3%，因為男性占了將近八成的權重。</p>
+<p>貝氏定理還有一種更好用的寫法。不問機率，改問「兩邊是幾比幾」。把 <span class="nowrap"><span class="tex">A</span></span> 的式子除以 <span class="nowrap"><span class="tex">A^c</span></span> 的式子，討厭的分母 <span class="nowrap"><span class="tex">P(B)</span></span> 就消掉了：</p>
+<div class="eq tex" data-d="1">\frac{P(A\mid B)}{P(A^c\mid B)}=\frac{P(A)}{P(A^c)}\times\frac{P(B\mid A)}{P(B\mid A^c)}</div>
+<p>左邊是看到證據以後的比，右邊第一項是看到證據以前的比，第二項是證據的力道，叫做<b>概似比</b>。拿鐵達尼號來試。船上的女與男是470比1,731，約0.27比1。「獲救」這個消息比較偏向女性，力道是 <span class="nowrap"><span class="tex">73.2\div21.2\approx3.45</span></span> 倍。兩數相乘，得到0.94比1，正是344比367。證據把女性的分量推高了三倍多，但起點太低，推完還是不到一半。</p>
+<p>證據再有力，也要看它從哪裡推起。</p>
+<h2>田埂對齊的時候</h2>
+<p>如果性別和獲救毫無關係，這四塊地會長什麼樣子？</p>
+<p>毫無關係的意思，是知道了 <span class="nowrap"><span class="tex">B</span>，</span>對 <span class="nowrap"><span class="tex">A</span></span> 的判斷也不會改變，<span class="nowrap"><span class="tex">P(A\mid B)=P(A)</span>。</span>代回定義，就是</p>
+<div class="eq tex" data-d="1">P(A\cap B)=P(A)\,P(B)</div>
+<p>這時候說 <span class="nowrap"><span class="tex">A</span></span> 與 <span class="nowrap"><span class="tex">B</span></span> <b>獨立</b>。用圖來看更清楚。先橫著切一刀，上下兩排的高度依照男女的人數。再把每一排各自直切一刀，左右的寬度依照獲救與罹難的比例。如果兩排的比例相同，上下兩刀就會對齊，成為一條筆直的田埂。如果比例不同，田埂就在中間錯開。</p>
+<figure><img src="../assets/fig/fig5_3.png" alt="圖5-3：面積代表人數。左邊是假想性別與獲救無關，直的田埂上下對齊。右邊是實際的情形，田埂錯開了。"><figcaption>圖5-3：面積代表人數。左邊是假想性別與獲救無關，直的田埂上下對齊。右邊是實際的情形，田埂錯開了。</figcaption></figure>
+<p>錯開多少，可以算出來。假如兩者無關，女性獲救的人數應該在</p>
+<div class="eq tex" data-d="1">470\times\frac{711}{2201}\approx152</div>
+<p>上下，實際上卻有344人。當年「婦女與孩童優先」的命令，就寫在這一段錯開的田埂裡。</p>
+<p>把四格的數目依序叫做 <span class="nowrap"><span class="tex">a,b,c,d</span>，</span>上排是 <span class="nowrap"><span class="tex">a,b</span>，</span>下排是 <span class="nowrap"><span class="tex">c,d</span>。</span>田埂對齊，就是兩排的比例相等，<span class="nowrap"><span class="tex">\frac a{a+b}=\frac c{c+d}</span>。</span>交叉相乘，消去相同的項，剩下很漂亮的</p>
+<div class="eq tex" data-d="1">ad=bc</div>
+<p>兩條對角線的乘積相等，四格就沒有關聯。這個條件左右對稱，上下也對稱，所以 <span class="nowrap"><span class="tex">A</span></span> 與 <span class="nowrap"><span class="tex">B</span></span> 獨立的時候，<span class="nowrap"><span class="tex">A</span></span> 與 <span class="nowrap"><span class="tex">B^c</span></span> 也獨立，<span class="nowrap"><span class="tex">B</span></span> 與 <span class="nowrap"><span class="tex">A</span></span> 也獨立，不必另外證明。</p>
+<p>有一個常見的混淆要在這裡拆開。獨立不是互斥。互斥是兩件事不能一起發生，例如一個人不可能既獲救又罹難。既然知道一件發生，就立刻知道另一件沒有發生，這是關係最緊密的情形，恰好是獨立的反面。寫成式子也看得出來：互斥是 <span class="nowrap"><span class="tex">P(A\cap B)=0</span>，</span>獨立是 <span class="nowrap"><span class="tex">P(A\cap B)=P(A)P(B)</span>，</span>只要兩件事的機率都大於0，這兩個條件就不可能同時成立。</p>
+<h2>怎麼看都一樣的數</h2>
+<p>既然橫著看和直著看的答案不同，有沒有一個數字，從哪一邊看都一樣？</p>
+<p>剛才的兩條對角線已經給了線索。把它們相除，</p>
+<div class="eq tex" data-d="1">\frac{ad}{bc}=\frac{344\times1364}{126\times367}\approx10.1</div>
+<p>這叫做<b>勝算比</b>。橫著看，女性裡獲救與罹難是344比126，男性是367比1,364，兩個比再相除，得到10.1。直著看，獲救者裡女與男是344比367，罹難者裡是126比1,364，兩個比再相除，還是10.1。田字轉個方向，對角線仍然是對角線。等於1的時候田埂對齊，離1愈遠，關聯愈強。</p>
+<p>醫學研究常常要靠這個性質。研究罕見疾病時，很難追蹤幾十萬人等他們發病，只好先找來病人，再找健康的人對照，回頭問他們過去的經歷。這種資料只能直著看，橫著看的發病率算不出來，勝算比卻照樣可以算。</p>
+<p>代價是它容易被讀錯。勝算比10.1，不是說女性獲救的機率是男性的十倍。那個倍數是 <span class="nowrap"><span class="tex">73.2\div21.2</span>，</span>只有3.45倍。兩個數字都正確，說的是不同的事。報導裡寫「高出十倍」的時候，值得查一查他用的是哪一個。</p>
+<h2>一千二百萬分之一</h2>
+<p>1964年6月18日，洛杉磯的聖佩德羅區，一位拄著柺杖的女士在巷子裡被推倒，皮包被搶走。目擊者看到一名金髮、綁馬尾的白人女子跑出巷口，坐上一輛黃色的車，開車的是一名留著鬍子的黑人男子。警方後來逮捕了柯林斯（Collins）夫婦，兩人大致符合描述。</p>
+<p>證人的指認並不牢靠。檢察官於是請來一位數學講師，講解機率的乘法，然後自己提出了六個數字：</p>
+<div class="scroll"><table><tr><th>特徵</th><th>檢察官提出的機率</th></tr><tr><td>車子有一部分是黃色</td><td><span class="nowrap"><span class="tex">\frac1{10}</span></span></td></tr><tr><td>男子留小鬍子</td><td><span class="nowrap"><span class="tex">\frac14</span></span></td></tr><tr><td>女子綁馬尾</td><td><span class="nowrap"><span class="tex">\frac1{10}</span></span></td></tr><tr><td>女子金髮</td><td><span class="nowrap"><span class="tex">\frac13</span></span></td></tr><tr><td>黑人男子留絡腮鬍</td><td><span class="nowrap"><span class="tex">\frac1{10}</span></span></td></tr><tr><td>車上是跨種族的伴侶</td><td><span class="nowrap"><span class="tex">\frac1{1000}</span></span></td></tr></table></div>
+<p>他強調這些數字只是舉例，也請陪審員換上自己認為合理的數字，卻又說自己的估計很保守。六個數字相乘，</p>
+<div class="eq tex" data-d="1">\frac1{10}\times\frac14\times\frac1{10}\times\frac13\times\frac1{10}\times\frac1{1000}=\frac1{12{,}000{,}000}</div>
+<p>陪審團判決有罪。柯林斯先生上訴。1968年3月11日，加州最高法院撤銷了判決，並在判決書裡寫下一句流傳很廣的話，大意是：數學在電腦化的社會裡是一位真正的魔法師，它可以協助尋找真相，卻不可以對審判的人施咒。</p>
+<p>法官們指出的錯誤，正好是這一章的兩課。</p>
+<p>第一課是田埂沒有對齊。乘法要成立，各項特徵必須互相獨立，而留絡腮鬍的人多半也留小鬍子。如果留絡腮鬍的男子裡有九成也留小鬍子，第二個數字該乘的是 <span class="nowrap"><span class="tex">\frac9{10}</span>，</span>而不是 <span class="nowrap"><span class="tex">\frac14</span>。</span>光是這一步，檢察官的乘積就只剩應有的三成不到。何況那六個數字本身，沒有任何資料支持。</p>
+<h2>倒過來讀的代價</h2>
+<p>第二課更深。就算一千二百萬分之一完全正確，它回答的是什麼問題？它是「隨機抽一對伴侶，符合全部特徵的機率」。檢察官卻請陪審團把它當成「這對夫婦無辜的機率」。前者是無辜的條件下符合特徵，後者是符合特徵的條件下無辜。豎線的兩邊被對調了。後人把這個錯誤叫做<b>檢察官的謬誤</b>。</p>
+<p>要回答真正的問題，得先知道城裡有多少對伴侶。法院在附錄裡算了一筆。假設當時可能出現在現場的伴侶有 <span class="nowrap"><span class="tex">N</span></span> 對，<span class="nowrap"><span class="tex">N</span></span> 就是一千二百萬，於是每一對符合特徵的機率是 <span class="nowrap"><span class="tex">\frac1N</span>。</span>再假設各對互相獨立。一對都不符合的機率是</p>
+<div class="eq tex" data-d="1">\Bigl(1-\frac1N\Bigr)^N\approx\frac1e</div>
+<p>恰好一對符合的機率是</p>
+<div class="eq tex" data-d="1">N\cdot\frac1N\Bigl(1-\frac1N\Bigr)^{N-1}\approx\frac1e</div>
+<p>又是老朋友 <span class="nowrap"><span class="tex">\frac1e\approx0.368</span>。</span>我們已經知道至少有一對符合，因為有人看見了。所以把「一對都沒有」那塊地劃掉，在剩下的框裡問，不只一對的機率是多少：</p>
+<div class="eq tex" data-d="1">P(\text{不只一對}\mid\text{至少一對})\approx\frac{1-\frac2e}{1-\frac1e}\approx0.418</div>
+<p>這個分數可以化簡成 <span class="nowrap"><span class="tex">\frac{e-2}{e-1}</span>。</span>一份搶案的判決書裡，真的就印著這個式子，法官還加了一句說明，告訴讀者 <span class="nowrap"><span class="tex">e</span></span> 大約是2.71828。</p>
+<figure><img src="../assets/fig/fig5_4.png" alt="圖5-4：符合全部特徵的伴侶有幾對？「沒有」已經被排除，剩下的情形裡，有41.8%是不只一對。"><figcaption>圖5-4：符合全部特徵的伴侶有幾對？「沒有」已經被排除，剩下的情形裡，有41.8%是不只一對。</figcaption></figure>
+<p>超過四成。也就是說，即使接受檢察官的每一個數字，城裡另有一對符合特徵的伴侶，也一點都不稀奇。</p>
+<p>不過，這個答案跟著 <span class="nowrap"><span class="tex">N</span></span> 走。如果只有六百萬對，機率是23%。如果只有一百萬對，就剩下4%。法院承認 <span class="nowrap"><span class="tex">N</span></span> 到底是多少，沒有人能確定，並且說，這正好顯示用機率來認定身分有根本的困難。能把假設攤開來，指出答案在哪裡會變，比算出一個漂亮的數字更接近科學。</p>
+<p>就算只考慮數學，差別也很大。假如城裡恰好有兩對伴侶符合特徵，又沒有其他證據，那麼犯案的是哪一對，機會只是一半一半。從一千二百萬分之一到二分之一，中間隔著的不是計算，而是有沒有問對問題。</p>
+<p>判決書打了一個比方：這等於證人說，他看見犯案的不是甲，就是甲的雙胞胎，而我們因此判甲有罪。</p>
+<p>要留意，41.8%也不是柯林斯夫婦無辜的機率。那還得看其他的證據，指認、車輛、行蹤，每一項都有自己的概似比。機率能做的，是提醒大家問題問對了沒有，而不是替陪審團作答。</p>
+<h2>離家愈近，愈危險？</h2>
+<p>倒著讀的錯誤不只發生在法庭。「大多數車禍，發生在離家不遠的地方。」聽起來好像該把車停得離家遠一點。假想某個地方有10,000趟行程：</p>
+<div class="scroll"><table><tr><th></th><th>出事</th><th>平安</th><th>合計</th></tr><tr><td>離家近</td><td>85</td><td>8,915</td><td>9,000</td></tr><tr><td>離家遠</td><td>15</td><td>985</td><td>1,000</td></tr></table></div>
+<p>直著看「出事」那一欄，100件裡有85件離家近。橫著看，離家近的行程每一百趟出事0.94次，離家遠的每一百趟出事1.5次。離家近反而比較安全，只是我們大部分時間都在那裡。</p>
+<figure><img src="../assets/fig/fig5_5.png" alt="圖5-5：直著看，85%的車禍離家近。橫著看，離家遠的出事率比較高。數字是假想的。"><figcaption>圖5-5：直著看，85%的車禍離家近。橫著看，離家遠的出事率比較高。數字是假想的。</figcaption></figure>
+<p>讀到「某某事件裡，有百分之多少是某某人」，就知道它是直著看的。這時候可以問兩件事：橫著看是多少？那一類人本來就占多少？只要補上這兩個數字，田字就完整了，許多驚人的標題也會安靜下來。</p>
+<p>再試一個。補習班的看板寫著：「錄取的學生，八成補過習。」這是直著看的。如果所有考生裡本來就有八成補過習，那麼</p>
+<div class="eq tex" data-d="1">P(\text{補習}\mid\text{錄取})=P(\text{補習})=0.8</div>
+<p>田埂筆直對齊，補習和錄取在這張表裡毫無關聯。如果考生裡有九成補過習，錄取的人反而是補習比較少的一群。同樣的「八成」，可以是好消息，可以是沒有消息，也可以是壞消息，全看旁邊那個沒有寫出來的數字。就算真的有關聯，也還不能說是補習造成的，因為會去補習的人，別的條件可能也不一樣。這個問題，下一章再切一刀來看。</p>
+<h2>站在田埂上</h2>
+<p>《史記》說，商鞅在秦國變法，「為田開阡陌封疆」。怎樣劃分田地，決定了誰種哪一塊、誰繳多少稅。田埂是人畫的，畫了以後，就開始管人。</p>
+<p>統計的田埂也是人畫的。用性別來切，看到「婦女與孩童優先」。同樣的2,201人改用艙等來切，會看到另一個故事：頭等艙的人獲救了六成多，三等艙只有兩成五。資料沒有變，變的是我們決定在哪裡開路。每一張交叉表都在回答問題，也都替我們選好了問題。</p>
+<p>這一章其實只教了一個動作：先問自己站在哪一排、哪一欄。同一塊地，站在東邊的人和站在北邊的人，說出來的比例不同，兩個人都沒有說謊。能夠繞到對面，用別人的分母再看一次，是數學的本事，也是做人的本事。</p>
+<p>可是，性別和艙等難道不能一起看嗎？把田裡的每一塊再切一刀，四塊變成八塊，有時候整個故事會反過來。下一章：大田套小田。</p><nav class="pager"><a href="ch04.html">← 第四章　日</a><a href="ch06.html">第六章　大田套小田 →</a></nav></main><footer class="foot">彬彬公益出版社・《田字格裡的機率》全書初稿（2026年12月16日）・文字 CC BY-NC-SA 4.0・離線靜態頁，不蒐集任何資料</footer><script src="../assets/katex/katex.min.js"></script><script>document.querySelectorAll(`.tex`).forEach(function(e){katex.render(e.textContent,e,{displayMode:!!e.dataset.d,throwOnError:false,strict:false})})</script></body></html>

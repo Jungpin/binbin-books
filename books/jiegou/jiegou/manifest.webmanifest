@@ -1,0 +1,16 @@
+{
+  "name": "字的結構學辭典",
+  "short_name": "結構學辭典",
+  "description": "以教育部國語辭典簡編本與全字庫部件資料為本的離線字形結構辭典",
+  "lang": "zh-Hant-TW",
+  "start_url": "./#/card",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3eff6",
+  "theme_color": "#5a3a6e",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

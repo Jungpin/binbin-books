@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第 7 章 重複：為什麼實驗需要重複？｜統計實驗設計導論</title><link rel="stylesheet" href="../assets/book.css"></head><body class="">
+<header class="bar"><a class="brand" href="../index.html">📘 統計實驗設計導論</a><nav><a href="../book/index.html">目錄</a><a href="../games/index.html">手遊</a><a href="../summary.html">成果摘要</a><a href="../about.html">授權</a></nav></header>
+<main class="wrap"><p class="kicker">第 7 章</p><h1>重複：為什麼實驗需要重複？</h1>
+<p class="lead">要做幾次才夠？答案不是越多越好，也不是做到顯著為止，而是動手前就算好。本章用檢定力決定紙直升機要做幾架，並看見用錯誤差基準會算出太少的樣本數。</p>
+<div class="box goals"><h2>學習目標</h2>
+<ul><li>複習真重複與偽重複（第 2 章），並把它和<b>檢定力</b>連起來。</li><li>學會「先決定要做幾次，再做實驗」：用以前的標準差與想偵測的差距算出所需重複數。</li><li>看見用錯誤差基準（同一架重放的標準差）會算出太少的樣本數。</li></ul>
+</div>
+<h2>本章的研究問題</h2>
+<p>紙直升機翼長從 7.5 cm 加長到 8.5 cm，滯空時間有沒有變長？要做幾架才夠偵測 0.1 秒的差距？</p>
+
+<div class="box cox"><h3>Cox 怎麼說</h3><p>重複數要事先決定：想偵測多大的差異、誤差有多大、要多大的把握。Cox 的重點是在動手前就決定，而不是做到結果顯著才停。</p><p class="ask">想一想：「如果真的有 0.1 秒的差，做幾架才有八成把握看得到？」</p></div>
+<h2>實驗設計</h2>
+<div class="scroll"><table><tr><th>要素</th><th>本章設定</th></tr><tr><td>處理</td><td>翼長 2 水準：7.5 cm、8.5 cm</td></tr><tr><td>固定條件</td><td>其他照 Box 起始設計（翼寬 3.75、機身 7.5×3、一般紙、加迴紋針）</td></tr><tr><td>實驗單位</td><td>一架紙直升機（每次都按「新的一架」）</td></tr><tr><td>觀測單位</td><td>每架只放一次</td></tr><tr><td>反應變數</td><td>滯空時間（秒）</td></tr><tr><td>重複數</td><td><b>由檢定力計算決定</b>：α = 0.05、檢定力 0.8、δ = 0.1 秒，標準差用第 2 章 B 段（不同架）的估計</td></tr><tr><td>隨機化</td><td>2n 架的翼長順序由 R 抽出</td></tr><tr><td>區集</td><td>無</td></tr></table></div>
+
+<h2>動手做</h2><div class="links"><a class="btn" href="../games/heli/" target="_blank">🚁 紙直升機實驗室</a><a class="btn" href="../sims/" target="_blank">🎲 模擬器</a></div><p class="sub">手遊與模擬器都在瀏覽器離線執行，紀錄只存在你自己的裝置上。</p>
+<p><b>觀念導讀</b>：重複數、變異數與檢定力；Cox 談實驗規模的決定。</p>
+<p><b>活動一（模擬器）</b></p>
+<ol><li>任務 1：開「重複 300 次」，看偽重複時覆蓋率怎麼崩壞。</li><li>任務 7「樣本數」：看 n 與檢定力的曲線；試著找出檢定力 0.8 需要的 n。</li></ol>
+<p><b>活動二（紙直升機＋R）</b></p>
+<ol><li>拿出第 2 章 A、B 兩個標準差，各算一次所需 n。</li><li>用 B 段（真重複）算出的 n 做實驗：試飛塔依 R 順序設定翼長，每架按「新的一架」放一次。</li><li>做 t 檢定，回頭看：如果用 A 段算出的較小 n，會不會偵測不到？</li></ol>
+
+<h2>資料紀錄表</h2>
+<div class="scroll"><table><tr><th>order</th><th>wing_cm</th><th>time_s</th></tr></table></div>
+
+<h2>用 R 分析</h2>
+<pre>sA &lt;- 0.05   # 換成你第 2 章 A 段（同一架重放）的標準差
+sB &lt;- 0.09   # 換成你第 2 章 B 段（不同架）的標準差
+power.t.test(delta = 0.1, sd = sA, power = 0.8)$n
+power.t.test(delta = 0.1, sd = sB, power = 0.8)$n
+
+n &lt;- ceiling(power.t.test(delta = 0.1, sd = sB, power = 0.8)$n)
+set.seed(1234)   # 改成你的任意四位數
+sample(rep(c(7.5, 8.5), each = n))
+
+d &lt;- read.csv(&quot;CH07_我的.csv&quot;)
+t.test(time_s ~ wing_cm, data = d, var.equal = TRUE)
+
+# 回頭檢查：只用前 nA 架的資料會怎樣？</pre>
+
+<h2>練習</h2>
+<ol><li>兩個標準差算出的兩個 n，以及一句話：哪一個才對？</li><li>你的實驗結果（差距、95% 信賴區間、p 值）。</li><li>一段話：如果紙直升機每架做一次要花 5 分鐘、預算只有 20 架，你會怎麼取捨 δ 與檢定力？</li></ol>
+
+<div class="box"><h3>📝 自我測驗</h3><p>本章 20 題選擇與是非題，按下去馬上看對錯和解說，不計分也不記錄。</p><a class="btn" href="../quiz/index.html#w7">開始測驗</a></div>
+<h2>延伸閱讀</h2><ul><li>Cox 第 8 章〈要做幾次觀測〉</li><li>Cox 第 9 章〈單位、處理與觀測的選擇〉</li><li>Box (1992)：真正的重複要從頭再做一次。</li></ul>
+<nav class="pager"><a href="ch06.html">← 第 6 章</a><a href="index.html">目錄</a><a href="ch08.html">第 8 章 →</a></nav></main>
+<footer class="foot">彬彬公益出版社・《統計實驗設計導論》展示版 0.1（2026 年 12 月）・文字 CC BY-NC-SA 4.0，程式 MIT・離線靜態頁，不蒐集任何資料</footer></body></html>

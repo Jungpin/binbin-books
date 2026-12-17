@@ -1,0 +1,48 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第 2 章 實驗的基本元素｜統計實驗設計導論</title><link rel="stylesheet" href="../assets/book.css"></head><body class="">
+<header class="bar"><a class="brand" href="../index.html">📘 統計實驗設計導論</a><nav><a href="../book/index.html">目錄</a><a href="../games/index.html">手遊</a><a href="../summary.html">成果摘要</a><a href="../about.html">授權</a></nav></header>
+<main class="wrap"><p class="kicker">第 2 章</p><h1>實驗的基本元素</h1>
+<p class="lead">一架紙直升機放十次，算是十個重複嗎？本章分清楚處理、實驗單位、觀測單位與反應這四個元素，並親手看到「偽重複」如何讓誤差看起來比實際小。</p>
+<div class="box goals"><h2>學習目標</h2>
+<ul><li>分清楚<b>實驗單位</b>（處理施加的對象）與<b>觀測單位</b>（量測的對象）。</li><li>理解「重複量測」不是「真正的重複」，偽重複會低估誤差。</li><li>練習寫出一個實驗的四個元素：處理、實驗單位、觀測單位、反應。</li></ul>
+</div>
+<h2>本章的研究問題</h2>
+<p>要估計「Box 起始設計」這款紙直升機的滯空時間有多不穩定，應該把同一架放很多次，還是做很多架各放一次？</p>
+
+<div class="box cox"><h3>Cox 怎麼說</h3><p>處理加在哪裡，實驗單位就是什麼；重複就是增加實驗單位。同一架的多次放手共享製作誤差，只能降低量測誤差，不能當成獨立的重複。</p><p class="ask">想一想：「可不可以讓這一個和下一個接受不同的處理？」</p></div>
+<h2>實驗設計</h2>
+<div class="scroll"><table><tr><th>要素</th><th>本章設定</th></tr><tr><td>處理</td><td>本章不比較處理；比較兩種<b>重複方式</b>：A 同一架重放、B 每次重做一架</td></tr><tr><td>設計</td><td>Box 起始設計：翼長 7.5、翼寬 3.75、機身 7.5×3 cm，一般紙，加迴紋針</td></tr><tr><td>實驗單位</td><td>一架紙直升機（每按一次「新的一架」就是一個新單位）</td></tr><tr><td>觀測單位</td><td>一次放手</td></tr><tr><td>反應變數</td><td>從 3 公尺落地的滯空時間（秒）</td></tr><tr><td>隨機化</td><td>C 段的 4 架 × 3 次放手順序由 R 抽出</td></tr><tr><td>區集</td><td>無</td></tr><tr><td>重複數</td><td>A 段 6 次放手；B 段 6 架；C 段 4 架 × 3 次 = 12 次</td></tr></table></div>
+
+<h2>動手做</h2><div class="links"><a class="btn" href="../games/heli/" target="_blank">🚁 紙直升機實驗室</a><a class="btn" href="../sims/" target="_blank">🎲 模擬器</a></div><p class="sub">手遊與模擬器都在瀏覽器離線執行，紀錄只存在你自己的裝置上。</p>
+<p><b>觀念導讀</b>：實驗單位 vs 觀測單位；Cox 談的「單位」與偽重複；一架飛機丟十次，算幾個重複？</p>
+<p><b>活動一（模擬器）</b></p>
+<ol><li>模擬器任務 1「偽重複」：比較「一架丟 10 次」與「10 架各丟 1 次」的 95% 信賴區間。</li><li>先只跑一次，再按「重複 300 次」，看覆蓋率差多少。</li></ol>
+<p><b>活動二（紙直升機手遊）</b></p>
+<ul><li><b>A、B 段</b>：任務 → 任務 2「同一架 vs 不同架」，照遊戲完成兩種重複，抄下兩個標準差，回答兩題選擇題。</li><li><b>C 段（巢狀）</b>：到「試飛塔」，按「還原 Box 起始設計」。依 R 排好的順序：每架先按「新的一架」，再按「同一架再放一次」兩次，共 4 架 × 3 次。記下每次時間。</li></ul>
+<p><b>延伸討論（紙飛機大冒險）</b>：紙飛機手遊沒有「做新的一架」按鈕。如果每次投擲前都回機庫重新選一次設定，那「一次投擲」算不算實驗單位？請學生寫下自己的看法（沒有標準答案，重點是說清楚理由）。</p>
+
+<h2>資料紀錄表</h2>
+<p>A、B 段：</p>
+<div class="scroll"><table><tr><th>scheme</th><th>rep</th><th>time_s</th></tr><tr><td>A同一架</td><td>1</td><td>2.41</td></tr><tr><td>B不同架</td><td>1</td><td>2.36</td></tr></table></div>
+<p>C 段：</p>
+<div class="scroll"><table><tr><th>build</th><th>drop</th><th>time_s</th></tr><tr><td>1</td><td>1</td><td>2.44</td></tr></table></div>
+
+<h2>用 R 分析</h2>
+<pre>ab &lt;- read.csv(&quot;CH02_AB_我的.csv&quot;)
+aggregate(time_s ~ scheme, data = ab, FUN = sd)
+
+# C 段：把變異拆成「製作」與「放手」兩部分
+cc &lt;- read.csv(&quot;CH02_C_我的.csv&quot;)
+cc$build &lt;- factor(cc$build)
+fit &lt;- aov(time_s ~ build, data = cc)
+ms &lt;- summary(fit)[[1]][, &quot;Mean Sq&quot;]
+s2_drop  &lt;- ms[2]                     # 放手變異
+s2_build &lt;- max(0, (ms[1] - ms[2]) / 3)  # 製作變異（每架放 3 次）
+c(放手標準差 = sqrt(s2_drop), 製作標準差 = sqrt(s2_build))</pre>
+
+<h2>練習</h2>
+<ol><li>元素對照表：為 A、B、C 三段各寫出處理、實驗單位、觀測單位、反應。</li><li>A、B 兩個標準差，以及一句話：比較設計好壞時該用哪一個當誤差基準？</li><li>C 段的兩個標準差估計。</li><li>任務 2 星星截圖。</li></ol>
+
+<div class="box"><h3>📝 自我測驗</h3><p>本章 20 題選擇與是非題，按下去馬上看對錯和解說，不計分也不記錄。</p><a class="btn" href="../quiz/index.html#w2">開始測驗</a></div>
+<h2>延伸閱讀</h2><ul><li>Cox 第 1 章〈預備知識：好實驗的條件〉</li><li>Cox 第 2 章〈幾個關鍵假設〉</li><li>Cox 第 9 章〈單位、處理與觀測的選擇〉</li><li>Box (1992)：repeated measurement 與 genuine replicate 的區分。</li></ul>
+<nav class="pager"><a href="ch01.html">← 第 1 章</a><a href="index.html">目錄</a><a href="ch03.html">第 3 章 →</a></nav></main>
+<footer class="foot">彬彬公益出版社・《統計實驗設計導論》展示版 0.1（2026 年 12 月）・文字 CC BY-NC-SA 4.0，程式 MIT・離線靜態頁，不蒐集任何資料</footer></body></html>

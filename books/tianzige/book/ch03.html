@@ -1,0 +1,90 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第三章 回｜田字格裡的機率</title><link rel="stylesheet" href="../assets/katex/katex.min.css"><link rel="stylesheet" href="../assets/book.css"></head><body><header class="bar"><a class="brand" href="../index.html">📘 田字格裡的機率</a><nav><a href="../index.html#toc">目錄</a><a href="../book/factcheck.html">查證清單</a></nav></header><main class="wrap"><p class="kicker">第一部　集合・第三章</p><h1><span class="zi-big">回</span>大框裡的小框</h1><div class="box cox zi"><h3>拆字：回</h3><p>「回」字看起來就是一個大框套著一個小框。許慎卻不是這樣講的。《說文解字》說：「轉也。从囗，中象回轉形。」回的本義是轉，中間那一筆，畫的是打轉的樣子。</p>
+<p>清代的段玉裁替這句話作注，認為「中」字應該是「口」，也就是外面一個大囗，裡面一個小口，「皆回轉之形也」。裡外兩圈都在轉。他還舉了一個人：孔子的學生顏回，字子淵。名和字通常意思相應，而《說文》解釋「淵」，正是「回水也」，打著漩渦的深水。</p>
+<p>所以，把「回」看成大框包著小框，是今人的聯想，不是字源。這一章要借用這個樣子，講集合怎麼裝在集合裡。至於許慎說的那個「轉」，先放在一旁，到章末會用上。</p></div><h2>框裡的框</h2>
+<p>上一章的主角是人與框，<span class="nowrap"><span class="tex">x\in A</span>。</span>這一章的主角是框與框。</p>
+<p>如果 <span class="nowrap"><span class="tex">A</span></span> 裡面的每一個成員，也都在 <span class="nowrap"><span class="tex">B</span></span> 裡面，就說 <span class="nowrap"><span class="tex">A</span></span> 是 <span class="nowrap"><span class="tex">B</span></span> 的<b>子集</b>，寫成</p>
+<div class="eq tex" data-d="1">A\subset B</div>
+<p>「回」字的小口是 <span class="nowrap"><span class="tex">A</span>，</span>大囗是 <span class="nowrap"><span class="tex">B</span>。</span>站在小口裡的人，一定也站在大囗裡。反過來卻不一定，有人可以站在兩圈之間。</p>
+<figure><img src="../assets/fig/fig3_1.png" alt="圖3-1：用集合的眼光看「回」字。大囗是集合 B，小口是集合 A，框中有框就是 A\subset B。最右邊的人站在兩圈之間，他在 B 裡，卻不在 A 裡。"><figcaption>圖3-1：用集合的眼光看「回」字。大囗是集合 <span class="nowrap"><span class="tex">B</span>，</span>小口是集合 <span class="nowrap"><span class="tex">A</span>，</span>框中有框就是 <span class="nowrap"><span class="tex">A\subset B</span>。</span>最右邊的人站在兩圈之間，他在 <span class="nowrap"><span class="tex">B</span></span> 裡，卻不在 <span class="nowrap"><span class="tex">A</span></span> 裡。</figcaption></figure>
+<p>有些書規定 <span class="nowrap"><span class="tex">A</span></span> 要真的比 <span class="nowrap"><span class="tex">B</span></span> 小，才能寫 <span class="nowrap"><span class="tex">\subset</span>。</span>本書從寬，<span class="nowrap"><span class="tex">A</span></span> 和 <span class="nowrap"><span class="tex">B</span></span> 一模一樣也可以寫。這樣寫有個好處：想證明兩個集合相等，只要證明它們互相裝得下，</p>
+<div class="eq tex" data-d="1">A\subset B\ \text{ 且 }\ B\subset A\iff A=B</div>
+<p><span class="nowrap"><span class="tex">\subset</span></span> 和 <span class="nowrap"><span class="tex">\in</span></span> 長得有點像，脾氣卻不同。蘇格拉底 <span class="nowrap"><span class="tex">\in</span></span> 人，人 <span class="nowrap"><span class="tex">\subset</span></span> 動物。前一句把一個人放進一個框，後一句把一個框放進另一個框。框可以一路套下去：柴犬 <span class="nowrap"><span class="tex">\subset</span></span> 狗 <span class="nowrap"><span class="tex">\subset</span></span> 動物，於是柴犬 <span class="nowrap"><span class="tex">\subset</span></span> 動物。「屬於」就不能這樣傳。上一章說過，裝著一個人的牢房不等於那個人，所以</p>
+<div class="eq tex" data-d="1">a\in\{a\},\quad \{a\}\in\{\{a\}\},\quad\text{但是 } a\notin\{\{a\}\}</div>
+<p>還有一個冷清的角落值得看一眼。空集合 <span class="nowrap"><span class="tex">\varnothing</span></span> 是每一個集合的子集，<span class="nowrap"><span class="tex">\varnothing\subset A</span></span> 永遠成立。想推翻它，得從 <span class="nowrap"><span class="tex">\varnothing</span></span> 裡找出一個不在 <span class="nowrap"><span class="tex">A</span></span> 的成員，而那裡一個成員也沒有。沒有人能當反例，這句話就站得住。商店如果從來沒有接到過訂單，它也可以說「我們的每一筆訂單都準時送達」。句句是真話，卻什麼都沒有告訴你。</p>
+<p>再回到「屬於」。球員屬於球隊，球隊屬於聯盟，球員卻不是聯盟的會員，會員是球隊。日常語言用同一個「是」字帶過兩種關係，數學則規定要分開。</p>
+<h2>小框不會比較重</h2>
+<p>框套著框，分量又如何？把 <span class="nowrap"><span class="tex">B</span></span> 拆成兩塊：裡面的 <span class="nowrap"><span class="tex">A</span>，</span>以及兩圈之間的地帶。後者記作 <span class="nowrap"><span class="tex">B\setminus A</span>，</span>意思是「在 <span class="nowrap"><span class="tex">B</span></span> 裡，但不在 <span class="nowrap"><span class="tex">A</span></span> 裡」。兩塊沒有重疊，合起來正好是 <span class="nowrap"><span class="tex">B</span>。</span>按照第一章的公理，分量可以相加：</p>
+<div class="eq tex" data-d="1">P(B)=P(A)+P(B\setminus A)</div>
+<p>而任何一塊的分量都不會是負的，所以</p>
+<div class="eq tex" data-d="1">A\subset B\ \Longrightarrow\ P(A)\le P(B)</div>
+<p>用上一章的燈也能證明。<span class="nowrap"><span class="tex">A</span></span> 的燈亮時，<span class="nowrap"><span class="tex">B</span></span> 的燈一定也亮，所以對每一個人都有 <span class="nowrap"><span class="tex">\mathbf 1_A\le\mathbf 1_B</span>。</span>兩邊取平均，就是同一個結論。</p>
+<p>這條性質叫做<b>單調性</b>，聽起來像是廢話。小的裝在大的裡面，當然不會比較重。它有一個馬上用得到的特例。「兩者皆是」永遠裝在任何一邊裡面，<span class="nowrap"><span class="tex">A\cap B\subset A</span>，</span>也 <span class="nowrap"><span class="tex">\subset B</span>，</span>因此</p>
+<div class="eq tex" data-d="1">P(A\cap B)\le\min\{P(A),P(B)\}</div>
+<p>另一頭也有限制。<span class="nowrap"><span class="tex">P(A\cup B)</span></span> 最多是1，而它等於 <span class="nowrap"><span class="tex">P(A)+P(B)-P(A\cap B)</span>，</span>移項就得到</p>
+<div class="eq tex" data-d="1">P(A\cap B)\ge P(A)+P(B)-1</div>
+<p>假設有七成的人喝咖啡，六成的人喝茶。單憑這兩個數字，兩種都喝的人至少三成，至多六成。想知道確實是多少，得另外去問。不過有人如果宣稱「六成五的人兩種都喝」，你不必做調查，就知道他算錯了。</p>
+<h2>琳達是誰？</h2>
+<p>這麼簡單的道理，有人會弄錯嗎？1983年，心理學家特沃斯基（Amos Tversky）與康納曼（Daniel Kahneman）發表了一篇論文，題目的主角叫琳達。</p>
+<blockquote>琳達31歲，單身，直言不諱，非常聰明。她主修哲學，學生時代很關心歧視與社會正義，也參加過反核示威。以下哪一個比較可能？（一）琳達是銀行行員。（二）琳達是銀行行員，而且積極參與女性主義運動。</blockquote>
+<p>他們請142位大學生作答，有85%選了（二）。</p>
+<p>可是（二）是（一）的子集。凡是（二）說對的時候，（一）一定也對。不管琳達是怎樣的人，（二）都不可能比（一）更可能。</p>
+<figure><img src="../assets/fig/fig3_2.png" alt="圖3-2：假想有100個人都合乎琳達的描述，其中5人是銀行行員，5人裡有3人參與女性主義運動。兩者皆是的3人，一定都在那5人裡面。人數是為了說明而假設的。"><figcaption>圖3-2：假想有100個人都合乎琳達的描述，其中5人是銀行行員，5人裡有3人參與女性主義運動。兩者皆是的3人，一定都在那5人裡面。人數是為了說明而假設的。</figcaption></figure>
+<p>為什麼這麼多人選錯？兩位作者的解釋是，我們沒有在比較兩個框的大小，而是在比較兩幅畫像不像。「行員」兩個字跟琳達的描述格格不入，加上「女性主義」以後，像多了。多一個細節，畫面更像，框卻更小。<b>像不像，和可不可能，是兩個不同的問題。</b></p>
+<p>也有人替答題者說話。平常聽人把兩句話擺在一起，會以為第一句在暗示「她是行員，而且不參與運動」。這樣理解的話，兩個框就沒有誰裝著誰，選（二）並不算錯。作者在同一篇論文裡測試過這種可能，把第一句改成「琳達是銀行行員，不管她是否積極參與女性主義運動」。75位受測者裡，仍有57%認為加了細節的那一句更可能。誤會確實解釋了一部分，但不是全部。</p>
+<p>有一種問法效果更好，就是不問機率，改問人數。同一篇論文有另一道題，談的是一項健康調查。問法是「某位受訪者發作過心臟病」與「他發作過心臟病，而且超過55歲」何者比較可能時，58%的人選錯。改問「100位受訪者裡，各有幾人」，犯錯的剩下25%。一說到人數，大家就自然看見了框裡的框。後來也有研究發現，這個辦法不是每次都靈。但它幾乎不花力氣，值得一試。</p>
+<h2>故事愈完整，愈不可能</h2>
+<p>受騙的不只是大學生。1982年7月，一百多位專門做預測的人在伊斯坦堡開會，兩位作者把他們分成兩組。第一組估計1983年美國與蘇聯完全斷交的機率。第二組估計的是「蘇聯入侵波蘭，而且美蘇完全斷交」。第二件事裝在第一件事裡面，第二組的估計卻比較高，幾何平均是0.47%對0.14%。光說斷交，令人難以想像。加上一個原因，故事就順了。</p>
+<p>計畫書也是一種故事。「先取得土地，接著通過審查，然後如期完工，最後順利招商。」每多寫一步，讀起來就多一分踏實，而整件事成真的機會只會變小，不會變大。</p>
+<p>把這句話寫成式子。設 <span class="nowrap"><span class="tex">A_k</span></span> 是「前 <span class="nowrap"><span class="tex">k</span></span> 步都成功」。前三步都成功，前兩步當然也都成功，所以這些框一個套著一個：</p>
+<div class="eq tex" data-d="1">A_n\subset A_{n-1}\subset\cdots\subset A_2\subset A_1</div>
+<p>最裡面那個框有多重？把分數一個接一個寫出來，上下相消，</p>
+<div class="eq tex" data-d="1">P(A_n)=P(A_1)\times\frac{P(A_2)}{P(A_1)}\times\cdots\times\frac{P(A_n)}{P(A_{n-1})}</div>
+<p>每一個分數都有自己的意思：<span class="nowrap"><span class="tex">\frac{P(A_2)}{P(A_1)}</span></span> 是走完第一步的情形當中，也走完第二步的占多少。這個恆等式沒有假設各步互不相干，不管它們怎麼牽連，都成立，只要分母不是0。</p>
+<p>假設每走一步，都有九成的把握走到下一步。十步以後，</p>
+<div class="eq tex" data-d="1">0.9^{10}\approx0.349</div>
+<p>每一步都很有把握，全程走完的機會卻只有三成五。走到第七步，就已經跌破一半。就算每步的把握高達99%，走一百步也只剩</p>
+<div class="eq tex" data-d="1">\Bigl(1-\frac1{100}\Bigr)^{100}\approx0.366</div>
+<p>這個數字似曾相識。上一章算全部走錯牢房的機會，答案是 <span class="nowrap"><span class="tex">\frac1e\approx0.368</span>。</span>這不是巧合，<span class="nowrap"><span class="tex">n</span></span> 愈大，<span class="nowrap"><span class="tex">\bigl(1-\frac1n\bigr)^n</span></span> 就愈靠近 <span class="nowrap"><span class="tex">\frac1e</span>。</span>同一個常數，又從另一扇門走了進來。</p>
+<figure><img src="../assets/fig/fig3_3.png" alt="圖3-3：每一步的把握與走完全程的機會。每步99%、95%、90%、80%，差距起初不大，步數一多就拉開了。"><figcaption>圖3-3：每一步的把握與走完全程的機會。每步99%、95%、90%、80%，差距起初不大，步數一多就拉開了。</figcaption></figure>
+<p>這不是勸人別做長遠的計畫，而是說計畫要留退路。有第二條路可走，就是把框放大。只有「每一步都照劇本走」才算成功的計畫，是把自己畫進最裡面的小框。</p>
+<h2>如果，就</h2>
+<p><span class="nowrap"><span class="tex">A\subset B</span></span> 還有一種唸法：如果在 <span class="nowrap"><span class="tex">A</span></span> 裡，就在 <span class="nowrap"><span class="tex">B</span></span> 裡。如果是狗，就是動物。「如果……就……」是推理的骨架，而它的形狀正是框裡的框。</p>
+<p>看著圖，有一件事不必背就明白。站在大框外面的人，不可能站在小框裡。於是裡外對調，方向也要跟著反過來：</p>
+<div class="eq tex" data-d="1">A\subset B\iff B^c\subset A^c</div>
+<p>用燈來證明只要一行：由 <span class="nowrap"><span class="tex">\mathbf 1_A\le\mathbf 1_B</span>，</span>得到 <span class="nowrap"><span class="tex">1-\mathbf 1_B\le1-\mathbf 1_A</span>。</span>「如果是狗，就是動物」和「如果不是動物，就不是狗」，說的是同一件事，邏輯上叫做<b>逆否命題</b>。</p>
+<p>容易出錯的是只把方向反過來，忘了對調裡外。「如果是動物，就是狗」當然荒唐。換一個例子，就沒有這麼明顯。</p>
+<p>中大樂透頭獎的人都買了彩券。這句話千真萬確，頭獎得主 <span class="nowrap"><span class="tex">\subset</span></span> 買彩券的人。賣彩券的人很樂意提醒你這件事。可是從49個號碼選6個，共有</p>
+<div class="eq tex" data-d="1">\binom{49}{6}=13{,}983{,}816</div>
+<p>種選法。從小框往外看，得主裡買了彩券的占100%。從大框往裡看，一張彩券中頭獎的機會大約是一千四百萬分之一。同樣兩個框，一個方向是必然，另一個方向是幾乎不可能。</p>
+<p>「成功的人都早起」「長壽的人都吃這個」，就算句句屬實，說的也只是小框裝在大框裡。早起而沒有成功的人，站在兩圈之間，沒有人去訪問他們。聽到「某某人都如何如何」，可以先問一句：那一圈裡，還有誰？</p>
+<h2>一樣多的部分</h2>
+<p>「部分小於全體」，聽起來是鐵律。如果框裡有無限多個東西呢？</p>
+<p>1638年，伽利略在《兩門新科學》裡安排了一段對話。把正整數排成一列：1, 2, 3, 4……其中有些是平方數：1, 4, 9, 16……平方數只是一部分，當然比正整數少。可是每一個正整數都有一個平方，每一個平方數也只有一個正整數的根，一個對一個，誰也沒有落單：</p>
+<div class="eq tex" data-d="1">1\leftrightarrow1,\quad 2\leftrightarrow4,\quad 3\leftrightarrow9,\quad\dots,\quad n\leftrightarrow n^2</div>
+<p>這樣看來，兩邊又是一樣多。</p>
+<figure><img src="../assets/fig/fig3_4.png" alt="圖3-4：上面是一對一的配對，沒有誰落單。下面是前100個數，塗色的平方數只有10個。"><figcaption>圖3-4：上面是一對一的配對，沒有誰落單。下面是前100個數，塗色的平方數只有10個。</figcaption></figure>
+<p>伽利略還注意到，愈往後走，平方數愈稀疏。前100個數裡占 <span class="nowrap"><span class="tex">\frac1{10}</span>，</span>前一萬個裡占 <span class="nowrap"><span class="tex">\frac1{100}</span>，</span>前一百萬個裡只占 <span class="nowrap"><span class="tex">\frac1{1000}</span>。</span>一般說來，前 <span class="nowrap"><span class="tex">N</span></span> 個數裡，平方數大約有 <span class="nowrap"><span class="tex">\sqrt N</span></span> 個，所占的比例是</p>
+<div class="eq tex" data-d="1">\frac{\lfloor\sqrt N\rfloor}{N}\le\frac1{\sqrt N}\longrightarrow0</div>
+<p>比例趨近於0，卻又一樣多。伽利略的結論是，「多」「少」「相等」只能用在有限的東西上，不能用在無限。</p>
+<p>兩百五十年後，德國數學家戴德金（Richard Dedekind）換了一個態度。他在1888年的書裡，乾脆把這件怪事當成定義：<b>一個集合如果能跟自己的一部分一一配對，就叫做無限集合。</b> 前人眼中的矛盾，成了他的起點。</p>
+<p>伽利略的困惑，來自把兩個問題當成一個。「能不能一一配對」問的是<b>個數</b>，「在前 <span class="nowrap"><span class="tex">N</span></span> 個裡占多少」問的是<b>比例</b>。對有限的框，兩者走在一起，一半的人就是一半的比例。到了無限，它們分道揚鑣。機率量的是分量，不是個數。</p>
+<p>分量到了無限的框裡，也有自己的怪脾氣。在0到1之間均勻地隨機取一個點，正好取到 <span class="nowrap"><span class="tex">\frac12</span></span> 的機率是多少？不論 <span class="nowrap"><span class="tex">\varepsilon</span></span> 多小，<span class="nowrap"><span class="tex">\frac12</span></span> 這一點都裝在一個長度為 <span class="nowrap"><span class="tex">2\varepsilon</span></span> 的小區間裡。由單調性，</p>
+<div class="eq tex" data-d="1">P\bigl(\{\tfrac12\}\bigr)\le P\bigl(\tfrac12-\varepsilon\le X\le\tfrac12+\varepsilon\bigr)=2\varepsilon</div>
+<p>比每一個正數都小的機率，只能是0。每一個點的道理都相同，可是取出來的總是某一個點。也就是說，每一次，發生的都是一件機率為0的事。「不可能」的機率一定是0，機率是0卻不一定不可能。</p>
+<h2>兩次公投，三層框</h2>
+<p>最後回到有限的世界。2025年8月23日，台灣舉行第21案全國性公民投票，題目關於核三廠能否在確認安全後繼續運轉。2026年11月28日又有第22案，問的是以核電振興經濟，廢除「非核家園」的能源政策。兩題都有支持與反對的理由，這裡只看數字。</p>
+<div class="scroll"><table><tr><th></th><th>第21案（2025年）</th><th>第22案（2026年）</th></tr><tr><td>投票權人</td><td>20,002,091</td><td>20,003,835</td></tr><tr><td>同意票</td><td>4,341,432</td><td>7,434,677</td></tr><tr><td>不同意票</td><td>1,511,693</td><td>4,557,768</td></tr><tr><td>同意票占有效票</td><td>74.17%</td><td>61.99%</td></tr><tr><td>同意票占投票權人</td><td>21.70%</td><td>37.17%</td></tr><tr><td>結果</td><td>不通過</td><td>通過</td></tr></table></div>
+<p>在有效票裡，前一次的同意比例比較高，結果卻是不通過。奇怪嗎？不奇怪，因為法律看的是兩個框。依照《公民投票法》第29條，同意票要多於不同意票，這是跟有效票這個框比。同意票還要達到投票權人總額的四分之一，這是跟最外面的大框比。第21案過了第一關，沒有過第二關。</p>
+<figure><img src="../assets/fig/fig3_5.png" alt="圖3-5：兩次公投的三層框，面積依人數比例畫成。虛線是投票權人的四分之一，同意票的框要比虛線大，才算過了門檻。"><figcaption>圖3-5：兩次公投的三層框，面積依人數比例畫成。虛線是投票權人的四分之一，同意票的框要比虛線大，才算過了門檻。</figcaption></figure>
+<p>三層框一個套著一個，前面那條上下相消的式子正好用得上。以第21案來說，投票率是29.53%，投出的票有99.10%是有效票，有效票裡有74.17%同意。用原始票數相乘，不先捨入，就是</p>
+<div class="eq tex" data-d="1">29.53\%\times99.10\%\times74.17\%\approx21.70\%</div>
+<p>所以，「超過七成同意」和「只有兩成二同意」可以同時是真的。它們是同一疊票，除以不同的框。只說一個，又不說除以誰，才會讓人誤會。</p>
+<p>還要小心框與框之間的那一圈。第21案裡，有七成的投票權人沒有留下有效的意見。他們可能贊成，可能反對，也可能只是那天有事。把他們都算成反對，或者假設他們跟投票的人想法一樣，都是在替沉默的人說話。假如他們全都表態，同意的比例最低是21.70%，最高可以到</p>
+<div class="eq tex" data-d="1">100\%-7.56\%=92.44\%</div>
+<p>其中7.56%是不同意票占投票權人的比例。這個範圍寬得沒有什麼用處，而這正是它要說的話：只憑這一疊票，我們對那一圈人所知很少。</p>
+<p>兩次的題目不同，投票的日子也不同，第二次還跟地方選舉一起舉行。把兩個百分比放在一起，可以看懂規則，卻不能斷定民意變了多少。</p>
+<h2>回頭看</h2>
+<p>這一章其實只有一個圖形：框裡有框。從裡面往外看，條件一個個放寬，機會愈來愈大。從外面往裡看，細節一個個加上去，畫面愈來愈清楚，機會卻愈來愈小。許多錯誤，都是站在一個框裡，卻用另一個框的口氣說話。</p>
+<p>現在可以把許慎的「轉」撿回來了。回的本義是轉，轉過身去，就是回頭。讀到一個數字，先別急著往前走，回頭看一眼它外面的那一圈：分母是誰？還有誰站在圈子之間？大框之外，是不是還有更大的框？</p>
+<p>《論語》裡，孔子問子貢，你和顏回誰比較強。子貢說：「回也聞一以知十，賜也聞一以知二。」由一知十，是從小框猜大框，那正是後面幾章統計學要做的事。這種本領令人羨慕，也最容易出錯，因為知道小框裡的每一件事，並不保證知道大框。難得的是子貢這個回答。他清楚自己知道多少，也清楚自己不知道多少。</p>
+<p>框裡還可以有框，也可以只添一筆。在方框中間橫著畫一道線，世界便分成兩半，不多也不少。下一章的字：日。</p><nav class="pager"><a href="ch02.html">← 第二章　囚</a><a href="ch04.html">第四章　日 →</a></nav></main><footer class="foot">彬彬公益出版社・《田字格裡的機率》全書初稿（2026年12月16日）・文字 CC BY-NC-SA 4.0・離線靜態頁，不蒐集任何資料</footer><script src="../assets/katex/katex.min.js"></script><script>document.querySelectorAll(`.tex`).forEach(function(e){katex.render(e.textContent,e,{displayMode:!!e.dataset.d,throwOnError:false,strict:false})})</script></body></html>

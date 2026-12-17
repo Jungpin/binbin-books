@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第 10 章 因子實驗｜統計實驗設計導論</title><link rel="stylesheet" href="../assets/book.css"></head><body class="">
+<header class="bar"><a class="brand" href="../index.html">📘 統計實驗設計導論</a><nav><a href="../book/index.html">目錄</a><a href="../games/index.html">手遊</a><a href="../summary.html">成果摘要</a><a href="../about.html">授權</a></nav></header>
+<main class="wrap"><p class="kicker">第 10 章</p><h1>因子實驗</h1>
+<p class="lead">一次只改一個因子看起來最清楚，其實最浪費。本章用紙直升機的 2³ 設計和紙飛機的 2×2 設計，比較「一次改一個」和因子設計各用掉幾次、各得到多少資訊。</p>
+<div class="box goals"><h2>學習目標</h2>
+<ul><li>比較「一次只改一個因子（OFAT）」和<b>因子設計</b>的效率。</li><li>學會從 2^k 設計估計<b>主效果</b>：高水準平均 − 低水準平均。</li><li>理解因子設計中每個效果都用到全部資料。</li></ul>
+</div>
+<h2>本章的研究問題</h2>
+<ul><li>問題 A（紙直升機）：翼長、機身長、迴紋針三個因子，各自對滯空時間影響多大？</li><li>問題 B（紙飛機）：機型與迴紋針哪個比較重要？用 OFAT 和 2×2 各做一次，結論一樣嗎？</li></ul>
+
+<div class="box cox"><h3>Cox 怎麼說</h3><p>同時改變好幾個因子、所有組合都做，每一次觀測都同時幫忙估計好幾個效果，還能看到交互作用。2×2、2³ 這類簡單因子實驗是最常用的起點。</p><p class="ask">想一想：「如果只做一次改一個因子，我們會錯過什麼？」</p></div>
+<h2>實驗設計</h2>
+<div class="scroll"><table><tr><th>要素</th><th>問題 A：2³ 因子設計</th><th>問題 B：2×2 因子設計</th></tr><tr><td>因子與水準</td><td>翼長 6/9 cm、機身長 6/9 cm、迴紋針 無/有</td><td>機型 尖頭鏢/中村滑翔機、迴紋針 不夾/夾一個</td></tr><tr><td>固定條件</td><td>翼寬 3.75、機身寬 3、一般紙、無摺邊、無膠帶</td><td>尾巴「一點」、一般紙、無風</td></tr><tr><td>實驗單位</td><td>一架直升機</td><td>一次投擲</td></tr><tr><td>反應變數</td><td>滯空時間（秒）</td><td>距離（m）</td></tr><tr><td>隨機化</td><td>遊戲任務 3 內建隨機順序；自己的重複部分由 R 抽出</td><td>16 次順序由 R 抽出</td></tr><tr><td>重複數</td><td>任務 3 做 8 架＋試飛塔再做一輪 8 架 = 每組合 2 架</td><td>每組合 4 次，共 16 次</td></tr></table></div>
+
+<h2>動手做</h2><div class="links"><a class="btn" href="../games/plane/" target="_blank">✈️ 紙飛機大冒險</a><a class="btn" href="../games/heli/" target="_blank">🚁 紙直升機實驗室</a><a class="btn" href="../sims/" target="_blank">🎲 模擬器</a></div><p class="sub">手遊與模擬器都在瀏覽器離線執行，紀錄只存在你自己的裝置上。</p>
+<p><b>觀念導讀</b>：Cox 談因子設計的優點；OFAT 為什麼浪費、為什麼會漏掉交互作用；效果的計算。</p>
+<p><b>活動一（模擬器＋紙直升機）</b></p>
+<ol><li>模擬器任務 6「因子設計」：機型 × 迴紋針，先只看主效果。</li><li>紙直升機 → 任務 3「全因子實驗」，照遊戲隨機順序做 8 架，看效果長條圖，回答兩題。</li><li>到試飛塔再做第二輪 8 架（R 順序），得到每組合 2 架的重複。</li></ol>
+<p><b>活動二（紙飛機大冒險＋R）</b></p>
+<ol><li><b>OFAT</b>：先固定不夾，比尖頭鏢 vs 中村各 4 次；再固定較好的機型，比不夾 vs 夾各 4 次。</li><li><b>2×2</b>：四種組合各 4 次，依 R 順序。</li><li>比較兩種做法用掉的次數與得到的資訊。</li></ol>
+
+<h2>資料紀錄表</h2>
+<ul><li>問題 A：<code>run, wing, body, clip, time_s</code>（低水準填 -1，高水準填 1）</li><li>問題 B：<code>design, order, plane, clip, dist_m</code>（design 填 OFAT 或 FACT）</li></ul>
+
+<h2>用 R 分析</h2>
+<pre>a &lt;- read.csv(&quot;CH10_A_我的.csv&quot;)
+fitA &lt;- lm(time_s ~ wing * body * clip, data = a)
+2 * coef(fitA)[-1]          # -1/+1 編碼下，效果 = 2 × 係數
+summary(fitA)
+
+b &lt;- read.csv(&quot;CH10_B_我的.csv&quot;)
+f &lt;- subset(b, design == &quot;FACT&quot;)
+summary(aov(dist_m ~ plane * clip, data = f))
+with(f, tapply(dist_m, list(plane, clip), mean))</pre>
+
+<h2>練習</h2>
+<ol><li>問題 A 的 7 個效果估計，標出最大的三個；任務 3 星星截圖。</li><li>問題 B：OFAT 與 2×2 各花了幾次？各估計到什麼？用一段話比較。</li><li>作業：閱讀 Cox Ch.6。</li></ol>
+
+<div class="box"><h3>📝 自我測驗</h3><p>本章 20 題選擇與是非題，按下去馬上看對錯和解說，不計分也不記錄。</p><a class="btn" href="../quiz/index.html#w10">開始測驗</a></div>
+<h2>延伸閱讀</h2><ul><li>Cox 第 6 章〈因子實驗的基本觀念〉</li><li>Cox 第 7 章〈簡單因子實驗的設計〉</li><li>Box (1992)：紙直升機 2³ 全因子實驗。</li></ul>
+<nav class="pager"><a href="ch09.html">← 第 9 章</a><a href="index.html">目錄</a><a href="ch11.html">第 11 章 →</a></nav></main>
+<footer class="foot">彬彬公益出版社・《統計實驗設計導論》展示版 0.1（2026 年 12 月）・文字 CC BY-NC-SA 4.0，程式 MIT・離線靜態頁，不蒐集任何資料</footer></body></html>

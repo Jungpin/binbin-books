@@ -1,0 +1,409 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>紙飛機大冒險</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE occasion: a children's game, bright and friendly
+   IDEA a sunny playground airfield where paper planes are drawn like folded paper
+   PICTURE the flight field canvas: sky, hills, meter flags, the plane and its dotted trail
+   COLOUR sky blue ground, grass green, paper white, sunny yellow accent, coral for action
+   TYPE LXGW WenKai TC (hand-lettered) + system sans
+   LAYOUT one-screen app: slim title bar, the active page, big bottom tab bar */
+:root{color-scheme:light;--sky:#5cc2ff;--sky2:#c9ecff;--grass:#6cc551;--ink:#17324d;--paper:#fffdf6;--sun:#ffcd3c;--coral:#ff6b5a;--line:#d7e6f2;--soft:#eef7ff;--muted:#4f6a83}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--soft);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow:hidden}
+.app{height:100%;display:flex;flex-direction:column;max-width:900px;margin:0 auto;background:var(--soft)}
+.top{display:flex;align-items:center;gap:10px;padding:10px max(16px,env(safe-area-inset-left,0px)) 8px;padding-top:calc(10px + env(safe-area-inset-top,0px));background:var(--sky);color:#fff}
+.top h1{font:700 26px/1.1 "LXGW WenKai TC",system-ui,sans-serif;margin:0;letter-spacing:-.01em;flex:1}
+.top .stars{background:#ffffff33;border-radius:99px;padding:4px 12px;font-weight:700;white-space:nowrap}
+main{flex:1;position:relative;overflow:hidden}
+.page{position:absolute;inset:0;overflow-y:auto;padding:16px max(16px,env(safe-area-inset-left,0px)) 24px}
+[hidden]{display:none!important}
+#fly{padding:0;overflow:hidden;display:flex;flex-direction:column}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;border-top:2px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{border:0;background:none;padding:8px 2px 10px;font:700 15px/1.2 "LXGW WenKai TC",system-ui,sans-serif;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;min-height:60px;cursor:pointer}
+nav button svg{width:28px;height:28px}
+nav button[aria-selected=true]{color:var(--coral)}
+nav button[aria-selected=true] svg{transform:translateY(-2px)}
+h2{font:700 24px/1.15 "LXGW WenKai TC",system-ui,sans-serif;margin:4px 0 12px}
+h3{font:700 20px/1.2 "LXGW WenKai TC",system-ui,sans-serif;margin:0}
+.planes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pcard{background:#fff;border:3px solid var(--line);border-radius:20px;padding:10px 8px 12px;text-align:center;cursor:pointer;font:inherit;color:inherit}
+.pcard svg{width:100%;height:84px}
+.pcard b{display:block;font:700 18px/1.2 "LXGW WenKai TC",system-ui,sans-serif}
+.pcard small{color:var(--muted);font-size:13px}
+.pcard[aria-pressed=true]{border-color:var(--coral);background:#fff4f2;box-shadow:0 4px 0 var(--coral)}
+.panel{background:#fff;border-radius:20px;padding:16px;margin-top:14px;border:2px solid var(--line)}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+.row>span{font-weight:700;min-width:6.5em}
+.seg{display:flex;background:var(--soft);border-radius:14px;padding:4px;gap:4px;flex:1}
+.seg button{flex:1;border:0;background:none;border-radius:10px;padding:10px 4px;font:700 16px/1 system-ui,sans-serif;color:var(--muted);min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--sun);color:var(--ink)}
+.hint{color:var(--muted);font-size:14px;margin:2px 0 0}
+.bars{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 10px;align-items:center;margin-top:8px;font-size:15px}
+.bar{height:14px;border-radius:7px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:7px;background:var(--sky);transition:width .3s}
+.recs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.rec{background:var(--soft);border-radius:14px;padding:10px;text-align:center}
+.rec b{display:block;font-size:26px;font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:16px;padding:14px 20px;font:700 19px/1 "LXGW WenKai TC",system-ui,sans-serif;background:var(--coral);color:#fff;box-shadow:0 4px 0 #d94a3a;cursor:pointer;min-height:52px}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #d94a3a}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.btn.sm{padding:8px 14px;font-size:16px;min-height:40px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btns .btn{flex:1}
+.stagewrap{position:relative;flex:1}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.hud{position:absolute;left:12px;right:12px;top:10px;display:flex;gap:8px;align-items:flex-start;pointer-events:none;flex-wrap:wrap}
+.chip{background:#ffffffe6;border-radius:99px;padding:6px 12px;font-weight:700;font-size:15px;pointer-events:auto;white-space:nowrap}
+.chip.lvl{background:var(--sun)}
+.chip button{border:0;background:var(--ink);color:#fff;border-radius:99px;padding:3px 10px;margin-left:6px;font:700 13px system-ui;cursor:pointer}
+.result{position:absolute;left:50%;top:56px;transform:translateX(-50%);background:#fff;border-radius:20px;padding:12px 20px;text-align:center;box-shadow:0 6px 0 #0000001a;pointer-events:none;min-width:220px}
+.result .big{white-space:nowrap;font:700 clamp(24px,7vw,34px)/1.1 "LXGW WenKai TC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.result .new{color:var(--coral);font-weight:800}
+.flybar{display:flex;gap:8px;align-items:center;padding:10px 16px;background:#fff;border-top:2px solid var(--line);flex-wrap:wrap}
+.flybar .who{flex:1;font-weight:700}
+.flybar small{color:var(--muted);font-weight:400}
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.lv{background:#fff;border:3px solid var(--line);border-radius:20px;padding:12px;text-align:left;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:4px;min-height:132px}
+.lv .n{width:36px;height:36px;border-radius:50%;background:var(--sky);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}
+.lv b{font:700 18px/1.2 "LXGW WenKai TC",system-ui,sans-serif}
+.lv small{color:var(--muted);font-size:14px;line-height:1.35}
+.lv .st{margin-top:auto;font-size:20px;letter-spacing:2px;color:var(--sun)}
+.lv .st i{color:var(--line);font-style:normal}
+.lv[disabled]{opacity:.5;cursor:not-allowed}
+.lv[disabled] .n{background:var(--muted)}
+.fold{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+.figbox{background:#fff;border-radius:20px;border:2px solid var(--line);padding:10px;aspect-ratio:1/1.05;display:flex}
+.figbox svg{width:100%;height:100%}
+.stepn{font:700 18px "LXGW WenKai TC",system-ui,sans-serif;color:var(--coral)}
+.steptxt{font-size:20px;line-height:1.5;margin:6px 0 10px;font-weight:600}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.dots button{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:#fff;font:700 13px system-ui;color:var(--muted);cursor:pointer}
+.dots button[aria-current=true]{background:var(--coral);border-color:var(--coral);color:#fff}
+.tips{margin:14px 0 0;padding-left:1.2em}
+.tips li{margin:6px 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.modal{position:absolute;inset:0;background:#17324d88;display:grid;place-items:center;padding:16px;z-index:5}
+.modal>div{background:#fff;border-radius:24px;padding:22px;text-align:center;max-width:360px;width:100%}
+.modal .bigstar{font-size:46px;letter-spacing:6px;color:var(--sun)}
+.modal .bigstar i{color:var(--line);font-style:normal}
+@media(max-width:620px){.fold{grid-template-columns:minmax(0,1fr)}.planes{gap:8px}.pcard svg{height:64px}.pcard b{font-size:16px}.top h1{font-size:22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="app">
+  <div class="top"><h1>紙飛機大冒險</h1><span class="stars" id="starTotal">★ 0</span></div>
+  <main>
+    <section class="page" id="hangar"></section>
+    <section class="page" id="fly" hidden>
+      <div class="stagewrap">
+        <canvas id="cv"></canvas>
+        <div class="hud" id="hud"></div>
+        <div class="result" id="result" hidden></div>
+      </div>
+      <div class="flybar" id="flybar"></div>
+    </section>
+    <section class="page" id="levels" hidden></section>
+    <section class="page" id="foldp" hidden></section>
+    <div class="modal" id="modal" hidden></div>
+  </main>
+  <nav id="nav">
+    <button data-t="hangar" aria-selected="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M4 14 16 5l12 9v13H4z"/><path d="M11 27v-8h10v8"/></svg>機庫</button>
+    <button data-t="fly"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M3 15 29 5 20 28l-5-9z"/><path d="M15 19 29 5"/></svg>試飛場</button>
+    <button data-t="levels"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M16 3l4 8.5 9 1.2-6.6 6.2 1.7 9.1L16 23.6 7.9 28l1.7-9.1L3 12.7l9-1.2z"/></svg>闖關</button>
+    <button data-t="foldp"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M5 5h22v22H5z"/><path d="M5 5l22 22" stroke-dasharray="3 3"/></svg>摺紙教學</button>
+  </nav>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- 飛機資料 ---------- */
+const PLANES={
+  dart:{name:'尖頭鏢',tag:'用力丟，飛最遠',color:'#ff6b5a',kL:1.6,CL:.3,CD0:.05,k:.15,p:1.7,
+    top:'<polygon points="50,4 84,96 50,84 16,96" fill="#fffdf6" stroke="#17324d" stroke-width="3" stroke-linejoin="round"/><path d="M50 6V84" stroke="#ff6b5a" stroke-width="3"/>'},
+  glider:{name:'中村滑翔機',tag:'輕輕丟，飛最久',color:'#3aa0ff',kL:3.4,CL:.55,CD0:.1,k:.06,p:1.15,
+    top:'<polygon points="50,14 94,62 94,80 50,90 6,80 6,62" fill="#fffdf6" stroke="#17324d" stroke-width="3" stroke-linejoin="round"/><path d="M50 16V90" stroke="#3aa0ff" stroke-width="3"/><path d="M38 70 50 58 62 70" fill="none" stroke="#17324d" stroke-width="2"/>'},
+  ring:{name:'環形翼',tag:'圓圈圈，飛很直',color:'#2fb36b',kL:2.4,CL:.4,CD0:.075,k:.12,p:1.45,
+    top:'<ellipse cx="50" cy="30" rx="34" ry="13" fill="#fffdf6" stroke="#17324d" stroke-width="3"/><path d="M16 30v38a34 13 0 0 0 68 0V30" fill="#fffdf6" stroke="#17324d" stroke-width="3"/><path d="M16 56a34 13 0 0 0 68 0v12a34 13 0 0 1-68 0z" fill="#2fb36b"/><ellipse cx="50" cy="30" rx="26" ry="8" fill="#c9ecff"/>'}
+};
+const PAPER=['薄紙','一般','厚紙'];
+
+/* ---------- 存檔 ---------- */
+const KEY='paperplane-kids-v1';
+let save={best:{},stars:{},log:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.best)save=s}catch(e){}
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}};
+const st={plane:'dart',elev:1,clip:false,paper:1,tab:'hangar',level:null,tries:0,streak:[],foldPlane:'dart',foldStep:0};
+
+/* ---------- 物理 ---------- */
+function params(){
+  const b=PLANES[st.plane];
+  let kL=b.kL*[1.15,1,.85][st.paper],CL=b.CL+.1*st.elev,p=b.p-.15*st.elev,CD0=b.CD0+.004*st.elev+.015*Math.max(0,st.elev-1.5)**2;
+  if(st.clip){kL*=.8;p+=.25;CL-=.05}
+  return{kL,CL,p,CD0,k:b.k,gust:[.5,.3,.2][st.paper]*(st.clip?.6:1)};
+}
+function simulate(v0,deg,wind){
+  const q=params(),g=9.8,a=deg*Math.PI/180,dt=1/240;
+  v0*=1+(Math.random()-.5)*.08;const aa=a+(Math.random()-.5)*.07;
+  let x=0,y=1.5,vx=v0*Math.cos(aa),vy=v0*Math.sin(aa),t=0,gust=0;
+  const vt=Math.sqrt(g/(q.kL*q.CL)),path=[{x,y,t,ang:aa}];let n=0;
+  while(y>0&&t<25){
+    gust+=((Math.random()-.5)*q.gust*2-gust*.5)*dt*4;
+    const rx=vx+wind+gust,ry=vy,s=Math.hypot(rx,ry)||1e-6,f=s>vt?Math.pow(vt/s,q.p):1,cl=q.CL*f,cd=q.CD0+q.k*cl*cl;
+    vx+=q.kL*s*(-cl*ry-cd*rx)*dt;vy+=(q.kL*s*(cl*rx-cd*ry)-g)*dt;x+=vx*dt;y+=vy*dt;t+=dt;
+    if(++n%4===0)path.push({x,y:Math.max(y,0),t,ang:Math.atan2(vy,vx)});
+  }
+  const last=path[path.length-1];last.y=0;
+  return{path,dist:Math.max(0,x),time:t};
+}
+function stats(){
+  const q=params(),vt=Math.sqrt(9.8/(q.kL*q.CL)),ld=q.CL/(q.CD0+q.k*q.CL*q.CL);
+  return[['速度',Math.min(1,vt/5)],['滑翔',Math.min(1,(ld-2)/3.5)],['穩定',Math.min(1,(q.p-.3)/1.8)]];
+}
+
+/* ---------- 關卡 ---------- */
+const LEVELS=[
+  {name:'第一次飛行',desc:'飛超過 5 公尺',goal:r=>r.dist,stars:[5,7,9],unit:'公尺'},
+  {name:'遠距離大賽',desc:'飛超過 12 公尺',goal:r=>r.dist,stars:[12,15,18],unit:'公尺'},
+  {name:'滯空王',desc:'在空中停留 4 秒',goal:r=>r.time,stars:[4,5,6],unit:'秒'},
+  {name:'穿過圈圈',desc:'從空中的圈圈中間飛過去',hoop:{x:7,y:2.6,r:.55},tryStars:true},
+  {name:'精準降落',desc:'停在 9 到 10.5 公尺的黃色區',zone:[9,10.5],tryStars:true},
+  {name:'逆風飛行',desc:'迎面有風！飛超過 6 公尺',wind:2,goal:r=>r.dist,stars:[6,8,10],unit:'公尺'},
+  {name:'穩定高手',desc:'連續 3 次都超過 8 公尺',streak:true,stars:[8,10,12],unit:'公尺'}
+];
+function starsOf(lv,r){
+  if(lv.tryStars){if(!r.ok)return 0;return st.tries<=1?3:st.tries<=3?2:1}
+  if(lv.streak){if(st.streak.length<3)return 0;const m=Math.min(...st.streak.slice(-3));return lv.stars.filter(s=>m>=s).length}
+  const v=lv.goal(r);return lv.stars.filter(s=>v>=s).length;
+}
+const totalStars=()=>Object.values(save.stars).reduce((a,b)=>a+b,0);
+const starStr=n=>'★'.repeat(n)+'<i>'+'★'.repeat(3-n)+'</i>';
+
+/* ---------- 機庫 ---------- */
+function renderHangar(){
+  const p=PLANES[st.plane],b=save.best[st.plane]||{d:0,t:0};
+  $('#hangar').innerHTML=`<h2>挑一架紙飛機</h2>
+  <div class="planes">${Object.entries(PLANES).map(([id,q])=>`<button class="pcard" data-p="${id}" aria-pressed="${id===st.plane}"><svg viewBox="0 0 100 100">${q.top}</svg><b>${q.name}</b><small>${q.tag}</small></button>`).join('')}</div>
+  <div class="panel"><h3>調整我的${p.name}</h3>
+    <div class="row"><span>尾巴往上翹</span><div class="seg" data-k="elev">${['不翹','一點','中等','很多'].map((t,i)=>`<button data-v="${i}" aria-pressed="${st.elev===i}">${t}</button>`).join('')}</div></div>
+    <div class="row"><span>機頭夾迴紋針</span><div class="seg" data-k="clip"><button data-v="0" aria-pressed="${!st.clip}">不夾</button><button data-v="1" aria-pressed="${st.clip}">夾一個</button></div></div>
+    <div class="row"><span>紙張</span><div class="seg" data-k="paper">${PAPER.map((t,i)=>`<button data-v="${i}" aria-pressed="${st.paper===i}">${t}</button>`).join('')}</div></div>
+    <p class="hint">真的紙飛機也能這樣調：把機翼後緣輕輕往上折一點點，就是「尾巴往上翹」。</p>
+    <div class="bars">${stats().map(([k,v])=>`<span>${k}</span><div class="bar"><i style="width:${Math.max(6,v*100).toFixed(0)}%;background:${p.color}"></i></div>`).join('')}</div>
+    <div class="recs"><div class="rec">最遠紀錄<b>${b.d?b.d.toFixed(1)+' 公尺':'—'}</b></div><div class="rec">最久紀錄<b>${b.t?b.t.toFixed(1)+' 秒':'—'}</b></div></div>
+    <div class="btns"><button class="btn" data-go="fly">去試飛！</button><button class="btn alt" data-go="foldp">教我摺</button></div>
+  </div>`;
+}
+$('#hangar').addEventListener('click',e=>{
+  const c=e.target.closest('.pcard');if(c){st.plane=c.dataset.p;renderHangar();return}
+  const s=e.target.closest('.seg button');if(s){const k=s.parentNode.dataset.k,v=+s.dataset.v;st[k]=k==='clip'?!!v:v;renderHangar();return}
+  const g=e.target.closest('[data-go]');if(g){if(g.dataset.go==='foldp'){st.foldPlane=st.plane;st.foldStep=0}go(g.dataset.go)}
+});
+
+/* ---------- 闖關列表 ---------- */
+function renderLevels(){
+  $('#levels').innerHTML=`<h2>闖關挑戰</h2><p class="hint" style="margin:-6px 0 14px">拿到 1 顆星就能開下一關。換不同飛機、調整看看，找出最厲害的組合！</p>
+  <div class="levels">${LEVELS.map((l,i)=>{const s=save.stars[i]||0,lock=i>0&&!save.stars[i-1];
+    return`<button class="lv" data-l="${i}" ${lock?'disabled':''}><span class="n">${lock?'<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="#fff" stroke-width="2.4"><rect x="4" y="9" width="12" height="9" rx="2"/><path d="M7 9V6a3 3 0 0 1 6 0v3"/></svg>':i+1}</span><b>${l.name}</b><small>${l.desc}</small><span class="st">${starStr(s)}</span></button>`}).join('')}</div>`;
+}
+$('#levels').addEventListener('click',e=>{const b=e.target.closest('.lv');if(!b||b.disabled)return;st.level=+b.dataset.l;st.tries=0;st.streak=[];resetFlight();go('fly')});
+
+/* ---------- 試飛場 ---------- */
+const cv=$('#cv'),ctx=cv.getContext('2d');
+let W=0,H=0,DPR=1,ppm=60,camX=0,fl=null,aim=null,lastRes=null,trailOld=[];
+const clouds=Array.from({length:14},(_,i)=>({x:i*7+Math.random()*4,y:3.2+Math.random()*2.6,s:.6+Math.random()*.8}));
+function resize(){const r=cv.getBoundingClientRect();if(!r.width)return;DPR=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*DPR;cv.height=H*DPR;ppm=Math.max(34,Math.min(80,H/6.2,W/9));draw()}
+const ro=new ResizeObserver(resize);ro.observe(cv);
+const groundY=()=>H-46;
+const sx=x=>60+(x-camX)*ppm,sy=y=>groundY()-y*ppm;
+function resetFlight(){fl=null;aim=null;lastRes=null;trailOld=[];camX=0;$('#result').hidden=true;renderFlyUI();draw()}
+
+function drawPlane(x,y,ang,scale=1){
+  const id=st.plane,c=PLANES[id].color,u=ppm*.42*scale;
+  ctx.save();ctx.translate(x,y);ctx.rotate(-ang);ctx.lineJoin='round';ctx.lineWidth=2;ctx.strokeStyle='#17324d';
+  if(id==='ring'){
+    ctx.fillStyle='#fffdf6';ctx.beginPath();ctx.rect(-u*.7,-u*.35,u*1.3,u*.7);ctx.fill();ctx.stroke();
+    ctx.fillStyle=c;ctx.fillRect(u*.35,-u*.35,u*.25,u*.7);
+    ctx.beginPath();ctx.ellipse(u*.6,0,u*.14,u*.35,0,0,7);ctx.fillStyle='#fffdf6';ctx.fill();ctx.stroke();
+  }else{
+    const L=id==='dart'?1.25:1,K=id==='dart'?.22:.32;
+    ctx.fillStyle='#fffdf6';ctx.beginPath();ctx.moveTo(u*L*.75,0);ctx.lineTo(-u*L*.75,-u*.14);ctx.lineTo(-u*L*.75,u*K);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(u*L*.75,0);ctx.lineTo(-u*L*.75,-u*.14);ctx.lineTo(-u*L*.6,-u*.02);ctx.closePath();ctx.fill();
+    if(st.clip){ctx.strokeStyle='#8a99a8';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(u*L*.5,u*.02);ctx.lineTo(u*L*.25,u*.08);ctx.stroke()}
+  }
+  ctx.restore();
+}
+function draw(){
+  if(!W)return;const g=groundY();
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  const sky=ctx.createLinearGradient(0,0,0,g);sky.addColorStop(0,'#5cc2ff');sky.addColorStop(1,'#c9ecff');ctx.fillStyle=sky;ctx.fillRect(0,0,W,g);
+  ctx.fillStyle='#ffe27a';ctx.beginPath();ctx.arc(W-56,52,26,0,7);ctx.fill();
+  ctx.fillStyle='#ffffffdd';for(const c of clouds){const x=60+(c.x-camX*.4)*ppm;const X=((x%(W+400))+W+400)%(W+400)-200,Y=sy(c.y);ctx.beginPath();ctx.arc(X,Y,18*c.s,0,7);ctx.arc(X+20*c.s,Y-8*c.s,22*c.s,0,7);ctx.arc(X+44*c.s,Y,16*c.s,0,7);ctx.fill()}
+  for(const [col,par,amp,base] of [['#a7dc8e',.25,30,70],['#86cf6c',.55,22,40]]){ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(0,g);for(let px=0;px<=W;px+=12){const wx=px/ppm+camX*par;ctx.lineTo(px,g-base-amp*Math.sin(wx*.45)-amp*.5*Math.sin(wx*1.3))}ctx.lineTo(W,g);ctx.fill()}
+  ctx.fillStyle='#6cc551';ctx.fillRect(0,g,W,H-g);ctx.fillStyle='#5bb143';ctx.fillRect(0,g,W,5);
+  const lv=st.level!=null?LEVELS[st.level]:null;
+  if(lv&&lv.zone){ctx.fillStyle='#ffcd3ccc';ctx.fillRect(sx(lv.zone[0]),g,(lv.zone[1]-lv.zone[0])*ppm,14)}
+  ctx.font='700 13px system-ui';ctx.textAlign='center';
+  const m0=Math.floor(camX),m1=Math.ceil(camX+W/ppm);
+  for(let m=Math.max(0,m0);m<=m1;m++){const X=sx(m);ctx.fillStyle='#ffffff';ctx.fillRect(X-1,g+4,2,m%5?8:14);
+    if(m%5===0&&m>0){ctx.fillStyle='#17324d';ctx.fillRect(X-1,g-34,3,34);ctx.fillStyle=m%10?'#ffcd3c':'#ff6b5a';ctx.beginPath();ctx.moveTo(X+2,g-34);ctx.lineTo(X+22,g-28);ctx.lineTo(X+2,g-22);ctx.fill()}
+    if(m%5===0||ppm>55){ctx.fillStyle='#17324d';ctx.fillText(m+'',X,g+34)}}
+  const b=save.best[st.plane];
+  if(b&&b.d>1){const X=sx(b.d);ctx.strokeStyle='#ff6b5a';ctx.setLineDash([5,5]);ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X,g);ctx.lineTo(X,g-70);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#ff6b5a';ctx.fillText('最遠 '+b.d.toFixed(1),X,g-76)}
+  if(lv&&lv.hoop){const h=lv.hoop;ctx.strokeStyle='#8a5a2b';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(sx(h.x),g);ctx.lineTo(sx(h.x),sy(h.y-h.r));ctx.stroke();ctx.strokeStyle='#ff6b5a';ctx.lineWidth=7;ctx.beginPath();ctx.ellipse(sx(h.x),sy(h.y),h.r*ppm*.32,h.r*ppm,0,0,7);ctx.stroke()}
+  if(lv&&lv.wind){ctx.strokeStyle='#ffffffcc';ctx.lineWidth=3;const t=performance.now()/600;for(let i=0;i<5;i++){const X=((W-(t*80+i*170)%(W+100))),Y=40+i*((g-90)/5);ctx.beginPath();ctx.moveTo(X,Y);ctx.lineTo(X+50,Y);ctx.stroke()}}
+  // 起飛台
+  ctx.fillStyle='#ffcd3c';ctx.fillRect(sx(0)-26,sy(1.2),36,1.2*ppm);ctx.fillStyle='#e0a91e';ctx.fillRect(sx(0)-26,sy(1.2),36,6);
+  ctx.fillStyle='#17324d99';for(const p of trailOld){ctx.beginPath();ctx.arc(sx(p.x),sy(p.y),2,0,7);ctx.fill()}
+  if(fl){const i=fl.i,P=fl.path;ctx.fillStyle=PLANES[st.plane].color;for(let k=0;k<i;k+=3){ctx.beginPath();ctx.arc(sx(P[k].x),sy(P[k].y),2.6,0,7);ctx.fill()}
+    const p=P[Math.min(i,P.length-1)];drawPlane(sx(p.x),sy(p.y),p.y<=0?0:p.ang)}
+  else{const ang=aim?aim.ang:.17;
+    if(aim){const ox=sx(0),oy=sy(1.5);ctx.strokeStyle='#17324d';ctx.lineWidth=3;ctx.setLineDash([2,8]);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(ox,oy);const L=40+aim.pow*140;ctx.lineTo(ox+Math.cos(ang)*L,oy-Math.sin(ang)*L);ctx.stroke();ctx.setLineDash([]);
+      ctx.fillStyle='#fff';ctx.strokeStyle='#17324d';ctx.lineWidth=2;const bx=ox,by=oy+34;ctx.fillRect(bx-40,by,80,10);ctx.fillStyle=aim.pow>.8?'#ff6b5a':'#ffcd3c';ctx.fillRect(bx-40,by,80*aim.pow,10);ctx.strokeRect(bx-40,by,80,10)}
+    drawPlane(sx(0),sy(1.5),ang,aim?1.1:1);
+    if(!aim&&!lastRes){ctx.fillStyle='#17324d';ctx.font='700 20px "LXGW WenKai TC",system-ui';ctx.textAlign='left';ctx.fillText('按住畫面往後拉，放開就飛！',Math.min(110,W*.2),Math.max(90,g*.38))}}
+}
+function pt(e){const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+cv.addEventListener('pointerdown',e=>{if(fl&&!fl.done)return;cv.setPointerCapture(e.pointerId);const p=pt(e);aim={x0:p.x,y0:p.y,ang:.17,pow:0};fl=null;$('#result').hidden=true;draw()});
+cv.addEventListener('pointermove',e=>{if(!aim)return;const p=pt(e),dx=aim.x0-p.x,dy=p.y-aim.y0,len=Math.hypot(dx,dy);
+  aim.pow=Math.min(1,len/(Math.min(W,H)*.42));if(len>6)aim.ang=Math.max(-.5,Math.min(1.05,Math.atan2(dy,Math.max(dx,4))));draw();renderFlyUI()});
+cv.addEventListener('pointerup',()=>{if(!aim)return;const a=aim;aim=null;if(a.pow<.08){draw();renderFlyUI();return}launch(3+9*a.pow,a.ang*180/Math.PI)});
+cv.addEventListener('pointercancel',()=>{aim=null;draw()});
+
+function launch(v,deg){
+  const lv=st.level!=null?LEVELS[st.level]:null;
+  if(trailOld.length===0&&fl)trailOld=[];
+  const r=simulate(v,deg,lv&&lv.wind?lv.wind:0);fl={path:r.path,i:0,t0:performance.now(),res:r,done:false};
+  requestAnimationFrame(step);
+}
+function step(now){
+  if(!fl)return;const el=(now-fl.t0)/1000,P=fl.path;
+  while(fl.i<P.length-1&&P[fl.i].t<el)fl.i++;
+  const p=P[fl.i],tgt=Math.max(0,p.x-(W*.45)/ppm);camX+=(tgt-camX)*.15;
+  draw();
+  if(fl.i<P.length-1)requestAnimationFrame(step);else finish();
+}
+function finish(){
+  fl.done=true;const r=fl.res,id=st.plane,b=save.best[id]||(save.best[id]={d:0,t:0});
+  const newD=r.dist>b.d+.05,newT=r.time>b.t+.05;if(newD)b.d=r.dist;if(newT)b.t=r.time;
+  save.log.unshift({p:id,d:+r.dist.toFixed(1),t:+r.time.toFixed(1)});save.log=save.log.slice(0,30);
+  trailOld=fl.path.filter((_,k)=>k%3===0);
+  const lv=st.level!=null?LEVELS[st.level]:null;let msg='';
+  if(lv){st.tries++;
+    if(lv.hoop){const h=lv.hoop;r.ok=fl.path.some((p,k)=>k>0&&fl.path[k-1].x<h.x&&p.x>=h.x&&Math.abs(p.y-h.y)<h.r*.85)}
+    if(lv.zone)r.ok=r.dist>=lv.zone[0]&&r.dist<=lv.zone[1];
+    if(lv.streak)st.streak.push(r.dist);
+    const s=starsOf(lv,r);
+    if(s>0){const old=save.stars[st.level]||0;if(s>old)save.stars[st.level]=s;showWin(s,s>old)}
+    else msg=lv.hoop?'沒穿過圈圈，再試一次！':lv.zone?(r.dist<lv.zone[0]?'太近了！':'太遠了！'):lv.streak?`連續 ${st.streak.length} 次`:'差一點點！';
+    if(lv.streak&&r.dist<lv.stars[0])st.streak=[];
+  }
+  persist();
+  const R=$('#result');R.hidden=false;
+  R.innerHTML=`<div class="big">${r.dist.toFixed(1)} 公尺 · ${r.time.toFixed(1)} 秒</div>${newD||newT?`<div class="new">新紀錄！${newD?'最遠':''}${newD&&newT?'、':''}${newT?'最久':''}</div>`:''}${msg?`<div>${esc(msg)}</div>`:''}<div class="hint">再拉一次就能重新丟</div>`;
+  renderFlyUI();$('#starTotal').textContent='★ '+totalStars();
+}
+function showWin(s,better){
+  const M=$('#modal'),last=st.level===LEVELS.length-1;
+  M.innerHTML=`<div><h2>${LEVELS[st.level].name}　過關！</h2><div class="bigstar">${starStr(s)}</div><p>${better?'拿到新的星星了！':'跟上次一樣棒！'}${s<3?'<br>換個飛機或調整看看，能拿到 3 顆星嗎？':''}</p>
+  <div class="btns"><button class="btn alt" data-m="again">再玩一次</button>${last?'':'<button class="btn" data-m="next">下一關</button>'}</div><div class="btns"><button class="btn alt sm" data-m="list">回關卡列表</button></div></div>`;
+  M.hidden=false;
+}
+$('#modal').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;$('#modal').hidden=true;const m=b.dataset.m;
+  if(m==='next'){st.level++;st.tries=0;st.streak=[];resetFlight()}else if(m==='again'){st.tries=0;st.streak=[];resetFlight()}else{st.level=null;resetFlight();go('levels')}});
+
+function renderFlyUI(){
+  const p=PLANES[st.plane],lv=st.level!=null?LEVELS[st.level]:null;
+  $('#hud').innerHTML=(lv?`<span class="chip lvl">第 ${st.level+1} 關：${lv.desc}${st.tries?`（第 ${st.tries+ (fl&&!fl.done?1:0)} 次）`:''}${lv.streak?` 連續 ${st.streak.length}/3`:''}<button data-x="1">離開</button></span>`:'')+
+    (aim?`<span class="chip">角度 ${Math.round(aim.ang*180/Math.PI)}° · 力道 ${Math.round(aim.pow*100)}%</span>`:'');
+  const recent=save.log.filter(l=>l.p===st.plane).slice(0,3);
+  $('#flybar').innerHTML=`<span class="who">${p.name}<br><small>尾巴${['不翹','翹一點','翹中等','翹很多'][st.elev]} · ${st.clip?'有迴紋針':'沒迴紋針'} · ${PAPER[st.paper]}${recent.length?' · 最近：'+recent.map(r=>r.d+'m').join('、'):''}</small></span><button class="btn alt sm" data-go="hangar">換飛機</button>`;
+}
+$('#hud').addEventListener('click',e=>{if(e.target.closest('[data-x]')){st.level=null;resetFlight()}});
+$('#flybar').addEventListener('click',e=>{if(e.target.closest('[data-go]'))go('hangar')});
+
+/* ---------- 摺紙教學 ---------- */
+const refl=([x,y],[ax,ay],[bx,by])=>{const dx=bx-ax,dy=by-ay,t=((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy),px=ax+t*dx,py=ay+t*dy;return[2*px-x,2*py-y]};
+const R=[[0,0],[210,0],[210,297],[0,297]];
+const P2=[[105,0],[210,105],[210,297],[0,297],[0,105]],F2=[[[105,0],[0,105],[105,105]],[[105,0],[210,105],[105,105]]];
+const P3=[[105,0],[210,253.5],[210,297],[0,297],[0,253.5]],F3=[[[105,0],[0,253.5],[105,274]],[[105,0],[210,253.5],[105,274]]];
+const HALF=[[105,0],[0,253.5],[0,297],[105,297]],WA=[105,0],WB=[46,297];
+const N3=[[0,133.5],[210,133.5],[210,297],[0,297]],FN3=[[[105,267],[210,162],[210,133.5],[0,133.5],[0,162]]];
+const N4=[[105,133.5],[210,238.5],[210,297],[0,297],[0,238.5]],FN4=[[[105,133.5],[0,238.5],[105,238.5]],[[105,133.5],[210,238.5],[105,238.5]]],TIP=[[76.5,238.5],[133.5,238.5],[105,267]],LOCK=[[76.5,238.5],[133.5,238.5],[105,210]];
+const HALFN=[[105,133.5],[0,238.5],[0,297],[105,297]],NA=[105,133.5],NB=[37,297];
+const finished=id=>`<g transform="translate(5,40) scale(2)">${PLANES[id].top}</g><text x="105" y="290" text-anchor="middle" font-size="22" font-weight="700" fill="#ff6b5a">完成！</text>`;
+const FOLDS={
+  dart:{name:'尖頭鏢',paper:'A4 紙直放',steps:[
+    {s:R,f:[[105,0,105,297]],a:[[40,160,170,160]],t:'紙直放，左右對摺，壓出中間的摺線，再打開。'},
+    {s:R,c:[[105,0,105,297]],f:[[105,0,0,105],[105,0,210,105]],a:[[12,14,90,92],[198,14,120,92]],t:'上面兩個角往中線摺，變成屋頂的形狀。'},
+    {s:P2,fl:F2,f:[[105,0,0,253.5],[105,0,210,253.5]],a:[[16,170,92,170],[194,170,118,170]],t:'兩邊斜斜的邊，再往中線摺一次，機頭變得更尖。'},
+    {s:P3,fl:F3,f:[[105,0,105,297]],a:[[175,200,35,200]],t:'沿著中線對摺，變成細細長長的機身。'},
+    {s:HALF,f:[[105,0,46,297]],a:[[18,255,88,240]],t:'把斜邊往下摺，對齊機身最下面的邊，做出一邊機翼。'},
+    {s:[[105,0],[46,297],[105,297]],fl:[[[105,0],refl([0,253.5],WA,WB),refl([0,297],WA,WB),[46,297]]],flip:1,t:'翻面，另一邊也照一樣的方法摺。'},
+    {done:1,t:'把兩邊機翼打開，從後面看像「T」字，就完成了！用力往前丟會飛很遠。'}]},
+  glider:{name:'中村滑翔機',paper:'A4 紙直放',steps:[
+    {s:R,f:[[105,0,105,297]],a:[[40,160,170,160]],t:'紙直放，左右對摺，壓出中間的摺線，再打開。'},
+    {s:R,c:[[105,0,105,297]],f:[[105,0,0,105],[105,0,210,105]],a:[[12,14,90,92],[198,14,120,92]],t:'上面兩個角往中線摺，變成屋頂的形狀。'},
+    {s:P2,fl:F2,f:[[0,133.5,210,133.5]],a:[[150,40,150,250]],t:'把整個尖尖的頭往下摺，尖端停在離下面大約 3 公分的地方。'},
+    {s:N3,fl:FN3,f:[[105,133.5,0,238.5],[105,133.5,210,238.5]],a:[[14,145,92,225],[196,145,118,225]],t:'上面兩個角再往中線摺，兩個角在中間碰在一起，下面會露出一個小尖角。'},
+    {s:N4,fl:[...FN4,TIP],hl:2,f:[[66,238.5,144,238.5]],a:[[105,262,105,214]],t:'把露出來的小尖角往上摺，壓住剛剛的兩個角。這就是「鎖」，飛機不會散開。'},
+    {s:N4,fl:[...FN4,LOCK],hl:2,f:[[105,133.5,105,297]],a:[[175,250,35,250]],t:'往後對摺，小三角形要留在外面。'},
+    {s:HALFN,f:[[105,133.5,37,297]],a:[[14,270,80,262]],t:'機翼往下摺，上面的邊對齊機身最下面的邊。翻面，另一邊也一樣。'},
+    {done:1,t:'把機翼打開成平平的，就完成了！輕輕往前推出去，它會慢慢滑翔很久。'}]},
+  ring:{name:'環形翼',paper:'A4 紙橫放',steps:[
+    {svg:`<rect x="0" y="0" width="297" height="210" rx="2" fill="#fffdf6" stroke="#17324d" stroke-width="3"/><path d="M0 180H297" stroke="#ff6b5a" stroke-width="3" stroke-dasharray="10 7"/>${arrow(250,200,250,150)}<text x="148" y="100" text-anchor="middle" font-size="20" fill="#4f6a83">下緣往上摺 3 公分</text>`,vb:'-20 -20 337 250',t:'紙橫放，把下面的長邊往上摺大約 3 公分。'},
+    {svg:`<rect x="0" y="0" width="297" height="180" fill="#fffdf6" stroke="#17324d" stroke-width="3"/><rect x="0" y="150" width="297" height="30" fill="#ffe9a8" stroke="#17324d" stroke-width="2"/><path d="M0 150H297" stroke="#ff6b5a" stroke-width="3" stroke-dasharray="10 7"/>${arrow(250,172,250,122)}<text x="148" y="80" text-anchor="middle" font-size="20" fill="#4f6a83">一共往上摺 3 次</text>`,vb:'-20 -20 337 250',t:'再往上摺，一共摺 3 次，做出一條厚厚的邊。這條厚邊就是機頭。'},
+    {svg:`<rect x="0" y="0" width="297" height="120" fill="#fffdf6" stroke="#17324d" stroke-width="3"/><rect x="0" y="90" width="297" height="30" fill="#ffcd3c" stroke="#17324d" stroke-width="2"/>${arrow(20,160,277,160,60)}<text x="148" y="55" text-anchor="middle" font-size="20" fill="#4f6a83">厚邊朝內，捲成圓筒</text>`,vb:'-20 -40 337 260',t:'厚邊朝內，把紙輕輕捲成一個圓筒（不要壓出摺痕）。'},
+    {svg:`<ellipse cx="150" cy="70" rx="95" ry="32" fill="#c9ecff" stroke="#17324d" stroke-width="3"/><path d="M55 70v90a95 32 0 0 0 190 0V70" fill="#fffdf6" stroke="#17324d" stroke-width="3"/><path d="M55 130a95 32 0 0 0 190 0v30a95 32 0 0 1-190 0z" fill="#ffcd3c" stroke="#17324d" stroke-width="2"/><rect x="128" y="150" width="44" height="26" fill="#ff6b5a66" stroke="#ff6b5a" stroke-width="2" transform="rotate(-8 150 163)"/><text x="150" y="230" text-anchor="middle" font-size="18" fill="#4f6a83">一端插進另一端的厚邊裡</text>`,vb:'0 0 300 250',t:'把一端插進另一端厚邊的縫裡，重疊大約 2 公分，可以貼一小段膠帶固定。'},
+    {svg:`<g transform="rotate(-12 150 120)"><ellipse cx="110" cy="120" rx="30" ry="62" fill="#c9ecff" stroke="#17324d" stroke-width="3"/><path d="M110 58h120a30 62 0 0 1 0 124H110" fill="#fffdf6" stroke="#17324d" stroke-width="3"/><path d="M200 58h30a30 62 0 0 1 0 124h-30a30 62 0 0 0 0-124z" fill="#2fb36b" stroke="#17324d" stroke-width="2"/></g>${arrow(60,215,280,190,-30)}<text x="150" y="30" text-anchor="middle" font-size="22" font-weight="700" fill="#ff6b5a">完成！</text>`,vb:'0 0 300 250',t:'整理成圓圓的圈。手拿尾巴，厚邊朝前，像丟紙飛機一樣輕輕往前推出去。'}]}
+};
+function arrow(x1,y1,x2,y2,bend=30){const mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,cx=mx-dy/L*bend,cy=my+dx/L*bend;
+  const ang=Math.atan2(y2-cy,x2-cx),h=14;
+  return`<path d="M${x1} ${y1}Q${cx} ${cy} ${x2} ${y2}" fill="none" stroke="#3aa0ff" stroke-width="4" stroke-linecap="round"/><path d="M${x2} ${y2}L${x2-h*Math.cos(ang-.45)} ${y2-h*Math.sin(ang-.45)}L${x2-h*Math.cos(ang+.45)} ${y2-h*Math.sin(ang+.45)}z" fill="#3aa0ff"/>`}
+const poly=(pts,fill,sw=3)=>`<polygon points="${pts.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="${fill}" stroke="#17324d" stroke-width="${sw}" stroke-linejoin="round"/>`;
+function stepSVG(id,s){
+  if(s.svg)return`<svg viewBox="${s.vb}">${s.svg}</svg>`;
+  if(s.done)return`<svg viewBox="-10 -10 230 310">${finished(id)}</svg>`;
+  let o=poly(s.s,'#fffdf6');
+  (s.c||[]).forEach(l=>o+=`<line x1="${l[0]}" y1="${l[1]}" x2="${l[2]}" y2="${l[3]}" stroke="#9fb4c6" stroke-width="1.5"/>`);
+  (s.fl||[]).forEach((f,i)=>o+=poly(f,i===s.hl?'#ffcd3c':'#e3f1fb',2));
+  (s.f||[]).forEach(l=>o+=`<line x1="${l[0]}" y1="${l[1]}" x2="${l[2]}" y2="${l[3]}" stroke="#ff6b5a" stroke-width="3.5" stroke-dasharray="10 7"/>`);
+  (s.a||[]).forEach(a=>o+=arrow(...a));
+  if(s.flip)o+=`<g transform="translate(150,60)">${arrow(0,40,50,40,-34)}<text x="25" y="70" text-anchor="middle" font-size="18" font-weight="700" fill="#3aa0ff">翻面</text></g>`;
+  return`<svg viewBox="-20 -20 250 337">${o}</svg>`;
+}
+function renderFold(){
+  const F=FOLDS[st.foldPlane],n=F.steps.length,i=Math.min(st.foldStep,n-1),s=F.steps[i];
+  $('#foldp').innerHTML=`<h2>用真的紙摺摺看</h2>
+  <div class="chips">${Object.entries(FOLDS).map(([id,f])=>`<button class="btn sm ${id===st.foldPlane?'':'alt'}" data-fp="${id}">${f.name}</button>`).join('')}</div>
+  <div class="fold"><div class="figbox">${stepSVG(st.foldPlane,s)}</div>
+  <div><div class="stepn">${F.paper} · 第 ${i+1} 步 / 共 ${n} 步</div><p class="steptxt">${s.t}</p>
+    <div class="dots">${F.steps.map((_,k)=>`<button data-fs="${k}" aria-current="${k===i}" aria-label="第 ${k+1} 步">${k+1}</button>`).join('')}</div>
+    <div class="btns"><button class="btn alt" data-fs="${Math.max(0,i-1)}" ${i?'':'disabled'}>上一步</button>${i<n-1?`<button class="btn" data-fs="${i+1}">下一步</button>`:`<button class="btn" data-try="1">去試飛</button>`}</div>
+    <p class="hint">紅色虛線＝要摺的地方；藍色箭頭＝往哪邊摺。每一摺都用指甲壓平，飛機會飛得更好。</p></div></div>
+  <div class="panel"><h3>摺好之後的調整小撇步</h3><ul class="tips">
+    <li>一直往下栽？把機翼後緣輕輕往上折一點點（就是「尾巴往上翹」）。</li>
+    <li>先往上衝又掉下來？把後緣壓平一點，或在機頭夾一個迴紋針。</li>
+    <li>老是往旁邊轉彎？檢查兩邊機翼一樣大、一樣平。</li>
+    <li>每次飛的距離都不太一樣，多丟幾次、記下來，才知道哪一種調法最好。</li>
+    <li>要在空曠的地方玩，不要對著人或動物丟喔！</li></ul></div>`;
+}
+$('#foldp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.fp){st.foldPlane=b.dataset.fp;st.foldStep=0}else if(b.dataset.fs!=null)st.foldStep=+b.dataset.fs;else if(b.dataset.try){st.plane=st.foldPlane;st.level=null;resetFlight();go('fly');return}renderFold()});
+
+/* ---------- 切換 ---------- */
+function go(t){st.tab=t;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
+  ['hangar','fly','levels','foldp'].forEach(id=>$('#'+id).hidden=id!==t);
+  if(t==='hangar')renderHangar();if(t==='levels')renderLevels();if(t==='foldp')renderFold();if(t==='fly'){renderFlyUI();requestAnimationFrame(resize)}}
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)});
+setInterval(()=>{if(st.tab==='fly'&&st.level!=null&&LEVELS[st.level].wind&&!(fl&&!fl.done))draw()},60);
+$('#starTotal').textContent='★ '+totalStars();
+go('hangar');
+}
+</script>
+
+</body></html>

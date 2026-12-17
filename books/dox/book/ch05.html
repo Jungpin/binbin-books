@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第 5 章 偏誤：如何避免不公平的實驗｜統計實驗設計導論</title><link rel="stylesheet" href="../assets/book.css"></head><body class="">
+<header class="bar"><a class="brand" href="../index.html">📘 統計實驗設計導論</a><nav><a href="../book/index.html">目錄</a><a href="../games/index.html">手遊</a><a href="../summary.html">成果摘要</a><a href="../about.html">授權</a></nav></header>
+<main class="wrap"><p class="kicker">第 5 章</p><h1>偏誤：如何避免不公平的實驗</h1>
+<p class="lead">偏誤和變異不一樣：變異是隨機地散開，偏誤是系統性地偏向一邊，多做幾次也不會消失。本章用「自己挑、只報最好」和「先寫好分派表」兩種做法對照，並檢查自己按碼錶時有沒有偏早或偏晚。</p>
+<div class="box goals"><h2>學習目標</h2>
+<ul><li>區分<b>偏誤</b>（系統性地偏一邊）和<b>變異</b>（隨機地散開）。</li><li>看見三種偏誤：<b>交絡</b>、<b>選擇性紀錄</b>、<b>量測偏誤</b>。</li><li>學會用「事先寫好分派表」避免自己不自覺地偏心。</li></ul>
+</div>
+<h2>本章的研究問題</h2>
+<ul><li>問題 1：如果讓自己決定每次丟哪一款、只報最好的那次，結論會不會偏？</li><li>問題 2：用手按碼錶量紙直升機時間，會不會系統性地按早或按晚？</li></ul>
+
+<div class="box cox"><h3>Cox 怎麼說</h3><p>處理之間的差，不能混進別的原因。如果機型 A 都讓手感最好的人丟，就分不清是機型好還是人好。實驗者先決定、後執行，才能避免自己不自覺的偏心。</p><p class="ask">想一想：「如果不事先決定，誰最可能從中得利？」</p></div>
+<h2>實驗設計</h2>
+<div class="scroll"><table><tr><th>要素</th><th>問題 1（紙飛機）</th><th>問題 2（紙直升機）</th></tr><tr><td>比較的兩種做法</td><td>甲：自己挑機型、只報最遠紀錄；乙：預先寫好分派表、報全部平均</td><td>手按碼錶 vs 遊戲真實時間</td></tr><tr><td>處理</td><td>機型 2 水準：中村滑翔機、尖頭鏢</td><td>無（同一設計）</td></tr><tr><td>實驗單位</td><td>一次投擲</td><td>一架直升機</td></tr><tr><td>反應變數</td><td>距離（m）</td><td>量測誤差 = 手按時間 − 真實時間（秒）</td></tr><tr><td>隨機化</td><td>甲：無（自己決定）；乙：R 抽 12 次順序</td><td>無需（每架同設計）</td></tr><tr><td>重複數</td><td>甲 12 次；乙 12 次（每機型 6）</td><td>12 架</td></tr></table></div>
+
+<h2>動手做</h2><div class="links"><a class="btn" href="../games/plane/" target="_blank">✈️ 紙飛機大冒險</a><a class="btn" href="../games/heli/" target="_blank">🚁 紙直升機實驗室</a><a class="btn" href="../sims/" target="_blank">🎲 模擬器</a></div><p class="sub">手遊與模擬器都在瀏覽器離線執行，紀錄只存在你自己的裝置上。</p>
+<p><b>觀念導讀</b>：偏誤的來源；Cox 對交絡與「實驗者無意識偏好」的提醒；為什麼要「先決定、後執行」。</p>
+<p><b>活動一（模擬器）</b>：任務 2「交絡」。先讓甲只丟滑翔機、乙只丟標準機，再改成交叉分派，比較兩次結論；按「重複 300 次」看偏差。</p>
+<p><b>活動二（兩款手遊＋R）</b></p>
+<ol><li><b>甲做法</b>：在紙飛機大冒險自由丟 12 次，每次自己決定丟哪款（想丟哪款就丟哪款），結束後只看機庫的「最遠紀錄」比較兩款。</li><li><b>乙做法</b>：照 R 的分派表丟 12 次，記下每一次。</li><li><b>問題 2</b>：紙直升機試飛塔勾選「我自己按碼錶」，做 12 架，記下「你按出」與「真實」。</li></ol>
+
+<h2>資料紀錄表</h2>
+<ul><li>甲：<code>order, plane, dist_m, why</code>（why 寫為什麼這次選這款）</li><li>乙：<code>order, plane, dist_m</code></li><li>碼錶：<code>build, timed_s, true_s</code></li></ul>
+
+<h2>用 R 分析</h2>
+<pre>a &lt;- read.csv(&quot;CH05_甲_我的.csv&quot;); b &lt;- read.csv(&quot;CH05_乙_我的.csv&quot;)
+rbind(甲_最遠 = tapply(a$dist_m, a$plane, max),
+      甲_平均 = tapply(a$dist_m, a$plane, mean),
+      乙_平均 = tapply(b$dist_m, b$plane, mean))
+table(a$plane)            # 甲做法中兩款各丟了幾次？公平嗎？
+
+s &lt;- read.csv(&quot;CH05_碼錶_我的.csv&quot;)
+s$err &lt;- s$timed_s - s$true_s
+t.test(s$err, mu = 0)     # 平均誤差不等於 0 就是偏誤
+sd(s$err)                 # 這部分是變異</pre>
+
+<h2>練習</h2>
+<ol><li>甲、乙兩種做法的比較表，以及一段話：甲做法的結論哪裡不公平？</li><li>碼錶誤差的平均、標準差與 t 檢定，判斷自己的量測有沒有偏誤。</li><li>作業：找一則新聞或論文中的偏誤例子，指出屬於哪一種（交絡、選擇、量測）。</li></ol>
+
+<div class="box"><h3>📝 自我測驗</h3><p>本章 20 題選擇與是非題，按下去馬上看對錯和解說，不計分也不記錄。</p><a class="btn" href="../quiz/index.html#w5">開始測驗</a></div>
+<h2>延伸閱讀</h2><ul><li>Cox 第 1 章〈預備知識：好實驗的條件〉</li><li>Cox 第 5 章〈隨機化〉</li></ul>
+<nav class="pager"><a href="ch04.html">← 第 4 章</a><a href="index.html">目錄</a><a href="ch06.html">第 6 章 →</a></nav></main>
+<footer class="foot">彬彬公益出版社・《統計實驗設計導論》展示版 0.1（2026 年 12 月）・文字 CC BY-NC-SA 4.0，程式 MIT・離線靜態頁，不蒐集任何資料</footer></body></html>

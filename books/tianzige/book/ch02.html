@@ -1,0 +1,107 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第二章 囚｜田字格裡的機率</title><link rel="stylesheet" href="../assets/katex/katex.min.css"><link rel="stylesheet" href="../assets/book.css"></head><body><header class="bar"><a class="brand" href="../index.html">📘 田字格裡的機率</a><nav><a href="../index.html#toc">目錄</a><a href="../book/factcheck.html">查證清單</a></nav></header><main class="wrap"><p class="kicker">第一部　集合・第二章</p><h1><span class="zi-big">囚</span>裡面，還是外面？</h1><div class="box cox zi"><h3>拆字：囚</h3><p>「囚」在《說文解字》裡只有七個字的說明：「繫也。从人在囗中。」繫是拘繫，把人綁住、關住。字形就更直接了：一個人，在一圈圍牆裡面。</p>
+<p>同一部裡還有兩個鄰居。「囹」是「獄也」，「圄」是「守之也」，合起來就是成語「身陷囹圄」的囹圄。三個字都有那一圈「囗」，只有「囚」把人畫了出來。</p>
+<p>上一章說過，拿方框代表「全部」是後人的聯想。「囚」是個難得的例外：許慎說的字形，和數學要講的事幾乎重疊。一個東西，在一個框裡面。差別在於許慎講的是失去自由，數學講的只是歸類。把人歸進某一類，和把人關起來，當然是兩回事。不過到了章末你會看到，這兩件事有時候離得很近。</p></div><h2>在，或者不在</h2>
+<p>數學把「<span class="nowrap"><span class="tex">x</span></span> 在 <span class="nowrap"><span class="tex">A</span></span> 這個框裡」寫成</p>
+<div class="eq tex" data-d="1">x\in A</div>
+<p>讀作「<span class="nowrap"><span class="tex">x</span></span> 屬於 <span class="nowrap"><span class="tex">A</span></span>」。不在框裡，就寫成 <span class="nowrap"><span class="tex">x\notin A</span>。</span></p>
+<p>拿「囚」字來對照，一看就明白。外圍的「囗」是框，也就是集合 <span class="nowrap"><span class="tex">A</span>。</span>裡面的「人」是成員，也就是元素 <span class="nowrap"><span class="tex">x</span>。</span>人在框裡，合起來是「囚」，寫成數學就是 <span class="nowrap"><span class="tex">x\in A</span>。</span></p>
+<figure><img src="../assets/fig/fig2_1.png" alt="圖2-1：用集合的眼光看「囚」字。上排是字，中排是圖，下排是數學：「囗」是集合 A，「人」是元素 x，人在框裡就是 x\in A。最右邊的人站在框外，所以是 x\notin A。"><figcaption>圖2-1：用集合的眼光看「囚」字。上排是字，中排是圖，下排是數學：「囗」是集合 <span class="nowrap"><span class="tex">A</span>，</span>「人」是元素 <span class="nowrap"><span class="tex">x</span>，</span>人在框裡就是 <span class="nowrap"><span class="tex">x\in A</span>。</span>最右邊的人站在框外，所以是 <span class="nowrap"><span class="tex">x\notin A</span>。</span></figcaption></figure>
+<p><span class="nowrap"><span class="tex">\in</span></span> 這個像叉子的符號，來自1889年義大利數學家皮亞諾（Giuseppe Peano）的一本小書。那本書從頭到尾用拉丁文寫成。他用希臘字母 <span class="nowrap"><span class="tex">\epsilon</span></span> 來表示「屬於」，並說明它是拉丁文 <i>est</i> 的縮寫，意思就是「是」。「蘇格拉底是人」，翻譯成符號便是蘇格拉底 <span class="nowrap"><span class="tex">\in</span></span> 人。</p>
+<p>一個集合只關心一件事：誰在裡面。它不管排列的順序，也不管同一個東西被點名幾次，所以</p>
+<div class="eq tex" data-d="1">\{1,2,3\}=\{3,1,2\}=\{1,1,2,3\}</div>
+<p>兩個集合的成員如果完全相同，它們就是同一個集合。這條規矩叫做<b>外延公理</b>，聽起來理所當然，後果卻不小。「今晚睡在這間屋子裡的人」和「這家人的成員」，描述完全不同，只要名單一樣，在數學眼中就是同一個集合。集合不記得你當初是用什麼理由把人放進來的。</p>
+<p>還有一個容易踩空的地方：裝著一個人的牢房，不等於那個人。用符號來說，</p>
+<div class="eq tex" data-d="1">a\in\{a\},\qquad a\neq\{a\}</div>
+<p>同樣的道理，<span class="nowrap"><span class="tex">\varnothing</span></span> 是一間空牢房，<span class="nowrap"><span class="tex">\{\varnothing\}</span></span> 則是一間牢房，裡面放著一間空牢房。前者有0個成員，後者有1個。</p>
+<h2>把「在不在」變成數字</h2>
+<p>「在」與「不在」是兩個詞，不能相加。統計學家用一個簡單的辦法把它們變成數字：在裡面記1，在外面記0。</p>
+<div class="eq tex" data-d="1">\mathbf 1_A(x)=\begin{cases}1,&amp;x\in A\\[2pt]0,&amp;x\notin A\end{cases}</div>
+<p>這叫做 <span class="nowrap"><span class="tex">A</span></span> 的<b>指示函數</b>。它像門口的一盞燈，人在就亮。把話翻譯成0與1以後，集合的語言忽然可以拿來計算。</p>
+<p>先看「兩者皆是」。一個人同時在 <span class="nowrap"><span class="tex">A</span></span> 和 <span class="nowrap"><span class="tex">B</span></span> 裡，兩盞燈都要亮，把兩個數字乘起來就行，因為只要有一個是0，乘積就是0：</p>
+<div class="eq tex" data-d="1">\mathbf 1_{A\cap B}=\mathbf 1_A\,\mathbf 1_B</div>
+<p>再看「不在」。燈亮變成燈滅，用1去減：</p>
+<div class="eq tex" data-d="1">\mathbf 1_{A^c}=1-\mathbf 1_A</div>
+<p>「至少在其中一個」稍微繞一點。它的反面是「兩個都不在」，而「都不在」可以用乘的，所以</p>
+<div class="eq tex" data-d="1">\mathbf 1_{A\cup B}=1-(1-\mathbf 1_A)(1-\mathbf 1_B)=\mathbf 1_A+\mathbf 1_B-\mathbf 1_A\mathbf 1_B</div>
+<p>最後那一項在說：兩邊都在的人被數了兩次，要扣回一次。很多人背過這條公式，這裡它是自己展開來的，不必背。</p>
+<figure><img src="../assets/fig/fig2_2.png" alt="圖2-2：30個人的兩盞燈。兩張名單逐格相乘，留下來的就是兩者皆是的人。"><figcaption>圖2-2：30個人的兩盞燈。兩張名單逐格相乘，留下來的就是兩者皆是的人。</figcaption></figure>
+<h2>比例就是平均</h2>
+<p>有了0與1，有件事情會變得非常清楚。把全體的燈加起來，得到的是人數。再除以總人數，得到的是比例。所以，</p>
+<div class="eq tex" data-d="1">\frac1N\sum_{i=1}^{N}\mathbf 1_A(x_i)=\frac{A\text{ 裡的人數}}{N}</div>
+<p><b>比例就是一種平均</b>，是一堆0與1的平均。換成機率的語言，隨機抽一個人，指示函數的期望值就是他落在 <span class="nowrap"><span class="tex">A</span></span> 裡的機率：</p>
+<div class="eq tex" data-d="1">E[\mathbf 1_A]=1\times P(A)+0\times\bigl(1-P(A)\bigr)=P(A)</div>
+<p>這條式子搭起了一座橋。凡是關於平均數的定理，都可以直接搬來談比例。支持率、失業率、命中率，全部是平均數，只是被平均的東西不是0就是1。</p>
+<p>連分散的程度也可以一併算出來。設 <span class="nowrap"><span class="tex">P(A)=p</span>。</span>因為 <span class="nowrap"><span class="tex">0^2=0</span>、</span><span class="nowrap"><span class="tex">1^2=1</span>，</span>指示函數平方以後還是它自己，所以</p>
+<div class="eq tex" data-d="1">\operatorname{Var}(\mathbf 1_A)=E[\mathbf 1_A^2]-\bigl(E[\mathbf 1_A]\bigr)^2=p-p^2=p(1-p)</div>
+<p>一般的資料，知道平均數之後還得另外打聽它有多分散。0與1的資料不必，平均數已經把一切都說完了。這個式子在 <span class="nowrap"><span class="tex">p=\frac12</span></span> 時最大，在 <span class="nowrap"><span class="tex">p</span></span> 靠近0或1時很小。意見對半的時候，最難猜下一個人會說什麼。</p>
+<h2>線畫在哪裡</h2>
+<p>指示函數只有亮與不亮，中間沒有過渡。可是世界上的事，多半是慢慢變化的。</p>
+<p>以年齡來說，許多統計把65歲以上算作老年人口。用符號寫，就是 <span class="nowrap"><span class="tex">\mathbf 1(X\ge65)</span>，</span>其中 <span class="nowrap"><span class="tex">X</span></span> 是年齡。一個人在65歲生日前一天記0，隔天記1。他的身體沒有在一夜之間改變，改變的是他跟那條線的關係。考試60分及格，59分與60分之間也是如此：分數只差1分，燈號卻完全相反。</p>
+<p>有沒有辦法把0與1丟掉的東西撿回來？有，而且出奇地簡單：讓那條線移動。對每一個 <span class="nowrap"><span class="tex">t</span>，</span>都問一次「不超過 <span class="nowrap"><span class="tex">t</span></span> 的人占多少」，</p>
+<div class="eq tex" data-d="1">F(t)=E[\mathbf 1(X\le t)]=P(X\le t)</div>
+<p>把所有的答案連起來，就是 <span class="nowrap"><span class="tex">X</span></span> 的<b>分布函數</b>。單獨一盞燈只告訴你一個比例，無數盞燈排成一列，就把整個分布原原本本照了出來，一點都沒有遺漏。</p>
+<p>所以，只給你一個「及格率」的人，讓你看的是一盞燈。下次可以多問一句：如果線往上或往下挪一點，數字會變多少？要是挪動一點點，結論就翻過來，那麼這個結論說的多半是線，而不是人。</p>
+<h2>回錯牢房的人</h2>
+<p>指示函數最漂亮的地方，是它能把一個糾纏的問題拆成一盞一盞的燈。</p>
+<p>假想有一座監獄，關了 <span class="nowrap"><span class="tex">n</span></span> 個人，每人有自己的牢房。放風結束後，大家隨機走進一間，一間一個人。平均來說，會有幾個人碰巧回到自己的牢房？</p>
+<p>直接算很麻煩，因為每個人的命運互相牽扯：你占了我的房間，我就不可能走對。換個做法，替第 <span class="nowrap"><span class="tex">i</span></span> 個人裝一盞燈 <span class="nowrap"><span class="tex">I_i</span>，</span>走對了就亮。走對的總人數是</p>
+<div class="eq tex" data-d="1">X=I_1+I_2+\cdots+I_n</div>
+<p>單看第 <span class="nowrap"><span class="tex">i</span></span> 個人，他走進任何一間的機會都相等，所以 <span class="nowrap"><span class="tex">E[I_i]=\frac1n</span>。</span>而期望值有一個好脾氣：不管幾盞燈之間有沒有牽扯，和的期望值都等於期望值的和。於是</p>
+<div class="eq tex" data-d="1">E[X]=\underbrace{\frac1n+\frac1n+\cdots+\frac1n}_{n\text{ 個}}=1</div>
+<p>答案是1，不論監獄關了3個人，還是3萬人。三個人的情形可以親手數一遍。六種走法裡，走對的人數依序是3、1、1、1、0、0，總和是6，平均正好是1。</p>
+<p>平均1個人走對，不代表通常都有人走對。全部走錯的機會有多大？把前面的式子推廣到 <span class="nowrap"><span class="tex">n</span></span> 盞燈，「沒有一盞燈亮」是</p>
+<div class="eq tex" data-d="1">(1-I_1)(1-I_2)\cdots(1-I_n)</div>
+<p>把它乘開，取期望值。任意指定 <span class="nowrap"><span class="tex">k</span></span> 個人都走對的機會是 <span class="nowrap"><span class="tex">\frac{(n-k)!}{n!}</span>，</span>而挑出 <span class="nowrap"><span class="tex">k</span></span> 個人的方法有 <span class="nowrap"><span class="tex">\binom nk</span></span> 種，兩者相乘剛好是 <span class="nowrap"><span class="tex">\frac1{k!}</span>。</span>所以</p>
+<div class="eq tex" data-d="1">P(X=0)=1-\frac1{1!}+\frac1{2!}-\frac1{3!}+\cdots+\frac{(-1)^n}{n!}\approx\frac1e\approx0.368</div>
+<p>這個級數收斂得很快。10個人的監獄和3萬人的監獄，全部走錯的機會在小數點後第六位之前都一樣，大約是三成七。監獄的大小幾乎不影響答案，這是直覺很難想到的事。</p>
+<figure><img src="../assets/fig/fig2_3.png" alt="圖2-3：走對的人數的分布。3個人與10個人的監獄形狀不同，平均都是1。"><figcaption>圖2-3：走對的人數的分布。3個人與10個人的監獄形狀不同，平均都是1。</figcaption></figure>
+<h2>一封讓人無言的信</h2>
+<p>到這裡為止，「屬於」好像是世界上最安全的概念。給我一個條件，我就圈出符合條件的東西，形成一個集合。十九世紀末的數學家大致就是這樣想的。</p>
+<p>德國邏輯學家弗雷格（Gottlob Frege）花了許多年，想證明整套算術都能從這樣的邏輯長出來。1902年6月，他的大書《算術的基本法則》第二卷正在付印，他收到一封信，寄信人是英國的羅素（Bertrand Russell），信上的日期是6月16日。羅素先表達敬意，然後提出一個小小的困難。</p>
+<p>有些集合不屬於自己。所有貓的集合不是一隻貓。有些集合看起來屬於自己，例如「所有抽象概念」的集合，它本身也是一個抽象概念。那麼，把所有「不屬於自己的集合」收集起來：</p>
+<div class="eq tex" data-d="1">R=\{x : x\notin x\}</div>
+<p>請問 <span class="nowrap"><span class="tex">R</span></span> 屬不屬於自己？</p>
+<p>如果 <span class="nowrap"><span class="tex">R\in R</span>，</span>它就得符合入場的條件，也就是 <span class="nowrap"><span class="tex">R\notin R</span>。</span>如果 <span class="nowrap"><span class="tex">R\notin R</span>，</span>它正好符合條件，應該被收進來，也就是 <span class="nowrap"><span class="tex">R\in R</span>。</span>兩條路都通向自己的反面：</p>
+<div class="eq tex" data-d="1">R\in R\iff R\notin R</div>
+<p>弗雷格立刻看出這一擊的分量。他沒有辯解，也沒有抽回書稿，而是趕寫了一篇附錄，把羅素的發現公開在自己的書後面。六十年後，羅素回憶起這件事說，在他所知道的例子裡，沒有什麼比得上弗雷格對真理的奉獻。</p>
+<h2>理髮師不存在，那集合呢？</h2>
+<p>這個悖論有一個很有名的通俗版本。村裡有一位理髮師，他替所有不自己刮鬍子的人刮鬍子，而且只替這些人刮。請問他替不替自己刮？</p>
+<p>推理的步驟一模一樣，也一樣走進死路。不過羅素本人說過，理髮師的故事是別人向他提起的，而且他認為這不是他那個悖論的正確改寫。原因在於，理髮師的難題有個簡單的解法：這樣的理髮師不存在。故事要我們想像一個人，而這個人不可能有，如此而已，沒有誰的世界因此倒塌。</p>
+<p>集合就沒有這麼輕鬆。哲學家蒯因（W. V. Quine）點出了差別：我們從來沒有理由相信一定有那樣的理髮師，卻一直深信，任何一個條件都能圈出一個集合。羅素推翻的，是這個信念。</p>
+<p>怎麼修補？1908年，德國數學家策梅洛（Ernst Zermelo）提出一套公理，其中一條的精神是：不可以憑空用條件造出集合，只能<b>從一個已經有的集合裡</b>，用條件挑出一部分。也就是說，合法的寫法不是 <span class="nowrap"><span class="tex">\{x:\dots\}</span>，</span>而是</p>
+<div class="eq tex" data-d="1">\{x\in A : \dots\}</div>
+<p>先有框，再挑人。這正是第一章反覆強調的事。</p>
+<p>加上這條限制以後，同一個推理不但不再鬧出矛盾，還變成一個定理。任意給一個集合 <span class="nowrap"><span class="tex">A</span>，</span>造出</p>
+<div class="eq tex" data-d="1">R_A=\{x\in A : x\notin x\}</div>
+<p>假如 <span class="nowrap"><span class="tex">R_A\in A</span>，</span>剛才的死路就會重演。所以唯一的可能是 <span class="nowrap"><span class="tex">R_A\notin A</span>。</span>換句話說，不管 <span class="nowrap"><span class="tex">A</span></span> 有多大，永遠有東西在它外面。<b>裝得下一切的框不存在。</b></p>
+<p>第一章把外框叫做宇集。現在可以說得更準確了：宇集是這一次討論的全部，不是世上的全部。沒有人能站在一切之外，把一切圍起來。</p>
+<h2>三個囚犯</h2>
+<p>回到牢房。1959年，葛登能（Martin Gardner）在《科學美國人》的專欄裡寫了一道題，後來難倒了很多人。</p>
+<blockquote>甲、乙、丙三個死刑犯關在不同的牢房。州長隨機抽了一人赦免，典獄長知道是誰，但不能說。甲求他：「乙和丙之中至少有一個會被處決，告訴我其中一個的名字，不算洩密。」典獄長說：「乙會被處決。」甲很高興，他認為活命的只剩自己和丙，機會從 <span class="nowrap"><span class="tex">\frac13</span></span> 升到 <span class="nowrap"><span class="tex">\frac12</span>。</span>他高興得有道理嗎？</blockquote>
+<p>要先講定規矩。如果獲赦的是乙，典獄長只能說丙。獲赦的是丙，只能說乙。獲赦的是甲，他私下丟一枚硬幣，決定說乙或說丙。</p>
+<p>照第一章的辦法，先畫框，再分配分量。結果有四種，一樣重的只是三個「誰獲赦」，甲獲赦那一格還要再分成兩半：</p>
+<div class="scroll"><table><tr><th>誰獲赦</th><th>典獄長說</th><th>分量</th></tr><tr><td>甲</td><td>乙</td><td><span class="nowrap"><span class="tex">\frac13\times\frac12=\frac16</span></span></td></tr><tr><td>甲</td><td>丙</td><td><span class="nowrap"><span class="tex">\frac13\times\frac12=\frac16</span></span></td></tr><tr><td>乙</td><td>丙</td><td><span class="nowrap"><span class="tex">\frac13</span></span></td></tr><tr><td>丙</td><td>乙</td><td><span class="nowrap"><span class="tex">\frac13</span></span></td></tr></table></div>
+<p>典獄長說了「乙」以後，第二列和第三列就被劃掉。剩下的兩格，是甲獲赦的 <span class="nowrap"><span class="tex">\frac16</span></span> 和丙獲赦的 <span class="nowrap"><span class="tex">\frac13</span>，</span>總分量是 <span class="nowrap"><span class="tex">\frac12</span>。</span>框縮小了，每一格要重新除以 <span class="nowrap"><span class="tex">\frac12</span>：</span></p>
+<div class="eq tex" data-d="1">P(\text{甲獲赦}\mid\text{說乙})=\frac{1/6}{1/6+1/3}=\frac13</div>
+<div class="eq tex" data-d="1">P(\text{丙獲赦}\mid\text{說乙})=\frac{1/3}{1/6+1/3}=\frac23</div>
+<p>甲的機會一點都沒有變，機會加倍的是丙。</p>
+<figure><img src="../assets/fig/fig2_4.png" alt="圖2-4：三個囚犯的框。塗色的是典獄長說「乙」的情形，丙那一格是甲那一格的兩倍大。"><figcaption>圖2-4：三個囚犯的框。塗色的是典獄長說「乙」的情形，丙那一格是甲那一格的兩倍大。</figcaption></figure>
+<p>甲錯在哪裡？他把框裡剩下的兩個名字當成一樣重，和第一章的達朗貝爾犯了同樣的錯。他也漏掉了一件事：消息是怎麼來的。</p>
+<p>這件事可以算得更清楚。假設甲獲赦時，典獄長說「乙」的機率不是一半，而是 <span class="nowrap"><span class="tex">q</span>。</span>重算一遍，</p>
+<div class="eq tex" data-d="1">P(\text{甲獲赦}\mid\text{說乙})=\frac{q/3}{q/3+1/3}=\frac{q}{1+q}</div>
+<p>丟硬幣的典獄長，<span class="nowrap"><span class="tex">q=\frac12</span>，</span>答案是 <span class="nowrap"><span class="tex">\frac13</span>。</span>如果典獄長討厭乙，能說乙就說乙，<span class="nowrap"><span class="tex">q=1</span>，</span>答案變成 <span class="nowrap"><span class="tex">\frac12</span>，</span>甲的高興就有道理了。如果他非到不得已絕不提乙，<span class="nowrap"><span class="tex">q=0</span>，</span>那麼一聽到「乙」這個字，甲就知道自己沒有希望。</p>
+<p>三種情形裡，甲聽到的是同一句話，一字不差。一句話的證據力，不只在於它說了什麼，也在於說話的人在別的情況下會說什麼。讀新聞、看廣告、聽推薦，都用得上這個問題。</p>
+<h2>兩票當選</h2>
+<p>最後一個故事裡的囚犯是真的。</p>
+<p>2005年11月，美國愛荷華州的小城阿納莫薩（Anamosa）改選市議員。第二選區沒有人登記參選，計票時只有三張自己填上名字的選票，其中兩張寫的是同一個人，丹尼·楊（Danny Young）。他因此當選。</p>
+<p>全城分成四個選區，劃分時依照2000年人口普查的人數。普查把受刑人算在監獄所在的地方，而第二選區裡正好有一座州立監獄。當地報紙引述郡政府官員的說法，第二選區有1,321名受刑人，受刑人以外的居民只有58人。</p>
+<div class="eq tex" data-d="1">\frac{1321}{1321+58}\approx95.8\%</div>
+<figure><img src="../assets/fig/fig2_5.png" alt="圖2-5：2000年普查時，阿納莫薩第二選區的居民組成。資料來源：The Gazette，2005年11月。"><figcaption>圖2-5：2000年普查時，阿納莫薩第二選區的居民組成。資料來源：The Gazette，2005年11月。</figcaption></figure>
+<p>劃選區的原則，是讓每一票的分量相近，所以各區的人數要差不多。問題出在，框裡的人大多不能投票。受刑人被算進人口，用來撐起一席議員，自己卻沒有票。他們的分量，全落在那58位鄰居手上。卸任的前一位議員說，他做了十二年，從來沒有一位受刑人找過他。</p>
+<p>沒有一個數字是捏造的。普查員照規定，在人平常居住過夜的地方計算人數，選區也照規定，依人口劃分。兩套規定各有道理，接在一起卻出了差錯，因為「算人口的框」和「有投票權的框」從一開始就不是同一個。後來市民發起連署，2009年起，市議員改由全市共同選出，不再分區。</p>
+<p><span class="nowrap"><span class="tex">x\in A</span></span> 看起來只是在陳述事實。可是由誰決定 <span class="nowrap"><span class="tex">A</span>，</span>又拿 <span class="nowrap"><span class="tex">A</span></span> 來做什麼，常常才是真正要緊的事。</p>
+<h2>一盞燈照不到的地方</h2>
+<p>這一章從一個人關在圍牆裡的字開始，走到0與1。</p>
+<p>0與1的好處很大。它讓「在不在」可以相加，讓比例變成平均，讓糾纏的問題拆成一盞一盞的燈。它的代價也很大。一個人走進 <span class="nowrap"><span class="tex">\mathbf 1_A</span>，</span>出來只剩一個數字，其他的一切都被留在門外。失業者、確診者、低收入戶、受刑人，每一個統計上的「1」，都曾經是一個完整的人。</p>
+<p>這不是說不該這樣算。不把人數清楚，就不知道需要多少床位、多少老師、多少幫助。該記住的只是，指示函數回答的是「在不在這個框裡」，它沒有回答「這個人是誰」。統計有本事把人變成數字，讀統計的人，也要有本事把數字再想回人。</p>
+<p>框裡有人，人在框中。如果框裡放的不是人，而是另一個框呢？下一章的字，大口套著小口：回。</p><nav class="pager"><a href="ch01.html">← 第一章　口</a><a href="ch03.html">第三章　回 →</a></nav></main><footer class="foot">彬彬公益出版社・《田字格裡的機率》全書初稿（2026年12月16日）・文字 CC BY-NC-SA 4.0・離線靜態頁，不蒐集任何資料</footer><script src="../assets/katex/katex.min.js"></script><script>document.querySelectorAll(`.tex`).forEach(function(e){katex.render(e.textContent,e,{displayMode:!!e.dataset.d,throwOnError:false,strict:false})})</script></body></html>

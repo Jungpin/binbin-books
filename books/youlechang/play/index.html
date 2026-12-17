@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>統計觀念遊樂場｜彬彬公益出版社</title>
+<meta name="claude:search" content="一套手機可玩的統計觀念小遊戲合集，依應用統計學課本十四章編排。玩家拖曳數據點、調滑桿、抽樣模擬，親手體會平均數為何怕離群值、中位數為何不怕、抽樣分配、信賴區間、假設檢定、相關與迴歸。附全書術語索引與課本定義。類似互動式統計教學遊戲、Seeing Theory 式的視覺化練習。">
+
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f7fb,#0e1822);--ink:light-dark(#16304a,#e6eef6);--soft:light-dark(#5f7488,#9fb3c6);
+--card:light-dark(#ffffff,#16222e);--line:light-dark(#d6e3ee,#2a3a4a);
+--red:#2b6ca3;--redd:light-dark(#21598a,#7fb6e6);--sun:#bfe0f5;--blue:light-dark(#4aa3d8,#7cc4ee);--ok:light-dark(#2a8a7a,#6fd0bd);--bad:light-dark(#b9536a,#f08ea2);
+--hero:#3f74a6;--heroink:#f3f8fc}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:2px solid var(--ink);background:var(--card);padding:8px 14px;font-weight:700}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+button.pri{background:var(--ink);color:var(--bg)}
+button.red{background:var(--red);border-color:var(--red);color:#fff}
+button:disabled{opacity:.4;cursor:default}
+a{color:var(--blue)}
+h1,h2,h3{line-height:1.1;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+/* hero */
+.hero{background:var(--hero);color:var(--heroink);padding:22px 0 0}
+.hero h1{font-size:clamp(34px,9vw,52px);font-weight:900;letter-spacing:.01em}
+.hero p{margin:8px 0 0;max-width:34em;font-size:16px}
+.hero svg{display:block;width:100%;height:auto;margin-top:6px}
+.prog{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:14px 0 18px;font-weight:700}
+.bar{flex:1 1 160px;height:14px;border-radius:9px;background:rgba(255,255,255,.3);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sun);width:0}
+.tabs{display:flex;gap:8px;padding:14px 0}
+.tabs button{flex:1}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ch{margin:18px 0 26px}
+.ch h2{font-size:22px;font-weight:900;display:flex;gap:10px;align-items:baseline}
+.ch h2 b{color:var(--redd);font-size:15px;white-space:nowrap}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.sub{display:none}
+.tile{text-align:left;display:flex;flex-direction:column;gap:2px;padding:12px;border-radius:16px;border:2px solid var(--line);background:var(--card);font-weight:400}
+.tile:hover{border-color:var(--ink)}
+.tile strong{font-size:17px;font-weight:900}
+.tile small{color:var(--soft);font-size:13px}
+.tile.done{border-color:var(--ok)}
+.tile.done strong::after{content:" ★";color:var(--blue)}
+/* term index */
+#q{width:100%;font-size:16px;padding:12px 14px;border-radius:12px;border:2px solid var(--ink);background:var(--card)}
+.terms{list-style:none;padding:0;margin:12px 0 40px}
+.terms li{border-bottom:1px solid var(--line);padding:10px 2px}
+.terms .t{display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}
+.terms .t b{font-size:17px}
+.terms .t span{color:var(--soft);font-size:13px}
+.terms p{margin:6px 0;font-size:15px}
+.chip{display:inline-flex;align-items:center;min-height:32px;padding:2px 10px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-size:14px;font-weight:500;margin:3px 4px 3px 0;text-decoration:none;color:var(--ink)}
+a.chip{border-color:var(--red)}
+/* game view */
+.gtop{position:sticky;top:0;z-index:5;background:var(--hero);color:var(--heroink)}
+.gtop .wrap{display:flex;align-items:center;gap:10px;min-height:60px}
+.gtop button{border-color:var(--heroink);background:transparent;color:var(--heroink);min-width:44px;padding:6px 10px}
+.gtop h1{font-size:20px;font-weight:900}
+.gtop small{display:block;font-size:13px;opacity:.9;font-weight:500}
+.intro{margin:14px 0 8px;font-size:16px}
+.ms{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:6px}
+.ms li{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border-radius:12px;background:var(--card);border:2px solid var(--line);font-size:15px}
+.ms li::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--soft);margin-top:2px}
+.ms li.on{border-color:var(--ink)}
+.ms li.ok{border-color:var(--ok)}
+.ms li.ok::before{background:var(--ok);border-color:var(--ok);box-shadow:inset 0 0 0 3px var(--card)}
+.stage{background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:10px;margin:8px 0}
+.stage svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.ctl{display:grid;gap:8px;margin-top:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>button{flex:1 1 auto}
+.sl{display:grid;grid-template-columns:5.5em minmax(0,1fr) 4.2em;gap:8px;align-items:center;font-size:15px}
+.sl output{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:44px;accent-color:var(--red)}
+.read{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px;margin-top:6px;font-variant-numeric:tabular-nums}
+.read b{font-weight:900}
+.msg{min-height:1.6em;margin:8px 0;font-weight:700;font-size:16px}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.aha{margin:18px 0 40px;padding:16px;border-radius:18px;background:var(--sun);color:#16304a}
+.aha h2{font-size:22px;font-weight:900;margin-bottom:6px}
+.aha p{margin:6px 0}
+.aha .chip{background:#fff;color:#16304a;border-color:#16304a}
+.aha .def{background:#fff;border-radius:12px;padding:10px 12px;margin:8px 0;font-size:15px}
+.aha .def b{display:block}
+.lock{color:var(--soft);font-size:14px;margin:18px 0 40px}
+/* quiz */
+.qcard{padding:8px 4px}
+.qcard .qq{font-size:18px;font-weight:700;margin:4px 0 12px}
+.qcard .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.qcard .opts button.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.qcard .opts button.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.qcard .why{margin-top:10px;font-size:15px}
+.meter{display:flex;gap:4px;margin:4px 0 8px}
+.meter i{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.meter i.r{background:var(--ok)}.meter i.w{background:var(--bad)}
+.tok{display:inline-block;padding:2px 3px;margin:1px;border-radius:6px;cursor:pointer}
+.tok.hit{background:var(--sun);color:#16304a}
+.tok.miss{text-decoration:line-through;color:var(--bad)}
+.grid{display:grid;gap:4px}
+.cellbtn{min-height:44px;padding:4px;border-radius:10px;font-size:14px}
+table.t{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+table.t td,table.t th{border:1px solid var(--line);padding:6px;text-align:center}
+table.t th{background:light-dark(#e3eef7,#22344a)}
+.scroll{overflow-x:auto}
+svg text{font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+/* ---- 寬螢幕（課堂投影、平板橫放、電腦） ---- */
+@media (min-width:1100px){
+ body{font-size:19px}
+ .wrap{max-width:1500px;padding:0 32px}
+ .home{display:grid;grid-template-columns:minmax(380px,31%) minmax(0,1fr);align-items:start}
+ .left{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--hero);color:var(--heroink);display:flex;flex-direction:column;justify-content:center;padding:28px 0}
+ .left .wrap{padding:0 36px;max-width:none}.left .hero{padding:0}
+ .hero h1{font-size:clamp(36px,3.2vw,64px)}.hero p{font-size:20px}.hero svg{margin:18px 0 4px}
+ .tabsw .tabs{padding:6px 0 0}.tabsw button{background:transparent;border-color:var(--heroink);color:var(--heroink)}
+ .tabsw button[aria-pressed=true]{background:var(--heroink);color:var(--hero)}
+ .left .hero p{display:none}
+ .sub{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(12px,calc(1.4vw - 3px),26px);font-weight:700;margin:22px 0 4px;color:var(--ink)}
+ .right{max-width:none;width:100%;margin:0;padding:8px 44px 40px}
+ .left .wrap{width:100%;margin:0}
+ .tiles{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+ .tile strong{font-size:21px}.tile small{font-size:15px}.ch h2{font-size:28px}
+ .gtop .wrap{min-height:76px}.gtop h1{font-size:30px}.gtop small{font-size:16px}
+ .game{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(340px,1fr);grid-template-areas:"st side" "st msg" "st aha";gap:6px 28px;align-items:start;padding-top:16px}
+ .game .side{grid-area:side}.game .stage{grid-area:st;position:sticky;top:90px;margin:0}.game .msg{grid-area:msg}.game #aha{grid-area:aha}
+ .game .intro{margin-top:0;font-size:20px}.ms li{font-size:18px;padding:10px 14px}
+ .stage{padding:16px}.stage svg{max-height:calc(100vh - 330px);min-height:280px}
+ button{min-height:54px;font-size:20px;padding:10px 18px}
+ .sl{font-size:19px;grid-template-columns:7em minmax(0,1fr) 5em}input[type=range]{height:52px}
+ .read{font-size:20px;gap:8px 20px}.msg{font-size:22px}
+ .qcard .qq{font-size:28px}.qcard .opts{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.qcard .why{font-size:20px}
+ .tok{font-size:26px}.aha h2{font-size:28px}.aha p,.aha .def{font-size:18px}
+ table.t{font-size:19px}.chip{font-size:16px;min-height:38px}.lock{font-size:17px}
+}
+@media (min-width:1600px){body{font-size:21px}.stage svg{max-height:calc(100vh - 300px)}}
+/* ---- 手機橫放（寬但矮） ---- */
+@media (orientation:landscape) and (max-height:560px) and (max-width:1099px){
+ .hero{padding-top:10px}.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 20px;align-items:center}.hero h1{font-size:32px}.hero p{font-size:14px}.hero .prog{grid-column:1/-1;padding:8px 0 10px}
+ .gtop{position:static}.gtop .wrap{min-height:46px}.gtop h1{font-size:17px}.gtop small{display:none}
+ .game{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"st side" "st msg" "st aha";gap:4px 14px;align-items:start;padding-top:8px}
+ .game .side{grid-area:side}.game .stage{grid-area:st;margin:0}.game .msg{grid-area:msg}.game #aha{grid-area:aha}
+ .game .intro{margin:0 0 6px;font-size:14px;line-height:1.45}.ms li{font-size:13px;padding:5px 8px}
+ .stage{padding:6px}.stage svg{max-height:calc(100vh - 150px)}
+ .sl{font-size:13px;grid-template-columns:4.8em minmax(0,1fr) 3.6em}input[type=range]{height:36px}
+ .read{font-size:13px}.qcard .qq{font-size:16px}
+}
+.stage svg{margin:0 auto}
+/* ---- 過關聲光 ---- */
+.stage{position:relative;overflow:hidden}
+.stage.win{animation:win .9s ease}
+.stage.winbig{animation:winbig 1.4s ease}
+@keyframes win{0%{box-shadow:0 0 0 0 rgba(42,138,122,.0)}30%{box-shadow:0 0 0 8px rgba(42,138,122,.55);border-color:var(--ok)}100%{box-shadow:0 0 0 0 rgba(42,138,122,0)}}
+@keyframes winbig{0%,100%{box-shadow:0 0 0 0 rgba(74,163,216,0)}25%{box-shadow:0 0 0 14px rgba(74,163,216,.6);border-color:var(--blue)}60%{box-shadow:0 0 0 6px rgba(42,138,122,.5)}}
+.pop{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);z-index:50;background:var(--ok);color:#fff;font-weight:900;font-size:26px;padding:14px 26px;border-radius:18px;box-shadow:0 8px 30px rgba(0,0,0,.25);animation:pop 1.3s ease forwards;pointer-events:none}
+.pop.big{background:var(--hero);font-size:36px;animation-duration:2.2s}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}25%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-60%)}}
+.spark{position:absolute;top:-10px;width:10px;height:14px;border-radius:3px;animation:fall 1.6s ease-in forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(420px) rotate(540deg);opacity:0}}
+.hint{margin:10px 0 0;font-weight:700;color:var(--soft)}
+/* ---- 出版版：步驟感、字體 ---- */
+body{font-size:18px}
+.sh{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:900;margin:22px 0 8px}
+.sh i{font-style:normal;flex:none;width:34px;height:34px;border-radius:50%;background:var(--hero);color:var(--heroink);display:grid;place-items:center;font-size:18px}
+.intro{font-size:18px}
+.howto{margin:4px 0 0;padding-left:1.3em;font-size:16px;color:var(--soft)}
+.howto li{margin:3px 0}
+.ms{counter-reset:ms}
+.ms li{counter-increment:ms;font-size:17px}
+.ms li span::before{content:"任務 " counter(ms) "：";font-weight:900}
+.tx{font-size:14px}.txs{font-size:13px}.txb{font-size:15px}
+.read{display:block;margin-top:12px;font-size:17px}
+.stp-h{font-weight:900;font-size:17px;padding:6px 0;border-top:2px solid var(--line)}
+.steps{list-style:none;counter-reset:st;margin:4px 0 0;padding:0;display:grid;gap:6px}
+.steps li{counter-increment:st;display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:4px 10px;align-items:baseline;padding:8px 10px;border-radius:12px;background:light-dark(#f3f7fb,#1b2a38);border:1px solid var(--line)}
+.steps li::before{content:counter(st);width:26px;height:26px;border-radius:50%;border:2px solid var(--soft);display:grid;place-items:center;font-weight:900;font-size:14px;color:var(--soft);align-self:start}
+.steps .k{line-height:1.5}
+.steps .v{font-weight:700;font-variant-numeric:tabular-nums;text-align:right;max-width:22em}
+.steps li.key{border-color:var(--red);background:light-dark(#e6f0f9,#1e3247)}
+.steps li.key::before{border-color:var(--red);color:var(--red)}
+.steps li.key .v{color:var(--redd);font-size:1.12em}
+@media (max-width:560px){.steps li{grid-template-columns:30px minmax(0,1fr)}.steps .v{grid-column:2;text-align:left;max-width:none}}
+.lock{font-size:16px}
+.aha{margin-top:6px}
+@media (min-width:1100px){
+ body{font-size:21px}
+ .game{grid-template-columns:minmax(360px,1fr) minmax(0,1.7fr);grid-template-areas:"side play" "aha aha";gap:6px 32px}
+ .game .side{grid-area:side}.game .play{grid-area:play}.game #aha{grid-area:aha}
+ .game .stage{position:static}
+ .game .sh:first-child{margin-top:0}
+ .howto{font-size:18px}.ms li{font-size:19px}.read,.steps .k{font-size:19px}.stp-h{font-size:20px}
+}
+
+@media (orientation:landscape) and (max-height:560px) and (max-width:1099px){.game{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-areas:"side play" "aha aha"}.game .play{grid-area:play}.game .side{grid-area:side}.sh{margin:8px 0 4px;font-size:16px}.howto{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+{
+const DATA={"sec":{"1.1":"統計學概述","1.2":"母體與樣本","1.3":"參數與樣本統計量","1.4":"數據的抽象單位談尺度","1.5":"質化數據與量化數據","1.6":"敘述統計學與推論統計學","2.1":"再論量化數據","2.2":"母體平均數與樣本平均數","2.3":"母體變異數與樣本變異數","2.4":"莖葉圖","2.5":"次數分配","2.6":"直方圖","2.7":"當規模變大時再論表格框架","3.1":"再論莖葉圖談排序數字","3.2":"中位數與眾數","3.3":"位置測度","3.4":"再論變異測度暨首遇盒鬚圖","3.5":"偏度與扁度","3.6":"風險測度談變異係數","4.1":"再論質化數據","4.2":"再論次數分配","4.3":"視覺化次數分配","5.1":"研究母體","5.2":"抽樣單元","5.3":"名冊","5.4":"基本抽樣設計導論","5.5":"再論數據集的住所：表格","6.1":"二項抽樣","6.2":"二項分配","6.3":"二項分配的平均數、變異數與標準差","6.4":"樣本比例的抽樣分配","7.1":"常態分配","7.2":"標準常態分配談查表與反查表","7.3":"再論常態分配的平均數、變異數、標準差","7.4":"常態樣本平均數的抽樣分配","7.5":"中央極限定理","8.1":"再論抽樣分配","8.2":"信賴區間首部曲","8.3":"假設檢定首部曲","9.1":"信賴區間","9.2":"單樣本假設檢定","9.3":"成對雙樣本假設檢定","9.4":"獨立雙樣本假設檢定","10.1":"信賴區間","10.2":"單樣本假設檢定","10.3":"小樣本假設檢定","10.4":"雙樣本假設檢定","11.1":"再論質化數據次數分配","11.2":"適合度檢定","11.3":"獨立性檢定","11.4":"成功比例一致性檢定","12.1":"檢定μ₁=μ₂","12.2":"檢定μ₁=μ₂=μ₃","12.3":"變異數分析表","12.4":"Tukey多重比較檢定","13.1":"母體相關係數","13.2":"樣本相關係數","13.3":"相關係數的信賴區間","13.4":"相關係數的假設檢定","13.5":"相關與因果","14.1":"簡單線性迴歸模型","14.2":"估計迴歸係數","14.3":"迴歸模型的標準誤","14.4":"決定係數","14.5":"迴歸係數的假設檢定","14.6":"最小平方迴歸直線的信賴區間與預測區間"},"cs":{"1.1":["統計學","統計量"],"1.2":["數據","數據集","樣本","母體"],"1.3":["參數","樣本統計量","母體統計量"],"1.4":["區間尺度","名目尺度","尺度","數據","比值尺度","順序尺度"],"1.5":["質化數據","量化數據"],"1.6":["推論統計學","敘述統計學"],"2.1":["數據集","樣本","母體","量化數據"],"2.2":["參數","樣本平均數","樣本統計量","母體平均數","母體統計量"],"2.3":["樣本標準差","樣本變異數","母體標準差","母體變異數"],"2.4":["莖葉圖"],"2.5":["次數分配"],"2.6":["直方圖"],"2.7":["快速公式","表格框架","連加"],"3.1":["排序","莖葉圖"],"3.2":["中位數","眾數","集中趨勢測度"],"3.3":["T分數","Z分數","位置測度","十分位數","四分位數","百分位數","量化數據"],"3.4":["四分位數間距","盒鬚圖","變異測度","間距","離群值"],"3.5":["偏度","扁度","次數分配"],"3.6":["樣本平均數","樣本標準差","變異係數"],"4.1":["質化數據"],"4.2":["分數","數數兒","次數分配","比例","百分比","相對次數","累加相對次數","絕對次數"],"4.3":["圓餅圖","柏拉圖","玫瑰圖","長條圖"],"5.1":["個體","推論統計學","敘述統計學","母體","研究母體"],"5.2":["抽樣單元"],"5.3":["名冊"],"5.4":["完全隨機抽樣","抽樣設計","方便抽樣","機率抽樣","隨機分層抽樣","隨機系統抽樣","隨機集群抽樣","非機率抽樣"],"5.5":["數據集","樣本","研究樣本"],"6.1":["二項實驗","二項抽樣","實驗次數","成功機率","成功次數","隨機變數"],"6.2":["參數","機率函數"],"6.3":["二項分配","平均數","標準差","變異數","連加"],"6.4":["抽樣分配","樣本比例","樣本比例的抽樣分配"],"7.1":["參數","常態分配","常態機率密度函數","平均數","標準差","變異數"],"7.2":["區間機率","反查表","查表","標準化常態隨機變數","標準常態分配","累加面積"],"7.3":["Z分數","常態隨機變數","標準常態分配"],"7.4":["常態母體","常態獨立隨機樣本","抽樣分配","標準常態分配"],"7.5":["中央極限定理","抽樣分配","樣本","樣本平均數","樣本平均數的抽樣分配","母體","獨立隨機樣本"],"8.1":["抽樣分配","母體","被抽樣母體"],"8.2":["信心水準","信賴區間","區間估計","點估計"],"8.3":["不拒絕虛無假設","假設檢定","參數","右尾檢定","單尾檢定","型II錯誤","型I錯誤","左尾檢定","拒絕域","拒絕虛無假設","檢定力","檢定統計量","研究假設","統計假設","虛無假設","雙尾檢定","顯著水準"],"9.1":["t分配","信心水準","信賴區間","樣本平均數","母體平均數","母體平均數的信賴區間","被抽樣母體","點估計"],"9.2":["不拒絕虛無假設","假設檢定","單樣本t檢定","拒絕域","拒絕虛無假設","標準常態分配","樣本平均數的抽樣分配","檢定統計量","母體平均數","母體平均數的假設檢定","母體平均數的檢定統計量","母體平均數的研究假設","母體平均數的虛無假設","研究假設","虛無假設","顯著水準"],"9.3":["成對雙樣本t檢定"],"9.4":["參數","獨立雙樣本t檢定"],"10.1":["信心水準","信賴區間","參數","標準常態分配","母體比例","母體比例的信賴區間","被抽樣母體","點估計"],"10.2":["不拒絕虛無假設","假設檢定","拒絕域","拒絕虛無假設","樣本比例","樣本比例的抽樣分配","檢定統計量","母體比例","母體比例的假設檢定","母體比例的檢定統計量","母體比例的研究假設","母體比例的虛無假設","研究假設","虛無假設","顯著水準"],"10.3":["二項分配","母體比例的小樣本假設檢定"],"10.4":["雙樣本比例檢定"],"11.1":["列聯表","列變數","次數分配","聯合次數","聯合次數分配","行變數","質化數據","邊際次數分配","雙質化數據"],"11.2":["卡方分配","卡方檢定統計量","卡方適合度檢定","右尾檢定","期望次數","觀察次數"],"11.3":["不拒絕虛無假設","卡方分配","卡方檢定","卡方檢定統計量","卡方獨立性檢定","右尾檢定","拒絕域","拒絕虛無假設","期望次數","檢定統計量","虛無假設","觀察次數","顯著水準"],"11.4":["卡方分配","卡方成功比例一致性檢定","卡方檢定統計量","右尾檢定","期望次數","被抽樣母體","觀察次數"],"12.1":["F分配","常態母體","快速公式","拒絕域","拒絕虛無假設","檢定統計量","研究假設","組內均方","組內平方和","組內平方和自由度","組間均方","組間平方和","組間平方和自由度","總平方和","虛無假設","變異數分析F檢定","變異數分析的研究假設","變異數分析的虛無假設"],"12.2":["右尾檢定","樣本變異數","總平方和","處理平方和","誤差平方和"],"12.3":["F檢定統計量","不拒絕虛無假設","變異數分析表","顯著水準"],"12.4":["Tukey多重比較檢定","母體平均數"],"13.1":["散布圖","母體共變異數","母體相關係數","雙量化數據集"],"13.2":["快速公式","樣本共變異數","樣本標準差","樣本相關係數"],"13.3":["信賴區間","數據集","相關係數","相關係數的信賴區間","費雪z轉換樣本統計量","雙變量常態分配"],"13.4":["t分配","t檢定統計量","假設檢定","參數","檢定統計量","相關係數的假設檢定"],"13.5":["因果關係"],"14.1":["反應變數","常態分配","截距","數學模型","斜率","直線方程式","簡單線性迴歸模型","統計模型","解釋變數","迴歸係數","量化變數","雙量化數據集"],"14.2":["反應變數平方和","安斯庫姆四重奏","截距估計","斜率估計","最小平方法","解釋變數平方和","解釋變數與反應變數的交叉積和"],"14.3":["迴歸模型的標準誤"],"14.4":["決定係數","相關係數","總平方和","誤差平方和","迴歸平方和"],"14.5":["t檢定統計量","斜率係數的假設檢定","雙尾檢定"],"14.6":["信賴區間","平均反應的信賴區間","預測區間"]},"defs":{"Tukey多重比較檢定":"「Tukey多重比較檢定」在每一組的樣本數一致的時候，可以用來兩兩比較母體平均數。檢定統計量如下：","T分數":"「T分數」也是一種「位置測度的統計量」。全部原始數字的「T分數」，它們的「平均數等於五十」而且「標準差等於十」。","Z分數":"「Z分數」也叫做「標準分數(standard score)」，也是一種「位置測度的統計量」。全部原始數字的「Z分數」，它們的「平均數等於零」而且「標準差等於一」。","中位數":"「中位數」這一個數字「大於」一半規模的「數字」而且「小於」一半規模的「數字」。","中央極限定理":"「中央極限定理」規範「獨立隨機樣本之樣本平均數的抽樣分配」，假如「樣本數」，也就是「樣本規模」超過三十，那麼以下結果是成立的：","二項分配":"「二項分配」是二項隨機變數的機率分配。","二項實驗":"「二項實驗」是一種針對某議題對諸多隨機抽樣個體取得其事實的過程。不論實驗議題為何，「二項實驗」只紀錄「成功」或是「失敗」等兩種可能的事實。","個體":"「個體」是不可分割的實體。","偏度":"「偏度」衡量「次數分配的非對稱程度」。如果「偏度等於零」，「次數分配是對稱的」；如果「偏度大於零」，「次數分配是右偏的」；如果「偏度小於零」，「次數分配是左偏的」。","分數":"「分數」就是長相如a/b的數字，其中a叫做「分子」跟b叫做「分母」都是整數，而且b不可以等於0，至於兩個整數上下夾住的「那一條線」叫做「分數線」。","十分位數":"「十分位數」有「九個」，它們把「數字分成十等分」。","參數":"引用數據集「母體」得知的統計量叫做「母體統計量」，也叫做「參數」；","名冊":"「名冊」是「抽樣單元的名單」。","四分位數":"「四分位數」有「三個」，它們把「數字分成四等分」。","四分位數間距":"「四分位數間距」等於「第三個四分位數減去第一個四分位數」。","圓餅圖":"「圓餅圖」採用「以百分比表示的相對次數」或是「以比例表示的相對次數」，按這一項相對次數，如果是「順序尺度數據」依序分割「一個圓」；如果是「名目尺度數據」，建議按比例大小依序分割「一個圓」。","常態分配":"「常態分配」是一種機率分配，它的機率密度函數(pdf)如下所示：","扁度":"「扁度」衡量「次數分配的高瘦矮胖程度」。","抽樣分配":"比如說，「抽樣分配」是「全部二項實驗成功比例的機率分配」。","抽樣單元":"「抽樣單元」是「母體的一種分割」。其中，「分割」是一群特殊的子集合，因為把「分割」內的全部子集合加起來，也就是全部子集合聯集起來一定要等於「研究母體」，而且「分割」內的「兩兩子集合的交集一定要等於『空集合』」。","數據":"「數據」等於「數字」加「單位」加「意義」；「數據」等於「文字」或「數字代碼」加「意義」。","數據集":"許許多多數據的集合(由有著同樣屬性的數字所構成的表)就是所謂的數據集。","柏拉圖":"「柏拉圖」結合「長條圖」的「高度」跟「肩型圖」的「折線」在同一張圖上。","樣本":"樣本包含部份數據。","樣本平均數":"「樣本平均數」等於「樣本數字連加除以樣本規模」。","樣本標準差":"「樣本標準差」等於「樣本變異數的正方根」。","樣本比例":"比如說，「樣本比例」是某一次二項實驗成功次數的比例，等於「成功次數除以實驗次數」。數學代號，符號是「p̂(唸作『p hat』)」，所以「p̂ = x/n」。它是一種「樣本統計量」。","樣本統計量":"引用數據集「樣本」得知的統計量叫做「樣本統計量」。","樣本變異數":"「樣本變異數」等於「樣本平方和」除以「樣本數減去一」，其中「樣本數減去一」是「樣本的自由度」。","次數分配":"把落在同一個「左關右開的區間」的數字放在一起，並且以「橫向表格」或是「縱向表格」的方式報告該區間包含多少個來自某數據的數字。「次數分配」就是這一張表。","母體":"母體包含全部數據。","母體平均數":"「母體平均數」等於「母體數字連加除以母體規模」。","母體標準差":"「母體標準差」等於「母體變異數的正方根」。","母體比例":"根據第6章，「母體比例(p)」是二項實驗的成功機率。","母體相關係數":"「母體相關係數」的代號是「ρ」。它是以下這一個數字","母體變異數":"「母體變異數」等於「母體平方和」除以「母體規模」。","比例":"兩個整數之間的比值，可以用分數表示，也可以用實數表示，其中實數的意思就是帶有小數點的數字。","決定係數":"「決定係數」，記作R^2，等於「SSR除以SSY」。它可以測量「迴歸直線跟數據點(x, y)之間的配適度」。","玫瑰圖":"「玫瑰圖」結合「長條圖」的「高度」跟「圓餅圖」的「角度」分割「一個圓」。","百分位數":"「百分位數」有「九十九個」，它們把「數字分成一百等分」。","百分比":"「百分比」是一種前一節「分數樣子」的分子，只是這一種分數的分母一定是100這一個整數。","直方圖":"「直方圖」採用「寬度等於區間寬度」、「高度等於絕對次數」的長方形，「邊靠邊」擺放一起表示「數據的次數分配」。","眾數":"「眾數」就是「出現最多次的數字」。","研究母體":"「研究母體」是「研究成果適用的個體集合」。","統計假設":"「統計假設」是一種關於母體參數，諸如，母體平均數、母體比例、母體變異數的主張。這一項主張可能「被樣本支持」，也可能「不被樣本支持」。當「被樣本支持」的時候，我們就「接受該主張」，或說是「不拒絕該主張」；當「不被樣本支持」的時候，我們就「拒絕該主張」。","統計量":"「統計量」是「一句話的一部分」。「統計量」一定是「數字」；「統計量」可以是「單數」，也可以是「複數」。「統計量」可以來自「一群人」，也可以來自「一個人」。所以，「統計量」可以用來「『得知』一群人或是一個人的『事實』」。","莖葉圖":"假設全部數字都是整數，先把第一個數字的個位數切出來形成該數字的「葉子」，剩下來的位數就是該數字的「樹莖」。比如說，38這一個數字的葉子是8，而3是樹莖；338的葉子也是8，但是樹莖是33；至於3388的葉子還是8，而樹莖則是338。接下來，根據「數字個數的多跟寡」或是「最大值減去最小值的結果」決定「莖數」，到底用「一株莖」、「兩株莖」、「五株莖」還是「十株莖」？基本原則是「數字多挑莖數少」或是「最大值減去最小值跨越兩位數就選一株莖」。決定好莖數之後，依序一個數字接著一個數字，先擺「樹莖的數字」，再擺「|」，再擺上「葉子的數字」。如果遇到「空莖」，還是要先擺「樹莖的數字」，再擺「|」，但是不擺「葉子的數字」，因為沒有葉子啊！重複上述動作直到最後一個數字。過程中，往上加「樹莖」，如果看到比圖上最小數字還小的數字；往下加「樹莖」，如果看到比圖上最大數字還大的數字。記得，加之前，該有的「空莖」要先擺上。最後，請按阿拉伯數字，0,1,2,3,4,5,6,7,8,9的順序排序每一株莖的葉子。","解釋變數":"「解釋變數」是某些事實的變數。一般用英文字母「x」稱呼之。我們企圖用它們「解釋」或是「預測」某一個變數，所以解釋變數也叫做「預測變數」。這一個「被解釋」、「被預測」的變數就是「反應變數」，一般用英文字母「y」稱呼之，也可以叫做「相依變數」或是「輸出變數」。如果用「輸出變數」稱呼反應變數，那我們會用「輸入變數」稱呼解釋變數。如果用「相依變數」稱呼反應變數，那我們會用「獨立變數」稱呼解釋變數。","變異係數":"「樣本變異係數」等於「樣本標準差除以樣本平均數」。","變異測度":"「變異測度」企圖用「一個數字」表達「數字跟數字之間分散的程度」。","質化數據":"「質化數據」是一種使用「文字、數字代碼」紀錄事實的數據。從「尺度」的角度來看，「名目尺度」跟「順序尺度」得到的數據就是「質化數據」。","邊際次數分配":"「邊際次數分配」就是放在「最右邊從上往下列變數的次數分配」，叫做「列邊際次數分配」，跟放在「最下面從左往右行變數的次數分配」，叫做「行邊際次數分配」。","量化數據":"「量化數據」是一種使用「數字」紀錄事實的數據。從「尺度」的角度來看，「區間尺度」跟「比值尺度」得到的數據就是「量化數據」。","長條圖":"「長條圖」採用「任意寬度」、「高度等於絕對次數」，「高度也可以等於相對次數」的長方形，「邊靠邊」，但「不一定要黏在一起」橫向或是縱向擺放表示「質化數據的次數分配」。","間距":"「間距」等於「全部數字」的「最大值減去最小值」。","集中趨勢測度":"「集中趨勢測度」企圖用「一個數字」得知「數據的中心點」或是「數據的重心」。","離群值":"「離群值」是「某幾個數字」，只要它們的「位置」也就是「落點」越過「內籬笆」就會被認定為「可疑離群值」；如果它們的「位置」也就是「落點」越過「外籬笆」就會被認定為「離群值」。「離群」兩字意味著數字「**特別**大」或是「**特別**小」。","內籬笆":"「內籬笆」分成「右內籬笆」跟「左內籬笆」。「右內籬笆」等於「第三個四分位數加上一點五倍的四分位數間距」；「左內籬笆」等於「第一個四分位數減去一點五倍的四分位數間距」。","外籬笆":"「外籬笆」分成「右外籬笆」跟「左外籬笆」。「右外籬笆」等於「第三個四分位數加上三倍的四分位數間距」；「左外籬笆」等於「第一個四分位數減去三倍的四分位數間距」。","成對雙樣本":"「成對雙樣本」是在同一個「個體」完成「前測」與「後測」得到的數據集。","樣本規模":"「樣本規模」等於「樣本內量化數據數字的個數」，也叫做「樣本數」。","樣本變異係數":"「樣本變異係數」等於「樣本標準差除以樣本平均數」。"},"isa":{"F分配":"","F檢定統計量":"檢定統計量","Tukey多重比較檢定":"","T分數":"","Z分數":"位置測度","t分配":"","t檢定統計量":"檢定統計量","不拒絕虛無假設":"","中位數":"集中趨勢測度、位置測度、四分位數","中央極限定理":"","二項分配":"","二項實驗":"","二項抽樣":"","位置測度":"","信心水準":"","信賴區間":"區間估計","個體":"","假設檢定":"","偏度":"","分數":"相對次數","列聯表":"","列變數":"質化數據","區間估計":"","區間尺度":"尺度","區間機率":"","十分位數":"百分位數","卡方分配":"","卡方成功比例一致性檢定":"卡方檢定","卡方檢定":"右尾檢定","卡方檢定統計量":"檢定統計量","卡方獨立性檢定":"卡方檢定","卡方適合度檢定":"卡方檢定","參數":"","反應變數":"量化變數","反應變數平方和":"","反查表":"","右尾檢定":"單尾檢定","名冊":"","名目尺度":"尺度","單尾檢定":"假設檢定","單樣本t檢定":"母體平均數的假設檢定","四分位數":"百分位數","四分位數間距":"變異測度","因果關係":"","圓餅圖":"","型II錯誤":"","型I錯誤":"","安斯庫姆四重奏":"","完全隨機抽樣":"機率抽樣","實驗次數":"參數","尺度":"","左尾檢定":"單尾檢定","常態分配":"","常態機率密度函數":"","常態母體":"母體","常態獨立隨機樣本":"獨立隨機樣本","常態隨機變數":"","平均反應的信賴區間":"信賴區間","平均數":"參數","快速公式":"","成功機率":"參數","成功次數":"隨機變數","成對雙樣本t檢定":"母體平均數的假設檢定","截距":"迴歸係數","截距估計":"","扁度":"","抽樣分配":"","抽樣單元":"","抽樣設計":"","拒絕域":"","拒絕虛無假設":"","排序":"","推論統計學":"","敘述統計學":"","散布圖":"","數學模型":"","數據":"","數據集":"","數數兒":"","斜率":"迴歸係數","斜率估計":"","斜率係數的假設檢定":"雙尾檢定","方便抽樣":"非機率抽樣","最小平方法":"","期望次數":"","柏拉圖":"長條圖","查表":"","標準化常態隨機變數":"","標準差":"","標準常態分配":"常態分配","樣本":"數據集","樣本共變異數":"","樣本平均數":"樣本統計量、點估計","樣本平均數的抽樣分配":"抽樣分配","樣本標準差":"樣本統計量","樣本比例":"點估計","樣本比例的抽樣分配":"抽樣分配","樣本相關係數":"相關係數","樣本統計量":"統計量","樣本變異數":"樣本統計量","機率函數":"","機率抽樣":"抽樣設計","檢定力":"","檢定統計量":"","次數分配":"","母體":"數據集","母體共變異數":"參數","母體平均數":"母體統計量、參數","母體平均數的信賴區間":"信賴區間","母體平均數的假設檢定":"假設檢定","母體平均數的檢定統計量":"檢定統計量","母體平均數的研究假設":"研究假設","母體平均數的虛無假設":"虛無假設","母體標準差":"母體統計量","母體比例":"參數","母體比例的信賴區間":"信賴區間","母體比例的假設檢定":"假設檢定","母體比例的小樣本假設檢定":"母體比例的假設檢定","母體比例的檢定統計量":"檢定統計量","母體比例的研究假設":"研究假設","母體比例的虛無假設":"虛無假設","母體相關係數":"參數、相關係數","母體統計量":"統計量","母體變異數":"母體統計量","比例":"相對次數","比值尺度":"尺度","決定係數":"","獨立隨機樣本":"樣本","獨立雙樣本t檢定":"母體平均數的假設檢定","玫瑰圖":"","百分位數":"位置測度","百分比":"相對次數","盒鬚圖":"","直方圖":"","直線方程式":"","相對次數":"","相關係數":"","相關係數的信賴區間":"信賴區間","相關係數的假設檢定":"假設檢定","眾數":"集中趨勢測度","研究假設":"統計假設","研究樣本":"","研究母體":"","簡單線性迴歸模型":"統計模型","累加相對次數":"","累加面積":"","組內均方":"","組內平方和":"","組內平方和自由度":"","組間均方":"","組間平方和":"","組間平方和自由度":"","絕對次數":"","統計假設":"","統計學":"","統計模型":"數學模型","統計量":"","總平方和":"","聯合次數":"","聯合次數分配":"","莖葉圖":"","處理平方和":"","虛無假設":"統計假設","行變數":"質化數據","表格框架":"","被抽樣母體":"母體","觀察次數":"","解釋變數":"量化變數","解釋變數平方和":"","解釋變數與反應變數的交叉積和":"","誤差平方和":"","變異係數":"變異測度","變異數":"參數","變異數分析F檢定":"右尾檢定","變異數分析的研究假設":"研究假設","變異數分析的虛無假設":"虛無假設","變異數分析表":"","變異測度":"","費雪z轉換樣本統計量":"","質化數據":"數據","迴歸係數":"","迴歸平方和":"","迴歸模型的標準誤":"","連加":"","邊際次數分配":"次數分配","量化數據":"數據","量化變數":"","長條圖":"","間距":"變異測度","隨機分層抽樣":"機率抽樣","隨機系統抽樣":"機率抽樣","隨機變數":"","隨機集群抽樣":"機率抽樣","集中趨勢測度":"","雙尾檢定":"假設檢定","雙樣本比例檢定":"母體比例的假設檢定","雙變量常態分配":"","雙質化數據":"","雙量化數據集":"數據集","離群值":"","非機率抽樣":"抽樣設計","順序尺度":"尺度","預測區間":"","顯著水準":"","點估計":""}};
+document.head.insertAdjacentHTML('beforeend',`<style>
+.ax{stroke:var(--soft);stroke-width:1.5}.gr{stroke:var(--line);stroke-width:1}
+.tx{fill:var(--ink);font-size:12px}.txs{fill:var(--soft);font-size:11px}.txb{fill:var(--ink);font-size:13px;font-weight:700}
+.fr{fill:var(--red)}.sr{stroke:var(--red)}.fb{fill:var(--blue)}.sb{stroke:var(--blue)}.fk{fill:var(--ink)}.sk{stroke:var(--ink)}
+.fo{fill:var(--ok)}.so{stroke:var(--ok)}.fy{fill:var(--sun)}.fs{fill:var(--soft)}.fl{fill:var(--line)}.fc{fill:var(--card)}
+.fbad{fill:var(--bad)}.sbad{stroke:var(--bad)}
+</style>`);
+/* ---------- math ---------- */
+const M={};
+M.sum=a=>a.reduce((s,x)=>s+x,0);
+M.mean=a=>M.sum(a)/a.length;
+M.med=a=>{const b=[...a].sort((x,y)=>x-y),n=b.length;return n%2?b[(n-1)/2]:(b[n/2-1]+b[n/2])/2};
+M.vr=(a,d=1)=>{const m=M.mean(a);return a.reduce((t,x)=>t+(x-m)**2,0)/(a.length-d)};
+M.sd=(a,d=1)=>Math.sqrt(M.vr(a,d));
+M.q=(a,p)=>{const b=[...a].sort((x,y)=>x-y),h=(b.length-1)*p,l=Math.floor(h);return b[l]+(h-l)*((b[l+1]??b[l])-b[l])};
+M.rn=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+M.ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+M.pick=a=>a[Math.floor(Math.random()*a.length)];
+M.shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+M.npdf=(x,m=0,s=1)=>Math.exp(-(((x-m)/s)**2)/2)/(s*Math.sqrt(2*Math.PI));
+M.erf=x=>{const t=1/(1+.3275911*Math.abs(x)),y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x);return x>=0?y:-y};
+M.ncdf=(x,m=0,s=1)=>.5*(1+M.erf((x-m)/(s*Math.SQRT2)));
+M.ninv=p=>{let lo=-9,hi=9;for(let i=0;i<80;i++){const md=(lo+hi)/2;M.ncdf(md)<p?lo=md:hi=md}return(lo+hi)/2};
+M.lg=x=>{const c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,.001208650973866179,-5395239384953e-18];let y=x,t=x+5.5;t-=(x+.5)*Math.log(t);let s=1.000000000190015;for(const k of c)s+=k/++y;return -t+Math.log(2.5066282746310005*s/x)};
+M.tpdf=(t,d)=>Math.exp(M.lg((d+1)/2)-M.lg(d/2)-.5*Math.log(d*Math.PI)-(d+1)/2*Math.log(1+t*t/d));
+M.simp=(f,a,b,n=400)=>{const h=(b-a)/n;let s=f(a)+f(b);for(let i=1;i<n;i++)s+=f(a+i*h)*(i%2?4:2);return s*h/3};
+M.tcdf=(t,d)=>{const I=M.simp(x=>M.tpdf(x,d),0,Math.abs(t));return t>=0?.5+I:.5-I};
+M.inv=(cdf,p,lo,hi)=>{for(let i=0;i<70;i++){const md=(lo+hi)/2;cdf(md)<p?lo=md:hi=md}return(lo+hi)/2};
+M.tinv=(p,d)=>M.inv(x=>M.tcdf(x,d),p,-60,60);
+M.gP=(a,x)=>{if(x<=0)return 0;let s=1/a,t=1/a;for(let n=1;n<400;n++){t*=x/(a+n);s+=t;if(t<s*1e-12)break}return Math.min(1,s*Math.exp(-x+a*Math.log(x)-M.lg(a)))};
+M.ccdf=(x,k)=>M.gP(k/2,x/2);
+M.cpdf=(x,k)=>x<=0?0:Math.exp((k/2-1)*Math.log(x)-x/2-(k/2)*Math.log(2)-M.lg(k/2));
+M.cinv=(p,k)=>M.inv(x=>M.ccdf(x,k),p,0,200);
+M.fpdf=(x,a,b)=>x<=0?0:Math.exp(M.lg((a+b)/2)-M.lg(a/2)-M.lg(b/2)+(a/2)*Math.log(a/b)+(a/2-1)*Math.log(x)-((a+b)/2)*Math.log(1+a*x/b));
+M.fcdf=(x,a,b)=>M.simp(t=>M.fpdf(t,a,b),1e-9,x,600);
+M.finv=(p,a,b)=>M.inv(x=>M.fcdf(x,a,b),p,0,60);
+M.bin=(n,p)=>{const r=[];let c=1;for(let k=0;k<=n;k++){r.push(c*p**k*(1-p)**(n-k));c=c*(n-k)/(k+1)}return r};
+M.corr=(x,y)=>{const mx=M.mean(x),my=M.mean(y);let sxy=0,sxx=0,syy=0;x.forEach((v,i)=>{sxy+=(v-mx)*(y[i]-my);sxx+=(v-mx)**2;syy+=(y[i]-my)**2});return sxy/Math.sqrt(sxx*syy)};
+M.fit=(x,y)=>{const mx=M.mean(x),my=M.mean(y);let sxy=0,sxx=0;x.forEach((v,i)=>{sxy+=(v-mx)*(y[i]-my);sxx+=(v-mx)**2});const b=sxy/sxx;return{a:my-b*mx,b,sxx,sxy,mx,my}};
+const f=(x,d=2)=>Number.isFinite(x)?((+x.toFixed(d))||0).toLocaleString('zh-TW',{maximumFractionDigits:d}):'—';
+const steps=(el,rows,h='計算步驟（由上往下，一步一步看）')=>{el.innerHTML=`<div class="stp-h">${h}</div><ol class="steps">${rows.filter(Boolean).map(r=>`<li${r[2]?' class="key"':''}><span class="k">${r[0]}</span><span class="v">${r[1]}</span></li>`).join('')}</ol>`};
+const verdict=(c,a,b)=>`<b style="color:${c?'var(--bad)':'var(--ok)'}">${c?a:b}</b>`;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* ---------- svg ---------- */
+const NS='http://www.w3.org/2000/svg';
+function S(tag,at,par){const e=document.createElementNS(NS,tag);for(const k in at){if(k==='t')e.textContent=at[k];else e.setAttribute(k,at[k])}par&&par.appendChild(e);return e}
+function mkSvg(par,w,h){const s=S('svg',{viewBox:`0 0 ${w} ${h}`,role:'img'},par);return s}
+function clear(s){while(s.firstChild)s.removeChild(s.firstChild)}
+function spt(svg,e){const q=svg.createSVGPoint();q.x=e.clientX;q.y=e.clientY;const m=svg.getScreenCTM();if(!m){const r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal;return{x:(e.clientX-r.left)*vb.width/r.width,y:(e.clientY-r.top)*vb.height/r.height}}const p=q.matrixTransform(m.inverse());return{x:p.x,y:p.y}}
+function dragSvg(svg,handles,move,end,rad=24){let act=null;
+svg.addEventListener('pointerdown',e=>{const p=spt(svg,e);let best=null,bd=rad;for(const h of handles()){const d=Math.hypot(h.x-p.x,h.y-p.y);if(d<bd){bd=d;best=h}}if(best){act=best.id;try{svg.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault();move(act,p)}});
+svg.addEventListener('pointermove',e=>{if(act!=null){e.preventDefault();move(act,spt(svg,e))}});
+const up=()=>{if(act!=null){const a=act;act=null;end&&end(a)}};svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up)}
+const lin=(d0,d1,r0,r1)=>v=>r0+(v-d0)/(d1-d0)*(r1-r0);
+function axis(svg,sx,y,lo,hi,step,x0=0,x1=9999,fmt=v=>f(v,1)){S('line',{x1:sx(lo),x2:sx(hi),y1:y,y2:y,class:'ax'},svg);for(let v=lo;v<=hi+1e-9;v+=step){S('line',{x1:sx(v),x2:sx(v),y1:y,y2:y+5,class:'ax'},svg);S('text',{x:sx(v),y:y+18,class:'txs','text-anchor':'middle',t:fmt(v)},svg)}}
+function marker(svg,x,y0,y1,cls,label,above=true){S('line',{x1:x,x2:x,y1:y0,y2:y1,class:cls,'stroke-width':3},svg);if(label)S('text',{x,y:above?y0-6:y1+14,'text-anchor':'middle',class:'txb',t:label},svg)}
+/* ---------- ui helpers ---------- */
+function el(tag,html,par,cls){const e=document.createElement(tag);if(html!=null)e.innerHTML=html;if(cls)e.className=cls;par&&par.appendChild(e);return e}
+function btn(par,label,fn,cls){const b=el('button',label,par,cls);b.type='button';b.addEventListener('click',fn);return b}
+let sid=0;
+function slider(par,label,min,max,step,val,fmt,on){const w=el('label',null,par,'sl');const id='s'+(++sid);w.innerHTML=`<span>${label}</span><input id="${id}" type="range" min="${min}" max="${max}" step="${step}" value="${val}"><output>${fmt(val)}</output>`;const i=w.querySelector('input'),o=w.querySelector('output');i.addEventListener('input',()=>{o.textContent=fmt(+i.value);on(+i.value)});return{get v(){return +i.value},set(v){i.value=v;o.textContent=fmt(v)}}}
+/* ---------- game registry ---------- */
+const GAMES=[];
+const CH=['師父帶入門談統計學基本觀念','從連加談量化數據的敘述統計量(一)','從排序談量化數據的敘述統計量(二)','質化數據的敘述統計量','從敘述到推論談統計抽樣設計概論','二項分配談連加的抽樣分配(一)','常態分配談連加的抽樣分配(二)','淺談推論統計學全貌','母體平均數的推論統計學','母體比例的推論統計學','列聯表分析','變異數分析','相關分析','簡單線性迴歸分析'];
+function G(o){GAMES.push(o)}
+let store={};try{store=JSON.parse(localStorage.getItem('statgame')||'{}')}catch(_){}
+const save=()=>{try{localStorage.setItem('statgame',JSON.stringify(store))}catch(_){}};
+const termsOf=g=>{const s=[];for(const sec of g.secs)for(const t of DATA.cs[sec]||[])if(!s.includes(t))s.push(t);return s};
+/* ---------- quiz engine ---------- */
+function quiz(api,root,items,opts,need,shuf){
+ // items: [q, answerIndex, why, optsOverride?]
+ let order=M.shuf(items),i=0,res=[];
+ const box=el('div',null,root,'qcard');
+ function show(){box.innerHTML='';
+  const m=el('div',order.map((_,k)=>`<i class="${res[k]===1?'r':res[k]===0?'w':''}"></i>`).join(''),box,'meter');
+  if(i>=order.length){const c=res.filter(x=>x).length;const okk=c>=Math.ceil(order.length*need);
+   el('div',`答對 <b>${c}</b> / ${order.length} 題`,box,'qq');
+   if(okk){api.done(0);api.say('過關！','ok')}else{api.say(`要答對 ${Math.ceil(order.length*need)} 題才過關，再來一次。`,'bad')}
+   btn(box,okk?'再玩一次':'重來',()=>{order=M.shuf(items);i=0;res=[];api.say('');show()},'pri');return}
+  const it0=order[i];let o=it0[3]||opts,ans=it0[1];if(shuf&&it0[3]){const ix=M.shuf(o.map((_,k)=>k));o=ix.map(k=>it0[3][k]);ans=ix.indexOf(it0[1])}const it=[it0[0],ans,it0[2]];
+  el('div',esc(it[0]),box,'qq');
+  const g=el('div',null,box,'opts');
+  o.forEach((t,k)=>btn(g,t.startsWith('<')?t:esc(t),()=>{if(res[i]!=null)return;const r=k===it[1];res[i]=r?1:0;
+   [...g.children].forEach((b,kk)=>{if(kk===it[1])b.classList.add('right');else if(kk===k)b.classList.add('wrong');b.disabled=kk!==it[1]&&kk!==k});
+   el('div',(r?'✔ ':'✘ ')+esc(it[2]),box,'why');m.children[i].className=r?'r':'w';
+   const nb=btn(box,i+1<order.length?'下一題':'看成績',()=>{i++;show()},'pri');nb.style.marginTop='10px';nb.focus()}));
+ }
+ show();
+}
+/* ---------- views ---------- */
+const app=document.getElementById('app');
+let view='games';
+function home(){
+ const done=GAMES.filter(g=>store[g.id]).length;
+ app.innerHTML=`<div class="home"><div class="left"><section class="hero"><div class="wrap">
+ <div class="htxt"><a href="../index.html" style="display:inline-block;margin:0 0 8px;color:var(--heroink);font-weight:800;font-size:15px;text-decoration:none">📘 彬彬公益出版社</a><h1>統計觀念遊樂場</h1>
+ <p>不用手算。拖一拖、抽一抽、調一調，親手把課本十四章、${Object.keys(DATA.cs).length} 節、${allTerms().length} 個統計術語玩進直覺裡。</p></div>
+ ${heroArt()}
+ <div class="prog"><span>已過關 ${done} / ${GAMES.length}</span><span class="bar"><i style="width:${done/GAMES.length*100}%"></i></span></div>
+ </div></section>
+ <div class="wrap tabsw"><div class="tabs" role="group"><button type="button" id="tg" aria-pressed="${view==='games'}">關卡地圖</button><button type="button" id="tt" aria-pressed="${view==='terms'}">術語索引</button></div></div></div><div class="wrap right"><p class="sub">不用手算。拖一拖、抽一抽、調一調，親手把課本十四章、${Object.keys(DATA.cs).length} 節、${allTerms().length} 個統計術語玩進直覺裡。</p><div id="v"></div></div></div>`;
+ document.getElementById('tg').onclick=()=>{view='games';home()};
+ document.getElementById('tt').onclick=()=>{view='terms';home()};
+ const v=document.getElementById('v');
+ if(view==='games'){
+  v.innerHTML=CH.map((c,ci)=>{const gs=GAMES.filter(g=>g.ch===ci+1);return`<section class="ch"><h2><b>第${ci+1}章</b>${esc(c)}</h2><div class="tiles">${gs.map(g=>`<a class="tile${store[g.id]?' done':''}" href="#${g.id}" style="text-decoration:none;color:inherit"><small>${g.secs.join('、')}</small><strong>${esc(g.title)}</strong><small>${esc(g.tag)}</small></a>`).join('')}</div></section>`}).join('');
+ }else{
+  v.innerHTML=`<input id="q" type="search" placeholder="搜尋術語，例如：中位數、型I錯誤" aria-label="搜尋術語"><ul class="terms" id="tl"></ul>`;
+  const q=document.getElementById('q'),tl=document.getElementById('tl');
+  const draw=()=>{const s=q.value.trim();tl.innerHTML=allTerms().filter(t=>!s||t.includes(s)).map(t=>{const secs=Object.keys(DATA.cs).filter(k=>DATA.cs[k].includes(t));const gs=GAMES.filter(g=>g.secs.some(x=>secs.includes(x)));
+   return`<li><div class="t"><b>${esc(t)}</b><span>${secs.join('、')}${DATA.isa[t]?' · 是一種'+esc(DATA.isa[t]):''}</span></div>${DATA.defs[t]?`<p>${esc(DATA.defs[t])}</p>`:''}<div>${gs.map(g=>`<a class="chip" href="#${g.id}">玩：${esc(g.title)}</a>`).join('')}</div></li>`}).join('')||'<li>找不到這個術語。</li>'};
+  q.addEventListener('input',draw);draw();
+ }
+}
+function allTerms(){const s=new Set();for(const k in DATA.cs)DATA.cs[k].forEach(t=>s.add(t));return[...s].sort((a,b)=>a.localeCompare(b,'zh-Hant'))}
+function heroArt(){
+ // seesaw: mean pulled by an outlier, median stays
+ const xs=[30,62,94,126,158,190,336],md=126,mn=Math.round(xs.reduce((a,b)=>a+b)/7);
+ return`<svg viewBox="0 0 360 150" aria-label="蹺蹺板插圖：一個離群值把平均數拉走，中位數不動">
+ <line x1="10" y1="112" x2="350" y2="112" stroke="#f3f8fc" stroke-width="5" stroke-linecap="round"/>
+ ${xs.map((x,i)=>`<circle cx="${x}" cy="${i===6?96:99}" r="${i===6?14:11}" fill="${i===6?'#bfe0f5':'#f3f8fc'}" stroke="#16304a" stroke-width="2"/>`).join('')}
+ <path d="M${md} 118 l-12 26 h24z" fill="#16304a"/><text x="${md-8}" y="34" text-anchor="end" fill="#f3f8fc" font-size="14" font-weight="700">中位數 不動</text><line x1="${md}" y1="22" x2="${md}" y2="84" stroke="#f3f8fc" stroke-width="2" stroke-dasharray="4 3"/>
+ <path d="M${mn} 118 l-12 26 h24z" fill="#bfe0f5"/><text x="${mn+8}" y="58" fill="#bfe0f5" font-size="14" font-weight="700">平均數 被拉走 →</text><line x1="${mn}" y1="46" x2="${mn}" y2="84" stroke="#bfe0f5" stroke-width="2"/>
+ <text x="336" y="72" text-anchor="middle" fill="#bfe0f5" font-size="13" font-weight="700">離群值</text>
+ </svg>`;
+}
+function play(g){
+ const terms=termsOf(g);
+ app.innerHTML=`<header class="gtop"><div class="wrap"><button type="button" id="bk" aria-label="回關卡地圖">←</button><div><small>第${g.ch}章 · ${g.secs.map(s=>s+' '+esc(DATA.sec[s]||'')).join('、')}</small><h1>${esc(g.title)}</h1></div></div></header>
+ <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2b6ca3"/></marker></defs></svg>
+ <main class="wrap game"><div class="side"><section class="how"><h2 class="sh"><i>1</i>怎麼玩</h2><p class="intro">${g.intro}</p><ul class="howto"><li>先看懂上面這段說明，再<b>照順序</b>做第 2 步的任務。</li><li>在第 3 步的畫面上直接<b>拖曳、點按或拉滑桿</b>。</li><li>畫面下方的<b>計算步驟</b>由上往下列出每個數字怎麼來，可以跟同學一起逐步檢查。</li><li>任務全部打勾，第 4 步的觀念卡就會翻開。</li></ul></section><section><h2 class="sh"><i>2</i>任務（照順序做）</h2><ol class="ms" id="ms">${g.missions.map((m,i)=>`<li id="m${i}"><span>${m}</span></li>`).join('')}</ol></section></div><section class="play"><h2 class="sh"><i>3</i>動手玩</h2><div class="stage" id="st"></div><div class="msg" id="msg" role="status"></div></section><div id="aha"></div></main>`;
+ document.getElementById('bk').onclick=()=>{location.hash='home'};
+ const st=document.getElementById('st'),msg=document.getElementById('msg'),aha=document.getElementById('aha');
+ const ok=new Set();
+ const lockAha=()=>{aha.innerHTML=`<h2 class="sh"><i>4</i>觀念卡</h2><p class="lock">完成全部任務，就會翻開這一關的觀念卡（本關術語：${terms.map(esc).join('、')}）。</p>`};
+ const showAha=()=>{aha.innerHTML=`<h2 class="sh"><i>4</i>觀念卡</h2><section class="aha">${g.aha.map(p=>`<p>${p}</p>`).join('')}<p><b>本關術語</b>（點一下看課本定義）</p><div id="tc">${terms.map(t=>`<button type="button" class="chip" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div><div id="td"></div>${nextLink(g)}</section>`;
+  aha.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const t=b.dataset.t;document.getElementById('td').innerHTML=`<div class="def"><b>${esc(t)}</b>${DATA.defs[t]?esc(DATA.defs[t]):'課本 '+Object.keys(DATA.cs).filter(k=>DATA.cs[k].includes(t)).join('、')+' 介紹這個術語'+(DATA.isa[t]?'；它是一種「'+esc(DATA.isa[t])+'」':'')+'。'}</div>`})};
+ const cheer=(big)=>{try{const A=window.AudioContext||window.webkitAudioContext;if(A){const c=cheer.c||(cheer.c=new A());const ns=big?[523.25,659.25,783.99,1046.5]:[659.25,987.77];ns.forEach((fq,j)=>{const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+j*.11;o.type='triangle';o.frequency.value=fq;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.connect(g).connect(c.destination);o.start(t);o.stop(t+.4)})}}catch(_){}
+  const stg=document.getElementById('st');if(stg){stg.classList.remove('win','winbig');void stg.offsetWidth;stg.classList.add(big?'winbig':'win')}
+  const b=document.createElement('div');b.className='pop'+(big?' big':'');b.textContent=big?'★ 全部過關！':'★ 任務完成';document.body.appendChild(b);setTimeout(()=>b.remove(),big?2200:1300);
+  if(big&&stg&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){for(let k=0;k<24;k++){const p=document.createElement('i');p.className='spark';p.style.left=(10+Math.random()*80)+'%';p.style.background=['#2b6ca3','#4aa3d8','#bfe0f5','#2a8a7a'][k%4];p.style.animationDelay=(Math.random()*.3)+'s';stg.appendChild(p);setTimeout(()=>p.remove(),1800)}}};
+ const api={
+  done(i){if(ok.has(i))return;ok.add(i);cheer(ok.size>=g.missions.length);const li=document.getElementById('m'+i);if(li)li.className='ok';mark();if(ok.size>=g.missions.length){if(!store[g.id]){store[g.id]=1;save()}showAha();}},
+  say(t,c){msg.textContent=t||'';msg.className='msg'+(c?' '+c:'')},
+  has:i=>ok.has(i)
+ };
+ const mark=()=>{for(let i=0;i<g.missions.length;i++){const li=document.getElementById('m'+i);if(li&&!ok.has(i)){li.className='on';break}}};
+ mark();lockAha();if(store[g.id])showAha();
+ g.mount(st,api);
+ window.scrollTo(0,0);
+}
+function nextLink(g){const i=GAMES.indexOf(g),n=GAMES[i+1];return n?`<p><a class="chip" href="#${n.id}">下一關：${esc(n.title)} →</a></p>`:'<p>全部關卡都在這裡了。</p>'}
+function route(){const h=location.hash.slice(1);const g=GAMES.find(x=>x.id===h);if(g)play(g);else{home();if(h==='terms'){view='terms';home()}}}
+window.addEventListener('hashchange',route);
+/* ===== 第1章 ===== */
+G({id:'g1-1',ch:1,secs:['1.1'],title:'統計量獵人',tag:'點出句子裡的統計量',
+intro:'課本說：「統計量」是一句話的一部分，而且一定是數字。下面每一句話裡都藏著統計量，把它們全部點出來。',
+missions:['找齊 6 句話裡全部的統計量','失誤不超過 2 次'],
+aha:['統計量不是公式，是<b>一句話裡的數字</b>。它可以來自一群人（平均身高），也可以來自一個人（「一」位男性）。','國字「六」「七」也是統計量。統計學就是研究怎麼「收集、組織、摘要、分析、解讀」這些數字的科學。'],
+mount(st,api){
+ const SS=['美國|NBA|職業|籃球員|的|平均|身高|是|*六|呎|*七|吋。','作者|是|*一|位|男性。','這一班|有|*42|位|同學，|其中|*25|位|是|女生。','今天|台中|的|最高|氣溫|是|攝氏|*31|度。','這家店|的|珍奶|*一|杯|*60|元，|上週|賣出|*1,280|杯。','台灣|約有|*2,300|萬人，|*65|歲以上|約佔|*19|%。'];
+ let miss=0,found=0;const need=SS.join('|').split('|').filter(t=>t[0]==='*').length;
+ const box=el('div',null,st);box.style.fontSize='20px';box.style.lineHeight='2.1';
+ const info=el('div',null,st,'read');
+ const upd=()=>{info.innerHTML=`找到 <b>${found}</b> / ${need}　失誤 <b>${miss}</b>`};
+ const reset=()=>{miss=0;found=0;box.innerHTML='';api.say('');
+  SS.forEach(s=>{const p=el('p',null,box);p.style.margin='4px 0';s.split('|').forEach(t=>{const st_=t[0]==='*';const b=el('span',esc(st_?t.slice(1):t),p,'tok');b.tabIndex=0;b.setAttribute('role','button');
+   const hit=()=>{if(b.classList.contains('hit')||b.classList.contains('miss'))return;if(st_){b.classList.add('hit');found++;if(found===need){api.done(0);if(miss<=2){api.done(1);api.say('全部找齊！','ok')}else api.say('找齊了，但失誤超過 2 次。按「重來」再挑戰。','bad')}}else{b.classList.add('miss');miss++;api.say('「'+(t)+'」不是數字喔。','bad')}upd()};
+   b.addEventListener('click',hit);b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hit()}})})});upd()};
+ btn(el('div',null,st,'row'),'重來',reset);reset();
+}});
+
+G({id:'g1-2',ch:1,secs:['1.2'],title:'全部還是部份？',tag:'母體與樣本',
+intro:'同一份數據集，可能是母體、也可能是樣本。決定的關鍵是：<b>你想知道多大範圍的事實</b>？',
+missions:['8 題中答對 6 題'],
+aha:['<b>母體包含全部數據，樣本包含部份數據。</b>','「三年A班」本身不是母體也不是樣本：只想知道三年A班，它就是母體；想知道全校，它就只是樣本。先問自己「我想知道誰？」再判斷。'],
+mount(st,api){quiz(api,st,[
+ ['只想知道三年A班的事實，手上是三年A班全部同學的身高。',0,'想知道的範圍就是三年A班，而且數據全都在，所以是母體。'],
+ ['想知道全校的事實，手上只有三年A班的身高。',1,'三年A班只是全校的一部份，所以是樣本。'],
+ ['想知道歷年 NBA 的事實，手上是 2025 年 NBA 球員的數據。',1,'2025 年只是 NBA 歷年的一部份。'],
+ ['只想知道 2025 年 NBA 球員的平均身高，手上是 2025 年全部球員的身高。',0,'想知道的就是 2025 年，數據也全都有。'],
+ ['民調公司電話訪問 1,068 位成年人，想了解全體選民的看法。',1,'1,068 人只是全體選民的一部份。'],
+ ['班導收齊全班每個人的期中考成績，只想知道這一班考得如何。',0,'範圍是這一班，數據全收齊了。'],
+ ['品管員從今天生產的一萬瓶飲料中抽出 50 瓶檢驗容量。',1,'50 瓶是一萬瓶的一部份。'],
+ ['你記錄自己這個月每一天的睡眠時數，只想了解自己這個月。',0,'這個月每一天都記到了，就是全部。']
+],['母體','樣本'],.75)}});
+
+G({id:'g1-3',ch:1,secs:['1.3'],title:'參數不動，統計量會跳',tag:'參數與樣本統計量',
+intro:'下面 40 顆球是一個母體（40 位同學的身高）。每按一次「抽 5 顆」，就得到一個樣本。看看哪一個數字會跳、哪一個不會動。',
+missions:['抽樣 6 次，觀察樣本平均數落在哪裡','回答：哪一個數字每次都一樣？'],
+aha:['用母體算出來的統計量叫<b>母體統計量</b>，也叫<b>參數</b>：母體不變，它就不變。','用樣本算出來的叫<b>樣本統計量</b>：每抽一次樣本就換一次，所以會跳動。推論統計學要做的，就是用會跳的樣本統計量去猜不動的參數。'],
+mount(st,api){
+ const pop=Array.from({length:40},()=>Math.round(168+M.rn()*7));const mu=M.mean(pop);
+ let sel=[],hist=[];const s=mkSvg(st,360,250);
+ const sx=lin(150,186,20,340);
+ const draw=()=>{clear(s);pop.forEach((v,i)=>{const x=24+(i%10)*35,y=22+Math.floor(i/10)*30,on=sel.includes(i);S('circle',{cx:x,cy:y,r:13,class:on?'fr':'fl'},s);S('text',{x,y:y+4,'text-anchor':'middle',class:'tx',style:on?'fill:#fff':'' ,t:v},s)});
+  axis(s,sx,200,150,186,6);S('text',{x:20,y:150,class:'txs',t:'每一點 = 一次抽樣的樣本平均數 x̄'},s);
+  marker(s,sx(mu),165,200,'sr','μ = '+f(mu,1));
+  hist.forEach((m,k)=>S('circle',{cx:sx(m),cy:192-(hist.slice(0,k).filter(z=>Math.abs(sx(z)-sx(m))<7).length)*9,r:4.5,class:'fb'},s));
+ };
+ const rd=el('div',null,st,'read');
+ const r=el('div',null,st,'row');
+ btn(r,'抽 5 顆',()=>{sel=M.shuf([...pop.keys()]).slice(0,5);const m=M.mean(sel.map(i=>pop[i]));hist.push(m);steps(rd,[['5 個數字加起來',f(M.sum(sel.map(i=>pop[i])),1)],['除以 5，得到樣本平均數',f(m,1),1],['母體平均數（不會變）',f(mu,1),1]]);draw();
+  if(hist.length>=6&&!api.has(0)){api.done(0);ask()}},'red');
+ const q=el('div',null,st);
+ const ask=()=>{q.innerHTML='<p><b>抽了這麼多次，哪一個數字每次都一樣？</b></p>';const g=el('div',null,q,'row');
+  btn(g,'母體平均數 μ',()=>{api.done(1);api.say('對！μ 是參數，母體不變它就不變。','ok')});btn(g,'樣本平均數 x̄',()=>api.say('再看一次：每次抽樣 x̄ 都不一樣。','bad'))};
+ draw();
+}});
+
+G({id:'g1-4',ch:1,secs:['1.4'],title:'尺度階梯',tag:'名目、順序、區間、比值',
+intro:'四種尺度像一座階梯：名目只能分類，順序能排先後，區間能算差距，比值還能說「幾倍」。幫每一筆數據找到它的階梯。',
+missions:['10 題中答對 7 題'],
+aha:['判斷尺度的口訣：<b>能分類？能排序？差距有意義？「0」代表「沒有」、能說幾倍？</b>每多一個「能」就往上一階。','攝氏 20 度不是 10 度的「兩倍熱」，所以溫度是區間尺度；身高 180 公分是 90 公分的兩倍，所以身高是比值尺度。'],
+mount(st,api){quiz(api,st,[
+ ['血型（A、B、O、AB）',0,'只能分類，沒有先後。'],['學號',0,'數字只是代碼，學號大不代表比較「多」。'],['球衣背號',0,'背號 23 不比背號 7「多」。'],
+ ['滿意度：非常不滿意、不滿意、普通、滿意、非常滿意',1,'有先後順序，但「滿意」減「普通」沒有固定的距離。'],['賽跑名次：第 1、2、3 名',1,'能排序，但第 1 名和第 2 名差幾秒不知道。'],
+ ['攝氏溫度',2,'差距有意義，但 0 度不代表「沒有溫度」，不能說幾倍。'],['西元年份',2,'0 年不是時間的起點，2000 年不是 1000 年的兩倍。'],
+ ['身高（公分）',3,'0 公分代表沒有高度，180 是 90 的兩倍。'],['月收入（元）',3,'0 元就是沒有收入，可以說幾倍。'],['每天走路步數',3,'0 步就是沒走，可以說兩倍。']
+],['名目尺度','順序尺度','區間尺度','比值尺度'],.7)}});
+
+G({id:'g1-5',ch:1,secs:['1.5'],title:'文字還是數字',tag:'質化與量化數據',
+intro:'質化數據用文字或數字代碼紀錄事實；量化數據用數字紀錄事實。小心：長得像數字的，不一定是量化數據。',
+missions:['9 題中答對 7 題'],
+aha:['<b>名目尺度、順序尺度 → 質化數據；區間尺度、比值尺度 → 量化數據。</b>','郵遞區號、滿意度 1～5 分這種「數字代碼」，本質還是質化數據：拿它們算平均數沒有意義。'],
+mount(st,api){quiz(api,st,[
+ ['性別',0,'用文字分類。'],['每週運動時數',1,'用數字紀錄，可以加減。'],['最喜歡的飲料',0,'文字分類。'],['期中考分數',1,'數字，差距有意義。'],
+ ['郵遞區號（例如 407）',0,'數字代碼，407 減 400 沒有意義。'],['教育程度（國中、高中、大學）',0,'順序尺度，屬於質化數據。'],['體重（公斤）',1,'比值尺度。'],['攝氏溫度',1,'區間尺度，屬於量化數據。'],['滿意度，以 1～5 代碼紀錄',0,'1～5 只是順序代碼，本質是質化數據。']
+],['質化數據','量化數據'],.75)}});
+
+G({id:'g1-6',ch:1,secs:['1.6'],title:'說事實還是猜全部',tag:'敘述與推論統計學',
+intro:'敘述統計學「摘要手上的數據」；推論統計學「用樣本去推論母體」。判斷下面每一件事屬於哪一種。',
+missions:['8 題中答對 6 題'],
+aha:['<b>敘述統計學</b>只說手上數據的事實，不往外推。','<b>推論統計學</b>從樣本跨一步到母體，所以一定伴隨不確定性：信賴區間、假設檢定都是為了管理這個不確定性。'],
+mount(st,api){quiz(api,st,[
+ ['本班 42 人的平均身高是 168 公分。',0,'只描述本班。'],['根據 1,068 人電話民調，推估全國支持率為 45% ± 3%。',1,'從樣本推論全國。'],
+ ['畫出本班期中考成績的直方圖。',0,'整理、呈現手上的數據。'],['從 50 瓶抽檢，判斷今天整批飲料平均容量是否不足。',1,'用 50 瓶推論整批。'],
+ ['算出你這學期每天睡眠時數的中位數。',0,'摘要你自己的數據。'],['新藥試驗 200 人，判斷新藥對所有病人是否有效。',1,'推論到所有病人。'],
+ ['公司公布去年全體員工的平均薪資。',0,'去年全體員工就是母體，直接描述。'],['抽 30 顆燈泡測壽命，估計這一批燈泡的平均壽命。',1,'用 30 顆估計整批。']
+],['敘述統計學','推論統計學'],.75)}});
+
+/* ===== 第2章 ===== */
+G({id:'g2-2',ch:2,secs:['2.1','2.2'],title:'平均數蹺蹺板',tag:'平均數是重心',
+intro:'把三角形支點拖到讓蹺蹺板<b>剛好平衡</b>的位置。每一顆球的重量都一樣。支點只要和<b>算術平均數</b>相等，蹺蹺板就會平衡，就過關了！',
+missions:['平衡第 1 組（母體：全班 6 人）','平衡第 2 組（樣本：從全校抽 6 人）','平衡第 3 組（有一個離群值）'],
+aha:['蹺蹺板平衡的那一點，就是<b>平均數</b>。左邊每顆球離支點的距離加起來，剛好等於右邊每顆球離支點的距離加起來。','用全部數據算出來的，叫<b>母體平均數</b>；用抽出來的一部分數據算出來的，叫<b>樣本平均數</b>。兩者算法一樣：把數字全部加起來，再除以數字的個數。差別在身分：母體平均數是參數，樣本平均數是樣本統計量。','第 3 組那顆遠遠的球，把支點拉得老遠：平均數會被離群值拉走。'],
+mount(st,api){
+ const sets=[()=>Array.from({length:6},()=>M.ri(20,80)),()=>Array.from({length:6},()=>M.ri(25,75)),()=>[...Array.from({length:5},()=>M.ri(10,30)),M.ri(95,99)]];
+ let k=0,xs=sets[0](),fx=50,ok=false;
+ const s=mkSvg(st,360,210),sx=lin(0,100,20,340);
+ const rd=el('div',null,st,'read');
+ const draw=()=>{clear(s);const m=M.mean(xs),tq=M.sum(xs.map(x=>x-fx));const ang=clamp(tq*.12,-14,14);const px=sx(fx),py=130;
+  axis(s,sx,190,0,100,10);
+  const g=S('g',{transform:`rotate(${ang} ${px} ${py})`},s);
+  S('rect',{x:16,y:py-6,width:328,height:8,rx:4,class:'fk'},g);
+  const cnt={};xs.forEach(x=>{const c=cnt[x]=(cnt[x]||0)+1;S('circle',{cx:sx(x),cy:py-16-(c-1)*20,r:10,class:k===2&&x>85?'fy':'fb',stroke:'currentColor'},g)});
+  S('path',{d:`M${px} ${py+2} l-14 26 h28z`,class:ok?'fo':'fr'},s);
+  S('text',{x:px,y:py+46,'text-anchor':'middle',class:'txb',t:'支點 '+f(fx,1)},s);
+  if(k===2&&ok){const m5=M.mean(xs.slice(0,5)),x5=sx(m5);S('line',{x1:x5,x2:x5,y1:14,y2:py+30,class:'sb','stroke-width':2,'stroke-dasharray':'5 4'},s);S('text',{x:x5,y:12,'text-anchor':'middle',class:'txb',style:'fill:var(--blue)',t:'沒有離群值時 '+f(m5,1)},s);S('line',{x1:x5,x2:px-6,y1:30,y2:30,class:'sr','stroke-width':4,'marker-end':'url(#arw)'},s);S('text',{x:(x5+px)/2,y:48,'text-anchor':'middle',class:'txb',style:'fill:var(--red)',t:'被拉走 '+f(m-m5,1)},s)}
+  const lbl=k===1?'樣本':'母體';
+  steps(rd,ok?[[`${xs.length} 個數字加起來`,M.sum(xs)],[`除以個數 ${xs.length}，得到${lbl}平均數`,f(m,1),1],['支點位置',f(fx,1),1],k===2&&['沒有離群值時的平均數',f(M.mean(xs.slice(0,5)),1)],k===2&&['被離群值拉走',f(m-M.mean(xs.slice(0,5)),1),1]]:[]);if(!ok)rd.innerHTML=`<p class="hint">${Math.abs(ang)<1?'快平衡了…再一點點':ang>0?'右邊比較重 → 支點往右拖':'← 左邊比較重，支點往左拖'}</p>`;
+  };
+ dragSvg(s,()=>[{id:0,x:sx(fx),y:145}],(_,p)=>{fx=clamp(Math.round((p.x-20)/320*1000)/10,0,100);ok=Math.abs(fx-M.mean(xs))<.6;draw()},()=>{if(ok){fx=Math.round(M.mean(xs)*10)/10;draw();api.done(k);api.say(k<2?'平衡了！支點就停在平均數上。按「下一組」。':'平衡了！看藍色虛線：沒有離群值時，平均數只在那裡。','ok');if(k<2)nx.disabled=false}},40);
+ const r=el('div',null,st,'row');const nx=btn(r,'下一組',()=>{k=Math.min(2,k+1);xs=sets[k]();fx=50;ok=false;nx.disabled=true;api.say('');draw()},'pri');nx.disabled=true;
+ draw();
+}});
+
+G({id:'g2-3',ch:2,secs:['2.3'],title:'變異數方塊',tag:'離均差平方',
+intro:'每個點到平均數的距離，畫成一個正方形。所有正方形面積加起來是<b>平方和</b>。拖動 5 個點，達成目標標準差。',
+missions:['讓樣本標準差 ≈ 2（誤差 0.15 內）','讓樣本標準差 ≈ 5（誤差 0.15 內）','讓變異數 = 0'],
+aha:['每個點到平均數的距離畫成正方形，所有正方形的面積加起來，叫做<b>平方和</b>。', '平方和除以數字的個數，是<b>母體變異數</b>；平方和除以「個數減一」，是<b>樣本變異數</b>。這個「個數減一」叫做樣本的自由度。', '變異數開根號就是<b>標準差</b>，單位回到原始數據的單位。所有點疊在同一處時，正方形全部消失，變異數就是零。'],
+mount(st,api){
+ let xs=[4,7,10,12,16];const s=mkSvg(st,360,230),sx=lin(0,20,20,340);const rd=el('div',null,st,'read');
+ const draw=()=>{clear(s);const m=M.mean(xs);axis(s,sx,200,0,20,2,0,0,v=>v);
+  xs.forEach(x=>{const w=Math.abs(sx(x)-sx(m));S('rect',{x:Math.min(sx(x),sx(m)),y:190-Math.min(w,180),width:w,height:Math.min(w,180),class:'fr','fill-opacity':.16,stroke:'var(--red)'},s)});
+  marker(s,sx(m),20,200,'sk','平均數 '+f(m,2));
+  xs.forEach((x,i)=>S('circle',{cx:sx(x),cy:190,r:10,class:'fb'},s));
+  const ss=M.sum(xs.map(x=>(x-m)**2));
+  steps(rd,[['平均數',f(m,2)],['5 個正方形面積加起來',f(ss,2)],['除以 5，得到母體變異數',f(ss/5,2)],['除以 4，得到樣本變異數',f(ss/4,2),1],['開根號，得到樣本標準差',f(Math.sqrt(ss/4),2),1]]);};
+ dragSvg(s,()=>xs.map((x,i)=>({id:i,x:sx(x),y:190})),(i,p)=>{xs[i]=clamp(Math.round((p.x-20)/16*4)/4,0,20);draw()},()=>{const sd=M.sd(xs);
+  if(Math.abs(sd-2)<.15)api.done(0);if(Math.abs(sd-5)<.15)api.done(1);if(sd<1e-9)api.done(2)});
+ draw();
+}});
+
+G({id:'g2-4',ch:2,secs:['2.4'],title:'莖葉圖拼圖',tag:'把數字種到樹莖上',
+intro:'每個數字切成兩半：個位數是<b>葉子</b>，其餘是<b>樹莖</b>。例如 73 的樹莖是 7、葉子是 3。把每個數字種到正確的樹莖上。',
+missions:['把 12 個數字都種好','看莖葉圖回答：哪一根樹莖的葉子最多？'],
+aha:['莖葉圖同時做到兩件事：<b>保留每一個原始數字</b>，又像橫躺的直方圖一樣，讓你一眼看出數據集中在哪裡。','葉子排好序之後，第三章的排序、中位數、四分位數都能直接從莖葉圖讀出來。'],
+mount(st,api){
+ const xs=M.shuf([...Array.from({length:5},()=>M.ri(70,79)),...Array.from({length:3},()=>M.ri(60,69)),...Array.from({length:2},()=>M.ri(80,89)),M.ri(50,59),M.ri(90,99)]);
+ let i=0;const leaves={5:[],6:[],7:[],8:[],9:[]};
+ const now=el('div',null,st);now.style.cssText='font-size:40px;font-weight:900;text-align:center;margin:4px 0';
+ const tb=el('div',null,st,'grid');
+ const draw=()=>{now.textContent=i<xs.length?xs[i]:'完成！';tb.innerHTML='';
+  [5,6,7,8,9].forEach(stem=>{const r=el('div',null,tb,'row');r.style.flexWrap='nowrap';const b=btn(r,String(stem),()=>{if(i>=xs.length)return;if(Math.floor(xs[i]/10)===stem){leaves[stem].push(xs[i]%10);i++;api.say('');if(i===xs.length){api.done(0);ask()}draw()}else api.say(`${xs[i]} 的樹莖是 ${Math.floor(xs[i]/10)}，不是 ${stem}。`,'bad')});b.style.cssText='flex:none;width:60px';b.setAttribute('aria-label','樹莖 '+stem);
+   const lv=el('div',esc([...leaves[stem]].sort((a,b)=>a-b).join(' ')),r);lv.style.cssText='font-size:22px;letter-spacing:.2em;border-left:3px solid var(--ink);padding-left:10px;min-height:44px;display:flex;align-items:center'})};
+ const q=el('div',null,st);
+ const ask=()=>{q.innerHTML='<p><b>哪一根樹莖的葉子最多？</b></p>';const g=el('div',null,q,'row');[5,6,7,8,9].forEach(sv=>btn(g,String(sv),()=>{const mx=Math.max(...Object.values(leaves).map(a=>a.length));if(leaves[sv].length===mx){api.done(1);api.say(`對，${sv}0 幾分的人最多：數據集中在這裡。`,'ok')}else api.say('數一數每一列的葉子。','bad')}))};
+ draw();
+}});
+
+G({id:'g2-5',ch:2,secs:['2.5','2.6'],title:'組寬調音台',tag:'次數分配與直方圖',
+intro:'同一組 80 個數字，只要改變<b>組寬</b>，次數分配表與直方圖就長得不一樣。轉動組寬，找出數據真正的樣子。',
+missions:['把組寬調到 25 以上：看得出兩座山嗎？','把組寬調到 3 以下：太碎了嗎？','找一個組寬，讓兩座山清楚出現（5～10）'],
+aha:['<b>次數分配</b>把落在同一個「左關右開區間」的數字數一數；<b>直方圖</b>用寬度等於區間寬度、高度等於絕對次數的長方形，邊靠邊畫出來。','組寬太寬，細節被抹平（兩座山變一座）；組寬太窄，每一組只有零星幾個，看不出形狀。選組寬是一種判斷，不是公式。'],
+mount(st,api){
+ const xs=[...Array.from({length:45},()=>55+M.rn()*6),...Array.from({length:35},()=>80+M.rn()*5)].map(x=>Math.round(clamp(x,35,99)));
+ const s=mkSvg(st,360,220),sx=lin(30,100,24,344);const tw=el('div',null,st,'scroll');
+ let w=10;
+ const draw=()=>{clear(s);const bins=[];for(let a=30;a<100;a+=w)bins.push([a,Math.min(a+w,100),xs.filter(x=>x>=a&&x<a+w).length]);const mx=Math.max(...bins.map(b=>b[2]));const sy=lin(0,mx,190,20);
+  bins.forEach(b=>S('rect',{x:sx(b[0]),y:sy(b[2]),width:sx(b[1])-sx(b[0]),height:190-sy(b[2]),class:'fb','fill-opacity':.75,stroke:'var(--card)'},s));
+  axis(s,sx,190,30,100,10,0,0,v=>v);S('text',{x:24,y:14,class:'txs',t:'絕對次數（最高 '+mx+'）'},s);
+  tw.innerHTML=`<table class="t"><tr><th>區間 [a, b)</th>${bins.map(b=>`<td>${b[0]}–${f(b[1],1)}</td>`).join('')}</tr><tr><th>次數</th>${bins.map(b=>`<td>${b[2]}</td>`).join('')}</tr></table>`};
+ const c=el('div',null,st,'ctl');
+ slider(c,'組寬',2,35,1,w,v=>v,v=>{w=v;draw();if(v>=25)api.done(0);if(v<=3)api.done(1);if(v>=5&&v<=10&&api.has(0)&&api.has(1))api.done(2)});
+ draw();
+}});
+
+G({id:'g2-7',ch:2,secs:['2.7'],title:'表格框架與快速公式',tag:'連加的兩條路',
+intro:'把數據放進表格框架，一欄一欄連加。樣本變異數有兩條路：<b>定義公式</b>要先算平均數，<b>快速公式</b>只要 Σx 和 Σx²。',
+missions:['加到 5 筆以上，看兩條公式算出來是否一樣','回答：哪一欄「不必先知道平均數」，數據來一筆就能加一筆？'],
+aha:['<b>表格框架</b>把計算拆成一欄一欄，每一欄最後做一次<b>連加</b>。', '樣本變異數有兩條路。定義法要先算出平均數；<b>快速法</b>只需要「數字的總和」和「每個數字自己平方的總和」兩欄，資料一筆一筆進來就能一路加下去，數據多的時候特別省事。兩條路的答案一定相同。'],
+mount(st,api){
+ let xs=[3,8,5];const tw=el('div',null,st,'scroll'),rd=el('div',null,st,'read');
+ const draw=()=>{const n=xs.length,m=M.mean(xs);const sx_=M.sum(xs),sx2=M.sum(xs.map(x=>x*x)),ss=M.sum(xs.map(x=>(x-m)**2));
+  tw.innerHTML=`<table class="t"><tr><th>數字</th><th>減去平均數</th><th>再平方</th><th>數字自己平方</th></tr>${xs.map(x=>`<tr><td>${x}</td><td>${f(x-m,2)}</td><td>${f((x-m)**2,2)}</td><td>${x*x}</td></tr>`).join('')}<tr><th>總和 ${sx_}</th><th>${f(M.sum(xs.map(x=>x-m)),2)}</th><th>${f(ss,2)}</th><th>總和 ${sx2}</th></tr></table>`;
+  steps(rd,[['數字個數',n],['定義法：第三欄總和',f(ss,2)],['除以 '+(n-1)+'，得到樣本變異數',f(ss/(n-1),3),1],['快速法：第四欄總和',sx2],['減去「總和平方除以 '+n+'」',f(sx_*sx_/n,3)],['相減',f(sx2-sx_*sx_/n,3)],['除以 '+(n-1)+'，得到樣本變異數',f((sx2-sx_*sx_/n)/(n-1),3),1],['兩條路的答案',Math.abs(ss/(n-1)-(sx2-sx_*sx_/n)/(n-1))<1e-9?'一樣':'不一樣']]);
+  if(n>=5&&!api.has(0)){api.done(0);ask()}};
+ const r=el('div',null,st,'row');btn(r,'加一筆數據',()=>{xs.push(M.ri(1,20));draw()},'red');btn(r,'重來',()=>{xs=[3,8,5];draw()});
+ const q=el('div',null,st);
+ const ask=()=>{q.innerHTML='<p><b>哪一欄不必先知道平均數，就能邊收數據邊連加？</b></p>';const g=el('div',null,q,'row');
+  btn(g,'(x − x̄)² 欄',()=>api.say('這一欄要先知道 x̄，每加一筆數據 x̄ 就變了，整欄都要重算。','bad'));btn(g,'x² 欄',()=>{api.done(1);api.say('對！x 和 x² 只看自己，來一筆加一筆。','ok')})};
+ draw();
+}});
+/* ===== 第3章 ===== */
+G({id:'g3-1',ch:3,secs:['3.1'],title:'排序快手',tag:'由小到大',
+intro:'中位數、四分位數、百分位數，全都從<b>排序</b>開始。由小到大依序點擊 9 個數字。',
+missions:['由小到大點完 9 個數字','再來一次，10 秒內完成'],
+aha:['數字由小到大排好之後，正中間那一個就是<b>中位數</b>。9 個數字的正中間是第 5 個。', '第二章靠「連加」得到平均數與變異數；第三章靠「排序」得到中位數與各種位置測度。兩條路，兩種統計量。'],
+mount(st,api){
+ let xs,next,t0,tm;const g=el('div',null,st,'grid');g.style.gridTemplateColumns='repeat(3,minmax(0,1fr))';const rd=el('div',null,st,'read');
+ const start=()=>{xs=M.shuf([...new Set(Array.from({length:30},()=>M.ri(1,99)))].slice(0,9));next=0;t0=performance.now();g.innerHTML='';rd.textContent='';api.say('');
+  const sorted=[...xs].sort((a,b)=>a-b);
+  xs.forEach(x=>{const b=btn(g,String(x),()=>{if(b.disabled)return;if(x===sorted[next]){b.disabled=true;b.textContent=`${x}（第${next+1}）`;next++;if(next===9){const sec=(performance.now()-t0)/1000;api.done(0);if(sec<=10&&api.has(0)&&runs>0)api.done(1);runs++;
+    steps(rd,[['用時',f(sec,1)+' 秒'],['由小到大排好',sorted.map((v,i)=>i===4?`<b style="color:var(--red)">[${v}]</b>`:v).join('、')],['取正中間第 5 個，得到中位數',sorted[4],1]]);
+    api.say(sec<=10&&runs>1?'10 秒內完成！':'完成！再按「再來一次」挑戰 10 秒內。','ok')}}else{api.say(`還有比 ${x} 更小的數字喔。`,'bad')}});b.style.fontSize='22px'})};
+ let runs=0;btn(el('div',null,st,'row'),'再來一次',start,'pri');start();
+}});
+
+G({id:'g3-2',ch:3,secs:['3.2'],title:'離群值拔河',tag:'平均數怕離群值，中位數不怕',
+intro:'9 位員工的月薪（千元），每 15 千元一個人。深藍三角形是<b>平均數</b>，淺藍三角形是<b>中位數</b>。你可以左右拖動任何一個點。',
+missions:['只拖<b>一個</b>點，把平均數推過 95','按「重設」，只拖一個點，試著把中位數也推過 95','讓兩個點疊在一起，做出一個<b>眾數</b>'],
+aha:['平均數是把數字全部加起來再除以個數，<b>每一個數字的大小都算進去</b>，一個超大的數字就能把平均數拉走。', '中位數只看<b>排序後的位置</b>：最大的那個點再怎麼大，它還是排在最後一個，正中間那個人沒有換，中位數就不動。', '眾數是出現最多次的數字。三者都是<b>集中趨勢測度</b>。報告薪資、房價這種有極端值的數據時，中位數通常更能代表一般人。'],
+mount(st,api){
+ const init=[20,35,50,65,80,95,110,125,140];let xs=[...init],phase=0;
+ const s=mkSvg(st,360,210),sx=lin(0,300,20,340);const rd=el('div',null,st,'read');
+ const ys=()=>{const c={};return xs.map(x=>{c[x]=(c[x]||0)+1;return 150-(c[x]-1)*18})};
+ const draw=()=>{clear(s);const m=M.mean(xs),md=M.med(xs);axis(s,sx,175,0,300,50,0,0,v=>v);
+  const y=ys();xs.forEach((x,i)=>S('circle',{cx:sx(x),cy:y[i],r:8,class:x===init[i]?'fb':'fy',stroke:'currentColor'},s));
+  S('path',{d:`M${sx(m)} 26 l-9 -16 h18z`,class:'fr'},s);S('line',{x1:sx(m),x2:sx(m),y1:28,y2:165,class:'sr','stroke-dasharray':'4 3'},s);S('text',{x:sx(m)+12,y:22,class:'txb',style:'fill:var(--red)',t:'平均數 '+f(m,1)},s);
+  S('path',{d:`M${sx(md)} 62 l-9 -16 h18z`,class:'fb'},s);S('line',{x1:sx(md),x2:sx(md),y1:64,y2:165,class:'sb','stroke-dasharray':'4 3'},s);S('text',{x:sx(md)+12,y:58,class:'txb',style:'fill:var(--blue)',t:'中位數 '+f(md,1)},s);
+  S('line',{x1:sx(80),x2:sx(80),y1:84,y2:165,class:'sk','stroke-width':1.5,'stroke-dasharray':'2 4'},s);S('text',{x:sx(80),y:96,'text-anchor':'end',class:'txs',t:'起點 80 '},s);
+  if(Math.abs(m-80)>=2){S('line',{x1:sx(80),x2:sx(m)-(m>80?8:-8),y1:38,y2:38,class:'sr','stroke-width':5,'marker-end':'url(#arw)'},s);S('text',{x:(sx(80)+sx(m))/2,y:52,'text-anchor':'middle',class:'txb',style:'fill:var(--red)',t:'平均數被拉走 '+f(Math.abs(m-80),1)},s)}
+  const cnt={};xs.forEach(x=>cnt[x]=(cnt[x]||0)+1);const mx=Math.max(...Object.values(cnt));const mode=mx>1?Object.keys(cnt).filter(k=>cnt[k]===mx).join('、'):'沒有（每個數字都只出現一次）';
+  steps(rd,[['9 個月薪加起來',f(M.sum(xs),0)],['除以 9，得到平均數',f(m,1),1],['平均數移動了',(m>=80?'+':'−')+f(Math.abs(m-80),1),1],['排序取第 5 個，得到中位數',f(md,1),1],['中位數移動了',(md>=80?'+':'−')+f(Math.abs(md-80),1),1],['眾數',mode]])};
+ const moved=()=>xs.filter((x,i)=>x!==init[i]).length;
+ dragSvg(s,()=>{const y=ys();return xs.map((x,i)=>({id:i,x:sx(x),y:y[i]}))},(i,p)=>{xs[i]=clamp(Math.round((p.x-20)/320*300/5)*5,0,300);draw()},(i)=>{
+  const m=M.mean(xs),md=M.med(xs),n=moved();
+  if(!api.has(0)){if(m>95&&n<=1){api.done(0);api.say('一個點就把平均數拉過 95 了！現在按「重設」，換中位數試試。','ok')}else if(n>1)api.say('只能動一個點喔，按「重設」再來。','bad')}
+  else if(!api.has(1)&&phase===1){if(n<=1&&Math.max(...xs)>=250&&md<=95){api.done(1);api.say(`你把一個點拖到 ${Math.max(...xs)}，中位數還是 ${f(md,1)}。拖到天邊也拉不動！`,'ok')}else if(n>1)api.say('只能動一個點喔，按「重設」再來。','bad')}
+  const cnt={};xs.forEach(x=>cnt[x]=(cnt[x]||0)+1);if(Math.max(...Object.values(cnt))>1)api.done(2)});
+ btn(el('div',null,st,'row'),'重設',()=>{xs=[...init];if(api.has(0))phase=1;api.say('');draw()});
+ draw();
+}});
+
+G({id:'g3-3',ch:3,secs:['3.3'],title:'我站在哪裡',tag:'位置測度：百分位數、Z 與 T 分數',
+intro:'全班 39 位同學的成績已經在下面。標著「你」的大圓點就是<b>你</b>，用滑桿改變你的分數，看你在全班的位置。',
+missions:['讓你的 Z 分數 = 1（±0.05）','讓你的 T 分數 = 30（±0.5）','剛好超過第三個四分位數 Q3','擠進前 10%（超過第九個十分位數）'],
+aha:['<b>四分位數</b>三個、<b>十分位數</b>九個、<b>百分位數</b>九十九個，它們把排序好的數字切成等份，告訴你贏過多少人。', '<b>Z 分數</b>說的是：你離平均數有幾個標準差。高於平均是正的，低於平均是負的。全班的 Z 分數平均起來是零，標準差是一。', '<b>T 分數</b>把 Z 分數乘以十再加上五十，讓平均數變成五十、標準差變成十，就不會出現負數和小數。'],
+mount(st,api){
+ const cls=Array.from({length:39},()=>Math.round(clamp(66+M.rn()*12,20,100)));let me=60;
+ const s=mkSvg(st,360,200),sx=lin(20,100,20,340);const rd=el('div',null,st,'read');
+ const draw=()=>{clear(s);const all=[...cls,me],m=M.mean(all),sd=M.sd(all),z=(me-m)/sd,q1=M.q(all,.25),q2=M.q(all,.5),q3=M.q(all,.75),d9=M.q(all,.9),pr=all.filter(x=>x<me).length/all.length*100;
+  axis(s,sx,170,20,100,10,0,0,v=>v);
+  [[q1,'Q1'],[q2,'Q2'],[q3,'Q3'],[d9,'D9']].forEach(([v,l])=>{S('line',{x1:sx(v),x2:sx(v),y1:30,y2:170,class:'gr','stroke-dasharray':'3 3'},s);S('text',{x:sx(v),y:24,'text-anchor':'middle',class:'txs',t:l},s)});
+  const c={};cls.forEach(x=>{const k=Math.round(x/2);c[k]=(c[k]||0)+1;S('circle',{cx:sx(x),cy:162-(c[k]-1)*10,r:4.5,class:'fb'},s)});
+  S('circle',{cx:sx(me),cy:110,r:10,class:'fy',stroke:'currentColor','stroke-width':2},s);S('text',{x:sx(me),y:92,'text-anchor':'middle',class:'txb',t:'你'},s);S('line',{x1:sx(me),x2:sx(me),y1:120,y2:168,class:'sk'},s);
+  steps(rd,[['你贏過全班',f(pr,0)+'% 的人',1],['三個四分位數',`${f(q1,1)}・${f(q2,1)}・${f(q3,1)}`],['第九個十分位數',f(d9,1)],['全班平均數',f(m,2)],['全班標準差',f(sd,2)],['離平均幾個標準差，得到 Z 分數',f(z,2),1],['乘 10 再加 50，得到 T 分數',f(50+10*z,1),1]]);
+  if(Math.abs(z-1)<=.05)api.done(0);if(Math.abs(50+10*z-30)<=.5)api.done(1);if(me>q3)api.done(2);if(me>d9)api.done(3)};
+ slider(el('div',null,st,'ctl'),'你的分數',20,100,.5,me,v=>f(v,1),v=>{me=v;draw()});draw();
+}});
+
+G({id:'g3-4',ch:3,secs:['3.4'],title:'盒鬚圖籬笆',tag:'四分位數間距與離群值',
+intro:'拖動任何一個點，盒鬚圖會即時重畫。虛線是<b>內籬笆</b>（Q1 − 1.5 IQR、Q3 + 1.5 IQR），點線是<b>外籬笆</b>（± 3 IQR）。',
+missions:['做出一個<b>可疑離群值</b>（越過內籬笆、沒越過外籬笆）','做出一個<b>離群值</b>（越過外籬笆）','讓四分位數間距 IQR ≤ 10'],
+aha:['<b>間距</b>是最大值減最小值，只看兩個極端，所以一個離群值就能讓它暴增。', '<b>四分位數間距</b>是第三四分位數減第一四分位數，只看中間一半的數據，不怕極端值。', '盒鬚圖用四分位數間距蓋籬笆：越過內籬笆是可疑離群值，越過外籬笆就是離群值。'],
+mount(st,api){
+ let xs=[38,42,45,47,50,52,55,57,60,63,68];const s=mkSvg(st,360,210),sx=lin(-40,160,16,344);const rd=el('div',null,st,'read');
+ const draw=()=>{clear(s);const q1=M.q(xs,.25),q2=M.q(xs,.5),q3=M.q(xs,.75),iqr=q3-q1,li=q1-1.5*iqr,ri=q3+1.5*iqr,lo=q1-3*iqr,ro=q3+3*iqr;
+  axis(s,sx,190,-40,160,20,0,0,v=>v);
+  [[li,'4 3'],[ri,'4 3'],[lo,'1 4'],[ro,'1 4']].forEach(([v,d])=>{if(v>-40&&v<160)S('line',{x1:sx(v),x2:sx(v),y1:20,y2:180,class:'sbad','stroke-dasharray':d,'stroke-width':1.5},s)});
+  const inn=xs.filter(x=>x>=li&&x<=ri),wl=Math.min(...inn),wr=Math.max(...inn),yb=70;
+  S('line',{x1:sx(wl),x2:sx(q1),y1:yb,y2:yb,class:'sk','stroke-width':2},s);S('line',{x1:sx(q3),x2:sx(wr),y1:yb,y2:yb,class:'sk','stroke-width':2},s);
+  [wl,wr].forEach(v=>S('line',{x1:sx(v),x2:sx(v),y1:yb-10,y2:yb+10,class:'sk','stroke-width':2},s));
+  S('rect',{x:sx(q1),y:yb-22,width:Math.max(1,sx(q3)-sx(q1)),height:44,class:'fy',stroke:'currentColor','stroke-width':2},s);S('line',{x1:sx(q2),x2:sx(q2),y1:yb-22,y2:yb+22,class:'sk','stroke-width':3},s);
+  let sus=0,out=0;const c={};xs.forEach(x=>{const k=Math.round(x);c[k]=(c[k]||0)+1;const o=x<lo||x>ro,su=!o&&(x<li||x>ri);if(o)out++;if(su)sus++;S('circle',{cx:sx(x),cy:150-(c[k]-1)*14,r:7,class:o?'fbad':su?'fr':'fb','fill-opacity':su?.6:1},s)});
+  steps(rd,[['第一四分位數',f(q1,1)],['第三四分位數',f(q3,1)],['相減，得到四分位數間距',f(iqr,1),1],['內籬笆（各推 1.5 倍）',`${f(li,1)} 與 ${f(ri,1)}`],['外籬笆（各推 3 倍）',`${f(lo,1)} 與 ${f(ro,1)}`],['可疑離群值',sus+' 個',1],['離群值',out+' 個',1],['間距（最大減最小）',f(Math.max(...xs)-Math.min(...xs),1)]]);
+  return{sus,out,iqr}};
+ dragSvg(s,()=>{const c={};return xs.map((x,i)=>{const k=Math.round(x);c[k]=(c[k]||0)+1;return{id:i,x:sx(x),y:150-(c[k]-1)*14}})},(i,p)=>{xs[i]=clamp(Math.round((p.x-16)/328*200-40),-40,160);draw()},()=>{const r=draw();if(r.sus)api.done(0);if(r.out)api.done(1);if(r.iqr<=10)api.done(2)});
+ btn(el('div',null,st,'row'),'重設',()=>{xs=[38,42,45,47,50,52,55,57,60,63,68];draw()});draw();
+}});
+
+G({id:'g3-5',ch:3,secs:['3.5'],title:'捏形狀',tag:'偏度與扁度',
+intro:'用兩個滑桿捏出次數分配的形狀，看<b>偏度</b>、<b>扁度</b>，以及平均數與中位數誰跑在前面。',
+missions:['做出右偏：偏度 > 0.5','做出左偏：偏度 < −0.5','做出「尖扁」的分配：扁度 > 4'],
+aha:['<b>偏度</b>衡量次數分配的非對稱程度：大於 0 右偏（尾巴拖向右）、小於 0 左偏、等於 0 對稱。','右偏時，長尾巴裡的大數字把<b>平均數拉到中位數的右邊</b>；左偏則相反。看兩者的先後就能猜出偏向。','<b>扁度</b>衡量高瘦矮胖：常態分配的扁度是 3；大於 3 是尖扁（中間尖、尾巴厚），小於 3 是平扁。'],
+mount(st,api){
+ let sk=0,sh=2;const s=mkSvg(st,360,210);const rd=el('div',null,st,'read');const sx=lin(-5,5,20,340);
+ const draw=()=>{clear(s);const a=sk*6,N=400,xs=[],ps=[];for(let i=0;i<=N;i++){const x=-5+10*i/N;const g=Math.exp(-Math.pow(Math.abs(x)/1.2,sh));xs.push(x);ps.push(g*2*M.ncdf(a*x))}
+  const Z=M.sum(ps),w=ps.map(p=>p/Z),m=M.sum(xs.map((x,i)=>x*w[i])),v=M.sum(xs.map((x,i)=>(x-m)**2*w[i])),sd=Math.sqrt(v),s3=M.sum(xs.map((x,i)=>((x-m)/sd)**3*w[i])),k4=M.sum(xs.map((x,i)=>((x-m)/sd)**4*w[i]));
+  let c=0,md=0;for(let i=0;i<=N;i++){c+=w[i];if(c>=.5){md=xs[i];break}}
+  const mx=Math.max(...ps),sy=lin(0,mx,180,30);
+  S('path',{d:'M'+xs.map((x,i)=>`${sx(x)} ${sy(ps[i])}`).join('L')+`L${sx(5)} 180L${sx(-5)} 180Z`,class:'fb','fill-opacity':.25,stroke:'var(--blue)','stroke-width':2},s);
+  S('line',{x1:20,x2:340,y1:180,y2:180,class:'ax'},s);
+  marker(s,sx(m),30,180,'sr','');marker(s,sx(md),50,180,'sb','');
+  S('text',{x:sx(m)+(m>=md?6:-6),y:26,'text-anchor':m>=md?'start':'end',class:'txb',style:'fill:var(--red)',t:'平均數'},s);S('text',{x:sx(md)+(m>=md?-6:6),y:46,'text-anchor':m>=md?'end':'start',class:'txb',style:'fill:var(--blue)',t:'中位數'},s);
+  steps(rd,[['偏度',`${f(s3,2)}（${Math.abs(s3)<.1?'近乎對稱':s3>0?'右偏':'左偏'}）`,1],['扁度（常態是 3）',`${f(k4,2)}（${k4>3.1?'尖扁':k4<2.9?'平扁':'接近常態'}）`,1]],'讀數');
+  if(s3>.5)api.done(0);if(s3<-.5)api.done(1);if(k4>4)api.done(2)};
+ const c=el('div',null,st,'ctl');slider(c,'偏向',-1,1,.05,0,v=>f(v,2),v=>{sk=v;draw()});slider(c,'尖↔平',.8,6,.1,2,v=>f(v,1),v=>{sh=v;draw()});draw();
+}});
+
+G({id:'g3-6',ch:3,secs:['3.6'],title:'誰比較冒險',tag:'變異係數',
+intro:'標準差大，就一定比較冒險嗎？比較兩支股票的<b>相對</b>風險。',
+missions:['5 題中答對 4 題'],
+aha:['標準差的大小跟數據本身的大小綁在一起：100 元的股票跳 10 元，和 20 元的股票跳 5 元，不能直接比。', '<b>變異係數</b>是標準差除以平均數，把風險換算成「每一塊錢的平均價格，要承擔多少波動」，才能跨規模比較。'],
+mount(st,api){quiz(api,st,[
+ ['股票甲：平均股價 100 元、標準差 10 元。股票乙：平均 20 元、標準差 5 元。',1,'甲 10÷100 = 0.10；乙 5÷20 = 0.25，乙相對風險高。'],
+ ['股票甲：平均 50 元、標準差 5 元。股票乙：平均 500 元、標準差 50 元。',2,'兩者變異係數都是 0.10。'],
+ ['基金甲：平均報酬 8%、標準差 4%。基金乙：平均報酬 12%、標準差 9%。',1,'甲 0.5；乙 0.75。'],
+ ['大象體重：平均 5,000 公斤、標準差 500。老鼠體重：平均 20 公克、標準差 4。誰的體重「相對」比較參差？',1,'大象 0.10；老鼠 0.20。'],
+ ['股票甲：平均 30 元、標準差 6 元。股票乙：平均 60 元、標準差 9 元。',0,'甲 0.20；乙 0.15。']
+],['甲','乙','一樣'],.8)}});
+
+/* ===== 第4章 ===== */
+G({id:'g4-2',ch:4,secs:['4.1','4.2'],title:'數數兒：手搖飲甜度',tag:'絕對、相對、累加次數',
+intro:'下面是今天 25 杯手搖飲的甜度（質化數據，而且是順序尺度）。用 + − 數一數每一種甜度有幾杯。',
+missions:['數對每一種甜度的絕對次數','看表回答：「半糖以下（含）」佔全部的幾成？'],
+aha:['質化數據只能<b>數數兒</b>。數出來的是<b>絕對次數</b>；除以總數得到<b>相對次數</b>，可以寫成<b>分數</b>（6/25）、<b>比例</b>（0.24）或<b>百分比</b>（24%）。','甜度有順序，所以可以一路加上去得到<b>累加相對次數</b>：「半糖以下佔幾成」直接查累加那一欄。'],
+mount(st,api){
+ const L=['無糖','微糖','半糖','少糖','全糖'];const w=[3,5,7,6,4];const orders=M.shuf(w.flatMap((n,i)=>Array(n).fill(i)));
+ const tk=el('div',orders.map(i=>`<span class="chip">${L[i]}</span>`).join(''),st);
+ const cnt=[0,0,0,0,0];const g=el('div',null,st,'grid');g.style.gridTemplateColumns='repeat(auto-fit,minmax(150px,1fr))';
+ const tw=el('div',null,st,'scroll');
+ const draw=()=>{g.innerHTML='';L.forEach((l,i)=>{const r=el('div',null,g,'row');r.style.flexWrap='nowrap';el('b',l,r).style.minWidth='3em';btn(r,'−',()=>{cnt[i]=Math.max(0,cnt[i]-1);draw()}).setAttribute('aria-label',l+'減一');el('b',String(cnt[i]),r).style.cssText='min-width:2em;text-align:center;font-size:20px';btn(r,'+',()=>{cnt[i]++;draw()}).setAttribute('aria-label',l+'加一')});
+  const okk=cnt.every((c,i)=>c===w[i]);
+  if(okk){api.done(0);let cu=0;tw.innerHTML=`<table class="t"><tr><th>甜度</th><th>絕對次數</th><th>分數</th><th>比例</th><th>百分比</th><th>累加相對次數</th></tr>${L.map((l,i)=>{cu+=w[i];return`<tr><td>${l}</td><td>${w[i]}</td><td>${w[i]}/25</td><td>${f(w[i]/25,2)}</td><td>${f(w[i]*4,0)}%</td><td>${f(cu/25,2)}</td></tr>`}).join('')}</table>`;ask()}
+  else{tw.innerHTML='';api.say(M.sum(cnt)===25?'總數對了，但有幾種數錯了。':'')}};
+ const q=el('div',null,st);let asked=false;
+ const ask=()=>{if(asked)return;asked=true;q.innerHTML='<p><b>「半糖以下（含）」佔幾成？</b></p>';const r=el('div',null,q,'row');['0.28','0.60','0.84'].forEach(a=>btn(r,a,()=>{if(a==='0.60'){api.done(1);api.say('對！無糖＋微糖＋半糖 = 15/25 = 0.60，就是累加相對次數。','ok')}else api.say('看「半糖」那一列的累加相對次數。','bad')}))};
+ draw();
+}});
+
+const CHT={pie:`<svg viewBox="0 0 80 60" width="80" height="60" aria-hidden="true"><circle cx="40" cy="30" r="24" fill="var(--blue)"/><path d="M40 30 L40 6 A24 24 0 0 1 62 40 Z" fill="var(--red)"/><path d="M40 30 L62 40 A24 24 0 0 1 30 52 Z" fill="var(--sun)"/></svg>`,
+pareto:`<svg viewBox="0 0 80 60" width="80" height="60" aria-hidden="true"><rect x="8" y="12" width="14" height="44" fill="var(--blue)"/><rect x="24" y="28" width="14" height="28" fill="var(--blue)"/><rect x="40" y="40" width="14" height="16" fill="var(--blue)"/><rect x="56" y="48" width="14" height="8" fill="var(--blue)"/><polyline points="15,30 31,16 47,9 63,6" fill="none" stroke="var(--red)" stroke-width="3"/></svg>`,
+rose:`<svg viewBox="0 0 80 60" width="80" height="60" aria-hidden="true"><path d="M40 30 L40 4 A26 26 0 0 1 66 30Z" fill="var(--blue)"/><path d="M40 30 L54 30 A14 14 0 0 1 40 44Z" fill="var(--red)"/><path d="M40 30 L40 50 A20 20 0 0 1 20 30Z" fill="var(--sun)"/><path d="M40 30 L30 30 A10 10 0 0 1 40 20Z" fill="var(--ok)"/></svg>`,
+bar:`<svg viewBox="0 0 80 60" width="80" height="60" aria-hidden="true"><rect x="8" y="30" width="12" height="26" fill="var(--blue)"/><rect x="26" y="14" width="12" height="42" fill="var(--blue)"/><rect x="44" y="38" width="12" height="18" fill="var(--blue)"/><rect x="62" y="22" width="12" height="34" fill="var(--blue)"/></svg>`};
+G({id:'g4-3',ch:4,secs:['4.3'],title:'圖表選秀',tag:'長條圖、圓餅圖、柏拉圖、玫瑰圖',
+intro:'質化數據的次數分配有四種常見的圖。根據你想說的故事，挑出最合適的那一張。',
+missions:['6 題中答對 5 題'],
+aha:['<b>長條圖</b>：比較各類別的次數，長條可以分開。<b>圓餅圖</b>：部分佔全體的比例。','<b>柏拉圖</b>：長條由高到低排，再疊一條累加百分比折線，用來抓出「少數關鍵原因」。','<b>玫瑰圖</b>：結合長條圖的高度與圓餅圖的角度，適合方向、時段這種繞一圈的類別。'],
+mount(st,api){const O=[CHT.bar+'<br>長條圖',CHT.pie+'<br>圓餅圖',CHT.pareto+'<br>柏拉圖',CHT.rose+'<br>玫瑰圖'];quiz(api,st,[
+ ['想看各甜度佔全部訂單的比例。',1,'部分與全體的關係，用圓餅圖。'],
+ ['想找出造成退貨的「少數關鍵原因」：由高到低排，並看累加百分比。',2,'這正是柏拉圖的用途。'],
+ ['想看一天 24 個時段的來客數，時間是繞一圈的。',3,'繞一圈的類別，玫瑰圖最自然。'],
+ ['想比較四家分店這個月的來客數。',0,'比較各類別次數，用長條圖。'],
+ ['想看全班血型的組成比例。',1,'部分佔全體。'],
+ ['想看颱風季各風向的出現次數。',3,'風向繞一圈，用玫瑰圖。']
+],O,.8)}});
+/* ===== 第5章 ===== */
+G({id:'g5-1',ch:5,secs:['5.1','5.2','5.3','5.5'],title:'研究規劃師',tag:'研究母體、個體、抽樣單元、名冊',
+intro:'你要研究「<b>台中市國中生每天睡多久</b>」。動手抽樣之前，先把研究的零件一個一個認出來。',
+missions:['7 題中答對 6 題'],
+aha:['<b>研究母體</b>是研究成果適用的個體集合；<b>個體</b>是不可分割的實體。','<b>抽樣單元</b>是母體的一種「分割」：每個個體都要被分到、而且只能分到一個子集合。一人可以喜歡很多科，所以「喜歡的科目」切不出分割。','<b>名冊</b>是抽樣單元的名單。抽到的數據放進<b>表格</b>：一列是一筆紀錄（一個個體），一欄是一個欄位（一個變數），這就是<b>研究樣本</b>。'],
+mount(st,api){quiz(api,st,[
+ ['這項研究的「研究母體」是？',0,'研究結論要適用的，是台中市全體國中生。',['台中市全體國中生','抽到的 300 位學生','台中市所有國中','學生的睡眠時數']],
+ ['「個體」是？',0,'不可分割的實體是一位學生。',['一位國中生','一所國中','一個班','一小時']],
+ ['如果先抽學校、再調查整所學校，那「抽樣單元」是？',0,'被抽的單位是一所國中。',['一所國中','一位學生','一個縣市','一份問卷']],
+ ['這時候的「名冊」是？',0,'名冊是抽樣單元的名單。',['台中市所有國中的名單','學生的睡眠紀錄','問卷題目','抽中的學生']],
+ ['抽到的 300 位學生的回答整理成表格，這叫做？',0,'實際拿到手的數據集是研究樣本。',['研究樣本','研究母體','名冊','參數']],
+ ['表格裡，「睡眠時數」是一個？',0,'欄位（變數）；每一位學生是一筆紀錄。',['欄位','紀錄','名冊','抽樣單元']],
+ ['下面哪一種切法「不能」當抽樣單元？',0,'一人可以喜歡很多科，子集合會重疊，不是分割。',['按「喜歡的科目」分組','按學校','按班級','按座號尾數']]
+],null,.85,true)}});
+
+G({id:'g5-4',ch:5,secs:['5.4'],title:'抽樣大亂鬥',tag:'五種抽樣設計',
+intro:'全校 48 位學生（三個年級，年級越高睡越少）。用五種方法各抽樣幾次，每一次的樣本平均數會畫在對應的那一排。直線是真正的母體平均數 μ。',
+missions:['五種方法都至少抽 3 次','回答：哪一種方法每次都抽到同一群人，而且一直偏離 μ？','回答：哪一種方法的樣本平均數最分散？'],
+aha:['<b>機率抽樣</b>（完全隨機、系統、分層、集群）讓每個個體都有已知的機會被抽到，樣本平均數會圍著母體平均數跳動。', '<b>方便抽樣</b>只抽最方便的那群人（離門口最近的七年級），每次都一樣、每次都偏，多抽幾次也救不回來。', '<b>集群抽樣</b>一次抽整班；若班與班差很多，結果就很分散。<b>分層抽樣</b>每一層都抽到，最穩。'],
+mount(st,api){
+ const C=8,R=6;const grade=c=>c<3?0:c<6?1:2;const pop=[];for(let c=0;c<C;c++)for(let r=0;r<R;r++)pop.push({c,r,g:grade(c),v:+(([8.6,7.8,6.9][grade(c)])+M.rn()*.35).toFixed(1)});
+ const mu=M.mean(pop.map(p=>p.v));const meth=['完全隨機','系統','分層','集群','方便'];const res=meth.map(()=>[]);let sel=[];
+ const draw_=(k)=>{let idx;if(k===0)idx=M.shuf([...pop.keys()]).slice(0,8);
+  if(k===1){const st=M.ri(0,5);idx=Array.from({length:8},(_,i)=>st+i*6)}
+  if(k===2){idx=[0,1,2].flatMap(g=>M.shuf(pop.map((p,i)=>p.g===g?i:-1).filter(i=>i>=0)).slice(0,g===2?2:3))}
+  if(k===3){const c=M.ri(0,C-1);idx=pop.map((p,i)=>p.c===c?i:-1).filter(i=>i>=0)}
+  if(k===4){idx=pop.map((p,i)=>[i,p.c+p.r*.3]).sort((a,b)=>a[1]-b[1]).slice(0,8).map(a=>a[0])}
+  sel=idx;res[k].push(M.mean(idx.map(i=>pop[i].v)));draw();
+  if(res.every(r=>r.length>=3)&&!api.has(0)){api.done(0);ask()}};
+ const s=mkSvg(st,360,330),sx=lin(6,9.2,90,345);
+ const draw=()=>{clear(s);const cols=['#bfe0f5','#4aa3d8','#1f4e79'];
+  S('text',{x:8,y:14,class:'txs',t:'七年級（班1–3） 八年級（班4–6） 九年級（班7–8）'},s);S('rect',{x:2,y:124,width:30,height:16,rx:3,class:'fk'},s);S('text',{x:36,y:136,class:'txs',t:'← 門口'},s);
+  pop.forEach((p,i)=>{S('circle',{cx:20+p.c*44,cy:110-p.r*17,r:7,fill:cols[p.g],'fill-opacity':sel.includes(i)?1:.35,stroke:sel.includes(i)?'currentColor':'none','stroke-width':2.5},s)});
+  meth.forEach((m,k)=>{const y=170+k*32;S('text',{x:4,y:y+4,class:'tx',t:m},s);S('line',{x1:90,x2:345,y1:y,y2:y,class:'gr'},s);res[k].forEach(v=>S('circle',{cx:sx(v),cy:y,r:4.5,class:k===4?'fr':'fb','fill-opacity':.7},s))});
+  S('line',{x1:sx(mu),x2:sx(mu),y1:152,y2:322,class:'sk','stroke-width':2},s);S('text',{x:sx(mu),y:150,'text-anchor':'middle',class:'txb',t:'μ = '+f(mu,2)},s);
+  [6.5,7,7.5,8,8.5,9].forEach(v=>S('text',{x:sx(v),y:328,'text-anchor':'middle',class:'txs',t:v},s))};
+ const r=el('div',null,st,'row');meth.forEach((m,k)=>btn(r,m,()=>draw_(k)));
+ const q=el('div',null,st);
+ const ask=()=>{q.innerHTML='<p><b>哪一種方法每次都抽到同一群人，而且一直偏離 μ？</b></p>';const g=el('div',null,q,'row');meth.forEach(m=>btn(g,m+'抽樣',()=>{if(m==='方便'){api.done(1);api.say('對！方便抽樣的偏差，抽再多次也不會消失。','ok');ask2()}else api.say('看看哪一排的點全部疊在同一個地方，而且離 μ 很遠。','bad')}))};
+ const ask2=()=>{q.innerHTML='<p><b>機率抽樣裡，哪一種的樣本平均數最分散？</b></p>';const g=el('div',null,q,'row');meth.slice(0,4).forEach(m=>btn(g,m+'抽樣',()=>{if(m==='集群'){api.done(2);api.say('對！一次抽一整班，抽到七年級班或九年級班差很多。','ok')}else api.say('比較每一排點的左右寬度。','bad')}))};
+ draw();
+}});
+
+/* ===== 第6章 ===== */
+G({id:'g6-1',ch:6,secs:['6.1'],title:'是不是二項實驗',tag:'成功或失敗',
+intro:'二項實驗只紀錄「成功」或「失敗」，實驗次數固定、每次成功機率一樣、彼此獨立。判斷下列情境。',
+missions:['9 題中答對 7 題'],
+aha:['二項實驗的零件：<b>實驗次數</b>（固定不變）與<b>成功機率</b>（每次都一樣），兩個都是參數。', '<b>成功次數</b>在事前不知道會是多少，它是一個<b>隨機變數</b>。從母體隨機抽樣、記錄成功或失敗，就叫<b>二項抽樣</b>。'],
+mount(st,api){const Y=['是二項實驗','不是'];quiz(api,st,[
+ ['丟一枚硬幣 10 次，記正面次數。',0,'次數固定、只有正反、機率不變。',Y],['隨機訪問 100 位選民，記支持甲的人數。',0,'二項抽樣：成功＝支持甲。',Y],
+ ['擲骰子 20 次，記點數總和。',1,'紀錄的不是成功次數，而是點數總和。',Y],['一直丟硬幣直到出現正面，記丟了幾次。',1,'實驗次數不固定。',Y],
+ ['品管抽 50 瓶，記不合格的瓶數。',0,'成功＝不合格（成功只是「我們關心的事」）。',Y],['記錄班上每個人的身高。',1,'身高是量化數據，不是成功或失敗。',Y],
+ ['投籃 10 次，每次命中率都是 0.4，記命中次數。',0,'n=10、p=0.4。',Y],
+ ['丟硬幣 10 次記正面數。哪一個是「隨機變數」？',2,'n 和 p 事先就定好；x 要做完實驗才知道。',['n = 10','p = 0.5','x = 正面次數']],
+ ['隨機訪問 100 位選民。「成功機率 p」指的是？',1,'p 是母體中支持者的比例，是參數。',['100','母體中支持甲的比例','樣本中支持甲的人數']]
+],null,.75,true)}});
+
+G({id:'g6-2',ch:6,secs:['6.2','6.3'],title:'二項分配工坊',tag:'n 與 p 決定形狀',
+intro:'調整實驗次數 n 與成功機率 p，看二項分配的機率函數長什麼樣子。深藍線是平均數 np，淺藍帶是平均數 ± 一個標準差。',
+missions:['讓平均數 np = 6（n 要大於 6）','n = 10 時，讓分配最分散（標準差最大）','讓 P(x = 0) 超過 0.5'],
+aha:['<b>二項分配</b>是成功次數的機率分配，由兩個參數決定：實驗次數與成功機率。', '平均數是實驗次數乘以成功機率；變異數再多乘一個失敗機率；標準差是變異數開根號。', '成功機率是一半時，分配最散、也最對稱；成功機率靠近零或一時，分配擠向一邊，變成偏的。'],
+mount(st,api){
+ let n=10,p=.3;const s=mkSvg(st,360,210);const rd=el('div',null,st,'read');
+ const draw=()=>{clear(s);const b=M.bin(n,p),mu=n*p,sd=Math.sqrt(n*p*(1-p)),mx=Math.max(...b),sx=lin(-.5,n+.5,20,340),sy=lin(0,Math.max(mx,.05),180,20),w=Math.min(28,300/(n+1)*.8);
+  S('rect',{x:sx(mu-sd),y:20,width:Math.max(1,sx(mu+sd)-sx(mu-sd)),height:160,class:'fb','fill-opacity':.12},s);
+  b.forEach((v,k)=>{S('rect',{x:sx(k)-w/2,y:sy(v),width:w,height:180-sy(v),class:'fb'},s);if(n<=20||k%2===0)S('text',{x:sx(k),y:196,'text-anchor':'middle',class:'txs',t:k},s)});
+  S('line',{x1:20,x2:340,y1:180,y2:180,class:'ax'},s);marker(s,sx(mu),24,180,'sr','np = '+f(mu,2));
+  steps(rd,[['次數乘成功機率，得到平均數',f(mu,2),1],['再乘失敗機率，得到變異數',f(n*p*(1-p),3)],['開根號，得到標準差',f(sd,3),1],['一次都沒成功的機率',f(b[0],3)]]);
+  if(Math.abs(mu-6)<.001&&n>6)api.done(0);if(n===10&&Math.abs(p-.5)<.001)api.done(1);if(b[0]>.5)api.done(2)};
+ const c=el('div',null,st,'ctl');slider(c,'實驗次數 n',1,30,1,n,v=>v,v=>{n=v;draw()});slider(c,'成功機率 p',0,1,.05,p,v=>f(v,2),v=>{p=v;draw()});draw();
+}});
+
+G({id:'g6-4',ch:6,secs:['6.4'],title:'樣本比例機',tag:'樣本比例的抽樣分配',
+intro:'罐子裡 30% 是紅球（母體比例 p = 0.3）。每做一次實驗抽 n 顆，算出樣本比例 p̂。按一下做 200 次實驗，把每一個 p̂ 堆成直方圖。',
+missions:['n = 10 時做一輪，看 p̂ 有多散','把 n 調大，讓 p̂ 的標準差小於 0.05','回答：p̂ 的抽樣分配，中心在哪裡？'],
+aha:['每做一次實驗就得到一個樣本比例；把<b>所有可能的樣本比例</b>收集起來的機率分配，叫做<b>樣本比例的抽樣分配</b>。', '它的中心就是母體比例。每次抽的人數變成四倍，散布只剩一半。'],
+mount(st,api){
+ const p=.3;let n=10,ph=[];const s=mkSvg(st,360,210),sx=lin(0,1,20,340);const rd=el('div',null,st,'read');
+ const draw=()=>{clear(s);axis(s,sx,180,0,1,.1,0,0,v=>f(v,1));const bins=Array(50).fill(0);ph.forEach(v=>bins[Math.min(49,Math.floor(v*50))]++);const mx=Math.max(1,...bins),sy=lin(0,mx,175,20);
+  bins.forEach((c,i)=>c&&S('rect',{x:sx(i/50)+.5,y:sy(c),width:sx(.02)-sx(0)-1,height:175-sy(c),class:'fb'},s));marker(s,sx(p),20,180,'sr','p = 0.3');
+  const th=Math.sqrt(p*(1-p)/n);steps(rd,[['每次抽幾個',n],['做了幾次實驗',ph.length],['樣本比例的平均',ph.length?f(M.mean(ph),3):'—',1],['樣本比例的標準差',ph.length>1?f(M.sd(ph),3):'—',1],['理論上的標準差',f(th,3)]])};
+ const c=el('div',null,st,'ctl');slider(c,'樣本數 n',5,200,5,n,v=>v,v=>{n=v;ph=[];draw()});
+ btn(el('div',null,st,'row'),'做 200 次實驗',()=>{for(let k=0;k<200;k++){let x=0;for(let i=0;i<n;i++)if(Math.random()<p)x++;ph.push(x/n)}draw();
+  if(n===10)api.done(0);if(api.has(0)&&ph.length>=200&&M.sd(ph)<.05){api.done(1);ask()}},'red');
+ const q=el('div',null,st);const ask=()=>{if(q.innerHTML)return;q.innerHTML='<p><b>p̂ 的抽樣分配，中心在哪裡？</b></p>';const g=el('div',null,q,'row');[['母體比例 p = 0.3',1],['0.5',0],['看 n 而定',0]].forEach(([t,o])=>btn(g,t,()=>{if(o){api.done(2);api.say('對！不管 n 多大，中心都在 p。n 只改變散布。','ok')}else api.say('看直方圖的中心和深藍線的位置。','bad')}))};
+ draw();
+}});
+
+/* ===== 第7章 ===== */
+G({id:'g7-1',ch:7,secs:['7.1'],title:'常態對對碰',tag:'μ 決定位置、σ 決定胖瘦',
+intro:'調整平均數 μ 與標準差 σ，讓你的淺藍曲線疊上深藍虛線的目標曲線。',
+missions:['對準第 1 條曲線','對準第 2 條曲線','對準第 3 條曲線'],
+aha:['<b>常態分配</b>由兩個參數決定：平均數把鐘形曲線左右平移；標準差讓它變胖變瘦。', '曲線下的總面積永遠是一，所以標準差變大時，曲線變矮變寬；標準差變小時，曲線變高變窄。'],
+mount(st,api){
+ const T=[[170,6],[158,12],[182,4]];let k=0,mu=165,sd=8;const s=mkSvg(st,360,200),sx=lin(130,210,20,340),sy=lin(0,.11,180,14);
+ const path=(m,sg)=>{let d='';for(let x=130;x<=210;x+=.5)d+=(d?'L':'M')+sx(x)+' '+sy(M.npdf(x,m,sg));return d};
+ const draw=()=>{clear(s);axis(s,sx,180,130,210,10,0,0,v=>v);const[tm,ts]=T[k];S('path',{d:path(tm,ts),fill:'none',class:'sr','stroke-width':3,'stroke-dasharray':'6 4'},s);S('path',{d:path(mu,sd),fill:'none',class:'sb','stroke-width':3},s);
+  S('text',{x:24,y:20,class:'txb',t:`目標 ${k+1}/3`},s);
+  if(Math.abs(mu-tm)<=1&&Math.abs(sd-ts)<=.5&&!api.has(k)){api.done(k);api.say(k<2?'對準了！換下一條。':'三條全對準！','ok');if(k<2){k++;setTimeout(draw,600)}}};
+ const c=el('div',null,st,'ctl');slider(c,'平均數 μ',140,200,.5,mu,v=>f(v,1),v=>{mu=v;draw()});slider(c,'標準差 σ',2,15,.25,sd,v=>f(v,2),v=>{sd=v;draw()});draw();
+}});
+
+G({id:'g7-2',ch:7,secs:['7.2'],title:'面積獵人',tag:'查表與反查表',
+intro:'標準常態分配下，兩條深藍線之間的面積就是機率。拉動 a 與 b 完成任務。',
+missions:['查表：a 拉到最左，b 放在 1.00，讀出累加面積','反查表：a 在最左，找出 b 讓累加面積 = 0.90','找出對稱的 −z 與 z，讓中間面積 = 0.95'],
+aha:['<b>查表</b>：給一個位置，查出它左邊的<b>累加面積</b>。例如位置 1 左邊的面積是 0.8413。', '<b>反查表</b>：給一個面積，倒過來找位置。例如累加面積 0.90 對應的位置大約是 1.28。', '兩個位置之間的<b>區間機率</b>，就是兩個累加面積相減。正中間 95% 落在正負 1.96 之間，這個數字後面的信賴區間會一直用到。'],
+mount(st,api){
+ let a=-1,b=1;const s=mkSvg(st,360,200),sx=lin(-3.6,3.6,20,340),sy=lin(0,.42,175,12);const rd=el('div',null,st,'read');
+ const draw=()=>{clear(s);let d='';for(let x=Math.max(a,-3.6);x<=b;x+=.02)d+=(d?'L':'M')+sx(x)+' '+sy(M.npdf(x));if(b>a)S('path',{d:d+`L${sx(b)} 175L${sx(Math.max(a,-3.6))} 175Z`,class:'fr','fill-opacity':.35},s);
+  let c='';for(let x=-3.6;x<=3.6;x+=.02)c+=(c?'L':'M')+sx(x)+' '+sy(M.npdf(x));S('path',{d:c,fill:'none',class:'sk','stroke-width':2},s);axis(s,sx,175,-3,3,1,0,0,v=>v);
+  [a,b].forEach((v,i)=>{if(v>=-3.6)marker(s,sx(v),14,175,'sr',i?'b':'a')});
+  const A=a<=-3.5?0:M.ncdf(a),B=M.ncdf(b),area=Math.max(0,B-A);
+  steps(rd,[['左端點',a<=-3.5?'負無限大':f(a,2)],['右端點',f(b,2)],['右端點左邊的面積',f(B,4)],['左端點左邊的面積',f(A,4)],['相減，得到中間的機率',f(area,4),1]]);
+  if(a<=-3.5&&Math.abs(b-1)<.005)api.done(0);if(a<=-3.5&&Math.abs(B-.9)<.003)api.done(1);if(Math.abs(a+b)<.015&&Math.abs(area-.95)<.003)api.done(2)};
+ const c=el('div',null,st,'ctl');slider(c,'a',-3.5,3.5,.01,a,v=>v<=-3.5?'−∞':f(v,2),v=>{a=v;draw()});slider(c,'b',-3.5,3.5,.01,b,v=>f(v,2),v=>{b=v;draw()});draw();
+}});
+
+G({id:'g7-3',ch:7,secs:['7.3'],title:'誰比較突出',tag:'Z 分數把不同常態放在一起比',
+intro:'不同的常態分配，平均數和標準差都不一樣。把它們轉成 Z 分數，就能放在同一把尺上比較。',
+missions:['5 題中答對 4 題'],
+aha:['任何常態分配的數字，減掉它那一群的平均數，再除以那一群的標準差，就換算成<b>標準常態分配</b>上的位置：平均數是零，標準差是一。', '換算後的數字越大，代表在自己那一群裡越突出。不同群的人，就能放在同一把尺上比。'],
+mount(st,api){const O=['前者','後者','一樣突出'];quiz(api,st,[
+ ['小明身高 180 公分（男生 μ = 172、σ = 6）；小華身高 168 公分（女生 μ = 160、σ = 5）。誰在自己那一群裡比較高？',1,'小明 Z = 8÷6 = 1.33；小華 Z = 8÷5 = 1.6。',O],
+ ['統計考 78 分（全班 μ = 70、σ = 4）；會計考 85 分（全班 μ = 75、σ = 10）。哪一科考得比較突出？',0,'統計 Z = 2；會計 Z = 1。',O],
+ ['新生兒體重 4.2 公斤（μ = 3.2、σ = 0.5）；身長 56 公分（μ = 50、σ = 3）。哪一項比較突出？',2,'兩者 Z 都是 2。',O],
+ ['甲跑 100 公尺 12.0 秒（μ = 13.0、σ = 0.5）；乙跑 12.5 秒（μ = 14.0、σ = 1.0）。時間越短越好，誰比較突出？',0,'甲 Z = −2；乙 Z = −1.5。甲比平均快更多個標準差。',O],
+ ['把常態隨機變數 X 減掉 μ、再除以 σ，得到的 Z 平均數與標準差是？',0,'這就是標準化。',['0 和 1','μ 和 σ','0 和 σ']]
+],null,.8,true)}});
+
+G({id:'g7-5',ch:7,secs:['7.4','7.5','8.1'],title:'中央極限機',tag:'樣本平均數的抽樣分配',
+intro:'選一個被抽樣母體、設定樣本數 n，按「抽 1,000 組」：機器會抽 1,000 個獨立隨機樣本，把每一組的樣本平均數堆成直方圖。深藍曲線是中央極限定理預測的常態曲線。',
+missions:['常態母體：n = 2 抽一次，x̄ 已經是常態了嗎？','右偏母體：n = 1 抽一次，看 x̄ 有多偏','右偏母體：調大 n，讓 x̄ 的偏度絕對值 < 0.3'],
+aha:['從<b>常態母體</b>抽樣，不管每次抽幾個，樣本平均數的抽樣分配都是常態。', '<b>中央極限定理</b>：不管母體長什麼樣子，只要每次抽的數量夠多（課本建議超過 30），樣本平均數的抽樣分配就近似常態。它的中心是母體平均數，散布是母體標準差除以「抽樣數的平方根」。', '這就是後面所有信賴區間與假設檢定，敢用常態分配（或 t 分配）的理由。'],
+mount(st,api){
+ const P={norm:['常態',()=>5+M.rn()*2],unif:['均勻',()=>2+Math.random()*6],skew:['右偏',()=>2+(-Math.log(1-Math.random()))*2],bi:['雙峰',()=>Math.random()<.5?3+M.rn()*.6:7+M.rn()*.6]};
+ let pk='skew',n=1,xb=[];const s=mkSvg(st,360,250),sx=lin(0,14,20,340);const rd=el('div',null,st,'read');
+ const pop=k=>Array.from({length:4000},P[k][1]);let pp=pop(pk);
+ const hist=(arr,y0,y1,cls,lo=0,hi=14,nb=56)=>{const b=Array(nb).fill(0);arr.forEach(v=>{const i=Math.floor((v-lo)/(hi-lo)*nb);if(i>=0&&i<nb)b[i]++});const mx=Math.max(1,...b);b.forEach((c,i)=>c&&S('rect',{x:sx(lo+i*(hi-lo)/nb),y:y1-(y1-y0)*c/mx,width:sx((hi-lo)/nb)-sx(0)-.5,height:(y1-y0)*c/mx,class:cls},s));return mx};
+ const draw=()=>{clear(s);S('text',{x:20,y:14,class:'txs',t:'被抽樣母體：'+P[pk][0]},s);hist(pp,20,80,'fs');S('line',{x1:20,x2:340,y1:80,y2:80,class:'ax'},s);
+  S('text',{x:20,y:104,class:'txs',t:`樣本平均數 x̄ 的抽樣分配（n = ${n}）`},s);
+  if(xb.length){const mx=hist(xb,110,220,'fb');const m=M.mean(pp),sg=M.sd(pp)/Math.sqrt(n);const bw=14/56;let d='';for(let x=0;x<=14;x+=.05){const y=220-110*(M.npdf(x,m,sg)*xb.length*bw)/mx;d+=(d?'L':'M')+sx(x)+' '+Math.max(105,y)}S('path',{d,fill:'none',class:'sr','stroke-width':2},s)}
+  axis(s,sx,220,0,14,2,0,0,v=>v);
+  if(xb.length){const m=M.mean(xb),sd=M.sd(xb),sk=M.mean(xb.map(v=>((v-m)/sd)**3));steps(rd,[['樣本平均數的平均',f(m,2),1],['母體平均數',f(M.mean(pp),2)],['樣本平均數的標準差',f(sd,3),1],['理論上的標準差',f(M.sd(pp)/Math.sqrt(n),3)],['偏度（0 是對稱）',f(sk,2),1]]);return sk}rd.textContent='按「抽 1,000 組」開始。'};
+ const r=el('div',null,st,'row');Object.keys(P).forEach(k=>btn(r,P[k][0],()=>{pk=k;pp=pop(k);xb=[];draw()}));
+ const c=el('div',null,st,'ctl');slider(c,'樣本數 n',1,100,1,n,v=>v,v=>{n=v;xb=[];draw()});
+ btn(el('div',null,st,'row'),'抽 1,000 組',()=>{xb=Array.from({length:1000},()=>{let t=0;for(let i=0;i<n;i++)t+=P[pk][1]();return t/n});const sk=draw();
+  if(pk==='norm'&&n===2)api.done(0);if(pk==='skew'&&n===1)api.done(1);if(pk==='skew'&&Math.abs(sk)<.3&&n>1)api.done(2)},'red');
+ draw();
+}});
+
+/* ===== 第8章 ===== */
+G({id:'g8-2',ch:8,secs:['8.2'],title:'信賴區間套圈圈',tag:'信心水準是「套中率」',
+intro:'真正的母體平均數 μ = 50 是那根黑柱子。每抽一次樣本（n = 25），就丟出一個圈：中間的點是<b>點估計</b> x̄，圈的寬度是<b>區間估計</b>。綠色＝套中 μ，玫瑰色＝沒套中。',
+missions:['信心水準 95%：丟滿 100 個圈，看套中率','換成 99%：區間變寬還是變窄？丟 20 個看看','換成 80%：丟滿 100 個圈'],
+aha:['每一個<b>信賴區間</b>不是套中就是沒套中。<b>信心水準 95%</b> 說的是：用這個方法丟很多次，大約 95% 會套中母體平均數。', '信心水準越高，圈要越寬才套得住；想要又窄又有信心，就得加大樣本數。'],
+mount(st,api){
+ const mu=50,sg=10,n=25;let cl=.95,iv=[],tot=0,hit=0;const s=mkSvg(st,360,260),sx=lin(40,60,20,340);const rd=el('div',null,st,'read');
+ const draw=()=>{clear(s);axis(s,sx,245,40,60,5,0,0,v=>v);S('line',{x1:sx(mu),x2:sx(mu),y1:4,y2:240,class:'sk','stroke-width':3},s);
+  iv.slice(-40).forEach((v,i)=>{const y=8+i*5.8,c=v[1]<=mu&&mu<=v[2];S('line',{x1:sx(Math.max(40,v[1])),x2:sx(Math.min(60,v[2])),y1:y,y2:y,class:c?'so':'sbad','stroke-width':3},s);S('circle',{cx:sx(v[0]),cy:y,r:2.5,class:'fk'},s)});
+  steps(rd,[['信心水準',f(cl*100,0)+'%'],['每個圈的半寬',f(M.ninv(1-(1-cl)/2)*sg/Math.sqrt(n),2)],['丟了幾個圈',tot],['套中幾個',hit],['相除，得到套中率',(tot?f(hit/tot*100,1):'—')+'%',1]])};
+ const toss=k=>{const z=M.ninv(1-(1-cl)/2);for(let i=0;i<k;i++){let t=0;for(let j=0;j<n;j++)t+=mu+M.rn()*sg;const xb=t/n,E=z*sg/Math.sqrt(n);iv.push([xb,xb-E,xb+E]);tot++;if(Math.abs(xb-mu)<=E)hit++}draw();
+  if(cl===.95&&tot>=100)api.done(0);if(cl===.99&&tot>=20&&api.has(0))api.done(1);if(cl===.8&&tot>=100&&api.has(1))api.done(2)};
+ const r=el('div',null,st,'row');[.8,.9,.95,.99].forEach(v=>btn(r,f(v*100,0)+'%',()=>{cl=v;iv=[];tot=0;hit=0;draw()}));
+ const r2=el('div',null,st,'row');btn(r2,'丟 1 個',()=>toss(1));btn(r2,'丟 20 個',()=>toss(20),'red');draw();
+}});
+
+G({id:'g8-3',ch:8,secs:['8.3'],title:'檢定法庭',tag:'型I錯誤、型II錯誤、檢定力',
+intro:'虛無假設 H₀：μ = 100（被告無罪）。灰色曲線是 H₀ 為真時 x̄ 的抽樣分配，淺藍曲線是真實 μ = 100 + δ 時的抽樣分配（σ = 10）。深藍區域是<b>拒絕域</b>。',
+missions:['把顯著水準 α 調到 0.02 以下：型I錯誤變小，型II錯誤呢？','α = 0.05、δ = 3 時，把檢定力調到 0.8 以上','改成雙尾檢定：同樣條件下，檢定力變高還是變低？'],
+aha:['<b>型I錯誤</b>：虛無假設是對的，卻拒絕了它（冤枉好人），發生的機率就是<b>顯著水準</b>。<b>型II錯誤</b>：虛無假設是錯的，卻沒有拒絕它（放走壞人）。', '兩種錯誤互相拉扯：拒絕域縮小，冤枉的少了，放走的就多了。一減去型II錯誤的機率叫<b>檢定力</b>。想同時壓低兩種錯誤，唯一的辦法是加大樣本數。', '雙尾檢定把顯著水準分到兩邊，每一邊只剩一半，所以在同一個方向上的檢定力比單尾低。'],
+mount(st,api){
+ let al=.05,n=16,de=3,tail='right';const s=mkSvg(st,360,220);const rd=el('div',null,st,'read');
+ const draw=()=>{clear(s);const se=10/Math.sqrt(n),lo=100-4.5*se-Math.max(0,-de),hi=100+4.5*se+Math.max(0,de),sx=lin(lo,hi,16,344),pk=M.npdf(0,0,se),sy=lin(0,pk,190,24);
+  const mu1=100+(tail==='left'?-de:de);const zc=tail==='two'?M.ninv(1-al/2):M.ninv(1-al);const cR=100+zc*se,cL=100-zc*se;
+  const inR=x=>tail==='right'?x>=cR:tail==='left'?x<=cL:(x>=cR||x<=cL);
+  const area=(m,cond,cls,op)=>{let d='',on=false;for(let x=lo;x<=hi;x+=(hi-lo)/400){const y=sy(M.npdf(x,m,se));if(cond(x)){d+=(on?'L':'M'+sx(x)+' 190L')+sx(x)+' '+y;on=true}else if(on){d+=`L${sx(x)} 190Z`;on=false}}if(on)d+=`L${sx(hi)} 190Z`;if(d)S('path',{d,class:cls,'fill-opacity':op},s)};
+  area(mu1,x=>!inR(x),'fb',.25);area(100,inR,'fr',.6);
+  const crv=(m,cls,dash)=>{let d='';for(let x=lo;x<=hi;x+=(hi-lo)/300)d+=(d?'L':'M')+sx(x)+' '+sy(M.npdf(x,m,se));S('path',{d,fill:'none',class:cls,'stroke-width':2.5,'stroke-dasharray':dash||''},s)};
+  crv(100,'sk','5 4');crv(mu1,'sb');S('line',{x1:16,x2:344,y1:190,y2:190,class:'ax'},s);
+  S('text',{x:sx(100),y:18,'text-anchor':'middle',class:'txb',t:'H₀：μ=100'},s);if(de)S('text',{x:sx(mu1),y:208,'text-anchor':'middle',class:'txb',style:'fill:var(--blue)',t:'真實 μ='+f(mu1,1)},s);
+  const beta=tail==='right'?M.ncdf(cR,mu1,se):tail==='left'?1-M.ncdf(cL,mu1,se):M.ncdf(cR,mu1,se)-M.ncdf(cL,mu1,se);const pw=1-beta;
+  steps(rd,[['型I錯誤（深藍面積）',f(al,3),1],['型II錯誤（淺藍面積）',f(beta,3)],['1 減型II錯誤，得到檢定力',f(pw,3),1]]);
+  if(al<=.02)api.done(0);if(Math.abs(al-.05)<.001&&de===3&&pw>=.8&&tail!=='two')api.done(1);if(tail==='two'&&api.has(1))api.done(2)};
+ const r=el('div',null,st,'row');[['左尾','left'],['右尾','right'],['雙尾','two']].forEach(([l,v])=>btn(r,l+'檢定',()=>{tail=v;draw()}));
+ const c=el('div',null,st,'ctl');slider(c,'顯著水準 α',.01,.2,.01,al,v=>f(v,2),v=>{al=v;draw()});slider(c,'樣本數 n',4,100,1,n,v=>v,v=>{n=v;draw()});slider(c,'真實差距 δ',0,10,.5,de,v=>f(v,1),v=>{de=v;draw()});draw();
+}});
+
+G({id:'g8-4',ch:8,secs:['8.3'],title:'假設與尾巴',tag:'研究假設、虛無假設、拒絕域',
+intro:'假設檢定的第一步，是把文字翻譯成<b>統計假設</b>：研究假設 H₁ 往哪個方向，就決定是左尾、右尾還是雙尾。',
+missions:['10 題中答對 8 題'],
+aha:['<b>研究假設</b>放你想證明的主張；<b>虛無假設</b>放它的反面，而且包含「等於」。研究假設說「小於」是左尾檢定，說「大於」是右尾檢定，說「不等於」是雙尾檢定。', '<b>檢定統計量</b>落入<b>拒絕域</b>，就拒絕虛無假設；沒落入，就不拒絕虛無假設。「不拒絕」不等於證明虛無假設是對的，只是證據不夠。'],
+mount(st,api){const T=['左尾檢定','右尾檢定','雙尾檢定'];quiz(api,st,[
+ ['廠商宣稱電池平均壽命 500 小時，消基會懷疑「不到」500 小時。',0,'H₁：μ < 500。',T],['新教學法想證明平均成績「高於」舊的 70 分。',1,'H₁：μ > 70。',T],
+ ['機器應裝 500 ml，想檢查平均容量「是否不等於」500 ml。',2,'H₁：μ ≠ 500。',T],['候選人甲的支持率是否「超過」五成？',1,'H₁：p > 0.5。',T],['新藥是否「降低」平均血壓？',0,'H₁：μ新 − μ舊 < 0。',T],
+ ['檢定統計量落入拒絕域，結論是？',0,'落入拒絕域就拒絕 H₀。',['拒絕虛無假設','不拒絕虛無假設','證明虛無假設為真']],
+ ['H₀ 其實是對的，你卻拒絕了它。這是？',0,'拒絕正確的虛無假設。',['型I錯誤','型II錯誤','沒有犯錯']],
+ ['H₀ 其實是錯的，你卻沒有拒絕它。這是？',1,'沒拒絕錯誤的虛無假設。',['型I錯誤','型II錯誤','檢定力']],
+ ['顯著水準 α 控制的是哪一種錯誤的機率？',0,'α 是型I錯誤的機率上限。',['型I錯誤','型II錯誤','兩種都是']],
+ ['檢定結果「不拒絕虛無假設」，代表？',1,'只是證據不足以推翻 H₀。',['證明 H₀ 為真','證據不足以拒絕 H₀','證明 H₁ 為真']]
+],null,.8,true)}});
+/* ===== 第9章 ===== */
+G({id:'g9-1',ch:9,secs:['9.1'],title:'t 分配的厚尾巴',tag:'樣本小，就要多留一點餘地',
+intro:'母體標準差不知道、只能用樣本標準差 s 代替時，x̄ 標準化後跟的是 <b>t 分配</b>。拉動自由度（n − 1），比較 t 分配（淺藍）與標準常態（灰虛線）。',
+missions:['自由度 ≤ 3：看看 t 分配的尾巴有多厚','找一個自由度，讓 t 臨界值 < 2.05','回答：樣本越小，信賴區間越寬還是越窄？'],
+aha:['<b>t 分配</b>比標準常態矮、尾巴厚：因為樣本標準差本身也在跳動，多了一層不確定。', '自由度越大，t 分配越像標準常態；95% 的臨界值從 12.71（自由度一）一路降到接近 1.96。', '<b>母體平均數的信賴區間</b>，是從樣本平均數往左右各延伸「臨界值乘以標準誤」。樣本越小，臨界值越大、標準誤也越大，區間就越寬。'],
+mount(st,api){
+ let df=2;const s=mkSvg(st,360,200),sx=lin(-5,5,20,340),sy=lin(0,.42,178,12);const rd=el('div',null,st,'read');
+ const draw=()=>{clear(s);const tc=M.tinv(.975,df);
+  const cv=(fn,cls,dash)=>{let d='';for(let x=-5;x<=5;x+=.04)d+=(d?'L':'M')+sx(x)+' '+sy(fn(x));S('path',{d,fill:'none',class:cls,'stroke-width':2.5,'stroke-dasharray':dash||''},s)};
+  let d='';for(let x=tc;x<=5;x+=.04)d+=(d?'L':'M')+sx(x)+' '+sy(M.tpdf(x,df));if(tc<5)S('path',{d:d+`L${sx(5)} 178L${sx(tc)} 178Z`,class:'fb','fill-opacity':.3},s);
+  cv(x=>M.npdf(x),'sk','5 4');cv(x=>M.tpdf(x,df),'sb');axis(s,sx,178,-5,5,1,0,0,v=>v);
+  if(tc<5)marker(s,sx(tc),40,178,'sb','t = '+f(tc,3));marker(s,sx(1.96),70,178,'sk','');
+  steps(rd,[['自由度',df],['t 分配的臨界值',f(tc,3),1],['常態的臨界值','1.960'],['信賴區間要寬多少',f((tc/1.96-1)*100,0)+'%',1]]);
+  if(df<=3)api.done(0);if(tc<2.05&&api.has(0)){api.done(1);ask()}};
+ slider(el('div',null,st,'ctl'),'自由度',1,60,1,df,v=>v,v=>{df=v;draw()});
+ const q=el('div',null,st);const ask=()=>{if(q.innerHTML)return;q.innerHTML='<p><b>樣本越小，信賴區間越寬還是越窄？</b></p>';const g=el('div',null,q,'row');btn(g,'越寬',()=>{api.done(2);api.say('對！臨界值變大、標準誤也變大，雙重加寬。','ok')});btn(g,'越窄',()=>api.say('把自由度拉回 2，看臨界值多大。','bad'))};
+ draw();
+}});
+
+G({id:'g9-2',ch:9,secs:['9.2'],title:'500 毫升的審判',tag:'單樣本 t 檢定',
+intro:'飲料標示 500 ml。H₀：μ = 500；H₁：μ ≠ 500（雙尾，α = 0.05）。拖動 8 瓶的容量，看<b>檢定統計量 t</b> 有沒有落入深藍色的拒絕域。',
+missions:['拖動數據，讓檢定結果變成「拒絕虛無假設」','平均數幾乎不動（差 0.5 ml 內），只把數據拉開，讓結論變成「不拒絕」'],
+aha:['<b>檢定統計量 t</b> 回答一個問題：樣本平均數離 500 有多遠，而這個距離是「平常的跳動」的幾倍。', '同樣的樣本平均數，數據越散，平常的跳動越大，t 就越小，越不容易拒絕。證據強不強，要看<b>距離相對於雜訊</b>。'],
+mount(st,api){
+ let xs=[499,500.5,498.5,501,500,499.5,501.5,500];let m1=null;const tc=M.tinv(.975,7);
+ const s=mkSvg(st,360,250),sx=lin(490,510,20,340);const rd=el('div',null,st,'read');
+ const draw=()=>{clear(s);const m=M.mean(xs),sd=M.sd(xs),t=(m-500)/(sd/Math.sqrt(8));
+  axis(s,sx,90,490,510,5,0,0,v=>v);S('line',{x1:sx(500),x2:sx(500),y1:20,y2:90,class:'sk','stroke-dasharray':'4 3'},s);S('text',{x:sx(500),y:14,'text-anchor':'middle',class:'txs',t:'H₀：500'},s);
+  const c={};xs.forEach(x=>{const k=Math.round(x*2);c[k]=(c[k]||0)+1;S('circle',{cx:sx(x),cy:76-(c[k]-1)*16,r:7,class:'fb'},s)});marker(s,sx(m),30,90,'sr','');
+  const tx=lin(-6,6,20,340),ty=lin(0,.42,235,120);let d='';for(let x=-6;x<=6;x+=.05)d+=(d?'L':'M')+tx(x)+' '+ty(M.tpdf(x,7));
+  [[-6,-tc],[tc,6]].forEach(([a,b])=>{let p='';for(let x=a;x<=b;x+=.05)p+=(p?'L':'M')+tx(x)+' '+ty(M.tpdf(x,7));S('path',{d:p+`L${tx(b)} 235L${tx(a)} 235Z`,class:'fr','fill-opacity':.5},s)});
+  S('path',{d,fill:'none',class:'sk','stroke-width':2},s);S('line',{x1:20,x2:340,y1:235,y2:235,class:'ax'},s);
+  const tt=clamp(t,-6,6);S('line',{x1:tx(tt),x2:tx(tt),y1:118,y2:235,class:'sb','stroke-width':3},s);S('text',{x:tx(tt),y:114,'text-anchor':'middle',class:'txb',style:'fill:var(--blue)',t:'t = '+f(t,2)},s);
+  const rej=Math.abs(t)>tc;steps(rd,[['樣本平均數',f(m,2)],['減 500',f(m-500,2)],['樣本標準差',f(sd,2)],['標準誤',f(sd/Math.sqrt(8),3)],['相除，得到 t',f(t,2),1],['臨界值','±'+f(tc,3)],['判決',verdict(rej,'超出 → 拒絕虛無假設','沒超出 → 不拒絕虛無假設'),1]]);return{rej,m}};
+ dragSvg(s,()=>{const c={};return xs.map((x,i)=>{const k=Math.round(x*2);c[k]=(c[k]||0)+1;return{id:i,x:sx(x),y:76-(c[k]-1)*16}})},(i,p)=>{xs[i]=clamp(Math.round(((p.x-20)/16+490)*2)/2,490,510);draw()},()=>{const r=draw();
+  if(!api.has(0)&&r.rej){api.done(0);m1=r.m;api.say(`拒絕了！記住現在 x̄ = ${f(r.m,2)}。接下來保持平均數，把數據拉開。`,'ok')}
+  else if(api.has(0)&&!r.rej&&Math.abs(r.m-m1)<=.5){api.done(1);api.say('平均數沒變，只是雜訊變大，證據就不夠了。','ok')}});
+ draw();
+}});
+
+G({id:'g9-3',ch:9,secs:['9.3','9.4'],title:'減重班的兩種看法',tag:'成對 vs 獨立雙樣本 t 檢定',
+intro:'8 位學員參加減重班，每人大約瘦 2 公斤。左邊是前測、右邊是後測，線把同一個人連起來。調整「個人差異」，比較兩種檢定的 t 值。',
+missions:['個人差異 ≤ 2：兩種檢定都拒絕 H₀ 嗎？','把個人差異調到 ≥ 10：哪一種檢定還看得出減重效果？','回答：同一群人的前測與後測，該用哪一種檢定？'],
+aha:['<b>成對雙樣本</b>是同一個個體的前測與後測。先算每個人的差，再對「差」做單樣本 t 檢定：每個人跟自己比，個人之間的差異被抵銷掉。','<b>獨立雙樣本 t 檢定</b>把兩組當成不同的人，個人差異全部變成雜訊，效果就被淹沒了。','數據怎麼來的，決定用哪一種檢定。'],
+mount(st,api){
+ let sp=2,base=Array.from({length:8},()=>M.rn()),eff=Array.from({length:8},()=>2+M.rn()*.6);
+ const s=mkSvg(st,360,230);const rd=el('div',null,st,'read');
+ const draw=()=>{clear(s);const pre=base.map(b=>75+b*sp),post=pre.map((v,i)=>v-eff[i]);const all=[...pre,...post],lo=Math.min(...all)-2,hi=Math.max(...all)+2,sy=lin(lo,hi,210,20);
+  S('text',{x:90,y:226,'text-anchor':'middle',class:'txb',t:'前測'},s);S('text',{x:270,y:226,'text-anchor':'middle',class:'txb',t:'後測'},s);
+  pre.forEach((v,i)=>{S('line',{x1:90,x2:270,y1:sy(v),y2:sy(post[i]),class:'gr','stroke-width':2},s);S('circle',{cx:90,cy:sy(v),r:6,class:'fb'},s);S('circle',{cx:270,cy:sy(post[i]),r:6,class:'fr'},s)});
+  const d=pre.map((v,i)=>v-post[i]),tp=M.mean(d)/(M.sd(d)/Math.sqrt(8)),cp=M.tinv(.975,7);
+  const sp2=(M.vr(pre)*7+M.vr(post)*7)/14,ti=(M.mean(pre)-M.mean(post))/Math.sqrt(sp2*(2/8)),ci=M.tinv(.975,14);
+  const rp=Math.abs(tp)>cp,ri=Math.abs(ti)>ci;
+  steps(rd,[['成對：平均差',f(M.mean(d),2)],['成對：標準誤',f(M.sd(d)/Math.sqrt(8),3)],['成對：t',f(tp,2),1],['成對：臨界值','±'+f(cp,2)],['成對：判決',verdict(rp,'拒絕虛無假設','不拒絕虛無假設'),1],['獨立：平均差',f(M.mean(pre)-M.mean(post),2)],['獨立：標準誤',f(Math.sqrt(sp2*(2/8)),3)],['獨立：t',f(ti,2),1],['獨立：臨界值','±'+f(ci,2)],['獨立：判決',verdict(ri,'拒絕虛無假設','不拒絕虛無假設'),1]]);
+  if(sp<=2&&rp&&ri)api.done(0);if(sp>=10&&rp&&!ri&&api.has(0)){api.done(1);ask()}};
+ slider(el('div',null,st,'ctl'),'個人差異',.5,15,.5,sp,v=>f(v,1),v=>{sp=v;draw()});
+ btn(el('div',null,st,'row'),'換一群人',()=>{base=Array.from({length:8},()=>M.rn());eff=Array.from({length:8},()=>2+M.rn()*.6);draw()});
+ const q=el('div',null,st);const ask=()=>{if(q.innerHTML)return;q.innerHTML='<p><b>同一群人的前測與後測，該用哪一種？</b></p>';const g=el('div',null,q,'row');btn(g,'成對雙樣本 t 檢定',()=>{api.done(2);api.say('對！同一個人前後比，個人差異自動抵銷。','ok')});btn(g,'獨立雙樣本 t 檢定',()=>api.say('獨立雙樣本是兩群不同的人。','bad'))};
+ draw();
+}});
+
+/* ===== 第10章 ===== */
+G({id:'g10-2',ch:10,secs:['10.1','10.2'],title:'這枚硬幣公正嗎',tag:'母體比例的信賴區間與檢定',
+intro:'這是一枚來路不明的硬幣，正面機率 p 未知。丟它，然後當法官：H₀：p = 0.5。橫條是 p 的 95% 信賴區間，黑線是 0.5。',
+missions:['至少丟 30 次（樣本夠大，才能用常態近似）','做出判決，而且判決要和檢定結果一致','換一枚新硬幣，再判一次'],
+aha:['<b>樣本比例</b>是母體比例的點估計。<b>母體比例的信賴區間</b>，是從樣本比例往左右各延伸 1.96 個標準誤。', '<b>檢定統計量</b>算的是：樣本比例離 0.5 有幾個標準誤。信賴區間沒蓋到 0.5，雙尾檢定就會拒絕虛無假設。', '判決之後揭曉真相：判決正確也可能只是運氣，判錯也不一定是你的錯，那就是型I或型II錯誤。'],
+mount(st,api){
+ let p,h,n,coin=0;const s=mkSvg(st,360,110),sx=lin(0,1,20,340);const rd=el('div',null,st,'read');
+ const reset=()=>{p=M.pick([.5,.5,.6,.4,.65,.55]);h=0;n=0;coin++;q.innerHTML='';draw()};
+ const stat=()=>{const ph=h/n,se=Math.sqrt(ph*(1-ph)/n),z=(ph-.5)/Math.sqrt(.25/n);return{ph,lo:ph-1.96*se,hi:ph+1.96*se,z,rej:Math.abs(z)>1.96}};
+ const draw=()=>{clear(s);axis(s,sx,80,0,1,.1,0,0,v=>f(v,1));S('line',{x1:sx(.5),x2:sx(.5),y1:16,y2:80,class:'sk','stroke-width':2},s);
+  if(n){const r=stat();S('line',{x1:sx(clamp(r.lo,0,1)),x2:sx(clamp(r.hi,0,1)),y1:46,y2:46,class:r.rej?'sbad':'so','stroke-width':10,'stroke-linecap':'round'},s);S('circle',{cx:sx(r.ph),cy:46,r:6,class:'fk'},s);
+   steps(rd,[['丟幾次',n],['正面幾次',h],['相除，得到樣本比例',f(r.ph,3),1],['95% 信賴區間',`${f(r.lo,3)} 到 ${f(r.hi,3)}`,1],['離 0.5 幾個標準誤',f(r.z,2)],['判決',verdict(r.rej,'超出 → 不像公正硬幣','沒超出 → 看不出不公正')]])}else rd.textContent=`第 ${coin} 枚硬幣，還沒丟。`};
+ const toss=k=>{for(let i=0;i<k;i++){n++;if(Math.random()<p)h++}draw();if(n>=30){api.done(0);if(!q.innerHTML)ask()}};
+ const r=el('div',null,st,'row');btn(r,'丟 1 次',()=>toss(1));btn(r,'丟 10 次',()=>toss(10));btn(r,'丟 100 次',()=>toss(100),'red');
+ const q=el('div',null,st);
+ const ask=()=>{q.innerHTML='<p><b>你的判決？</b></p>';const g=el('div',null,q,'row');
+  const v=fair=>{const r=stat();const consistent=fair===!r.rej;if(!consistent){api.say(r.rej?'信賴區間沒蓋到 0.5、|z| > 1.96，檢定說要拒絕 H₀。':'信賴區間蓋住 0.5，證據不足以拒絕 H₀。','bad');return}
+   const truth=p===.5;api.say(`揭曉：這枚硬幣真正的 p = ${p}。${fair===truth?'判決正確！':fair?'它其實不公正，但證據還不夠：這是型II錯誤，多丟幾次會更有把握。':'它其實是公正的，你卻拒絕了 H₀：這是型I錯誤，機率是 5%。'}`,fair===truth?'ok':'bad');
+   if(api.has(1))api.done(2);api.done(1);q.innerHTML='';btn(q,'換一枚新硬幣',reset,'pri')};
+  btn(g,'看不出不公正（不拒絕 H₀）',()=>v(true));btn(g,'不公正（拒絕 H₀）',()=>v(false))};
+ reset();
+}});
+
+G({id:'g10-3',ch:10,secs:['10.3'],title:'只丟 10 次的判決',tag:'小樣本：直接用二項分配',
+intro:'只丟 10 次，樣本太小，不能用常態近似。改用二項分配：H₀：p = 0.5；H₁：p > 0.5（右尾）。點一根長條，表示「正面次數 ≥ 這個數字就拒絕 H₀」。',
+missions:['選一個拒絕域，讓型I錯誤的機率 α ≤ 0.05','在 α ≤ 0.05 之下，選一個檢定力最高的拒絕域'],
+aha:['<b>母體比例的小樣本假設檢定</b>，直接把二項分配的長條加起來：拒絕域「正面 9 次以上」的型I錯誤，就是 9 次與 10 次兩根長條相加，等於 0.0107。', '離散分配湊不到剛好 0.05：「8 次以上」已經是 0.0547，超過了，只能退一步選「9 次以上」。拒絕域越大，檢定力越高，但型I錯誤也越大。'],
+mount(st,api){
+ const b=M.bin(10,.5);let c=null;const s=mkSvg(st,360,210),sx=lin(-.5,10.5,20,340),sy=lin(0,.26,180,20);const rd=el('div',null,st,'read');
+ const draw=()=>{clear(s);b.forEach((v,k)=>{S('rect',{x:sx(k)-12,y:sy(v),width:24,height:180-sy(v),class:c!=null&&k>=c?'fr':'fb'},s);S('text',{x:sx(k),y:196,'text-anchor':'middle',class:'txs',t:k},s);S('text',{x:sx(k),y:sy(v)-4,'text-anchor':'middle',class:'txs',t:f(v,3)},s)});S('line',{x1:20,x2:340,y1:180,y2:180,class:'ax'},s);
+  if(c!=null){const a=M.sum(b.slice(c)),pw=M.sum(M.bin(10,.8).slice(c));steps(rd,[['拒絕域','正面 '+c+' 次以上'],['紅色長條加起來，得到型I錯誤',f(a,4),1],['有沒有超過 0.05',a<=.05?'沒超過，可以用':'超過了，不能用'],['若正面機率是 0.8，檢定力',f(pw,3)]]);if(a<=.05)api.done(0);if(c===9)api.done(1)}else rd.textContent='點一根長條。'};
+ s.addEventListener('click',e=>{const p=spt(s,e);c=clamp(Math.round((p.x-20)/320*11-.5),0,10);draw()});
+ const r=el('div',null,st,'row');for(let k=6;k<=10;k++)btn(r,'≥ '+k,()=>{c=k;draw()});
+ draw();
+}});
+
+G({id:'g10-4',ch:10,secs:['10.4'],title:'A/B 按鈕大對決',tag:'雙樣本比例檢定',
+intro:'網站的舊按鈕 A 點擊率 10%。新按鈕 B 的點擊率由你決定，兩組各給 n 位訪客。B 真的比較好嗎？',
+missions:['B 比 A 高 2 個百分點：把樣本加大到檢定顯著','樣本固定 200 人：B 要比 A 高多少，才會顯著？'],
+aha:['<b>雙樣本比例檢定</b>算的是：兩組的比例差，是標準誤的幾倍。標準誤用兩組合併起來的成功比例來估。', '同樣 2 個百分點的差距，樣本小時是雜訊，樣本大時是證據。「顯著」不代表「差很多」，只代表「不像是運氣」。'],
+mount(st,api){
+ let n=200,pb=.12;const pa=.10;const rd=el('div',null,st,'read');const s=mkSvg(st,360,120),sx=lin(0,.3,20,340);
+ const draw=()=>{clear(s);const xa=Math.round(pa*n),xb=Math.round(pb*n),ha=xa/n,hb=xb/n,pp=(xa+xb)/(2*n),z=(hb-ha)/Math.sqrt(pp*(1-pp)*2/n),sig=z>1.645;
+  [[ha,'A',30],[hb,'B',70]].forEach(([v,l,y])=>{S('rect',{x:20,y:y-14,width:sx(v)-20,height:26,class:l==='A'?'fs':'fr'},s);S('text',{x:sx(v)+6,y:y+4,class:'txb',t:`${l}：${xb!=null?f(v*100,1):''}%`},s)});
+  steps(rd,[['每組人數',n],['A 點擊',`${xa} 次 → ${f(ha*100,1)}%`],['B 點擊',`${xb} 次 → ${f(hb*100,1)}%`],['合併點擊率',f(pp*100,2)+'%'],['差距是幾個標準誤',f(z,2),1],['臨界值','1.645'],['判決',verdict(sig,'超過 → B 顯著比較好','沒超過 → 看不出差別'),1]]);
+  if(Math.abs(pb-.12)<.001&&sig)api.done(0);if(n===200&&sig&&api.has(0))api.done(1)};
+ const c=el('div',null,st,'ctl');slider(c,'每組人數',50,3000,50,n,v=>v,v=>{n=v;draw()});slider(c,'B 點擊率',.1,.25,.005,pb,v=>f(v*100,1)+'%',v=>{pb=v;draw()});draw();
+}});
+
+/* ===== 第11章 ===== */
+G({id:'g11-2',ch:11,secs:['11.2'],title:'骰子公正嗎',tag:'卡方適合度檢定',
+intro:'這顆骰子可能被動過手腳。擲它，比較每一面的<b>觀察次數</b>（淺藍）與公正骰子的<b>期望次數</b>（虛線）。H₀：六面機率都是 1/6。',
+missions:['擲到每一面的期望次數 ≥ 5','做出判決，而且判決要和卡方檢定一致'],
+aha:['<b>卡方檢定統計量</b>把每一格的「意外程度」加起來：觀察次數減期望次數，平方，再除以期望次數。', '卡方值只會是正的，越大越不像虛無假設，所以卡方檢定永遠是<b>右尾檢定</b>。骰子有六面，自由度是五，臨界值是 11.07。', '適用條件：每一格的期望次數都要至少是 5。'],
+mount(st,api){
+ let pr,ob,die=0;const s=mkSvg(st,360,200),sx=k=>40+k*52;const rd=el('div',null,st,'read');const crit=M.cinv(.95,5);
+ const reset=()=>{const loaded=Math.random()<.6;pr=loaded?[.15,.15,.15,.15,.15,.25]:Array(6).fill(1/6);ob=Array(6).fill(0);die++;q.innerHTML='';draw()};
+ const chi=()=>{const n=M.sum(ob),E=n/6;return{n,E,x2:M.sum(ob.map(o=>(o-E)**2/E))}};
+ const draw=()=>{clear(s);const{n,E,x2}=chi();const mx=Math.max(E*1.5,...ob,1),sy=lin(0,mx,170,14);
+  ob.forEach((o,k)=>{S('rect',{x:sx(k)-16,y:sy(o),width:32,height:170-sy(o),class:'fb'},s);S('text',{x:sx(k),y:188,'text-anchor':'middle',class:'txb',t:k+1},s);if(n)S('text',{x:sx(k),y:sy(o)-4,'text-anchor':'middle',class:'txs',t:o},s)});
+  if(n)S('line',{x1:20,x2:340,y1:sy(E),y2:sy(E),class:'sr','stroke-dasharray':'6 4','stroke-width':2},s);S('line',{x1:20,x2:340,y1:170,y2:170,class:'ax'},s);
+  n?steps(rd,[['擲了幾次',n],['除以 6，得到每面期望次數',f(E,1)],['每一面的意外程度',ob.map(o=>f((o-E)**2/E,2)).join('、')],['加起來，得到卡方值',f(x2,2),1],['臨界值',f(crit,2),1]]):(rd.textContent=`第 ${die} 顆骰子，還沒擲。`)};
+ const roll=k=>{for(let i=0;i<k;i++){let u=Math.random(),j=0;while(u>pr[j]&&j<5){u-=pr[j];j++}ob[j]++}draw();if(chi().E>=5){api.done(0);if(!q.innerHTML)ask()}};
+ const r=el('div',null,st,'row');btn(r,'擲 6 次',()=>roll(6));btn(r,'擲 60 次',()=>roll(60));btn(r,'擲 600 次',()=>roll(600),'red');
+ const q=el('div',null,st);
+ const ask=()=>{q.innerHTML='<p><b>你的判決？</b></p>';const g=el('div',null,q,'row');const v=fair=>{const{x2}=chi(),rej=x2>crit;if(fair===rej){api.say(rej?'χ² 已經超過臨界值，檢定說要拒絕 H₀。':'χ² 沒超過臨界值，證據不足以拒絕 H₀。','bad');return}
+  const truth=pr[5]===1/6;api.done(1);api.say(`揭曉：這顆骰子${truth?'是公正的':'六點的機率是 0.25'}。${fair===truth?'判決正確！':fair?'證據不夠就放過了它（型II錯誤），多擲幾次試試。':'冤枉了一顆公正的骰子（型I錯誤）。'}`,fair===truth?'ok':'bad');q.innerHTML='';btn(q,'換一顆骰子',reset,'pri')};
+  btn(g,'看不出動手腳',()=>v(true));btn(g,'被動過手腳',()=>v(false))};
+ reset();
+}});
+
+G({id:'g11-3',ch:11,secs:['11.1','11.3','11.4'],title:'列聯表調酒師',tag:'卡方獨立性與一致性檢定',
+intro:'性別（列變數）×最愛飲料（行變數）的<b>列聯表</b>。用 + − 調整每一格的聯合次數，邊際次數分配會自動更新。格子顏色越深，代表那一格離期望次數越遠。',
+missions:['讓 χ² = 0：兩列的比例完全一樣（性別與偏好<b>獨立</b>）','讓 χ² 落入拒絕域：性別與偏好有關','回答：如果把列換成「三個班級」，問「三班喜歡珍奶的比例一致嗎？」'],
+aha:['<b>列聯表</b>是兩個質化變數的<b>聯合次數分配</b>；最右邊與最下面的總和，是<b>邊際次數分配</b>。', '如果兩個變數無關，每一格的<b>期望次數</b>就是「列總和乘以行總和，再除以總數」。觀察次數離期望次數越遠，卡方值越大。', '<b>卡方獨立性檢定</b>問「兩個變數有沒有關係」；<b>卡方成功比例一致性檢定</b>問「好幾個母體的成功比例是否一樣」。算法一樣，提問不同。'],
+mount(st,api){
+ const R=['男','女'],C=['珍奶','咖啡','綠茶'];let T=[[10,6,4],[8,9,5]];const crit=M.cinv(.95,2);
+ const box=el('div',null,st,'scroll');const rd=el('div',null,st,'read');
+ const draw=()=>{const rs=T.map(r=>M.sum(r)),cs=C.map((_,j)=>T[0][j]+T[1][j]),n=M.sum(rs);let x2=0;const E=T.map((r,i)=>r.map((_,j)=>rs[i]*cs[j]/n));T.forEach((r,i)=>r.forEach((o,j)=>{x2+=E[i][j]?(o-E[i][j])**2/E[i][j]:0}));
+  box.innerHTML=`<table class="t"><tr><th></th>${C.map(c=>`<th>${c}</th>`).join('')}<th>列邊際</th></tr>${T.map((r,i)=>`<tr><th>${R[i]}</th>${r.map((o,j)=>{const c=E[i][j]?(o-E[i][j])**2/E[i][j]:0;return`<td style="background:rgba(43,108,163,${Math.min(.7,c/4)})"><div class="row" style="justify-content:center;flex-wrap:nowrap;gap:4px"><button type="button" data-i="${i}" data-j="${j}" data-d="-1" aria-label="${R[i]}${C[j]}減一" style="min-width:36px;padding:4px">−</button><b style="font-size:18px">${o}</b><button type="button" data-i="${i}" data-j="${j}" data-d="1" aria-label="${R[i]}${C[j]}加一" style="min-width:36px;padding:4px">+</button></div><small>期望 ${f(E[i][j],1)}</small></td>`}).join('')}<td><b>${rs[i]}</b></td></tr>`).join('')}<tr><th>行邊際</th>${cs.map(c=>`<td><b>${c}</b></td>`).join('')}<td><b>${n}</b></td></tr></table>`;
+  box.querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,j=+b.dataset.j;T[i][j]=Math.max(0,T[i][j]+ +b.dataset.d);draw()});
+  const rej=x2>crit;steps(rd,[['總人數',n],['六格的意外程度加起來',f(x2,3),1],['自由度','2'],['臨界值',f(crit,2)],['判決',verdict(rej,'超過 → 拒絕虛無假設（性別與飲料有關）','沒超過 → 不拒絕虛無假設'),1]]);
+  if(x2<1e-9&&n>0)api.done(0);if(rej&&api.has(0)){api.done(1);ask()}};
+ const q=el('div',null,st);const ask=()=>{if(q.innerHTML)return;q.innerHTML='<p><b>三班喜歡珍奶的比例一致嗎？這是哪一種檢定？</b></p>';const g=el('div',null,q,'row');[['卡方成功比例一致性檢定',1],['卡方適合度檢定',0],['卡方獨立性檢定',0]].forEach(([t,o])=>btn(g,t,()=>{if(o){api.done(2);api.say('對！三個班是三個被抽樣母體，問成功比例是否一致。','ok')}else api.say('關鍵字是「好幾個母體」的「成功比例」。','bad')}))};
+ draw();
+}});
+
+/* ===== 第12章 ===== */
+G({id:'g12-1',ch:12,secs:['12.1','12.2','12.3','12.4'],title:'三組拔河',tag:'變異數分析與 Tukey',
+intro:'三種教學法各 5 位學生的成績。拖動每一組上方的<b>方塊</b>可以整組移動，滑桿調整組內的散布。下方是即時的<b>變異數分析表</b>。',
+missions:['把三組拉開，讓 F 落入拒絕域','組平均不動，只把組內散布調大，讓 F 掉出拒絕域','用 Tukey 排出：只有 A 與 C 顯著不同（A–B、B–C 都不顯著）'],
+aha:['<b>總平方和</b>可以拆成兩塊：<b>組間平方和</b>（組與組之間的差）加上<b>組內平方和</b>（組內個人之間的差）。', '<b>F</b> 是組間均方除以組內均方。組平均差得多、組內又不散，F 才大。同樣的組間差距，組內雜訊一大就被淹沒了，這和 t 檢定是同一個道理。', 'F 檢定只說「至少有一組不同」；想知道<b>哪兩組</b>不同，要用 <b>Tukey 多重比較檢定</b>。'],
+mount(st,api){
+ const G3=['A','B','C'];let ctr=[70,72,74],sp=1;const dev=[[-6,-3,0,3,6],[-5,-2,1,2,4],[-4,-4,0,3,5]].map(d=>{const m=M.mean(d);return d.map(v=>v-m)});
+ const s=mkSvg(st,360,230),sy=lin(40,100,200,30),gx=[80,180,280];const tw=el('div',null,st,'scroll');const rd=el('div',null,st,'read');
+ const Fc=M.finv(.95,2,12),q=3.773;
+ const calc=()=>{const ys=ctr.map((c,g)=>dev[g].map(d=>c+d*sp));const all=ys.flat(),gm=M.mean(all);const ssb=M.sum(ys.map(y=>5*(M.mean(y)-gm)**2)),ssw=M.sum(ys.map(y=>M.sum(y.map(v=>(v-M.mean(y))**2)))),sst=ssb+ssw;const msb=ssb/2,msw=ssw/12,F=msb/msw;const hsd=q*Math.sqrt(msw/5);const means=ys.map(M.mean);return{ys,gm,ssb,ssw,sst,msb,msw,F,hsd,means}};
+ const draw=()=>{clear(s);const r=calc();for(let v=40;v<=100;v+=10){S('line',{x1:30,x2:340,y1:sy(v),y2:sy(v),class:'gr'},s);S('text',{x:4,y:sy(v)+4,class:'txs',t:v},s)}
+  S('line',{x1:30,x2:340,y1:sy(r.gm),y2:sy(r.gm),class:'sk','stroke-dasharray':'5 4'},s);S('text',{x:340,y:sy(r.gm)-4,'text-anchor':'end',class:'txs',t:'總平均'},s);
+  r.ys.forEach((y,g)=>{y.forEach((v,i)=>S('circle',{cx:gx[g]-20+i*10,cy:sy(v),r:5,class:'fb'},s));S('line',{x1:gx[g]-30,x2:gx[g]+30,y1:sy(r.means[g]),y2:sy(r.means[g]),class:'sr','stroke-width':3},s);S('rect',{x:gx[g]-14,y:sy(ctr[g])-40,width:28,height:22,rx:6,class:'fy',stroke:'currentColor'},s);S('text',{x:gx[g],y:sy(ctr[g])-24,'text-anchor':'middle',class:'txb',style:'fill:#16304a',t:G3[g]},s)});
+  const rej=r.F>Fc;
+  tw.innerHTML=`<table class="t"><tr><th>變異來源</th><th>平方和</th><th>自由度</th><th>均方</th><th>F</th></tr><tr><td>組間</td><td>${f(r.ssb,1)}</td><td>2</td><td>${f(r.msb,1)}</td><td><b>${f(r.F,2)}</b></td></tr><tr><td>組內</td><td>${f(r.ssw,1)}</td><td>12</td><td>${f(r.msw,1)}</td><td></td></tr><tr><td>總和</td><td>${f(r.sst,1)}</td><td>14</td><td></td><td></td></tr></table>`;
+  const pr=[[0,1],[1,2],[0,2]].map(([a,b])=>[G3[a]+'–'+G3[b],Math.abs(r.means[a]-r.means[b])>r.hsd,Math.abs(r.means[a]-r.means[b])]);
+  steps(rd,[['F（見上表）',f(r.F,2),1],['臨界值',f(Fc,2)],['判決',verdict(rej,'超過 → 拒絕虛無假設（至少一組不同）','沒超過 → 不拒絕虛無假設'),1],['Tukey 門檻',f(r.hsd,2)],...pr.map(p=>[p[0]+' 平均差',`${f(p[2],1)}　${p[1]?'<b style="color:var(--bad)">顯著</b>':'不顯著'}`])]);
+  return{rej,pr}};
+ const check=()=>{const r=draw();if(r.rej&&!api.has(0)){api.done(0);api.say('拒絕了！現在別動方塊，只把組內散布調大。','ok')}
+  if(api.has(0)&&!r.rej&&sp>=2)api.done(1);if(api.has(1)&&r.pr[2][1]&&!r.pr[0][1]&&!r.pr[1][1])api.done(2)};
+ dragSvg(s,()=>ctr.map((c,g)=>({id:g,x:gx[g],y:sy(c)-29})),(g,p)=>{ctr[g]=clamp(Math.round((200-(p.y+29))/170*60+40),45,95);draw()},check,30);
+ slider(el('div',null,st,'ctl'),'組內散布',.3,4,.1,sp,v=>'×'+f(v,1),v=>{sp=v;check()});draw();
+}});
+
+/* ===== 第13章 ===== */
+const corrData=(r,n=40)=>{const x=[],y=[];for(let i=0;i<n;i++){const a=M.rn(),b=M.rn();x.push(a);y.push(r*a+Math.sqrt(1-r*r)*b)}return{x,y}};
+G({id:'g13-1',ch:13,secs:['13.1','13.2'],title:'猜猜相關係數',tag:'看散布圖猜 r',
+intro:'每一回合出現一張<b>散布圖</b>。用滑桿猜它的樣本相關係數 r，再按「揭曉」。',
+missions:['玩完 5 回合','5 回合的平均誤差 ≤ 0.2'],
+aha:['<b>相關係數</b>只量「直線關係」的方向與強度：正一是完全正向的直線，負一是完全負向的直線，零是沒有直線關係。', '<b>樣本共變異數</b>的正負號說方向，但大小會受單位影響；把它除以兩個樣本標準差，就得到不受單位影響的<b>樣本相關係數</b>。'],
+mount(st,api){
+ let k=0,errs=[],d,tr,g=0,shown=false;const s=mkSvg(st,360,240);const rd=el('div',null,st,'read');
+ const next=()=>{tr=+(Math.random()*1.9-.95).toFixed(2);d=corrData(tr);shown=false;sl.set(0);g=0;draw();steps(rd,[['回合',`第 ${k+1} / 5 回合`]],'目前狀態');go.disabled=false};
+ const draw=()=>{clear(s);const sx=lin(-3,3,30,340),sy=lin(-3,3,220,10);S('rect',{x:30,y:10,width:310,height:210,fill:'none',class:'sk'},s);d.x.forEach((x,i)=>S('circle',{cx:sx(clamp(x,-3,3)),cy:sy(clamp(d.y[i],-3,3)),r:4.5,class:'fb'},s))};
+ const c=el('div',null,st,'ctl');const sl=slider(c,'你猜 r',-1,1,.01,0,v=>f(v,2),v=>{g=v});
+ const r=el('div',null,st,'row');const go=btn(r,'揭曉',()=>{if(shown)return;shown=true;const rr=M.corr(d.x,d.y),cov=M.sum(d.x.map((x,i)=>(x-M.mean(d.x))*(d.y[i]-M.mean(d.y))))/39;errs.push(Math.abs(g-rr));k++;go.disabled=true;
+  steps(rd,[['你猜',f(g,2)],['答案',f(rr,2),1],['誤差',f(Math.abs(g-rr),2),1],['樣本共變異數',f(cov,2)]],'揭曉');
+  if(k>=5){api.done(0);const me=M.mean(errs.slice(-5));if(me<=.2){api.done(1);api.say(`平均誤差 ${f(me,2)}，眼力合格！`,'ok')}else api.say(`平均誤差 ${f(me,2)}，再玩 5 回合挑戰 0.2 以內。`,'bad');k=0;errs=[]}},'red');
+ btn(r,'下一回合',next);next();
+}});
+
+G({id:'g13-2',ch:13,secs:['13.2','13.5'],title:'一個點翻轉 r',tag:'相關係數也怕離群值',
+intro:'11 個淺藍點有明顯的正相關。拖動那一個<b>深藍大圓點</b>，看看相關係數 r 能被扭成什麼樣子。',
+missions:['只拖深藍大圓點，讓 r 變成負的','讓 r 接近 0（|r| < 0.1）','讓 r 超過 0.95'],
+aha:['相關係數由平均數與標準差組成，所以和平均數一樣<b>怕離群值</b>：一個點就能翻轉結論。算相關係數之前，一定要先看散布圖。', '相關係數接近零，只代表沒有直線關係，不代表兩者無關；相關係數很高，也不代表因果。'],
+mount(st,api){
+ const bx=[2,2.5,3,3.5,4,4.5,5,5.5,6,6.5,7],by=bx.map(x=>x+M.rn()*.5);let rx=4.5,ry=4.5;const s=mkSvg(st,360,250),sx=lin(0,10,30,340),sy=lin(0,10,230,10);const rd=el('div',null,st,'read');
+ const draw=()=>{clear(s);S('rect',{x:30,y:10,width:310,height:220,fill:'none',class:'sk'},s);bx.forEach((x,i)=>S('circle',{cx:sx(x),cy:sy(by[i]),r:6,class:'fb'},s));S('circle',{cx:sx(rx),cy:sy(ry),r:11,class:'fr',stroke:'currentColor','stroke-width':2},s);
+  const X=[...bx,rx],Y=[...by,ry],r=M.corr(X,Y),ft=M.fit(X,Y);S('line',{x1:sx(0),x2:sx(10),y1:sy(ft.a),y2:sy(ft.a+10*ft.b),class:'sr','stroke-dasharray':'5 4'},s);
+  steps(rd,[['樣本共變異數',f(ft.sxy/11,2)],['相關係數',f(r,3),1]]);return r};
+ dragSvg(s,()=>[{id:0,x:sx(rx),y:sy(ry)}],(_,p)=>{rx=clamp((p.x-30)/31,0,10);ry=clamp((230-p.y)/22,0,10);draw()},()=>{const r=draw();if(r<0)api.done(0);if(Math.abs(r)<.1)api.done(1);if(r>.95)api.done(2)},34);
+ draw();
+}});
+
+G({id:'g13-3',ch:13,secs:['13.3','13.4'],title:'r 夠顯著嗎',tag:'相關係數的信賴區間與檢定',
+intro:'同樣的 r，樣本大小不同，結論可能完全相反。調整樣本相關係數 r 與樣本數 n，看<b>費雪 z 轉換</b>做出的 95% 信賴區間有沒有蓋到 0。',
+missions:['r = 0.30 時，找到能讓檢定顯著的 n','n = 10 時，r 至少要多大才顯著？調到剛好顯著'],
+aha:['<b>相關係數的假設檢定</b>，虛無假設是「母體相關係數等於零」，自由度是樣本數減二。', '<b>相關係數的信賴區間</b>要先做一次轉換，讓它近似常態，在轉換後的世界加減，再轉回來。前提是母體為雙變量常態分配。', '樣本只有 10 筆時，相關係數要到 0.63 才顯著；樣本有 100 筆時，0.2 就夠了。顯著不等於強。'],
+mount(st,api){
+ let r=.3,n=20;const s=mkSvg(st,360,100),sx=lin(-1,1,20,340);const rd=el('div',null,st,'read');
+ const draw=()=>{clear(s);axis(s,sx,70,-1,1,.25,0,0,v=>f(v,2));S('line',{x1:sx(0),x2:sx(0),y1:16,y2:70,class:'sk','stroke-width':2},s);
+  const z=Math.atanh(r),se=1/Math.sqrt(n-3),lo=Math.tanh(z-1.96*se),hi=Math.tanh(z+1.96*se),t=r*Math.sqrt(n-2)/Math.sqrt(1-r*r),tc=M.tinv(.975,n-2),sig=Math.abs(t)>tc;
+  S('line',{x1:sx(lo),x2:sx(hi),y1:40,y2:40,class:sig?'sbad':'so','stroke-width':10,'stroke-linecap':'round'},s);S('circle',{cx:sx(r),cy:40,r:6,class:'fk'},s);
+  steps(rd,[['相關係數、樣本數',`${f(r,2)}，${n} 筆`],['95% 信賴區間',`${f(lo,3)} 到 ${f(hi,3)}`,1],['檢定統計量 t',f(t,2),1],['臨界值','±'+f(tc,2)],['判決',verdict(sig,'超出 → 拒絕虛無假設（相關顯著）','沒超出 → 不拒絕虛無假設'),1]]);
+  if(Math.abs(r-.3)<.001&&sig)api.done(0);if(n===10&&sig&&r<.7&&r>0)api.done(1)};
+ const c=el('div',null,st,'ctl');slider(c,'樣本 r',-.95,.95,.01,r,v=>f(v,2),v=>{r=v;draw()});slider(c,'樣本數 n',5,200,1,n,v=>v,v=>{n=v;draw()});draw();
+}});
+
+G({id:'g13-5',ch:13,secs:['13.5'],title:'相關不等於因果',tag:'小心第三個變數',
+intro:'兩個變數相關，不代表一個造成另一個。判斷下面每一個情境，能不能下「因果」的結論。',
+missions:['6 題中答對 5 題'],
+aha:['<b>因果關係</b>需要排除其他解釋。觀察到的相關，常常是第三個變數同時影響兩者：夏天讓冰淇淋大賣，也讓更多人去游泳。','能說因果的典型做法是<b>隨機分派</b>的實驗：隨機讓每一組在其他條件上都差不多，剩下的差別才歸因於處理。'],
+mount(st,api){quiz(api,st,[
+ ['冰淇淋銷量與溺水人數高度正相關。',1,'夏天（氣溫）同時推高兩者。'],['隨機分派 200 人吃新藥或安慰劑，新藥組血壓顯著較低。',0,'隨機分派的實驗，可以談因果。'],
+ ['家裡藏書越多的小孩，成績越好。',1,'家庭背景可能同時影響藏書與成績。'],['消防車出動越多，火災損失越大。',1,'火越大，車越多、損失也越大；不是車造成損失。'],
+ ['隨機分派學生使用新教材，新教材組成績顯著較高。',0,'隨機分派排除了其他差異。'],['小學生的鞋子尺寸與閱讀能力正相關。',1,'年齡同時影響腳的大小與閱讀能力。']
+],['可以說因果','只能說相關'],.8)}});
+
+/* ===== 第14章 ===== */
+G({id:'g14-1',ch:14,secs:['14.1','14.2'],title:'手動配直線',tag:'最小平方法',
+intro:'調整截距 A 與斜率 B，讓直線 ŷ = A + Bx 貼近數據。每個點到直線的垂直距離畫成正方形，面積加總是<b>誤差平方和 SSE</b>。',
+missions:['讓 SSE 不超過最小可能值的 1.1 倍','按「最小平方法揭曉」，比一比你的線'],
+aha:['<b>簡單線性迴歸</b>用一條直線描述兩個變數：<b>解釋變數</b>放橫軸，<b>反應變數</b>放縱軸。直線的截距與斜率，合稱<b>迴歸係數</b>。', '<b>最小平方法</b>找出讓「誤差平方和」最小的那一條線，也就是讓所有紅色方塊面積加起來最小。', '你剛才用眼睛和手做的事，最小平方法一步就做完了；但只有你自己試過，才知道「最小」指的是哪些正方形。'],
+mount(st,api){
+ const xs=[1,2,3,4,5,6,7,8,9,10],ys=xs.map(x=>+(3+1.5*x+M.rn()*1.8).toFixed(1));const ft=M.fit(xs,ys),sse=(a,b)=>M.sum(xs.map((x,i)=>(ys[i]-a-b*x)**2)),min=sse(ft.a,ft.b);
+ let A=5,B=.8,rev=false;const s=mkSvg(st,360,250),sx=lin(0,11,30,345),sy=lin(0,24,235,8);const rd=el('div',null,st,'read');
+ const draw=()=>{clear(s);axis(s,sx,235,0,11,1,0,0,v=>v);
+  xs.forEach((x,i)=>{const yh=A+B*x,h=Math.abs(sy(ys[i])-sy(yh));S('rect',{x:sx(x),y:Math.min(sy(ys[i]),sy(yh)),width:h,height:h,class:'fr','fill-opacity':.15,stroke:'var(--red)'},s)});
+  S('line',{x1:sx(0),x2:sx(11),y1:sy(A),y2:sy(A+11*B),class:'sb','stroke-width':3},s);
+  if(rev)S('line',{x1:sx(0),x2:sx(11),y1:sy(ft.a),y2:sy(ft.a+11*ft.b),class:'sk','stroke-width':2,'stroke-dasharray':'6 4'},s);
+  xs.forEach((x,i)=>S('circle',{cx:sx(x),cy:sy(ys[i]),r:5,class:'fk'},s));
+  const e=sse(A,B);steps(rd,[['你的截距',f(A,2)],['你的斜率',f(B,2)],['紅色方塊加起來',f(e,1),1],['最小可能',rev?f(min,1):'？'],rev&&['最小平方法：截距',f(ft.a,2),1],rev&&['最小平方法：斜率',f(ft.b,2),1]]);
+  if(e<=min*1.1&&!api.has(0)){api.done(0);api.say('非常接近了！按「最小平方法揭曉」。','ok')}};
+ const c=el('div',null,st,'ctl');slider(c,'截距 A',-5,15,.1,A,v=>f(v,1),v=>{A=v;draw()});slider(c,'斜率 B',-1,4,.02,B,v=>f(v,2),v=>{B=v;draw()});
+ btn(el('div',null,st,'row'),'最小平方法揭曉',()=>{rev=true;draw();if(api.has(0))api.done(1);else api.say('先自己把 SSE 壓到最小值的 1.1 倍以內，再來揭曉。','bad')},'pri');draw();
+}});
+
+G({id:'g14-2',ch:14,secs:['14.2'],title:'安斯庫姆四重奏',tag:'先畫圖，再算數',
+intro:'這四組數據的平均數、變異數、相關係數、迴歸直線幾乎<b>一模一樣</b>。切換四組，看看它們的散布圖。',
+missions:['四組都看過','回答：哪一組才真正適合用直線描述？'],
+aha:['<b>安斯庫姆四重奏</b>：數字摘要一樣，長相卻天差地遠。第二組是曲線、第三組被一個離群值拉歪、第四組只靠一個點撐起斜率。','任何統計量都是摘要，摘要會遺失資訊。<b>先畫散布圖，再算迴歸</b>。'],
+mount(st,api){
+ const X=[10,8,13,9,11,14,6,4,12,7,5],D=[[X,[8.04,6.95,7.58,8.81,8.33,9.96,7.24,4.26,10.84,4.82,5.68]],[X,[9.14,8.14,8.74,8.77,9.26,8.10,6.13,3.10,9.13,7.26,4.74]],[X,[7.46,6.77,12.74,7.11,7.81,8.84,6.08,5.39,8.15,6.42,5.73]],[[8,8,8,8,8,8,8,19,8,8,8],[6.58,5.76,7.71,8.84,8.47,7.04,5.25,12.50,5.56,7.91,6.89]]];
+ const seen=new Set();let k=0;const s=mkSvg(st,360,230),sx=lin(2,20,30,345),sy=lin(2,14,210,10);const rd=el('div',null,st,'read');
+ const draw=()=>{clear(s);const[x,y]=D[k],ft=M.fit(x,y);axis(s,sx,210,2,20,2,0,0,v=>v);S('line',{x1:sx(2),x2:sx(20),y1:sy(ft.a+2*ft.b),y2:sy(ft.a+20*ft.b),class:'sr','stroke-width':2},s);x.forEach((v,i)=>S('circle',{cx:sx(v),cy:sy(y[i]),r:6,class:'fb'},s));
+  steps(rd,[['x 的平均',f(M.mean(x),2)],['y 的平均',f(M.mean(y),2)],['x 的變異數',f(M.vr(x),2)],['y 的變異數',f(M.vr(y),2)],['相關係數',f(M.corr(x,y),3),1],['截距',f(ft.a,2),1],['斜率',f(ft.b,3),1]],'四組幾乎一樣的數字');
+  seen.add(k);if(seen.size===4&&!api.has(0)){api.done(0);ask()}};
+ const r=el('div',null,st,'row');['第一組','第二組','第三組','第四組'].forEach((l,i)=>btn(r,l,()=>{k=i;draw()}));
+ const q=el('div',null,st);const ask=()=>{q.innerHTML='<p><b>哪一組真正適合用直線描述？</b></p>';const g=el('div',null,q,'row');['第一組','第二組','第三組','第四組'].forEach((l,i)=>btn(g,l,()=>{if(i===0){api.done(1);api.say('對！只有第一組是「一條直線加上雜訊」。','ok')}else api.say(['','第二組明明是一條曲線。','第三組被一個離群值拉歪了。','第四組只靠一個點撐起斜率。'][i],'bad')}))};
+ draw();
+}});
+
+G({id:'g14-4',ch:14,secs:['14.3','14.4','14.5'],title:'R² 拼圖',tag:'決定係數與斜率檢定',
+intro:'調整真實斜率與雜訊大小，看<b>總平方和</b>怎麼被拆成<b>迴歸平方和</b>（直線解釋掉的）與<b>誤差平方和</b>（解釋不掉的）。',
+missions:['讓決定係數 R² ≥ 0.9','讓 R² ≤ 0.1','真實斜率不是 0，但檢定「不拒絕 H₀：斜率 = 0」'],
+aha:['<b>總平方和</b>可以拆成<b>迴歸平方和</b>加上<b>誤差平方和</b>。<b>決定係數</b>是迴歸平方和佔總平方和的比例：反應變數的變異，有多少被直線解釋。簡單線性迴歸裡，它剛好等於相關係數的平方。', '<b>迴歸模型的標準誤</b>，是點離直線的典型距離。', '<b>斜率的假設檢定</b>看斜率估計值是它的標準誤的幾倍。真的有斜率，但雜訊大、樣本小，也可能檢定不出來（型II錯誤）。'],
+mount(st,api){
+ let b=1,sg=2,n=20,E=Array.from({length:200},M.rn);const s=mkSvg(st,360,250);const rd=el('div',null,st,'read');
+ const draw=()=>{clear(s);const xs=Array.from({length:n},(_,i)=>i/(n-1)*10),ys=xs.map((x,i)=>5+b*x+sg*E[i]);const ft=M.fit(xs,ys),my=M.mean(ys);
+  const ssy=M.sum(ys.map(y=>(y-my)**2)),sse=M.sum(xs.map((x,i)=>(ys[i]-ft.a-ft.b*x)**2)),ssr=ssy-sse,R2=ssr/ssy,se=Math.sqrt(sse/(n-2)),t=ft.b/(se/Math.sqrt(ft.sxx)),tc=M.tinv(.975,n-2),rej=Math.abs(t)>tc;
+  const lo=Math.min(...ys,0),hi=Math.max(...ys,20),sx=lin(0,10,30,345),sy=lin(lo,hi,175,10);
+  xs.forEach((x,i)=>S('circle',{cx:sx(x),cy:sy(ys[i]),r:4,class:'fb'},s));S('line',{x1:sx(0),x2:sx(10),y1:sy(ft.a),y2:sy(ft.a+10*ft.b),class:'sr','stroke-width':2.5},s);S('line',{x1:30,x2:345,y1:sy(my),y2:sy(my),class:'gr','stroke-dasharray':'4 3'},s);
+  const W=315;S('rect',{x:30,y:200,width:W*R2,height:22,class:'fr'},s);S('rect',{x:30+W*R2,y:200,width:W*(1-R2),height:22,class:'fs'},s);S('text',{x:30,y:240,class:'tx',t:'SSR 迴歸平方和'},s);S('text',{x:345,y:240,'text-anchor':'end',class:'tx',t:'SSE 誤差平方和'},s);S('text',{x:30,y:194,class:'txs',t:'SSY 總平方和 = '+f(ssy,0)},s);
+  steps(rd,[['總平方和',f(ssy,1)],['誤差平方和',f(sse,1)],['相減，得到迴歸平方和',f(ssr,1)],['相除，得到決定係數',f(R2,3),1],['開根號，得到相關係數',f(Math.sign(ft.b)*Math.sqrt(Math.max(0,R2)),3)],['估計標準誤',f(se,2)],['斜率估計值',f(ft.b,3)],['斜率是幾個標準誤',f(t,2),1],['臨界值','±'+f(tc,2)],['判決',verdict(rej,'超出 → 拒絕虛無假設（斜率不為 0）','沒超出 → 不拒絕虛無假設'),1]]);
+  if(R2>=.9)api.done(0);if(R2<=.1)api.done(1);if(Math.abs(b)>=.1&&!rej)api.done(2)};
+ const c=el('div',null,st,'ctl');slider(c,'真實斜率',-2,2,.05,b,v=>f(v,2),v=>{b=v;draw()});slider(c,'雜訊 σ',0,10,.1,sg,v=>f(v,1),v=>{sg=v;draw()});slider(c,'樣本數 n',5,60,1,n,v=>v,v=>{n=v;draw()});
+ btn(el('div',null,st,'row'),'重新抽雜訊',()=>{E=Array.from({length:200},M.rn);draw()});draw();
+}});
+
+G({id:'g14-6',ch:14,secs:['14.6'],title:'兩條帶子',tag:'平均反應的信賴區間 vs 預測區間',
+intro:'深色帶是<b>平均反應的信賴區間</b>（x₀ 這群人的平均 y 落在哪裡），淺色帶是<b>預測區間</b>（x₀ 這<b>一個人</b>的 y 落在哪裡）。拖動 x₀。',
+missions:['把 x₀ 移到讓信賴區間最窄的地方','回答：為什麼預測區間永遠比信賴區間寬？'],
+aha:['兩條帶子都在數據的平均位置最窄，往兩端越來越寬：離數據中心越遠，斜率的一點點誤差就被放大越多。', '<b>預測區間</b>多算了「個人的變異」，所以永遠比<b>平均反應的信賴區間</b>寬；樣本再大，它也不會縮到零。'],
+mount(st,api){
+ const xs=Array.from({length:15},()=>+(Math.random()*10).toFixed(2)),ys=xs.map(x=>4+1.2*x+M.rn()*2);const ft=M.fit(xs,ys),n=15,se=Math.sqrt(M.sum(xs.map((x,i)=>(ys[i]-ft.a-ft.b*x)**2))/(n-2)),tc=M.tinv(.975,n-2);
+ let x0=2;const s=mkSvg(st,360,240),sx=lin(-1,11,30,345),sy=lin(-2,24,225,10);const rd=el('div',null,st,'read');
+ const hw=(x,pi)=>tc*se*Math.sqrt((pi?1:0)+1/n+(x-ft.mx)**2/ft.sxx);
+ const band=(pi,cls,op)=>{let up='',dn='';for(let x=-1;x<=11.001;x+=.1){const y=ft.a+ft.b*x,h=hw(x,pi);up+=(up?'L':'M')+sx(x)+' '+sy(y+h);dn=`L${sx(x)} ${sy(y-h)}`+dn}S('path',{d:up+dn+'Z',class:cls,'fill-opacity':op},s)};
+ const draw=()=>{clear(s);band(1,'fb',.15);band(0,'fb',.4);S('line',{x1:sx(-1),x2:sx(11),y1:sy(ft.a-ft.b),y2:sy(ft.a+11*ft.b),class:'sk','stroke-width':2},s);xs.forEach((x,i)=>S('circle',{cx:sx(x),cy:sy(ys[i]),r:4,class:'fk'},s));axis(s,sx,225,0,10,2,0,0,v=>v);
+  const y0=ft.a+ft.b*x0;S('line',{x1:sx(x0),x2:sx(x0),y1:10,y2:225,class:'sr','stroke-width':2},s);S('circle',{cx:sx(x0),cy:sy(y0),r:6,class:'fr'},s);
+  steps(rd,[['你選的位置',f(x0,2)],['數據的平均位置',f(ft.mx,2)],['兩者相差',f(Math.abs(x0-ft.mx),2)],['信賴區間半寬',f(hw(x0,0),2),1],['預測區間半寬',f(hw(x0,1),2),1]]);
+  if(Math.abs(x0-ft.mx)<.15&&!api.has(0)){api.done(0);ask()}};
+ slider(el('div',null,st,'ctl'),'x₀',-1,11,.05,x0,v=>f(v,2),v=>{x0=v;draw()});
+ const q=el('div',null,st);const ask=()=>{q.innerHTML='<p><b>為什麼預測區間永遠比信賴區間寬？</b></p>';const g=el('div',null,q,'row');[['預測一個人，要多加上個人的變異',1],['因為預測用的樣本比較小',0],['因為斜率不顯著',0]].forEach(([t,o])=>btn(g,t,()=>{if(o){api.done(1);api.say('對！平均數會互相抵銷，一個人不會。','ok')}else api.say('兩條帶子用的是同一組數據、同一條直線。','bad')}))};
+ draw();
+}});
+
+route();
+}
+
+</script>
+</body>
+</html>

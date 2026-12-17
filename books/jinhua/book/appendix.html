@@ -1,0 +1,1465 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>附錄 R 程式｜敘述統計學的進化之旅</title>
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+</head><body>
+<header class="bar"><a class="brand" href="../index.html">📊 敘述統計學的進化之旅</a><nav><a href="../book/index.html">目錄</a><a href="../verify.html">查證清單</a><a href="../book/appendix.html">附錄 R</a><a href="../about.html">授權</a></nav></header>
+<main class="wrap"><p class="kicker">附錄</p><h1>想自己動手的人：R 程式</h1><p class="lead">正文只看圖。這裡收的是畫出那些圖的 R 程式，給想自己動手改改看的讀者。不懂程式的讀者，跳過這一頁完全不影響閱讀。</p><p>每段程式都可以直接在瀏覽器裡執行：按「執行」，瀏覽器會從 webr.r-wasm.org 下載 R（第一次約需數十秒，需要網路），之後就在你的電腦上運算。程式框可以直接改，改壞了按「還原」。</p><p class="sub">程式依彬彬公益出版社《R 程式碼風格規格書》撰寫：每行不超過 60 字元、參數名稱寫出來、註解放在上一行。正文的圖用同一批資料，但為了排版另以 Python 繪製，配色與細節可能略有不同。</p><ol class="appx-toc"><li><a href="#a1_chest">附錄 A1　1817 年蘇格蘭民兵的胸圍直方圖</a>（對應圖 1-3）</li><li><a href="#a2_area">附錄 A2　寬窄不一的組：高度錯、面積對</a>（對應圖 1-4）</li><li><a href="#a3_bins">附錄 A3　同一批資料，組數不同，長相不同</a>（對應圖 1-5）</li><li><a href="#a4_kde">附錄 A4　核密度：每一筆資料放一座小山</a>（對應圖 1-7）</li><li><a href="#a6_dots">附錄 A5　點圖：一個點就是一次飛行</a>（對應圖 1-10）</li><li><a href="#a7_qq">附錄 A6　Q-Q 圖：跟常態分布排排站</a>（對應圖 1-12）</li><li><a href="#a5_violin">附錄 A7　盒鬚圖一樣，小提琴不一樣</a>（對應圖 1-13）</li><li><a href="#a8_overlay">附錄 A8　疊圖：直方圖＋曲線＋中心線</a>（對應圖 1-19）</li><li><a href="#b5_means">附錄 B1　三種平均與來回的平均時速</a>（對應圖 2-3）</li><li><a href="#b1_skew">附錄 B2　所得資料：三個中間分家</a>（對應圖 2-7）</li><li><a href="#b2_newcomb">附錄 B3　紐康的 66 次光速測量</a>（對應圖 2-8）</li><li><a href="#b4_breakdown">附錄 B4　只動一筆資料，誰會跟著跑</a>（對應圖 2-18）</li><li><a href="#b3_robust">附錄 B5　八種「中間」大考</a>（對應圖 2-19）</li><li><a href="#c1_three">附錄 C1　邁克生的 100 次光速：三把尺</a>（對應圖 3-3）</li><li><a href="#c2_squares">附錄 C2　標準差一步一步算</a>（對應圖 3-4）</li><li><a href="#c3_mad">附錄 C3　一筆抄錯：標準差和 MAD</a>（對應圖 3-11）</li><li><a href="#c4_control">附錄 C4　邁克生資料的休哈特管制圖</a>（對應圖 3-13）</li><li><a href="#c5_boot">附錄 C5　自助法：標準差本身晃多少</a>（對應圖 3-15）</li><li><a href="#c6_bands">附錄 C6　五組實驗：標準差、標準誤、信賴區間</a>（對應圖 3-16）</li><li><a href="#d1_ogive">附錄 D1　臭氧的累積曲線與百分位數</a>（對應圖 4-2）</li><li><a href="#d2_types">附錄 D2　九種上四分位數</a>（對應圖 4-3）</li><li><a href="#d3_box">附錄 D3　五個數與每月盒鬚圖</a>（對應圖 4-6）</li><li><a href="#d4_notch">附錄 D4　缺口盒鬚圖</a>（對應圖 4-8）</li><li><a href="#d5_qreg">附錄 D5　分位數迴歸（只用基本 R）</a>（對應圖 4-11）</li><li><a href="#d6_overlay">附錄 D6　疊圖：盒鬚圖＋每一天＋平均數</a>（對應圖 4-15）</li><li><a href="#d7_ecdf">附錄 D7　疊圖：五條累積曲線</a>（對應圖 4-16）</li><li><a href="#e1_table">附錄 E1　鐵達尼號交叉表：橫著算與直著算</a>（對應圖 5-3）</li><li><a href="#e2_chisq">附錄 E2　期望次數、卡方與皮爾森殘差</a>（對應圖 5-4）</li><li><a href="#e3_tea">附錄 E3　費雪的喝茶實驗</a>（對應圖 5-8）</li><li><a href="#e4_mosaic">附錄 E4　馬賽克圖與上色馬賽克圖</a>（對應圖 5-9）</li><li><a href="#e5_simpson">附錄 E5　柏克萊招生：辛普森悖論與分層合併</a>（對應圖 5-11）</li><li><a href="#e6_fourfold">附錄 E6　柏克萊六系的四重圖</a>（對應圖 5-13）</li><li><a href="#e7_ca">附錄 E7　髮色與眼色的對應分析</a>（對應圖 5-15）</li><li><a href="#f1_quadrant">附錄 F1　以平均為十字算出相關係數</a>（對應圖 6-6）</li><li><a href="#f2_rank">附錄 F2　水銀蒸氣壓：皮爾森、斯皮爾曼、肯德爾</a>（對應圖 6-8）</li><li><a href="#f3_pairs">附錄 F3　空氣品質的散布圖矩陣</a>（對應圖 6-9）</li><li><a href="#f4_anscombe">附錄 F4　安斯庫姆四重奏</a>（對應圖 6-10）</li><li><a href="#f5_lowess">附錄 F5　臭氧對氣溫：直線與平滑線</a>（對應圖 6-11）</li><li><a href="#f6_corr">附錄 F6　汽車資料的相關圖</a>（對應圖 6-12）</li><li><a href="#f7_faithful">附錄 F7　老忠實泉：散布圖＋邊緣直方圖</a>（對應圖 6-15）</li><li><a href="#g1_nile">附錄 G1　尼羅河百年流量的折線圖</a>（對應圖 7-2）</li><li><a href="#g2_log">附錄 G2　航空乘客：一般刻度與對數刻度</a>（對應圖 7-4）</li><li><a href="#g3_period">附錄 G3　太陽黑子的週期圖</a>（對應圖 7-6）</li><li><a href="#g4_ma">附錄 G4　尼羅河的移動平均</a>（對應圖 7-7）</li><li><a href="#g5_acf">附錄 G5　太陽黑子的自相關圖</a>（對應圖 7-8）</li><li><a href="#g6_cusum">附錄 G6　尼羅河的累積和</a>（對應圖 7-9）</li><li><a href="#g7_cycle">附錄 G7　二氧化碳：按月分開畫</a>（對應圖 7-10）</li><li><a href="#g8_stl">附錄 G8　二氧化碳的 STL 季節分解</a>（對應圖 7-12）</li></ol><h2 class="gen-title">第一站 直方圖</h2><h3 id="a1_chest">附錄 A1　1817 年蘇格蘭民兵的胸圍直方圖</h3><p>對應正文圖 1-3。最基本的直方圖：每格一英吋，高度是人數。最後一行印出總人數 5738。</p><div class="webr" data-name="a1_chest"><div class="webr-h"><b>動手跑 R：1817 年蘇格蘭民兵的胸圍直方圖</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="26"># 胸圍（英吋）與人數 ----
+chest_size &lt;- 33:48
+count_small &lt;- c(3, 18, 81, 185, 420, 749, 1073, 1079)
+count_large &lt;- c(934, 658, 370, 92, 50, 21, 4, 1)
+soldier_count &lt;- c(count_small, count_large)
+
+# 還原成一人一筆
+chest_all &lt;- rep(x = chest_size, times = soldier_count)
+
+# 每格一英吋的切點
+chest_breaks &lt;- seq(from = 32.5, to = 48.5, by = 1)
+
+# 畫直方圖
+chest_hist &lt;- hist(x = chest_all,
+                   breaks = chest_breaks,
+                   col = &quot;#2e6fe0&quot;,
+                   border = &quot;white&quot;,
+                   main = &quot;蘇格蘭民兵的胸圍&quot;,
+                   xlab = &quot;胸圍（英吋）&quot;,
+                   ylab = &quot;人數&quot;)
+
+# 總人數
+sum(soldier_count)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="a2_area">附錄 A2　寬窄不一的組：高度錯、面積對</h3><p>對應正文圖 1-4。左圖故意用人數當高度。這種畫法 R 自己都知道不對，平常會跳出警告「the AREAS in the plot are wrong」（面積是錯的）；因為這裡是故意示範，程式用 suppressWarnings() 把警告關掉。右圖改用密度，所有長條面積加起來剛好是 1。</p><div class="webr" data-name="a2_area"><div class="webr-h"><b>動手跑 R：寬窄不一的組：高度錯、面積對</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="42"># 胸圍資料 ----
+count_small &lt;- c(3, 18, 81, 185, 420, 749, 1073, 1079)
+count_large &lt;- c(934, 658, 370, 92, 50, 21, 4, 1)
+soldier_count &lt;- c(count_small, count_large)
+chest_all &lt;- rep(x = 33:48, times = soldier_count)
+
+# 寬窄不一的切點
+uneven_breaks &lt;- c(32.5, 36.5, 38.5, 39.5, 40.5, 42.5, 48.5)
+
+# 左右兩張並排
+old_par &lt;- par(mfrow = c(1, 2))
+
+# 錯：高度等於人數
+# R 知道這樣畫面積會錯，會發出警告；
+# 這裡是故意示範錯誤，所以把警告關掉
+suppressWarnings(
+  hist(x = chest_all,
+       breaks = uneven_breaks,
+       freq = TRUE,
+       col = &quot;#e5484d&quot;,
+       border = &quot;white&quot;,
+       main = &quot;錯：高度＝人數&quot;,
+       xlab = &quot;胸圍（英吋）&quot;,
+       ylab = &quot;人數&quot;)
+)
+
+# 對：面積等於比例
+area_hist &lt;- hist(x = chest_all,
+                  breaks = uneven_breaks,
+                  freq = FALSE,
+                  col = &quot;#2e6fe0&quot;,
+                  border = &quot;white&quot;,
+                  main = &quot;對：面積＝比例&quot;,
+                  xlab = &quot;胸圍（英吋）&quot;,
+                  ylab = &quot;密度&quot;)
+par(old_par)
+
+# 面積加總
+sum(area_hist$density * diff(x = uneven_breaks))</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="a3_bins">附錄 A3　同一批資料，組數不同，長相不同</h3><p>對應正文圖 1-5。比較三種組數規則（Sturges、Scott、Freedman-Diaconis）各建議切幾組。</p><div class="webr" data-name="a3_bins"><div class="webr-h"><b>動手跑 R：同一批資料，組數不同，長相不同</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="33"># 模擬兩群身高 ----
+group_size &lt;- 150
+set.seed(seed = 1)
+height &lt;- c(rnorm(n = group_size, mean = 160, sd = 6),
+            rnorm(n = group_size, mean = 175, sd = 6))
+
+# 三個規則建議的組數
+c(sturges = nclass.Sturges(x = height),
+  scott = nclass.scott(x = height),
+  fd = nclass.FD(x = height))
+
+# 要比較的組數
+bin_counts &lt;- c(4, 10, 40)
+bin_colors &lt;- c(&quot;#5b6b80&quot;, &quot;#2e6fe0&quot;, &quot;#8e5bd8&quot;)
+
+# 三張並排
+old_par &lt;- par(mfrow = c(1, 3))
+for (i in seq_along(bin_counts)) {
+  bin_edges &lt;- seq(from = 140,
+                   to = 195,
+                   length.out = bin_counts[i] + 1)
+  hist(x = height,
+       breaks = bin_edges,
+       col = bin_colors[i],
+       border = &quot;white&quot;,
+       main = paste(&quot;切&quot;, bin_counts[i], &quot;組&quot;),
+       xlab = &quot;身高（公分）&quot;,
+       ylab = &quot;人數&quot;)
+}
+par(old_par)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="a4_kde">附錄 A4　核密度：每一筆資料放一座小山</h3><p>對應正文圖 1-7。灰色小山是每次飛行各自的一座，藍線是把它們全部加起來。</p><div class="webr" data-name="a4_kde"><div class="webr-h"><b>動手跑 R：核密度：每一筆資料放一座小山</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="43"># 12 次紙飛機飛行距離（公尺）----
+flight_short &lt;- c(4.1, 5.0, 5.3, 6.2, 6.4, 6.6)
+flight_long &lt;- c(7.9, 8.2, 8.4, 9.8, 10.1, 11.5)
+flight &lt;- c(flight_short, flight_long)
+
+# 小山丘的寬度
+hill_width &lt;- 0.8
+
+# 畫曲線用的位置
+grid_x &lt;- seq(from = 2, to = 14, length.out = 300)
+
+# 疊起來的核密度
+kde_y &lt;- density(x = flight,
+                 bw = hill_width,
+                 from = 2,
+                 to = 14,
+                 n = 300)$y
+
+# 先畫總和
+plot(x = grid_x,
+     y = kde_y,
+     type = &quot;l&quot;,
+     lwd = 3,
+     col = &quot;#2e6fe0&quot;,
+     ylim = c(0, 0.2),
+     main = &quot;每筆資料一座小山丘&quot;,
+     xlab = &quot;飛行距離（公尺）&quot;,
+     ylab = &quot;密度&quot;)
+
+# 再畫每一座小山丘
+hill_colors &lt;- rainbow(n = length(flight))
+for (i in seq_along(flight)) {
+  hill_y &lt;- dnorm(x = grid_x,
+                  mean = flight[i],
+                  sd = hill_width) / length(flight)
+  lines(x = grid_x, y = hill_y, col = hill_colors[i])
+}
+
+# 資料位置
+rug(x = flight, lwd = 2)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="a6_dots">附錄 A5　點圖：一個點就是一次飛行</h3><p>對應正文圖 1-10。把每一次飛行都畫出來，再也藏不住任何一筆。</p><div class="webr" data-name="a6_dots"><div class="webr-h"><b>動手跑 R：點圖：一個點就是一次飛行</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="36"># 模擬三架紙飛機 ----
+flight_n &lt;- 60
+set.seed(seed = 2026)
+plane_a &lt;- rnorm(n = flight_n, mean = 8, sd = 1)
+half_n &lt;- flight_n / 2
+plane_b &lt;- c(rnorm(n = half_n, mean = 5.9, sd = 0.45),
+             rnorm(n = half_n, mean = 10.1, sd = 0.45))
+shortest &lt;- 5.2
+plane_c &lt;- shortest + rgamma(n = flight_n,
+                             shape = 2.2,
+                             scale = 1.25)
+
+# 每 0.25 公尺一格往上疊
+step_size &lt;- 0.25
+planes &lt;- list(甲 = plane_a, 乙 = plane_b, 丙 = plane_c)
+#&#x27; 把距離四捨五入到最近的格
+#&#x27;
+#&#x27; @param v 飛行距離
+#&#x27; @return 對齊到格點的距離
+snap_to_step &lt;- function(v) {
+  round(x = v / step_size) * step_size
+}
+binned &lt;- lapply(X = planes, FUN = snap_to_step)
+
+# 點圖：同格的點往上堆
+stripchart(x = binned,
+           method = &quot;stack&quot;,
+           pch = 16,
+           col = c(&quot;#2e6fe0&quot;, &quot;#f28c28&quot;, &quot;#2ba84a&quot;),
+           offset = 0.4,
+           vertical = TRUE,
+           main = &quot;點圖：一次飛行一顆點&quot;,
+           ylab = &quot;飛行距離（公尺）&quot;)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="a7_qq">附錄 A6　Q-Q 圖：跟常態分布排排站</h3><p>對應正文圖 1-12。點貼著直線，代表形狀像常態；彎成 S 形或翹尾巴，就是不像。</p><div class="webr" data-name="a7_qq"><div class="webr-h"><b>動手跑 R：Q-Q 圖：跟常態分布排排站</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="33"># 模擬兩架紙飛機 ----
+flight_n &lt;- 60
+set.seed(seed = 2026)
+plane_a &lt;- rnorm(n = flight_n, mean = 8, sd = 1)
+shortest &lt;- 5.2
+plane_c &lt;- shortest + rgamma(n = flight_n,
+                             shape = 2.2,
+                             scale = 1.25)
+
+# 左右兩張並排
+old_par &lt;- par(mfrow = c(1, 2))
+
+# 甲：近似常態
+qqnorm(y = plane_a,
+       pch = 16,
+       col = &quot;#2e6fe0&quot;,
+       main = &quot;紙飛機甲&quot;,
+       xlab = &quot;常態分布該在的位置&quot;,
+       ylab = &quot;實際飛行距離&quot;)
+qqline(y = plane_a, lty = 2)
+
+# 丙：右偏
+qqnorm(y = plane_c,
+       pch = 16,
+       col = &quot;#f28c28&quot;,
+       main = &quot;紙飛機丙&quot;,
+       xlab = &quot;常態分布該在的位置&quot;,
+       ylab = &quot;實際飛行距離&quot;)
+qqline(y = plane_c, lty = 2)
+par(old_par)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="a5_violin">附錄 A7　盒鬚圖一樣，小提琴不一樣</h3><p>對應正文圖 1-13。兩架紙飛機的盒鬚圖幾乎一模一樣，小提琴圖卻露出乙機是「兩座山」。</p><div class="webr" data-name="a5_violin"><div class="webr-h"><b>動手跑 R：盒鬚圖一樣，小提琴不一樣</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="50"># 模擬兩架紙飛機 ----
+half_n &lt;- 30
+set.seed(seed = 2026)
+plane_b &lt;- c(rnorm(n = half_n, mean = 5.9, sd = 0.45),
+             rnorm(n = half_n, mean = 10.1, sd = 0.45))
+plane_d &lt;- seq(from = 4, to = 11.9, length.out = 60)
+
+#&#x27; 在指定位置畫一把小提琴
+#&#x27;
+#&#x27; @param values 資料
+#&#x27; @param at 橫軸位置
+#&#x27; @param fill 顏色
+#&#x27; @param half_width 最寬處的一半
+draw_violin &lt;- function(values,
+                        at,
+                        fill,
+                        half_width = 0.4) {
+  dens &lt;- density(x = values)
+  w &lt;- dens$y / max(dens$y) * half_width
+  polygon(x = c(at - w, rev(x = at + w)),
+          y = c(dens$x, rev(x = dens$x)),
+          col = adjustcolor(col = fill, alpha.f = 0.3),
+          border = fill)
+}
+
+# 左右兩張並排
+old_par &lt;- par(mfrow = c(1, 2))
+
+# 只看盒鬚圖
+boxplot(x = list(乙 = plane_b, 丁 = plane_d),
+        col = &quot;white&quot;,
+        border = c(&quot;#f28c28&quot;, &quot;#2ba84a&quot;),
+        main = &quot;盒鬚圖：幾乎一樣&quot;,
+        ylab = &quot;飛行距離（公尺）&quot;)
+
+# 小提琴圖
+plot(x = NA,
+     xlim = c(0.5, 2.5),
+     ylim = c(3, 13),
+     xaxt = &quot;n&quot;,
+     xlab = &quot;&quot;,
+     ylab = &quot;飛行距離（公尺）&quot;,
+     main = &quot;小提琴圖：形狀不同&quot;)
+draw_violin(values = plane_b, at = 1, fill = &quot;#f28c28&quot;)
+draw_violin(values = plane_d, at = 2, fill = &quot;#2ba84a&quot;)
+axis(side = 1, at = 1:2, labels = c(&quot;乙&quot;, &quot;丁&quot;))
+par(old_par)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="a8_overlay">附錄 A8　疊圖：直方圖＋曲線＋中心線</h3><p>對應正文圖 1-19。在同一張圖上疊常態曲線、核密度與平均數、中位數，最後印出平均數、中位數與標準差。</p><div class="webr" data-name="a8_overlay"><div class="webr-h"><b>動手跑 R：疊圖：直方圖＋曲線＋中心線</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="62"># 胸圍資料 ----
+count_small &lt;- c(3, 18, 81, 185, 420, 749, 1073, 1079)
+count_large &lt;- c(934, 658, 370, 92, 50, 21, 4, 1)
+soldier_count &lt;- c(count_small, count_large)
+chest_all &lt;- rep(x = 33:48, times = soldier_count)
+chest_mean &lt;- mean(x = chest_all)
+chest_median &lt;- median(x = chest_all)
+chest_sd &lt;- sd(x = chest_all)
+
+# 地毯每隔幾人抽一人
+rug_every &lt;- 25
+
+# 第 1 層：直方圖
+hist(x = chest_all,
+     breaks = seq(from = 32.5, to = 48.5, by = 1),
+     freq = FALSE,
+     col = &quot;#cfe0fb&quot;,
+     border = &quot;white&quot;,
+     main = &quot;一張圖疊五層&quot;,
+     xlab = &quot;胸圍（英吋）&quot;,
+     ylab = &quot;密度&quot;)
+
+# 第 2 層：常態曲線
+curve(expr = dnorm(x = t, mean = chest_mean, sd = chest_sd),
+      from = 32,
+      to = 49,
+      xname = &quot;t&quot;,
+      add = TRUE,
+      lwd = 2,
+      col = &quot;#2e6fe0&quot;)
+
+# 第 3 層：核密度
+lines(x = density(x = chest_all, adjust = 2),
+      lwd = 2,
+      lty = 2,
+      col = &quot;#f28c28&quot;)
+
+# 第 4 層：地毯
+rug_index &lt;- seq(from = 1,
+                 to = length(chest_all),
+                 by = rug_every)
+rug(x = jitter(x = chest_all[rug_index]), col = &quot;#8e5bd8&quot;)
+
+# 第 5 層：平均數與中位數
+abline(v = c(chest_mean, chest_median),
+       lty = c(1, 3),
+       lwd = 2,
+       col = c(&quot;#e5484d&quot;, &quot;#2ba84a&quot;))
+
+# 圖例
+legend(x = &quot;topright&quot;,
+       legend = c(&quot;常態曲線&quot;, &quot;核密度&quot;, &quot;平均數&quot;, &quot;中位數&quot;),
+       lty = c(1, 2, 1, 3),
+       lwd = 2,
+       col = c(&quot;#2e6fe0&quot;, &quot;#f28c28&quot;, &quot;#e5484d&quot;, &quot;#2ba84a&quot;),
+       bty = &quot;n&quot;)
+
+# 三個摘要數字
+round(x = c(chest_mean, chest_median, chest_sd), digits = 2)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h2 class="gen-title">第二站 中間在哪裡</h2><h3 id="b5_means">附錄 B1　三種平均與來回的平均時速</h3><p>對應正文圖 2-3。算出 2 和 8 的算術、幾何、調和平均（5、4、3.2），再驗證來回平均時速是 48。</p><div class="webr" data-name="b5_means"><div class="webr-h"><b>動手跑 R：三種平均與來回的平均時速</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="29"># 兩個數 ----
+a &lt;- 2
+b &lt;- 8
+
+# 三種平均
+arith_mean &lt;- (a + b) / 2
+geo_mean &lt;- sqrt(x = a * b)
+harm_mean &lt;- 2 * a * b / (a + b)
+three_mean &lt;- c(算術 = arith_mean,
+                幾何 = geo_mean,
+                調和 = harm_mean)
+three_mean
+
+# 來回各 60 公里：去程時速 60，回程時速 40
+trip_km &lt;- 60
+speed_go &lt;- 60
+speed_back &lt;- 40
+hours &lt;- trip_km / speed_go + trip_km / speed_back
+2 * trip_km / hours
+
+# 長條圖
+barplot(height = three_mean,
+        col = c(&quot;#2e6fe0&quot;, &quot;#2ba84a&quot;, &quot;#e5484d&quot;),
+        border = NA,
+        main = &quot;a＝2、b＝8 的三種平均&quot;,
+        ylab = &quot;平均&quot;)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="b1_skew">附錄 B2　所得資料：三個中間分家</h3><p>對應正文圖 2-7。模擬家庭月所得，疊上眾數、中位數、平均數三條線，最後印出低於平均的家庭比例。R 的亂數和正文的圖不同，所以比例會略有差異。</p><div class="webr" data-name="b1_skew"><div class="webr-h"><b>動手跑 R：所得資料：三個中間分家</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="38"># 模擬 2000 戶家庭月所得（萬元）----
+house_n &lt;- 2000
+set.seed(seed = 1755)
+income &lt;- rlnorm(n = house_n,
+                 meanlog = log(x = 4.6),
+                 sdlog = 0.55)
+
+# 三個「中間」
+income_mean &lt;- mean(x = income)
+income_median &lt;- median(x = income)
+income_dens &lt;- density(x = income)
+income_mode &lt;- income_dens$x[which.max(income_dens$y)]
+
+# 直方圖
+hist(x = income,
+     breaks = 40,
+     freq = FALSE,
+     col = &quot;#d6dbe3&quot;,
+     border = &quot;white&quot;,
+     main = &quot;三個中間分家了&quot;,
+     xlab = &quot;家庭月所得（萬元，模擬）&quot;,
+     ylab = &quot;密度&quot;)
+
+# 疊上三條線
+center_value &lt;- c(income_mode, income_median, income_mean)
+center_color &lt;- c(&quot;#f28c28&quot;, &quot;#2ba84a&quot;, &quot;#2e6fe0&quot;)
+abline(v = center_value, col = center_color, lwd = 3)
+legend(x = &quot;topright&quot;,
+       legend = c(&quot;眾數&quot;, &quot;中位數&quot;, &quot;平均數&quot;),
+       col = center_color,
+       lwd = 3,
+       bty = &quot;n&quot;)
+
+# 低於平均的家庭比例
+mean(x = income &lt; income_mean)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="b2_newcomb">附錄 B3　紐康的 66 次光速測量</h3><p>對應正文圖 2-8。畫出紐康的真實資料，疊上平均數、中位數和今天的真值，再算拿掉兩筆壞資料後的平均。</p><div class="webr" data-name="b2_newcomb"><div class="webr-h"><b>動手跑 R：紐康的 66 次光速測量</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="41"># 紐康 1882 年 66 次光速測量 ----
+# 單位：與 24 800 奈秒的差
+newcomb_1 &lt;- c(28, 26, 33, 24, 34, -44, 27, 16, 40, -2)
+newcomb_2 &lt;- c(29, 22, 24, 21, 25, 30, 23, 29, 31, 19)
+newcomb_3 &lt;- c(24, 20, 36, 32, 36, 28, 25, 21, 28, 29)
+newcomb_4 &lt;- c(37, 25, 28, 26, 30, 32, 36, 26, 30, 22)
+newcomb_5 &lt;- c(36, 23, 27, 27, 28, 27, 31, 27, 26, 33)
+newcomb_6 &lt;- c(26, 32, 32, 24, 39, 28, 24, 25, 32, 25)
+newcomb_7 &lt;- c(29, 27, 28, 29, 16, 23)
+newcomb &lt;- c(newcomb_1,
+             newcomb_2,
+             newcomb_3,
+             newcomb_4,
+             newcomb_5,
+             newcomb_6,
+             newcomb_7)
+
+# 今天的真值
+true_value &lt;- 33.02
+
+# 點圖
+stripchart(x = newcomb,
+           method = &quot;stack&quot;,
+           pch = 16,
+           col = &quot;#12a4b5&quot;,
+           main = &quot;紐康的光速測量&quot;,
+           xlab = &quot;與 24 800 奈秒的差&quot;)
+
+# 平均數、中位數、真值
+newcomb_mean &lt;- mean(x = newcomb)
+newcomb_median &lt;- median(x = newcomb)
+line_value &lt;- c(newcomb_mean, newcomb_median, true_value)
+line_color &lt;- c(&quot;#2e6fe0&quot;, &quot;#2ba84a&quot;, &quot;#d9a400&quot;)
+abline(v = line_value, col = line_color, lwd = 2)
+
+# 拿掉兩筆壞資料再平均
+round(x = line_value, digits = 2)
+mean(x = newcomb[newcomb &gt; 0])</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="b4_breakdown">附錄 B4　只動一筆資料，誰會跟著跑</h3><p>對應正文圖 2-18。把 −44 那一筆改成越來越大的值，看平均數、中位數、截尾平均怎麼變。</p><div class="webr" data-name="b4_breakdown"><div class="webr-h"><b>動手跑 R：只動一筆資料，誰會跟著跑</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="52"># 紐康光速資料 ----
+newcomb_1 &lt;- c(28, 26, 33, 24, 34, -44, 27, 16, 40, -2)
+newcomb_2 &lt;- c(29, 22, 24, 21, 25, 30, 23, 29, 31, 19)
+newcomb_3 &lt;- c(24, 20, 36, 32, 36, 28, 25, 21, 28, 29)
+newcomb_4 &lt;- c(37, 25, 28, 26, 30, 32, 36, 26, 30, 22)
+newcomb_5 &lt;- c(36, 23, 27, 27, 28, 27, 31, 27, 26, 33)
+newcomb_6 &lt;- c(26, 32, 32, 24, 39, 28, 24, 25, 32, 25)
+newcomb_7 &lt;- c(29, 27, 28, 29, 16, 23)
+newcomb &lt;- c(newcomb_1,
+             newcomb_2,
+             newcomb_3,
+             newcomb_4,
+             newcomb_5,
+             newcomb_6,
+             newcomb_7)
+
+# 第 6 筆（−44）要改成的值
+bad_index &lt;- 6
+bad_value &lt;- seq(from = -44, to = 1000, length.out = 100)
+
+#&#x27; 把第 bad_index 筆換掉，再算三種中間
+#&#x27;
+#&#x27; @param new_value 換進去的值
+#&#x27; @return 平均數、中位數、截尾平均
+three_center &lt;- function(new_value) {
+  v &lt;- newcomb
+  v[bad_index] &lt;- new_value
+  c(mean(x = v),
+    median(x = v),
+    mean(x = v, trim = 0.1))
+}
+result &lt;- sapply(X = bad_value, FUN = three_center)
+
+# 三條線
+line_color &lt;- c(&quot;#2e6fe0&quot;, &quot;#2ba84a&quot;, &quot;#e5484d&quot;)
+matplot(x = bad_value,
+        y = t(x = result),
+        type = &quot;l&quot;,
+        lty = 1,
+        lwd = 3,
+        col = line_color,
+        main = &quot;只動一筆資料，誰會跟著跑？&quot;,
+        xlab = &quot;把 −44 改成這個值&quot;,
+        ylab = &quot;估計出的中心&quot;)
+legend(x = &quot;topleft&quot;,
+       legend = c(&quot;平均數&quot;, &quot;中位數&quot;, &quot;10% 截尾&quot;),
+       col = line_color,
+       lwd = 3,
+       bty = &quot;n&quot;)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="b3_robust">附錄 B5　八種「中間」大考</h3><p>對應正文圖 2-19。用基本 R 寫出截尾、溫莎化、三均值、Hodges–Lehmann、Huber、雙權，算紐康資料，對照真值 33.02。結果和正文完全相同。</p><div class="webr" data-name="b3_robust"><div class="webr-h"><b>動手跑 R：八種「中間」大考</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="103"># 紐康光速資料 ----
+newcomb_1 &lt;- c(28, 26, 33, 24, 34, -44, 27, 16, 40, -2)
+newcomb_2 &lt;- c(29, 22, 24, 21, 25, 30, 23, 29, 31, 19)
+newcomb_3 &lt;- c(24, 20, 36, 32, 36, 28, 25, 21, 28, 29)
+newcomb_4 &lt;- c(37, 25, 28, 26, 30, 32, 36, 26, 30, 22)
+newcomb_5 &lt;- c(36, 23, 27, 27, 28, 27, 31, 27, 26, 33)
+newcomb_6 &lt;- c(26, 32, 32, 24, 39, 28, 24, 25, 32, 25)
+newcomb_7 &lt;- c(29, 27, 28, 29, 16, 23)
+newcomb &lt;- c(newcomb_1,
+             newcomb_2,
+             newcomb_3,
+             newcomb_4,
+             newcomb_5,
+             newcomb_6,
+             newcomb_7)
+true_value &lt;- 33.02
+cut_share &lt;- 0.1
+
+#&#x27; 溫莎化平均：頭尾改成鄰居的值
+#&#x27;
+#&#x27; @param v 資料
+#&#x27; @param share 頭尾各改多少比例
+#&#x27; @return 平均數
+winsor_mean &lt;- function(v, share) {
+  s &lt;- sort(x = v)
+  n &lt;- length(s)
+  g &lt;- floor(x = share * n)
+  s[seq_len(length.out = g)] &lt;- s[g + 1]
+  s[(n - g + 1):n] &lt;- s[n - g]
+  mean(x = s)
+}
+
+#&#x27; 三均值：四分位數各一份，中位數兩份
+#&#x27;
+#&#x27; @param v 資料
+#&#x27; @return 三均值
+tri_mean &lt;- function(v) {
+  q &lt;- quantile(x = v, probs = c(0.25, 0.5, 0.75))
+  sum(q[1], 2 * q[2], q[3]) / 4
+}
+
+#&#x27; Hodges-Lehmann：兩兩配對平均的中位數
+#&#x27;
+#&#x27; @param v 資料
+#&#x27; @return 估計值
+hl_mean &lt;- function(v) {
+  pair_avg &lt;- outer(X = v, Y = v, FUN = &quot;+&quot;) / 2
+  keep_cell &lt;- upper.tri(x = pair_avg, diag = TRUE)
+  median(x = pair_avg[keep_cell])
+}
+
+#&#x27; M 估計：反覆調整每筆資料的發言權
+#&#x27;
+#&#x27; @param v 資料
+#&#x27; @param kind &quot;huber&quot; 或 &quot;biweight&quot;
+#&#x27; @return 估計值
+m_mean &lt;- function(v, kind) {
+  center &lt;- median(x = v)
+  spread &lt;- mad(x = v)
+  for (step in 1:200) {
+    r &lt;- (v - center) / spread
+    if (kind == &quot;huber&quot;) {
+      w &lt;- pmin(1, 1.345 / pmax(abs(x = r), 1e-12))
+    } else {
+      w &lt;- ifelse(test = abs(x = r) &lt; 4.685,
+                  yes = (1 - (r / 4.685)^2)^2,
+                  no = 0)
+    }
+    center &lt;- sum(w * v) / sum(w)
+  }
+  center
+}
+
+# 八種「中間」
+est_mean &lt;- mean(x = newcomb)
+est_median &lt;- median(x = newcomb)
+est_trim &lt;- mean(x = newcomb, trim = cut_share)
+est_winsor &lt;- winsor_mean(v = newcomb, share = cut_share)
+est_tri &lt;- tri_mean(v = newcomb)
+est_hl &lt;- hl_mean(v = newcomb)
+est_huber &lt;- m_mean(v = newcomb, kind = &quot;huber&quot;)
+est_bi &lt;- m_mean(v = newcomb, kind = &quot;biweight&quot;)
+estimate &lt;- c(平均數 = est_mean,
+              中位數 = est_median,
+              截尾 = est_trim,
+              溫莎 = est_winsor,
+              三均值 = est_tri,
+              HL = est_hl,
+              Huber = est_huber,
+              雙權 = est_bi)
+round(x = estimate, digits = 2)
+
+# 點圖對照真值
+dotchart(x = rev(x = estimate),
+         pch = 19,
+         col = &quot;#12a4b5&quot;,
+         xlim = c(25, 34),
+         main = &quot;八種中間，對上真值&quot;,
+         xlab = &quot;與 24 800 奈秒的差&quot;)
+abline(v = true_value, col = &quot;#d9a400&quot;, lwd = 2, lty = 2)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h2 class="gen-title">第三站 散得多開</h2><h3 id="c1_three">附錄 C1　邁克生的 100 次光速：三把尺</h3><p>對應正文圖 3-3。R 內建就有邁克生 1879 年的資料（morley）。畫點圖、疊上下四分位數，再算全距、四分位距、標準差（450、85、79）。</p><div class="webr" data-name="c1_three"><div class="webr-h"><b>動手跑 R：邁克生的 100 次光速：三把尺</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="24"># 邁克生 1879 年 100 次光速測量 ----
+# R 內建資料 morley，單位：公里／秒減 299 000
+speed &lt;- morley$Speed
+
+# 四分位數
+quart &lt;- quantile(x = speed, probs = c(0.25, 0.75))
+
+# 點圖，疊上下四分位數
+stripchart(x = speed,
+           method = &quot;stack&quot;,
+           pch = 16,
+           col = &quot;#2ba84a&quot;,
+           main = &quot;邁克生的 100 次光速測量&quot;,
+           xlab = &quot;光速 - 299 000（公里／秒）&quot;)
+abline(v = quart, col = &quot;#2e6fe0&quot;, lwd = 2, lty = 2)
+
+# 三把尺：全距、四分位距、標準差
+spread &lt;- c(全距 = diff(x = range(speed)),
+            四分位距 = IQR(x = speed),
+            標準差 = sd(x = speed))
+round(x = spread, digits = 1)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="c2_squares">附錄 C2　標準差一步一步算</h3><p>對應正文圖 3-4。五個數 3、5、6、7、9：減平均、平方、加總、除以 n − 1、開根號，最後和 R 內建的 sd() 對答案，並把正方形畫出來。</p><div class="webr" data-name="c2_squares"><div class="webr-h"><b>動手跑 R：標準差一步一步算</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="40"># 五個數 ----
+x &lt;- c(3, 5, 6, 7, 9)
+
+# 每一筆減平均
+gap &lt;- x - mean(x = x)
+gap
+
+# 各自平方，加起來
+square &lt;- gap^2
+sum(square)
+
+# 除以 n - 1 得變異數，開根號得標準差
+var_hand &lt;- sum(square) / (length(x) - 1)
+sd_hand &lt;- sqrt(var_hand)
+
+# 和 R 內建的 sd() 比一比
+c(sd_hand, sd(x = x))
+
+# 把正方形畫出來
+plot(x = x,
+     y = rep(x = 0, times = length(x)),
+     xlim = c(0, 12),
+     ylim = c(0, 4),
+     asp = 1,
+     pch = 16,
+     cex = 2,
+     xlab = &quot;&quot;,
+     ylab = &quot;&quot;,
+     main = &quot;每個差距畫成正方形&quot;)
+square_color &lt;- hcl.colors(n = length(x), palette = &quot;Set 2&quot;)
+rect(xleft = pmin(x, mean(x = x)),
+     ybottom = 0,
+     xright = pmax(x, mean(x = x)),
+     ytop = abs(x = gap),
+     border = square_color,
+     lwd = 2)
+abline(v = mean(x = x), lty = 2)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="c3_mad">附錄 C3　一筆抄錯：標準差和 MAD</h3><p>對應正文圖 3-11。把 1070 改成 10700，標準差從 79 跳到 988，MAD 停在 66.7。</p><div class="webr" data-name="c3_mad"><div class="webr-h"><b>動手跑 R：一筆抄錯：標準差和 MAD</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="26"># 邁克生光速資料 ----
+speed &lt;- morley$Speed
+
+# 第 4 筆 1070 被抄成 10700
+typo_index &lt;- 4
+typo_value &lt;- 10700
+speed_typo &lt;- speed
+speed_typo[typo_index] &lt;- typo_value
+
+# mad() 預設乘上 1.4826，常態時和標準差一樣大
+before &lt;- c(sd(x = speed), mad(x = speed))
+after &lt;- c(sd(x = speed_typo), mad(x = speed_typo))
+result &lt;- rbind(before, after)
+rownames(result) &lt;- c(&quot;原始&quot;, &quot;抄錯後&quot;)
+colnames(result) &lt;- c(&quot;標準差&quot;, &quot;MAD&quot;)
+round(x = result, digits = 1)
+
+# 長條圖比一比
+barplot(height = result,
+        beside = TRUE,
+        col = c(&quot;#9dbcf2&quot;, &quot;#2e6fe0&quot;),
+        legend.text = TRUE,
+        main = &quot;一筆抄錯：標準差暴增，MAD 不動&quot;)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="c4_control">附錄 C4　邁克生資料的休哈特管制圖</h3><p>對應正文圖 3-13。用相鄰兩次的差距估計短期標準差，畫中心線和上下管制界限，列出超出界限的 6 次測量（5 次在第 1 組）。</p><div class="webr" data-name="c4_control"><div class="webr-h"><b>動手跑 R：邁克生資料的休哈特管制圖</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="40"># 邁克生光速資料，按測量順序 ----
+speed &lt;- morley$Speed
+n_obs &lt;- length(speed)
+
+# 中心線：平均數
+center &lt;- mean(x = speed)
+
+# 短期標準差：相鄰兩次差距的平均除以 1.128
+d2_constant &lt;- 1.128
+moving_range &lt;- abs(x = diff(x = speed))
+sigma_short &lt;- mean(x = moving_range) / d2_constant
+
+# 上下管制界限：中心線加減 3 個標準差
+k_sigma &lt;- 3
+limit &lt;- center + c(-1, 1) * k_sigma * sigma_short
+
+# 超出界限的點
+out &lt;- speed &lt; limit[1] | speed &gt; limit[2]
+point_color &lt;- ifelse(test = out,
+                      yes = &quot;#e5484d&quot;,
+                      no = &quot;#5b6b7f&quot;)
+
+# 管制圖
+plot(x = seq_len(n_obs),
+     y = speed,
+     type = &quot;o&quot;,
+     pch = 16,
+     col = point_color,
+     xlab = &quot;測量順序&quot;,
+     ylab = &quot;光速 - 299 000&quot;,
+     main = &quot;休哈特管制圖&quot;)
+abline(h = center, lwd = 2)
+abline(h = limit, col = &quot;#e5484d&quot;, lty = 2)
+
+# 哪幾次超出界限？屬於第幾組實驗？
+morley[out, ]
+round(x = c(center, limit), digits = 1)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="c5_boot">附錄 C5　自助法：標準差本身晃多少</h3><p>對應正文圖 3-15。從第 1 組的 20 次測量裡抽了放回，重抽 4000 次。R 的亂數和正文的圖不同，所以中間 95% 的範圍會差一點點。</p><div class="webr" data-name="c5_boot"><div class="webr-h"><b>動手跑 R：自助法：標準差本身晃多少</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="34"># 邁克生第 1 組實驗的 20 次測量 ----
+speed_1 &lt;- morley$Speed[morley$Expt == 1]
+sd(x = speed_1)
+
+# 抽了放回，重複 4000 次
+set.seed(seed = 1979)
+n_boot &lt;- 4000
+
+#&#x27; 重抽一次，算標準差
+#&#x27;
+#&#x27; @param i 第幾次（用不到）
+#&#x27; @return 這一次重抽的標準差
+one_boot &lt;- function(i) {
+  resample &lt;- sample(x = speed_1, replace = TRUE)
+  sd(x = resample)
+}
+boot_sd &lt;- sapply(X = seq_len(n_boot), FUN = one_boot)
+
+# 中間 95%
+ci &lt;- quantile(x = boot_sd, probs = c(0.025, 0.975))
+round(x = ci, digits = 1)
+
+# 4000 個標準差排起來
+hist(x = boot_sd,
+     breaks = 30,
+     col = &quot;#e05fa0&quot;,
+     border = &quot;white&quot;,
+     main = &quot;重抽 4000 次的標準差&quot;,
+     xlab = &quot;標準差&quot;)
+abline(v = sd(x = speed_1), lwd = 3)
+abline(v = ci, lty = 2)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="c6_bands">附錄 C6　五組實驗：標準差、標準誤、信賴區間</h3><p>對應正文圖 3-16。列出每組的平均、標準差、標準誤和 95% 信賴區間，畫點圖疊上平均加減一個標準差，再畫今天的真值 734.5。</p><div class="webr" data-name="c6_bands"><div class="webr-h"><b>動手跑 R：五組實驗：標準差、標準誤、信賴區間</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="39"># 五組實驗 ----
+speed &lt;- morley$Speed
+expt &lt;- morley$Expt
+true_value &lt;- 734.5
+
+# 每組的平均、標準差、標準誤、95% 信賴區間
+n_run &lt;- 20
+t_value &lt;- qt(p = 0.975, df = n_run - 1)
+group_mean &lt;- tapply(X = speed, INDEX = expt, FUN = mean)
+group_sd &lt;- tapply(X = speed, INDEX = expt, FUN = sd)
+group_se &lt;- group_sd / sqrt(n_run)
+summary_table &lt;- cbind(平均 = group_mean,
+                       標準差 = group_sd,
+                       標準誤 = group_se,
+                       下限 = group_mean - t_value * group_se,
+                       上限 = group_mean + t_value * group_se)
+round(x = summary_table, digits = 1)
+
+# 點圖，疊上平均加減一個標準差
+stripchart(x = speed ~ expt,
+           vertical = TRUE,
+           method = &quot;jitter&quot;,
+           pch = 16,
+           col = hcl.colors(n = 5, palette = &quot;Dark 3&quot;),
+           xlab = &quot;第幾組實驗&quot;,
+           ylab = &quot;光速 - 299 000&quot;,
+           main = &quot;五組實驗：點＋平均＋標準差&quot;)
+arrows(x0 = 1:5,
+       y0 = group_mean - group_sd,
+       y1 = group_mean + group_sd,
+       angle = 90,
+       code = 3,
+       length = 0.08,
+       lwd = 2)
+points(x = 1:5, y = group_mean, pch = 18, cex = 2)
+abline(h = true_value, col = &quot;#d9a400&quot;, lty = 2, lwd = 2)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h2 class="gen-title">第四站 百分位數與盒鬚圖</h2><h3 id="d1_ogive">附錄 D1　臭氧的累積曲線與百分位數</h3><p>對應正文圖 4-2。R 內建 airquality 就是紐約 1973 年夏天的臭氧。把 116 天由小排到大畫成高爾頓的累積曲線，再讀出第 25、50、75、90 百分位數（18、31.5、63.25、87）。</p><div class="webr" data-name="d1_ogive"><div class="webr-h"><b>動手跑 R：臭氧的累積曲線與百分位數</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="27"># 紐約 1973 年夏天的臭氧 ----
+# R 內建資料 airquality，去掉沒有紀錄的日子
+ozone &lt;- airquality$Ozone[!is.na(airquality$Ozone)]
+length(ozone)
+
+# 由小排到大，畫成高爾頓的累積曲線
+ozone_sorted &lt;- sort(ozone)
+position &lt;- ppoints(n = length(ozone_sorted)) * 100
+plot(x = position,
+     y = ozone_sorted,
+     type = &quot;h&quot;,
+     col = &quot;#9fd8ae&quot;,
+     lwd = 3,
+     xlab = &quot;由小排到大的位置（百分比）&quot;,
+     ylab = &quot;臭氧（ppb）&quot;,
+     main = &quot;累積曲線&quot;)
+lines(x = position,
+      y = ozone_sorted,
+      col = &quot;#2ba84a&quot;,
+      lwd = 2)
+
+# 讀出幾個百分位數
+prob &lt;- c(0.25, 0.5, 0.75, 0.9)
+quantile(x = ozone, probs = prob)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="d2_types">附錄 D2　九種上四分位數</h3><p>對應正文圖 4-3。同樣 10 個數，用 quantile() 的第 1 到第 9 型各算一次上四分位數，再和 fivenum() 的樞紐比。</p><div class="webr" data-name="d2_types"><div class="webr-h"><b>動手跑 R：九種上四分位數</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="22"># 5 月最早 10 個有紀錄的日子 ----
+ozone &lt;- airquality$Ozone[!is.na(airquality$Ozone)]
+n_day &lt;- 10
+ten &lt;- ozone[seq_len(n_day)]
+sort(ten)
+
+#&#x27; 用第 type 型算上四分位數
+#&#x27;
+#&#x27; @param type 第幾型（1 到 9）
+#&#x27; @return 上四分位數
+upper_q &lt;- function(type) {
+  quantile(x = ten, probs = 0.75, type = type)
+}
+q3_all &lt;- sapply(X = 1:9, FUN = upper_q)
+names(q3_all) &lt;- paste0(&quot;第&quot;, 1:9, &quot;型&quot;)
+q3_all
+
+# 圖基的五數（盒鬚圖用的樞紐）
+fivenum(ten)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="d3_box">附錄 D3　五個數與每月盒鬚圖</h3><p>對應正文圖 4-6。印出五數和籬笆外的兩天（135、168），依月份畫盒鬚圖，再算每月中位數。</p><div class="webr" data-name="d3_box"><div class="webr-h"><b>動手跑 R：五個數與每月盒鬚圖</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="30"># 紐約 1973 年夏天的臭氧 ----
+ozone &lt;- airquality$Ozone[!is.na(airquality$Ozone)]
+
+# 五個數與籬笆外的值
+fivenum(ozone)
+box_info &lt;- boxplot.stats(x = ozone)
+box_info$out
+
+# 依月份畫盒鬚圖
+month_color &lt;- c(&quot;#12a4b5&quot;,
+                 &quot;#2ba84a&quot;,
+                 &quot;#f28c28&quot;,
+                 &quot;#e5484d&quot;,
+                 &quot;#8e5bd8&quot;)
+boxplot(formula = Ozone ~ Month,
+        data = airquality,
+        col = month_color,
+        names = c(&quot;5 月&quot;, &quot;6 月&quot;, &quot;7 月&quot;, &quot;8 月&quot;, &quot;9 月&quot;),
+        xlab = &quot;&quot;,
+        ylab = &quot;臭氧（ppb）&quot;,
+        main = &quot;紐約 1973 年夏天，每個月的臭氧&quot;)
+
+# 每個月的中位數
+tapply(X = airquality$Ozone,
+       INDEX = airquality$Month,
+       FUN = median,
+       na.rm = TRUE)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="d4_notch">附錄 D4　缺口盒鬚圖</h3><p>對應正文圖 4-8。加上 notch = TRUE（缺口）和 varwidth = TRUE（寬度跟著天數）。6 月只有 9 天，缺口會超出盒子，R 平常會跳出提醒；因為這正是要示範的現象，程式用 suppressWarnings() 把提醒關掉。</p><div class="webr" data-name="d4_notch"><div class="webr-h"><b>動手跑 R：缺口盒鬚圖</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="31"># 缺口盒鬚圖，盒子寬度跟著天數變 ----
+month_color &lt;- c(&quot;#12a4b5&quot;,
+                 &quot;#2ba84a&quot;,
+                 &quot;#f28c28&quot;,
+                 &quot;#e5484d&quot;,
+                 &quot;#8e5bd8&quot;)
+
+#&#x27; 畫缺口盒鬚圖
+#&#x27;
+#&#x27; @return 盒鬚圖的統計量（不顯示）
+draw_notch &lt;- function() {
+  boxplot(formula = Ozone ~ Month,
+          data = airquality,
+          notch = TRUE,
+          varwidth = TRUE,
+          col = month_color,
+          names = c(&quot;5 月&quot;, &quot;6 月&quot;, &quot;7 月&quot;, &quot;8 月&quot;, &quot;9 月&quot;),
+          xlab = &quot;&quot;,
+          ylab = &quot;臭氧（ppb）&quot;,
+          main = &quot;缺口盒鬚圖&quot;)
+}
+
+# 6 月只有 9 天，缺口寬到超出盒子，R 會跳出提醒。
+# 這正是本圖要示範的現象，所以把提醒關掉。
+suppressWarnings(expr = draw_notch())
+
+# 每個月有幾天紀錄
+table(airquality$Month[!is.na(airquality$Ozone)])</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="d5_qreg">附錄 D5　分位數迴歸（只用基本 R）</h3><p>對應正文圖 4-11。不裝任何套件，把「兩兩點連線」全部試一遍，找出第 10、50、90 百分位線，斜率 1.38、2.12、2.41，和正文相同；最後印出一般迴歸的斜率 2.43。</p><div class="webr" data-name="d5_qreg"><div class="webr-h"><b>動手跑 R：分位數迴歸（只用基本 R）</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="64"># 臭氧與最高氣溫 ----
+keep &lt;- !is.na(airquality$Ozone)
+ozone &lt;- airquality$Ozone[keep]
+temp &lt;- airquality$Temp[keep]
+
+#&#x27; 分位數迴歸的損失：線上方乘 tau，線下方乘 tau - 1
+#&#x27;
+#&#x27; @param a 截距
+#&#x27; @param b 斜率
+#&#x27; @param tau 百分位（0 到 1）
+#&#x27; @return 損失總和
+check_loss &lt;- function(a, b, tau) {
+  r &lt;- ozone - a - b * temp
+  weighted &lt;- ifelse(test = r &gt;= 0,
+                     yes = tau * r,
+                     no = (tau - 1) * r)
+  sum(weighted)
+}
+
+#&#x27; 最佳的線一定通過兩個資料點，所以兩兩試過一遍
+#&#x27;
+#&#x27; @param tau 百分位（0 到 1）
+#&#x27; @return 截距與斜率
+fit_quantile &lt;- function(tau) {
+  best &lt;- c(Inf, 0, 0)
+  for (i in seq_along(temp)) {
+    dx &lt;- temp - temp[i]
+    dy &lt;- ozone - ozone[i]
+    slope &lt;- unique(x = dy[dx != 0] / dx[dx != 0])
+    for (b in slope) {
+      a &lt;- ozone[i] - b * temp[i]
+      loss &lt;- check_loss(a = a, b = b, tau = tau)
+      if (loss &lt; best[1]) {
+        best &lt;- c(loss, a, b)
+      }
+    }
+  }
+  best[2:3]
+}
+
+# 第 10、50、90 百分位線
+tau_all &lt;- c(0.1, 0.5, 0.9)
+line_color &lt;- c(&quot;#12a4b5&quot;, &quot;#f28c28&quot;, &quot;#e5484d&quot;)
+plot(x = temp,
+     y = ozone,
+     pch = 16,
+     col = &quot;#5b6b8080&quot;,
+     xlab = &quot;當天最高氣溫（°F）&quot;,
+     ylab = &quot;臭氧（ppb）&quot;,
+     main = &quot;分位數迴歸&quot;)
+for (k in seq_along(tau_all)) {
+  coef_k &lt;- fit_quantile(tau = tau_all[k])
+  abline(a = coef_k[1],
+         b = coef_k[2],
+         col = line_color[k],
+         lwd = 3)
+  print(round(x = coef_k, digits = 2))
+}
+
+# 一般迴歸（平均）
+coef(lm(formula = ozone ~ temp))</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="d6_overlay">附錄 D6　疊圖：盒鬚圖＋每一天＋平均數</h3><p>對應正文圖 4-15。盒子、抖開的點、平均數菱形疊在同一張圖，最後印出每月平均。</p><div class="webr" data-name="d6_overlay"><div class="webr-h"><b>動手跑 R：疊圖：盒鬚圖＋每一天＋平均數</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="36"># 盒鬚圖疊上每一天與平均數 ----
+month_color &lt;- c(&quot;#12a4b5&quot;,
+                 &quot;#2ba84a&quot;,
+                 &quot;#f28c28&quot;,
+                 &quot;#e5484d&quot;,
+                 &quot;#8e5bd8&quot;)
+boxplot(formula = Ozone ~ Month,
+        data = airquality,
+        col = &quot;white&quot;,
+        border = month_color,
+        outline = FALSE,
+        names = c(&quot;5 月&quot;, &quot;6 月&quot;, &quot;7 月&quot;, &quot;8 月&quot;, &quot;9 月&quot;),
+        ylab = &quot;臭氧（ppb）&quot;,
+        main = &quot;盒鬚圖＋每一天＋平均數&quot;)
+stripchart(x = Ozone ~ Month,
+           data = airquality,
+           vertical = TRUE,
+           method = &quot;jitter&quot;,
+           pch = 16,
+           col = month_color,
+           add = TRUE)
+
+# 平均數畫成菱形
+month_mean &lt;- tapply(X = airquality$Ozone,
+                     INDEX = airquality$Month,
+                     FUN = mean,
+                     na.rm = TRUE)
+points(x = 1:5,
+       y = month_mean,
+       pch = 23,
+       bg = &quot;black&quot;,
+       cex = 1.6)
+round(x = month_mean, digits = 1)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="d7_ecdf">附錄 D7　疊圖：五條累積曲線</h3><p>對應正文圖 4-16。用 ecdf() 畫出每個月的累積曲線，疊在同一張圖上。</p><div class="webr" data-name="d7_ecdf"><div class="webr-h"><b>動手跑 R：疊圖：五條累積曲線</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="31"># 五個月的累積曲線疊在一起 ----
+month_color &lt;- c(&quot;#12a4b5&quot;,
+                 &quot;#2ba84a&quot;,
+                 &quot;#f28c28&quot;,
+                 &quot;#e5484d&quot;,
+                 &quot;#8e5bd8&quot;)
+month_all &lt;- 5:9
+plot(x = NULL,
+     xlim = c(0, 175),
+     ylim = c(0, 1),
+     xlab = &quot;臭氧（ppb）&quot;,
+     ylab = &quot;累積比例&quot;,
+     main = &quot;五個月的累積曲線&quot;)
+for (k in seq_along(month_all)) {
+  one_month &lt;- airquality$Month == month_all[k]
+  ozone_k &lt;- airquality$Ozone[one_month]
+  ozone_k &lt;- ozone_k[!is.na(ozone_k)]
+  lines(x = ecdf(ozone_k),
+        col = month_color[k],
+        lwd = 2,
+        verticals = TRUE,
+        do.points = FALSE)
+}
+abline(h = 0.5, lty = 2)
+legend(x = &quot;bottomright&quot;,
+       legend = paste0(month_all, &quot; 月&quot;),
+       col = month_color,
+       lwd = 2)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h2 class="gen-title">第五站 交叉表</h2><h3 id="e1_table">附錄 E1　鐵達尼號交叉表：橫著算與直著算</h3><p>對應正文圖 5-3。R 內建 Titanic 是四維的交叉表。用 margin.table() 收成兩維，再用 prop.table() 橫著算、直著算百分比，畫成堆疊長條。</p><div class="webr" data-name="e1_table"><div class="webr-h"><b>動手跑 R：鐵達尼號交叉表：橫著算與直著算</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="30"># 鐵達尼號：性別 × 是否生還 ----
+sex_survived &lt;- margin.table(x = Titanic, margin = c(2, 4))
+sex_survived
+
+# 橫著算百分比：每個性別有多少人生還
+prop.table(x = sex_survived, margin = 1)
+
+# 艙等 × 是否生還
+class_survived &lt;- margin.table(x = Titanic,
+                               margin = c(1, 4))
+
+# 橫著算：每個艙等的生還率
+class_rate &lt;- prop.table(x = class_survived, margin = 1)
+round(x = class_rate, digits = 3)
+
+# 直著算：罹難者和生還者各來自哪裡
+round(x = prop.table(x = class_survived, margin = 2),
+      digits = 3)
+
+# 把橫著算的結果畫成堆疊長條
+survive_color &lt;- c(&quot;#9aa5b5&quot;, &quot;#2e6fe0&quot;)
+barplot(height = t(class_rate),
+        col = survive_color,
+        names.arg = c(&quot;頭等艙&quot;, &quot;二等艙&quot;, &quot;三等艙&quot;, &quot;船員&quot;),
+        ylab = &quot;比例&quot;,
+        main = &quot;每個艙等有多少人生還？&quot;,
+        legend.text = c(&quot;罹難&quot;, &quot;生還&quot;))</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="e2_chisq">附錄 E2　期望次數、卡方與皮爾森殘差</h3><p>對應正文圖 5-4。chisq.test() 一次給出期望次數、卡方（艙等 × 生還 190.4；髮色 × 眼色 138.3）和皮爾森殘差；殘差平方加總就是卡方。</p><div class="webr" data-name="e2_chisq"><div class="webr-h"><b>動手跑 R：期望次數、卡方與皮爾森殘差</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="20"># 鐵達尼號：艙等 × 是否生還 ----
+class_survived &lt;- margin.table(x = Titanic,
+                               margin = c(1, 4))
+
+# 卡方檢定：期望次數與卡方值
+titanic_test &lt;- chisq.test(x = class_survived)
+round(x = titanic_test$expected, digits = 1)
+titanic_test
+
+# 髮色 × 眼色（592 位大學生）
+hair_eye &lt;- margin.table(x = HairEyeColor, margin = c(1, 2))
+hair_test &lt;- chisq.test(x = hair_eye)
+hair_test
+
+# 皮爾森殘差：平方加總就是卡方
+round(x = hair_test$residuals, digits = 1)
+sum(hair_test$residuals^2)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="e3_tea">附錄 E3　費雪的喝茶實驗</h3><p>對應正文圖 5-8。用 choose() 數出 70 種挑法裡各猜對幾杯，再用 fisher.test() 算全部猜對時的精確 p 值（1/70 ≈ 0.014）。</p><div class="webr" data-name="e3_tea"><div class="webr-h"><b>動手跑 R：費雪的喝茶實驗</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="26"># 費雪的喝茶實驗 ----
+# 八杯茶裡挑四杯先倒奶，猜對 0 到 4 杯的挑法數
+n_right &lt;- 0:4
+n_way &lt;- choose(n = 4, k = n_right) *
+  choose(n = 4, k = 4 - n_right)
+n_way
+
+# 純靠運氣時，各猜對幾杯的機率
+way_color &lt;- c(&quot;#12a4b5&quot;,
+               &quot;#12a4b5&quot;,
+               &quot;#12a4b5&quot;,
+               &quot;#f28c28&quot;,
+               &quot;#e5484d&quot;)
+barplot(height = n_way / sum(n_way),
+        names.arg = n_right,
+        col = way_color,
+        xlab = &quot;猜對幾杯先倒奶&quot;,
+        ylab = &quot;機率&quot;,
+        main = &quot;純靠運氣亂猜&quot;)
+
+# 全部猜對時的費雪精確檢定
+tea_table &lt;- matrix(data = c(4, 0, 0, 4), nrow = 2)
+fisher.test(x = tea_table, alternative = &quot;greater&quot;)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="e4_mosaic">附錄 E4　馬賽克圖與上色馬賽克圖</h3><p>對應正文圖 5-9。mosaicplot() 畫鐵達尼號的艙等 × 生還、艙等 × 性別 × 生還；加上 shade = TRUE，就是照皮爾森殘差上色的馬賽克圖。</p><div class="webr" data-name="e4_mosaic"><div class="webr-h"><b>動手跑 R：馬賽克圖與上色馬賽克圖</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="20"># 鐵達尼號的馬賽克圖 ----
+class_survived &lt;- margin.table(x = Titanic,
+                               margin = c(1, 4))
+mosaicplot(x = class_survived,
+           col = c(&quot;#c4cbd6&quot;, &quot;#2e6fe0&quot;),
+           main = &quot;艙等 × 生還&quot;)
+
+# 再切一刀：艙等 × 性別 × 生還
+class_sex_survived &lt;- margin.table(x = Titanic,
+                                   margin = c(1, 2, 4))
+mosaicplot(x = class_sex_survived,
+           col = c(&quot;#c4cbd6&quot;, &quot;#2e6fe0&quot;),
+           main = &quot;艙等 × 性別 × 生還&quot;)
+
+# 照皮爾森殘差上色（髮色 × 眼色）
+hair_eye &lt;- margin.table(x = HairEyeColor, margin = c(1, 2))
+mosaicplot(x = hair_eye, shade = TRUE, main = &quot;髮色 × 眼色&quot;)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="e5_simpson">附錄 E5　柏克萊招生：辛普森悖論與分層合併</h3><p>對應正文圖 5-11。R 內建 UCBAdmissions。合起來看男生錄取率高，分系看卻不然；mantelhaen.test() 算出分層合併的勝算比 0.90。</p><div class="webr" data-name="e5_simpson"><div class="webr-h"><b>動手跑 R：柏克萊招生：辛普森悖論與分層合併</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="26"># 柏克萊招生：合起來看 ----
+admit_gender &lt;- margin.table(x = UCBAdmissions,
+                             margin = c(1, 2))
+round(x = prop.table(x = admit_gender, margin = 2),
+      digits = 3)
+
+# 分開看：每一系的錄取率（列：男、女）
+dept_rate &lt;- apply(X = UCBAdmissions,
+                   MARGIN = c(2, 3),
+                   FUN = function(x) x[1] / sum(x))
+round(x = dept_rate, digits = 2)
+
+# 畫成並排長條
+gender_color &lt;- c(&quot;#2e6fe0&quot;, &quot;#e0559b&quot;)
+barplot(height = dept_rate,
+        beside = TRUE,
+        col = gender_color,
+        ylab = &quot;錄取率&quot;,
+        main = &quot;柏克萊六系：男女錄取率&quot;,
+        legend.text = c(&quot;男&quot;, &quot;女&quot;))
+
+# 曼特爾－亨塞爾：分層合併的勝算比
+mantelhaen.test(x = UCBAdmissions)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="e6_fourfold">附錄 E6　柏克萊六系的四重圖</h3><p>對應正文圖 5-13。fourfoldplot() 一行畫出六系的四重圖，含信賴圈；再算出每系的勝算比。</p><div class="webr" data-name="e6_fourfold"><div class="webr-h"><b>動手跑 R：柏克萊六系的四重圖</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="16"># 柏克萊六系的四重圖 ----
+# 每一系一張 2 × 2 表，對角兩塊一樣大就是勝算比 1
+fourfoldplot(x = UCBAdmissions,
+             color = c(&quot;#e5484d&quot;, &quot;#2e6fe0&quot;),
+             mfrow = c(2, 3))
+
+# 每一系的勝算比（男生錄取勝算 ÷ 女生錄取勝算）
+dept_odds &lt;- apply(X = UCBAdmissions,
+                   MARGIN = 3,
+                   FUN = function(x) {
+                     x[1, 1] * x[2, 2] / (x[1, 2] * x[2, 1])
+                   })
+round(x = dept_odds, digits = 2)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="e7_ca">附錄 E7　髮色與眼色的對應分析</h3><p>對應正文圖 5-15。不靠套件，用 svd() 做對應分析：第一個方向說明了 89% 的關聯，再把髮色和眼色畫在同一張地圖上。</p><div class="webr" data-name="e7_ca"><div class="webr-h"><b>動手跑 R：髮色與眼色的對應分析</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="39"># 髮色 × 眼色的對應分析（只用 base R） ----
+hair_eye &lt;- margin.table(x = HairEyeColor, margin = c(1, 2))
+p_cell &lt;- hair_eye / sum(hair_eye)
+row_mass &lt;- rowSums(x = p_cell)
+col_mass &lt;- colSums(x = p_cell)
+
+# 標準化殘差矩陣，再做奇異值分解
+expect &lt;- outer(X = row_mass, Y = col_mass)
+std_resid &lt;- (p_cell - expect) / sqrt(expect)
+ca_svd &lt;- svd(x = std_resid)
+
+# 每個方向說明了多少關聯
+round(x = ca_svd$d^2 / sum(ca_svd$d^2), digits = 3)
+
+# 列（髮色）與欄（眼色）的座標
+row_xy &lt;- ca_svd$u[, 1:2] %*% diag(x = ca_svd$d[1:2]) /
+  sqrt(row_mass)
+col_xy &lt;- ca_svd$v[, 1:2] %*% diag(x = ca_svd$d[1:2]) /
+  sqrt(col_mass)
+
+# 畫在同一張地圖上
+all_xy &lt;- rbind(row_xy, col_xy)
+plot(x = all_xy,
+     type = &quot;n&quot;,
+     xlab = &quot;第一個方向&quot;,
+     ylab = &quot;第二個方向&quot;,
+     main = &quot;髮色和眼色的地圖&quot;)
+abline(h = 0,
+       v = 0,
+       col = &quot;#dfe3ea&quot;)
+text(x = row_xy,
+     labels = rownames(hair_eye),
+     col = &quot;#8e5bd8&quot;)
+text(x = col_xy,
+     labels = colnames(hair_eye),
+     col = &quot;#12a4b5&quot;)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h2 class="gen-title">第六站 散布圖與相關</h2><h3 id="f1_quadrant">附錄 F1　以平均為十字算出相關係數</h3><p>對應正文圖 6-6。高爾頓的資料不在 R 的基本套件裡，這裡改用 R 內建的老忠實泉 faithful：一步一步算出 r（0.90），再把同方向、反方向的點分別上色。</p><div class="webr" data-name="f1_quadrant"><div class="webr-h"><b>動手跑 R：以平均為十字算出相關係數</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="34"># 以平均為十字，算出相關係數 ----
+# 高爾頓的資料不在 R 的基本套件裡，這裡改用老忠實泉
+x &lt;- faithful$eruptions
+y &lt;- faithful$waiting
+
+# 每一點：x 離平均多遠 × y 離平均多遠
+dx &lt;- x - mean(x)
+dy &lt;- y - mean(y)
+product &lt;- dx * dy
+same_way &lt;- product &gt; 0
+table(same_way)
+
+# 加總後除掉兩邊各自的散開，就是 r
+sxx &lt;- sum(dx^2)
+syy &lt;- sum(dy^2)
+sum(product) / sqrt(sxx * syy)
+cor(x = x, y = y)
+
+# 同方向畫藍色、反方向畫紅色
+point_color &lt;- ifelse(test = same_way,
+                      yes = &quot;#2e6fe0&quot;,
+                      no = &quot;#e5484d&quot;)
+plot(x = x,
+     y = y,
+     pch = 19,
+     col = point_color,
+     xlab = &quot;噴發持續時間（分鐘）&quot;,
+     ylab = &quot;到下一次噴發的等待（分鐘）&quot;,
+     main = &quot;以平均為十字切成四塊&quot;)
+abline(v = mean(x),
+       h = mean(y))</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="f2_rank">附錄 F2　水銀蒸氣壓：皮爾森、斯皮爾曼、肯德爾</h3><p>對應正文圖 6-8。R 內建 pressure。cor() 換一個 method，就得到三種相關係數（0.76、1、1）；再把原始數字和名次並排畫出。</p><div class="webr" data-name="f2_rank"><div class="webr-h"><b>動手跑 R：水銀蒸氣壓：皮爾森、斯皮爾曼、肯德爾</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="29"># 水銀的蒸氣壓：原始數字與名次 ----
+pressure
+
+# 三種相關係數
+cor(x = pressure$temperature, y = pressure$pressure)
+cor(x = pressure$temperature,
+    y = pressure$pressure,
+    method = &quot;spearman&quot;)
+cor(x = pressure$temperature,
+    y = pressure$pressure,
+    method = &quot;kendall&quot;)
+
+# 左右並排：原始數字、換成名次
+par(mfrow = c(1, 2))
+plot(formula = pressure ~ temperature,
+     data = pressure,
+     pch = 19,
+     main = &quot;原始數字&quot;)
+plot(x = rank(x = pressure$temperature),
+     y = rank(x = pressure$pressure),
+     pch = 19,
+     col = &quot;#e5484d&quot;,
+     xlab = &quot;溫度的名次&quot;,
+     ylab = &quot;蒸氣壓的名次&quot;,
+     main = &quot;換成名次&quot;)
+par(mfrow = c(1, 1))</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="f3_pairs">附錄 F3　空氣品質的散布圖矩陣</h3><p>對應正文圖 6-9。pairs() 一行畫出臭氧、日照、風速、氣溫兩兩的散布圖，cor() 給出整張相關係數表。</p><div class="webr" data-name="f3_pairs"><div class="webr-h"><b>動手跑 R：空氣品質的散布圖矩陣</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="16"># 紐約 1973 年夏天：四個變數的散布圖矩陣 ----
+air &lt;- na.omit(object = airquality[, 1:4])
+nrow(air)
+
+# 兩兩的相關係數
+round(x = cor(x = air), digits = 2)
+
+# 一行畫出散布圖矩陣
+pairs(x = air,
+      pch = 19,
+      col = &quot;#2e6fe0&quot;,
+      labels = c(&quot;臭氧&quot;, &quot;日照&quot;, &quot;風速&quot;, &quot;氣溫&quot;),
+      main = &quot;空氣品質散布圖矩陣&quot;)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="f4_anscombe">附錄 F4　安斯庫姆四重奏</h3><p>對應正文圖 6-10。R 內建 anscombe。四組的相關係數都約 0.816，畫出來卻完全不同。</p><div class="webr" data-name="f4_anscombe"><div class="webr-h"><b>動手跑 R：安斯庫姆四重奏</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="31"># 安斯庫姆四重奏 ----
+anscombe
+
+# 四組的相關係數都約 0.816
+sapply(X = 1:4,
+       FUN = function(k) {
+         cor(x = anscombe[[k]], y = anscombe[[k + 4]])
+       })
+
+# 四張圖並排，每張都畫上自己的迴歸線
+group_color &lt;- c(&quot;#2e6fe0&quot;,
+                 &quot;#f28c28&quot;,
+                 &quot;#2ba84a&quot;,
+                 &quot;#8e5bd8&quot;)
+par(mfrow = c(2, 2))
+for (k in 1:4) {
+  x &lt;- anscombe[[k]]
+  y &lt;- anscombe[[k + 4]]
+  plot(x = x,
+       y = y,
+       pch = 19,
+       col = group_color[k],
+       xlim = c(3, 20),
+       ylim = c(2, 14),
+       main = paste(&quot;第&quot;, k, &quot;組&quot;))
+  abline(reg = lm(formula = y ~ x), lty = 2)
+}
+par(mfrow = c(1, 1))</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="f5_lowess">附錄 F5　臭氧對氣溫：直線與平滑線</h3><p>對應正文圖 6-11。abline() 畫最小平方直線，lowess() 畫克里夫蘭的局部加權平滑線。</p><div class="webr" data-name="f5_lowess"><div class="webr-h"><b>動手跑 R：臭氧對氣溫：直線與平滑線</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="24"># 臭氧對氣溫：直線與局部加權平滑線 ----
+air &lt;- na.omit(object = airquality[, 1:4])
+
+plot(formula = Ozone ~ Temp,
+     data = air,
+     pch = 19,
+     col = &quot;#98a2b3&quot;,
+     xlab = &quot;當天最高氣溫（華氏）&quot;,
+     ylab = &quot;臭氧（ppb）&quot;,
+     main = &quot;直線與平滑線&quot;)
+
+# 最小平方法的直線
+abline(reg = lm(formula = Ozone ~ Temp, data = air),
+       col = &quot;#2e6fe0&quot;,
+       lty = 2,
+       lwd = 2)
+
+# 克里夫蘭的 lowess（預設 f = 2/3）
+lines(x = lowess(x = air$Temp, y = air$Ozone),
+      col = &quot;#f28c28&quot;,
+      lwd = 3)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="f6_corr">附錄 F6　汽車資料的相關圖</h3><p>對應正文圖 6-12。R 內建 mtcars。先用 hclust() 把相似的變數排在一起，再用 image() 畫成藍正紅負的色塊。</p><div class="webr" data-name="f6_corr"><div class="webr-h"><b>動手跑 R：汽車資料的相關圖</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="32"># 32 款車、11 個變數的相關矩陣 ----
+car_cor &lt;- cor(x = mtcars)
+round(x = car_cor, digits = 2)
+
+# 依相似程度排序後畫成色塊
+car_tree &lt;- hclust(d = as.dist(m = 1 - car_cor))
+car_dend &lt;- as.dendrogram(object = car_tree)
+car_order &lt;- order.dendrogram(x = car_dend)
+sorted_cor &lt;- car_cor[car_order, car_order]
+blue_red &lt;- colorRampPalette(colors = c(&quot;#e5484d&quot;,
+                                        &quot;#ffffff&quot;,
+                                        &quot;#2e6fe0&quot;))
+image(x = 1:11,
+      y = 1:11,
+      z = sorted_cor,
+      zlim = c(-1, 1),
+      col = blue_red(n = 21),
+      axes = FALSE,
+      xlab = &quot;&quot;,
+      ylab = &quot;&quot;,
+      main = &quot;相關圖：藍正紅負&quot;)
+axis(side = 1,
+     at = 1:11,
+     labels = colnames(sorted_cor),
+     las = 2)
+axis(side = 2,
+     at = 1:11,
+     labels = colnames(sorted_cor),
+     las = 1)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="f7_faithful">附錄 F7　老忠實泉：散布圖＋邊緣直方圖</h3><p>對應正文圖 6-15。用 layout() 把版面切成三塊，中間散布圖、上方和右方各一張直方圖。</p><div class="webr" data-name="f7_faithful"><div class="webr-h"><b>動手跑 R：老忠實泉：散布圖＋邊緣直方圖</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="42"># 老忠實泉：散布圖＋邊緣直方圖 ----
+x &lt;- faithful$eruptions
+y &lt;- faithful$waiting
+cor(x = x, y = y)
+
+# 版面切成三塊：上方直方圖、右方直方圖、中間散布圖
+layout(mat = matrix(data = c(2, 0, 1, 3),
+                    nrow = 2,
+                    byrow = TRUE),
+       widths = c(3, 1),
+       heights = c(1, 3))
+par(mar = c(4, 4, 1, 1))
+plot(x = x,
+     y = y,
+     pch = 19,
+     col = &quot;#2e6fe0&quot;,
+     xlab = &quot;噴發持續時間（分鐘）&quot;,
+     ylab = &quot;等待時間（分鐘）&quot;)
+
+# 上方：噴發時間的直方圖
+par(mar = c(0, 4, 1, 1))
+hist_x &lt;- hist(x = x, breaks = 20, plot = FALSE)
+barplot(height = hist_x$counts,
+        space = 0,
+        col = &quot;#f28c28&quot;,
+        axes = FALSE)
+
+# 右方：等待時間的直方圖（橫放）
+par(mar = c(4, 0, 1, 1))
+hist_y &lt;- hist(x = y, breaks = 20, plot = FALSE)
+barplot(height = hist_y$counts,
+        space = 0,
+        col = &quot;#f28c28&quot;,
+        horiz = TRUE,
+        axes = FALSE)
+
+# 恢復預設版面
+layout(mat = matrix(data = 1))
+par(mar = c(5, 4, 4, 2))</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h2 class="gen-title">第七站 折線圖與時間序列</h2><h3 id="g1_nile">附錄 G1　尼羅河百年流量的折線圖</h3><p>對應正文圖 7-2。印出 1871–1970 年的年流量，找出水最多（1879）和最少（1913）的年份，畫折線圖並疊上百年平均。</p><div class="webr" data-name="g1_nile"><div class="webr-h"><b>動手跑 R：尼羅河百年流量的折線圖</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="23"># 尼羅河在亞斯文的年流量 1871–1970 ----
+Nile
+
+# 最多與最少的年份
+nile_year &lt;- time(x = Nile)
+nile_year[which.max(Nile)]
+nile_year[which.min(Nile)]
+
+# 折線圖，再疊上百年平均
+plot(x = Nile,
+     type = &quot;o&quot;,
+     pch = 19,
+     cex = 0.5,
+     col = &quot;#2e6fe0&quot;,
+     xlab = &quot;年份&quot;,
+     ylab = &quot;年流量（億立方公尺）&quot;,
+     main = &quot;尼羅河在亞斯文的年流量&quot;)
+abline(h = mean(Nile),
+       lty = 2,
+       col = &quot;#5b6b80&quot;)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="g2_log">附錄 G2　航空乘客：一般刻度與對數刻度</h3><p>對應正文圖 7-4。同一條線並排畫兩次，右邊用 log = "y" 改成對數刻度，季節起伏就變得一樣大。</p><div class="webr" data-name="g2_log"><div class="webr-h"><b>動手跑 R：航空乘客：一般刻度與對數刻度</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="17"># 國際航線乘客：一般刻度與對數刻度 ----
+par(mfrow = c(1, 2))
+plot(x = AirPassengers,
+     col = &quot;#5b6b80&quot;,
+     ylab = &quot;每月乘客（千人）&quot;,
+     main = &quot;一般刻度&quot;)
+
+# log = &quot;y&quot; 讓縱軸改成對數刻度
+plot(x = AirPassengers,
+     log = &quot;y&quot;,
+     col = &quot;#8e5bd8&quot;,
+     ylab = &quot;每月乘客（千人）&quot;,
+     main = &quot;對數刻度&quot;)
+par(mfrow = c(1, 1))</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="g3_period">附錄 G3　太陽黑子的週期圖</h3><p>對應正文圖 7-6。用 spec.pgram() 把黑子數拆成許多週期的波，最後印出最強的週期：約 11.1 年。</p><div class="webr" data-name="g3_period"><div class="webr-h"><b>動手跑 R：太陽黑子的週期圖</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="24"># 太陽黑子的週期圖 ----
+sun_spec &lt;- spec.pgram(x = sunspot.year,
+                       taper = 0,
+                       detrend = FALSE,
+                       log = &quot;no&quot;,
+                       plot = FALSE)
+
+# 頻率換成週期（年），找出最強的週期
+sun_period &lt;- 1 / sun_spec$freq
+sun_period[which.max(sun_spec$spec)]
+
+# 只畫 2 到 60 年的週期
+keep &lt;- sun_period &gt;= 2 &amp; sun_period &lt;= 60
+plot(x = sun_period[keep],
+     y = sun_spec$spec[keep],
+     type = &quot;h&quot;,
+     log = &quot;x&quot;,
+     col = &quot;#e5484d&quot;,
+     xlab = &quot;週期（年，對數刻度）&quot;,
+     ylab = &quot;強度&quot;,
+     main = &quot;太陽黑子週期圖&quot;)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="g4_ma">附錄 G4　尼羅河的移動平均</h3><p>對應正文圖 7-7。用 filter() 算 5 年與 15 年的移動平均，疊在原來的折線上。</p><div class="webr" data-name="g4_ma"><div class="webr-h"><b>動手跑 R：尼羅河的移動平均</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="21"># 尼羅河的移動平均 ----
+# filter() 以每一年為中心，取前後幾年的平均
+ma_5 &lt;- stats::filter(x = Nile,
+                      filter = rep(x = 1 / 5, times = 5))
+ma_15 &lt;- stats::filter(x = Nile,
+                       filter = rep(x = 1 / 15, times = 15))
+
+plot(x = Nile,
+     col = &quot;#b8c2d0&quot;,
+     xlab = &quot;年份&quot;,
+     ylab = &quot;年流量（億立方公尺）&quot;,
+     main = &quot;移動平均&quot;)
+lines(x = ma_5,
+      col = &quot;#f28c28&quot;,
+      lwd = 2)
+lines(x = ma_15,
+      col = &quot;#e5484d&quot;,
+      lwd = 3)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="g5_acf">附錄 G5　太陽黑子的自相關圖</h3><p>對應正文圖 7-8。畫自相關圖，並印出相隔 1、5、10 年的自相關：0.81、−0.41、0.61。</p><div class="webr" data-name="g5_acf"><div class="webr-h"><b>動手跑 R：太陽黑子的自相關圖</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="12"># 太陽黑子的自相關圖 ----
+sun_acf &lt;- acf(x = sunspot.year,
+               lag.max = 40,
+               col = &quot;#12a4b5&quot;,
+               lwd = 4,
+               main = &quot;太陽黑子自相關圖&quot;)
+
+# 相隔 1、5、10 年的自相關
+round(x = sun_acf$acf[c(2, 6, 11)], digits = 2)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="g6_cusum">附錄 G6　尼羅河的累積和</h3><p>對應正文圖 7-9。把每年流量減去平均再累加，最高點落在 1898 年；轉折前後平均約 1098 與 850。</p><div class="webr" data-name="g6_cusum"><div class="webr-h"><b>動手跑 R：尼羅河的累積和</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="26"># 尼羅河的累積和 ----
+nile_cusum &lt;- as.numeric(cumsum(Nile - mean(Nile)))
+nile_year &lt;- as.numeric(time(x = Nile))
+
+# 累積和最高的那一年，就是轉折的年份
+change_year &lt;- nile_year[which.max(nile_cusum)]
+change_year
+
+plot(x = nile_year,
+     y = nile_cusum,
+     type = &quot;l&quot;,
+     lwd = 3,
+     col = &quot;#d9a400&quot;,
+     xlab = &quot;年份&quot;,
+     ylab = &quot;累積和&quot;,
+     main = &quot;尼羅河累積和&quot;)
+abline(v = change_year,
+       col = &quot;#e5484d&quot;,
+       lty = 2)
+
+# 轉折前後的平均
+mean(Nile[nile_year &lt;= change_year])
+mean(Nile[nile_year &gt; change_year])</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="g7_cycle">附錄 G7　二氧化碳：按月分開畫</h3><p>對應正文圖 7-10。monthplot() 把十二個月各畫一小段，看每個月份自己怎麼變。</p><div class="webr" data-name="g7_cycle"><div class="webr-h"><b>動手跑 R：二氧化碳：按月分開畫</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="14"># 二氧化碳：按月分開畫 ----
+# monthplot() 就是克里夫蘭等人的「按月分開畫」
+co2_stl &lt;- stl(x = co2, s.window = &quot;periodic&quot;)
+co2_season &lt;- co2 - co2_stl$time.series[, &quot;trend&quot;]
+
+monthplot(x = co2_season,
+          col = &quot;#2ba84a&quot;,
+          col.base = &quot;#2e6fe0&quot;,
+          lwd.base = 2,
+          ylab = &quot;比當年趨勢高出多少（ppm）&quot;,
+          main = &quot;按月分開畫&quot;)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="g8_stl">附錄 G8　二氧化碳的 STL 季節分解</h3><p>對應正文圖 7-12。用 stl() 拆成趨勢、季節、雜訊四列，最後印出季節起伏的範圍（約 −3.2 到 +3.0 ppm）。</p><div class="webr" data-name="g8_stl"><div class="webr-h"><b>動手跑 R：二氧化碳的 STL 季節分解</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="11"># 二氧化碳的 STL 季節分解 ----
+co2_stl &lt;- stl(x = co2, s.window = &quot;periodic&quot;)
+
+# 原始資料、季節、趨勢、雜訊四列一起畫
+plot(x = co2_stl, main = &quot;趨勢＋季節＋雜訊&quot;)
+
+# 季節變化的最高與最低
+range(co2_stl$time.series[, &quot;seasonal&quot;])</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><nav class="pager"><a href="ch01.html">← 第一站 直方圖</a><a href="index.html">目錄</a></nav></main>
+<footer class="foot">彬彬公益出版社・<span class="nowrap">《敘述統計學的進化之旅》</span>展示版 0.1（2026 年 12 月）・文字 CC BY-NC-SA 4.0，程式 MIT・附錄 R 範例在瀏覽器內執行，不蒐集任何資料</footer><script>
+// 《敘述統計學的進化之旅》webR 執行器：按下「執行」才下載並啟動 R（webR 0.6.0）
+const WEBR_URL = 'https://webr.r-wasm.org/v0.6.0/webr.mjs';
+let webR = null, booting = null;
+
+async function boot(say) {
+  if (webR) return webR;
+  if (!booting) {
+    booting = (async () => {
+      say('第一次啟動 R，正在下載（約數十 MB，只需一次）…');
+      const { WebR, ChannelType } = await import(WEBR_URL);
+      const w = new WebR({ channelType: ChannelType.PostMessage });
+      await w.init();
+      webR = w;
+      return w;
+    })();
+  }
+  return booting;
+}
+
+async function runR(code, outEl, plotEl, say) {
+  const w = await boot(say);
+  say('R 執行中…');
+  const shelter = await new w.Shelter();
+  try {
+    const width = Math.min(900, Math.max(480, plotEl.clientWidth || 720));
+    const cap = await shelter.captureR(code, {
+      withAutoprint: true, captureStreams: true, captureConditions: false,
+      captureGraphics: { width, height: Math.round(width * 0.62) },
+    });
+    const text = cap.output.map(o => (o.type === 'stderr' ? '⚠ ' : '') + o.data).join('\n');
+    outEl.textContent = text; outEl.hidden = !text;
+    plotEl.innerHTML = '';
+    for (const img of cap.images) {
+      const c = document.createElement('canvas');
+      c.width = img.width; c.height = img.height;
+      c.getContext('2d').drawImage(img, 0, 0);
+      plotEl.appendChild(c);
+    }
+    say('完成。可以改程式再按一次。');
+  } catch (e) {
+    outEl.hidden = false; outEl.textContent = '錯誤：' + (e.message || e);
+    say('出錯了，看看下方訊息，或按「還原」。');
+  } finally {
+    await shelter.purge();
+  }
+}
+
+for (const box of document.querySelectorAll('.webr')) {
+  const status = box.querySelector('.webr-s');
+  const say = t => { status.textContent = t; };
+  const out = box.querySelector('.webr-o');
+  const plots = box.querySelector('.webr-p');
+  const ta = box.querySelector('textarea');
+  if (ta) {
+    const original = ta.value;
+    const run = box.querySelector('.run');
+    run.addEventListener('click', async () => {
+      run.disabled = true;
+      try { await runR(ta.value, out, plots, say); } catch (e) { say('R 無法啟動：' + (e.message || e) + '（需要網路）'); }
+      run.disabled = false;
+    });
+    box.querySelector('.reset').addEventListener('click', () => { ta.value = original; });
+  }
+  const sl = box.querySelector('input[type=range]');
+  if (sl) {
+    const o = box.querySelector('output');
+    const draw = async () => {
+      o.textContent = sl.value;
+      const code = `set.seed(1)
+y <- c(rnorm(150, 160, 6), rnorm(150, 175, 6))
+h <- ${Number(sl.value)}
+hist(y, breaks = seq(floor(min(y)), ceiling(max(y)) + h, by = h),
+     col = "#9fc3ee", border = "white",
+     main = paste0("組寬 ", h, " 公分"), xlab = "身高（公分）", ylab = "人數")`;
+      try { await runR(code, out, plots, say); } catch (e) { say('R 無法啟動：' + (e.message || e) + '（需要網路）'); }
+    };
+    sl.addEventListener('input', () => { o.textContent = sl.value; });
+    sl.addEventListener('change', draw);
+    say('拖動滑桿後放開，R 就會重畫');
+  }
+}
+
+</script></body></html>

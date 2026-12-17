@@ -1,0 +1,20 @@
+全字庫 CNS11643 屬性資料　使用與標示說明（編者整理，2026-12-17）
+
+資料來源：數位發展部「全字庫」（https://www.cns11643.gov.tw/）
+下載位置：https://data.cns11643.gov.tw/opendata/Properties.zip（版本 20261028）
+政府資料開放平臺：https://data.gov.tw/dataset/5961
+
+授權：政府資料開放授權條款－第 1 版（https://data.gov.tw/license）
+  可以免費重製、改作、編輯、公開傳輸及其他利用，包括商業利用與加值產品。
+  利用時須標示來源。全字庫網站列出的標示項目為：數位發展部、全字庫、網址。
+  商標與專利不在授權範圍內。全字庫網站聲明資料僅供參考，不保證正確與完整；發現錯誤時宜回報協助修正（cnscode@cmex.org.tw）。
+
+本書使用的檔案：
+  CNS_component.txt（每個字的部件代號；有「;」時代表另一種拆法，本書取第一種）
+  CNS_component_ref.txt、CNS_component_word.txt（部件代號、部件集合、部件筆畫）
+  CNS_component_word.zip（部件圖檔，本書縮為 64×64 拼成 data/parts.png）
+  MapingTables.zip 的 CNS2UNICODE 對照表（把全字庫字碼對到 Unicode）
+原始檔案存在 tools/cns/，資料由 tools/build_data.py 產生。
+
+標示文字（本書「出處與授權」頁使用）：
+  數位發展部，全字庫，https://www.cns11643.gov.tw/（屬性資料版本 20261028）

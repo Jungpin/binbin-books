@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第 1 章 我們為什麼需要實驗？｜統計實驗設計導論</title><link rel="stylesheet" href="../assets/book.css"></head><body class="">
+<header class="bar"><a class="brand" href="../index.html">📘 統計實驗設計導論</a><nav><a href="../book/index.html">目錄</a><a href="../games/index.html">手遊</a><a href="../summary.html">成果摘要</a><a href="../about.html">授權</a></nav></header>
+<main class="wrap"><p class="kicker">第 1 章</p><h1>我們為什麼需要實驗？</h1>
+<p class="lead">每個人都覺得自己的紙飛機飛得最遠。可是「我丟過最遠的一次」能證明什麼？本章從自由玩出來的紀錄出發，看見它和事先規劃的比較差在哪裡，並第一次正面遇上「變異」：同樣的設定，每次結果都不一樣。</p>
+<div class="box goals"><h2>學習目標</h2>
+<ul><li>體會「自由玩出來的紀錄」（觀察）和「事先規劃的比較」（實驗）在可信度上的差別。</li><li>第一次看見<b>變異</b>：同樣的設定，每次結果都不一樣。</li><li>安裝 R 與 Claude Desktop，跑出第一張盒形圖。</li></ul>
+</div>
+<h2>本章的研究問題</h2>
+<p>紙飛機大冒險的三款飛機（尖頭鏢、中村滑翔機、環形翼），哪一款飛得最遠？</p>
+
+<div class="box cox"><h3>Cox 怎麼說</h3><p>Cox 認為好的比較實驗要做到五件事：沒有系統誤差、精確度夠、適用範圍清楚、設計簡單、能算出不確定性。自由玩的最遠紀錄幾乎五項都做不到，因為機型、手法和丟了幾次全混在一起。</p><p class="ask">想一想：「這個實驗的五項條件裡，哪一項最弱？」</p></div>
+<h2>實驗設計</h2>
+<div class="scroll"><table><tr><th>要素</th><th>本章設定</th></tr><tr><td>處理（因子）</td><td>機型，3 水準：尖頭鏢、中村滑翔機、環形翼</td></tr><tr><td>固定條件</td><td>尾巴「一點」、不夾迴紋針、一般紙、在「去試飛！」自由試飛場（無風）</td></tr><tr><td>實驗單位</td><td>一次投擲（遊戲中每次都換回指定機型再丟）。第 2 章會用紙直升機討論這個選擇</td></tr><tr><td>觀測單位</td><td>同上，一次投擲</td></tr><tr><td>反應變數</td><td>飛行距離（公尺）；另記滯空秒數</td></tr><tr><td>伴隨變數</td><td>畫面顯示的角度、力道（本章只記，不分析；第 4 章用）</td></tr><tr><td>隨機化</td><td>15 次投擲的機型順序由 R 抽出</td></tr><tr><td>區集</td><td>無（每人自己的資料）</td></tr><tr><td>重複數</td><td>每機型 5 次，共 15 次</td></tr></table></div>
+
+<h2>動手做</h2><div class="links"><a class="btn" href="../games/plane/" target="_blank">✈️ 紙飛機大冒險</a><a class="btn" href="../games/heli/" target="_blank">🚁 紙直升機實驗室</a></div><p class="sub">手遊與模擬器都在瀏覽器離線執行，紀錄只存在你自己的裝置上。</p>
+<p><b>觀念導讀</b>：觀察研究與實驗的差別；Cox 說的「比較」是實驗的核心；介紹本學期的「四個問題」。</p>
+<p><b>活動一（A 段：自由玩）</b></p>
+<ol><li>打開紙飛機大冒險，自由換機型、自由調整，玩 10 分鐘。</li><li>機庫頁會顯示每款的「最遠紀錄」，抄下來。</li><li>全班把最遠紀錄寫在白板，討論：「誰的飛機最好？這個結論可信嗎？」</li></ol>
+<p>   引導看見：機型、調整、手法、各自丟了幾次，全都混在一起。</p>
+<p><b>活動一（B 段：紙直升機暖身）</b></p>
+<ol><li>打開紙直升機實驗室 → 任務 → 任務 1「第一次試飛」。</li><li>先猜 Box 起始設計會停幾秒，再看三次放手的結果為什麼不一樣。</li></ol>
+<p><b>活動二（C 段：小實驗＋R）</b></p>
+<ol><li>在 R 產生自己的投擲順序（見下方程式）。</li><li>依序在機庫選機型、確認尾巴「一點」、不夾、一般紙，到試飛場丟一次，記下距離、滯空、角度、力道。</li><li>15 次丟完，存成 <code>CH01_我的.csv</code>，用 R 畫盒形圖。</li></ol>
+
+<h2>資料紀錄表</h2>
+<div class="scroll"><table><tr><th>order</th><th>plane</th><th>dist_m</th><th>time_s</th><th>angle</th><th>force</th></tr><tr><td>1</td><td>中村</td><td>9.8</td><td>3.1</td><td>32</td><td>0.71</td></tr></table></div>
+
+<h2>用 R 分析</h2>
+<pre>set.seed(1234)                       # 改成你的任意四位數
+plan &lt;- sample(rep(c(&quot;尖頭鏢&quot;,&quot;中村&quot;,&quot;環形翼&quot;), each = 5))
+data.frame(order = 1:15, plane = plan)    # 照這個順序丟
+
+d &lt;- read.csv(&quot;CH01_我的.csv&quot;)
+boxplot(dist_m ~ plane, data = d, ylab = &quot;距離 (m)&quot;)
+stripchart(dist_m ~ plane, data = d, vertical = TRUE, add = TRUE, pch = 19)
+aggregate(dist_m ~ plane, data = d, FUN = function(x) c(平均 = mean(x), 標準差 = sd(x)))</pre>
+
+<h2>練習</h2>
+<ol><li><code>CH01_我的.csv</code> 與盒形圖。</li><li>三句話：A 段（最遠紀錄）和 C 段（事先規劃）的結論一樣嗎？哪一個比較可信？為什麼？</li><li>任務 1 的星星截圖。</li></ol>
+
+<div class="box"><h3>📝 自我測驗</h3><p>本章 20 題選擇與是非題，按下去馬上看對錯和解說，不計分也不記錄。</p><a class="btn" href="../quiz/index.html#w1">開始測驗</a></div>
+<h2>延伸閱讀</h2><ul><li>Cox 第 1 章〈預備知識：好實驗的條件〉</li><li>Box (1992) 紙直升機教材的「實驗永遠有雜訊」。</li></ul>
+<nav class="pager"><a href="index.html">← 目錄</a><a href="index.html">目錄</a><a href="ch02.html">第 2 章 →</a></nav></main>
+<footer class="foot">彬彬公益出版社・《統計實驗設計導論》展示版 0.1（2026 年 12 月）・文字 CC BY-NC-SA 4.0，程式 MIT・離線靜態頁，不蒐集任何資料</footer></body></html>

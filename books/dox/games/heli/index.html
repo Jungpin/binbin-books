@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#ff5b1f">
+<meta name="description" content="向 George Box 致敬的紙直升機實驗設計手遊：篩選、陡升、反應曲面，一路找出滯空最久的紙直升機。">
+<title>紙直升機實驗室</title>
+<style>
+/* VOICE occasion: a learning game for engineers and students, bright but orderly
+   IDEA an engineer's green graph-paper lab notebook with a drop tower drawn in it
+   PICTURE the drop tower canvas: height ruler, spinning paper helicopter, stopwatch readout
+   COLOUR graph-paper green ground, deep green ink, safety orange helicopter, teal support, sunny star yellow
+   TYPE system sans (PingFang TC / Noto Sans TC) in heavy weights, tabular numbers
+   LAYOUT one-screen app: slim title bar, tower on top, controls under it, bottom tab bar */
+:root{color-scheme:light;--bg:#e8f2df;--grid:#cfe3c2;--panel:#ffffff;--ink:#12301f;--muted:#4a6655;--line:#c4dab6;--org2:#ffb08f;--teal:#0f7d6e;--soft:#f2f8ec;--bad:#c62f2f;--org:#ff5b1f;--sun:#ffd23f;--ff:system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e1a13;--grid:#1c3024;--panel:#15261c;--ink:#e4f1e6;--muted:#9fbca9;--line:#2a4434;--org2:#a7451f;--teal:#4fd0bc;--soft:#112018;--bad:#ff7b7b}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e1a13;--grid:#1c3024;--panel:#15261c;--ink:#e4f1e6;--muted:#9fbca9;--line:#2a4434;--org2:#a7451f;--teal:#4fd0bc;--soft:#112018;--bad:#ff7b7b}
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--ff);overflow:hidden}
+.app{height:100%;display:flex;flex-direction:column;max-width:960px;margin:0 auto}
+.top{display:flex;align-items:center;gap:10px;padding:10px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));padding-top:calc(10px + env(safe-area-inset-top,0px));background:var(--org);color:#fff}
+.top h1{font:800 22px/1.1 var(--ff);margin:0;flex:1;letter-spacing:-.01em}
+.top .stars{background:#ffffff30;border-radius:99px;padding:4px 12px;font-weight:800;white-space:nowrap}
+main{flex:1;position:relative;overflow:hidden}
+.page{position:absolute;inset:0;overflow-y:auto;padding:14px max(16px,env(safe-area-inset-right,0px)) 28px max(16px,env(safe-area-inset-left,0px))}
+#pTower{padding:0;display:flex;flex-direction:column;overflow:hidden}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--panel);border-top:2px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{border:0;background:none;padding:7px 2px 9px;font:800 14px/1.2 var(--ff);color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;min-height:58px;cursor:pointer}
+nav svg{width:26px;height:26px}
+nav button[aria-selected=true]{color:var(--org)}
+h2{font-size:24px;line-height:1.15;margin:4px 0 10px;letter-spacing:-.01em}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:6px 0}
+.panel{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:14px;margin-top:12px}
+.hint{color:var(--muted);font-size:14px}
+.towerbox{position:relative;flex:0 0 46%;min-height:250px;border-bottom:2px solid var(--line)}
+.towerbox canvas,.mtower canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mtower{position:relative;height:230px;border-radius:18px;overflow:hidden;border:2px solid var(--line);margin-top:10px}
+.hud{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;pointer-events:none}
+.clock{background:var(--ink);color:var(--bg);border-radius:12px;padding:6px 12px;font:800 clamp(24px,7vw,34px)/1 ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{background:var(--panel);border:2px solid var(--line);border-radius:99px;padding:3px 10px;font-weight:800;font-size:14px;white-space:nowrap}
+.stopbtn{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);border:0;border-radius:99px;background:var(--bad);color:#fff;font:800 22px/1 var(--ff);padding:16px 34px;box-shadow:0 5px 0 #0004;cursor:pointer}
+.ctrl{flex:1;overflow-y:auto;padding:12px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
+.facs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:4px 18px}
+.fac{display:grid;grid-template-columns:5.2em minmax(0,1fr) 4.4em;align-items:center;gap:8px;min-height:44px}
+.fac b{font-size:15px}
+.fac output{font-weight:800;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--org);height:32px}
+.seg{display:flex;background:var(--soft);border-radius:12px;padding:3px;gap:3px;grid-column:2/4}
+.seg button{flex:1;border:0;background:none;border-radius:9px;padding:8px 4px;font:800 15px/1 var(--ff);color:var(--muted);min-height:38px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--sun);color:#12301f}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:14px;padding:12px 16px;font:800 17px/1.1 var(--ff);background:var(--org);color:#fff;box-shadow:0 4px 0 #b83a0c;cursor:pointer;min-height:48px;text-align:center}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #b83a0c}
+.btn:disabled{opacity:.45;pointer-events:none}
+.btn.alt{background:var(--panel);color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.btn.teal{background:var(--teal);box-shadow:0 4px 0 #0a5249;color:#fff}
+.btn.sm{padding:7px 12px;font-size:15px;min-height:38px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btns .btn{flex:1 1 9em}
+.toggle{display:flex;align-items:center;gap:10px;margin-top:12px;font-weight:700}
+.toggle input{width:22px;height:22px;accent-color:var(--org)}
+.mlist{display:grid;gap:10px}
+.mcard{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:12px;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
+.mcard .no{width:52px;height:52px;border-radius:14px;background:var(--org);color:#fff;font:800 24px/52px var(--ff);text-align:center}
+.mcard[disabled]{opacity:.5;cursor:default}
+.mcard[disabled] .no{background:var(--muted)}
+.mcard small{display:block;color:var(--muted);font-size:14px}
+.st{font-size:18px;letter-spacing:1px;white-space:nowrap;color:var(--sun);text-shadow:0 1px 0 #0003}
+.st i{font-style:normal;color:var(--line);text-shadow:none}
+.stage{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 2px}
+.stage span{font-size:13px;font-weight:800;padding:3px 10px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--muted)}
+.stage span.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.back{border:0;background:none;color:var(--org);font:800 16px var(--ff);padding:6px 0;cursor:pointer}
+.boxnote{border-left:5px solid var(--teal);background:var(--soft);padding:8px 12px;border-radius:0 12px 12px 0;margin-top:10px;font-size:15px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:5px 6px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:13px;color:var(--muted)}
+tr.next td{background:color-mix(in srgb,var(--sun) 30%,transparent)}
+td.y{font-weight:800}
+.pm{font-weight:800}
+.pm.p{color:var(--org)}
+.pm.m{color:var(--teal)}
+.bars{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;gap:6px 10px;align-items:center;font-size:14px;margin-top:8px}
+.bar{height:16px;position:relative;background:var(--soft);border-radius:8px}
+.bar i{position:absolute;top:0;bottom:0;border-radius:8px}
+.bar::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:var(--line)}
+.bars .v{font-weight:800;text-align:right;white-space:nowrap}
+.quiz{margin-top:12px}
+.quiz .opts{display:grid;gap:8px;margin-top:6px}
+.quiz button{border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:10px 12px;font:700 15px/1.35 var(--ff);text-align:left;cursor:pointer}
+.quiz button.ok{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 15%,var(--panel))}
+.quiz button.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--panel))}
+.fb{margin-top:8px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips button{border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:99px;padding:8px 14px;font:800 15px var(--ff);cursor:pointer;min-height:40px}
+.chips button[aria-pressed=true]{background:var(--org);border-color:var(--org);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:8px;margin-top:10px}
+.kpi{background:var(--soft);border-radius:12px;padding:8px 10px}
+.kpi b{display:block;font-size:24px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi span{font-size:13px;color:var(--muted)}
+.fig{position:relative;height:260px;margin-top:8px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:3px}
+.toast{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:800;z-index:9;pointer-events:none;transition:opacity .3s;white-space:nowrap}
+.cycle{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-top:10px}
+.cycle div{background:var(--soft);border-radius:14px;padding:10px 12px;border-top:5px solid var(--org)}
+.cycle div:nth-child(2){border-color:var(--teal)}
+.cycle div:nth-child(3){border-color:var(--sun)}
+.cycle div:nth-child(4){border-color:var(--muted)}
+.cycle b{display:block;font-size:17px}
+.refs li{margin:6px 0;font-size:15px}
+details summary{cursor:pointer;font-weight:800}
+.danger{color:var(--bad)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top"><h1>紙直升機實驗室</h1><span class="stars" id="starTotal">★ 0 / 21</span></header>
+  <main>
+    <section class="page" id="pTower">
+      <div class="towerbox"><canvas id="cvTower" aria-label="試飛塔：紙直升機從 3 公尺落下"></canvas>
+        <div class="hud"><div class="clock" id="clk">0.00 s</div><div class="tag" id="copyTag">新的一架</div></div>
+        <button class="stopbtn" id="stopBtn" hidden>落地！按停</button>
+      </div>
+      <div class="ctrl">
+        <div class="btns" style="margin-top:0">
+          <button class="btn" id="bNew">做一架新的並放手</button>
+          <button class="btn alt" id="bAgain" disabled>同一架再放一次</button>
+        </div>
+        <label class="toggle"><input type="checkbox" id="manual"> 我自己按碼錶（體驗量測誤差）</label>
+        <div class="panel"><h3>設計你的紙直升機</h3><div class="facs" id="facsTower"></div>
+          <div class="btns"><button class="btn alt sm" id="bPreset">還原克勞蒂起始設計</button><button class="btn alt sm" id="bRand">隨機設計</button></div>
+        </div>
+        <div class="panel"><h3>這次試飛</h3><div id="towerLog" class="hint">還沒放手。從 3 公尺高放開，計算落地要幾秒。</div></div>
+      </div>
+    </section>
+    <section class="page" id="pMissions" hidden></section>
+    <section class="page" id="pLog" hidden></section>
+    <section class="page" id="pLearn" hidden></section>
+  </main>
+  <nav role="tablist">
+    <button role="tab" data-p="pTower" aria-selected="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9h24M16 9v15M12 24h8M16 9l-9 3M16 9l9 3"/></svg>試飛塔</button>
+    <button role="tab" data-p="pMissions" aria-selected="false"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M16 4l3.6 7.4 8.1 1.2-5.9 5.7 1.4 8.1L16 22.6 8.8 26.4l1.4-8.1-5.9-5.7 8.1-1.2z"/></svg>任務</button>
+    <button role="tab" data-p="pLog" aria-selected="false"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 26V6M6 26h21M10 20l5-6 4 3 6-8"/></svg>紀錄</button>
+    <button role="tab" data-p="pLearn" aria-selected="false"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M4 8c4-2 8-2 12 1 4-3 8-3 12-1v17c-4-2-8-2-12 1-4-3-8-3-12-1zM16 9v17"/></svg>小教室</button>
+  </nav>
+</div>
+<div class="toast" id="toast" style="opacity:0"></div>
+<script>
+{
+/* ---------- the hidden world ---------- */
+const H_DROP = 3.0;
+const FAC = [
+  {k:'P',L:'A',name:'紙種',lv:['一般紙','厚紙']},
+  {k:'w',L:'B',name:'翼長',unit:'cm',min:4,max:16,step:0.5,lo:6,hi:9},
+  {k:'b',L:'C',name:'翼寬',unit:'cm',min:2,max:7,step:0.25,lo:3,hi:4.5},
+  {k:'L',L:'D',name:'機身長',unit:'cm',min:3,max:15,step:0.5,lo:6,hi:9},
+  {k:'W',L:'E',name:'機身寬',unit:'cm',min:1.5,max:5,step:0.25,lo:2.5,hi:3.5},
+  {k:'C',L:'F',name:'迴紋針',lv:['無','有']},
+  {k:'F',L:'G',name:'底部摺邊',lv:['無','有']},
+  {k:'T',L:'H',name:'機身膠帶',lv:['無','有']}
+];
+const FK = Object.fromEntries(FAC.map(f=>[f.k,f]));
+const START = {P:0,w:7.5,b:3.75,L:7.5,W:3,C:1,F:0,T:0};
+function mu(d){
+  const u=(d.w-12)/3, v=(d.L-10)/3, s=(d.b-5)/1.5, r=d.W-3;
+  let f=3.4-0.30*u*u-0.22*v*v+0.10*u*v-0.08*s*s-0.05*r*r-(d.P?0.12:0)-(d.C?0.35:0)+(d.F?0.04:0)-(d.T?0.06:0);
+  if(d.b>d.w*0.75) f-=(d.b-d.w*0.75)*0.5;
+  return 0.8+Math.log(1+Math.exp(6*(f-0.8)))/6;
+}
+const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+let copySeq=0;
+function build(d){const sd=0.08+0.015*Math.max(0,d.w-10);return {id:++copySeq,d:{...d},off:gauss()*sd}}
+function throwT(c){return Math.max(0.5,Math.round((mu(c.d)+c.off+gauss()*0.05)*100)/100)}
+const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
+const sd=a=>{if(a.length<2)return 0;const m=mean(a);return Math.sqrt(a.reduce((s,x)=>s+(x-m)**2,0)/(a.length-1))};
+const f2=x=>(Math.round(x*100)/100).toFixed(2);
+const clampF=(k,x)=>{const f=FK[k];return Math.min(f.max,Math.max(f.min,Math.round(x/f.step)*f.step))};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function descD(d){return `翼${d.w}×${d.b}、身${d.L}×${d.W}、${d.P?'厚紙':'一般紙'}${d.C?'、迴紋針':''}${d.F?'、摺邊':''}${d.T?'、膠帶':''}`}
+function solve(A,b){const n=b.length,M=A.map((r,i)=>[...r,b[i]]);for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(Math.abs(M[r][c])>Math.abs(M[p][c]))p=r;[M[c],M[p]]=[M[p],M[c]];if(Math.abs(M[c][c])<1e-12)return null;for(let r=0;r<n;r++)if(r!==c){const f=M[r][c]/M[c][c];for(let k=c;k<=n;k++)M[r][k]-=f*M[c][k]}}return M.map((r,i)=>r[n]/r[i])}
+function ols(X,y){const p=X[0].length;const A=Array.from({length:p},(_,i)=>Array.from({length:p},(_,j)=>X.reduce((s,r)=>s+r[i]*r[j],0)));const b=Array.from({length:p},(_,i)=>X.reduce((s,r,k)=>s+r[i]*y[k],0));return solve(A,b)}
+function erfinv(x){const a=0.147,ln=Math.log(1-x*x),t=2/(Math.PI*a)+ln/2;return Math.sign(x)*Math.sqrt(Math.sqrt(t*t-ln/a)-t)}
+const qnorm=p=>Math.SQRT2*erfinv(2*p-1);
+
+/* ---------- storage ---------- */
+const KEY='boxPaperHeliV1';
+let S={stars:{},m:{},log:[],best:null};
+try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);if(o&&typeof o==='object')S=Object.assign(S,o)}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+try{window.claude?.hot?.snapshot?.(()=>S)}catch(e){}
+function logDrop(d,t,src){S.log.unshift({d:{...d},t,src,at:Date.now()});S.log=S.log.slice(0,300);if(!S.best||t>S.best.t)S.best={t,d:{...d}};save()}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.opacity=0,1800)}
+function award(n,i){S.stars[n]=S.stars[n]||[0,0,0];if(!S.stars[n][i]){S.stars[n][i]=1;save();toast('得到一顆星 ★');updStars()}}
+function starsOf(n){return S.stars[n]||[0,0,0]}
+function updStars(){let t=0;for(let n=1;n<=7;n++)t+=starsOf(n).reduce((a,b)=>a+b,0);document.getElementById('starTotal').textContent=`★ ${t} / 21`}
+const starHtml=n=>'<span class="st">'+starsOf(n).map(s=>s?'★':'<i>★</i>').join('')+'</span>';
+
+/* ---------- tower canvas ---------- */
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()||'#000'}
+function resolveColor(v){const el=document.createElement('i');el.style.color=`var(${v})`;document.body.appendChild(el);const c=getComputedStyle(el).color;el.remove();return c}
+function makeTower(cv){
+  const ctx=cv.getContext('2d');
+  const T={d:{...START},y:0,th:0.5,sway:0,anim:false,land:false};
+  let col={};
+  function colors(){col={bg:resolveColor('--bg'),grid:resolveColor('--grid'),ink:resolveColor('--ink'),muted:resolveColor('--muted'),panel:resolveColor('--panel'),org:'#ff5b1f',org2:resolveColor('--org2'),teal:resolveColor('--teal'),line:resolveColor('--line')}}
+  function size(){const r=cv.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);cv.width=Math.max(1,r.width*dpr);cv.height=Math.max(1,r.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);T.W=r.width;T.H=r.height;draw()}
+  function geo(){const top=34,bot=T.H-26;return {top,bot,x0:54,cx:Math.max(150,(T.W+54)/2-20)}}
+  function heli(x,y,d,th,sc){
+    const w=d.w*sc,b=d.b*sc,L=d.L*sc,W=Math.max(6,d.W*sc),lw=d.P?2.4:1.6;
+    ctx.lineJoin='round';ctx.lineWidth=lw;ctx.strokeStyle=col.ink;
+    const blade=(a,front)=>{const cx=Math.cos(a),sz=Math.sin(a);const tipX=x+cx*w,tipY=y-5+sz*w*0.32;const half=(b/2)*(0.35+0.65*Math.abs(cx))+1.5;
+      ctx.beginPath();ctx.moveTo(x,y-half*0.35);ctx.lineTo(tipX,tipY-half*0.55);ctx.lineTo(tipX,tipY+half*0.55);ctx.lineTo(x,y+half*0.35);ctx.closePath();
+      ctx.fillStyle=front?col.org:col.org2;ctx.fill();ctx.stroke()};
+    const a1=th,a2=th+Math.PI;const f1=Math.sin(a1)>0;
+    ctx.fillStyle='rgba(0,0,0,.06)';ctx.beginPath();ctx.ellipse(x,y-5,w,w*0.32,0,0,Math.PI*2);ctx.fill();
+    blade(f1?a2:a1,false);
+    ctx.fillStyle='#fffdf8';ctx.beginPath();ctx.rect(x-W/2,y,W,L);ctx.fill();ctx.stroke();
+    ctx.fillStyle=col.org;ctx.fillRect(x-W/2+lw/2,y+lw/2,W-lw,Math.min(6,L*0.2));
+    if(d.T){ctx.fillStyle='rgba(120,190,255,.45)';ctx.fillRect(x-W/2-2,y+L*0.45,W+4,Math.max(5,L*0.14))}
+    if(d.F){ctx.fillStyle=col.line;ctx.fillRect(x-W/2+lw/2,y+L-Math.max(5,L*0.16),W-lw,Math.max(5,L*0.16)-lw/2)}
+    if(d.C){ctx.strokeStyle='#8a96a3';ctx.lineWidth=2.4;ctx.beginPath();ctx.roundRect?ctx.roundRect(x-4,y+L-12,8,20,4):ctx.rect(x-4,y+L-12,8,20);ctx.stroke();ctx.strokeStyle=col.ink;ctx.lineWidth=lw}
+    blade(f1?a1:a2,true);
+  }
+  function draw(){
+    if(!T.W)return;const {top,bot,x0,cx}=geo();
+    ctx.fillStyle=col.bg;ctx.fillRect(0,0,T.W,T.H);
+    ctx.strokeStyle=col.grid;ctx.lineWidth=1;ctx.beginPath();for(let x=0;x<T.W;x+=18){ctx.moveTo(x+.5,0);ctx.lineTo(x+.5,T.H)}for(let y=0;y<T.H;y+=18){ctx.moveTo(0,y+.5);ctx.lineTo(T.W,y+.5)}ctx.stroke();
+    // ruler
+    ctx.fillStyle=col.panel;ctx.fillRect(10,top-8,34,bot-top+16);ctx.strokeStyle=col.line;ctx.lineWidth=2;ctx.strokeRect(10,top-8,34,bot-top+16);
+    ctx.fillStyle=col.ink;ctx.font='700 12px system-ui,sans-serif';ctx.textAlign='left';
+    for(let m=0;m<=6;m++){const yy=bot-(bot-top)*m/6;ctx.fillRect(34,yy-1,10,2);if(m%2===0)ctx.fillText((m/2)+'m',14,yy+4)}
+    // platform and floor
+    ctx.fillStyle=col.teal;ctx.fillRect(x0,top-10,Math.min(160,T.W*0.35),6);
+    ctx.fillStyle=col.ink;ctx.fillRect(x0,bot,T.W-x0,3);
+    ctx.fillStyle=col.org;ctx.globalAlpha=.25;ctx.beginPath();ctx.ellipse(cx,bot+8,46,6,0,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
+    const sc=Math.max(2,Math.min(6.5,(T.H-80)/34,(T.W-x0-40)/34));
+    const span=(bot-top)-T.d.L*sc-10;
+    const y=top+span*T.y;
+    heli(cx+T.sway,y,T.d,T.th,sc);
+  }
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>{colors();draw()});
+  colors();const ro=new ResizeObserver(size);ro.observe(cv);
+  T.set=d=>{T.d={...d};if(!T.anim){T.y=0;draw()}};
+  T.drop=(d,dur,onTick)=>new Promise(res=>{
+    T.d={...d};T.anim=true;const t0=performance.now();const unstable=(d.C?0.4:1)*(d.L<6?1.6:1)*(d.w>13?1.4:1);const spin=11+d.w*0.4;
+    const step=now=>{const t=(now-t0)/1000;const p=Math.min(1,t/dur);T.y=p<0.12?p*p/0.24:(p-0.06)/0.94;T.y=Math.min(1,T.y);T.th=0.5+Math.max(0,t-0.25)*spin;T.sway=Math.sin(t*4.2)*6*unstable*(1-p*0.6);onTick&&onTick(Math.min(t,dur));draw();
+      if(p<1)requestAnimationFrame(step);else{T.anim=false;T.sway=0;draw();res()}};
+    requestAnimationFrame(step)});
+  T.redraw=()=>{colors();draw()};
+  return T;
+}
+
+/* ---------- factor controls ---------- */
+function controls(el,d,onChange,keys){
+  const ks=keys||FAC.map(f=>f.k);
+  el.innerHTML=ks.map(k=>{const f=FK[k];return f.lv?`<div class="fac"><b>${f.name}</b><div class="seg" data-k="${k}">${f.lv.map((l,i)=>`<button type="button" data-v="${i}" aria-pressed="${d[k]===i}">${l}</button>`).join('')}</div></div>`
+    :`<label class="fac"><b>${f.name}</b><input type="range" id="r_${el.id}_${k}" min="${f.min}" max="${f.max}" step="${f.step}" value="${d[k]}" data-k="${k}"><output>${d[k]} cm</output></label>`}).join('');
+  el.querySelectorAll('input[type=range]').forEach(r=>r.addEventListener('input',()=>{d[r.dataset.k]=+r.value;r.nextElementSibling.textContent=r.value+' cm';onChange(d)}));
+  el.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{const k=b.parentNode.dataset.k;d[k]=+b.dataset.v;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));onChange(d)}));
+}
+
+/* ---------- free tower page ---------- */
+const tower=makeTower(document.getElementById('cvTower'));
+const TD={...START};let curCopy=null,busy=false,recent=[];
+const clk=document.getElementById('clk'),copyTag=document.getElementById('copyTag'),stopBtn=document.getElementById('stopBtn');
+function onDesign(){curCopy=null;document.getElementById('bAgain').disabled=true;copyTag.textContent='新的一架';tower.set(TD)}
+controls(document.getElementById('facsTower'),TD,onDesign);
+tower.set(TD);
+async function freeDrop(newCopy){
+  if(busy)return;busy=true;
+  if(newCopy||!curCopy){curCopy=build(TD)}
+  const t=throwT(curCopy);const manual=document.getElementById('manual').checked;let tap=null;const t0=performance.now();
+  copyTag.textContent=`第 ${curCopy.id} 架`;
+  if(manual){stopBtn.hidden=false;clk.textContent='?.?? s';stopBtn.onclick=()=>{if(tap===null){tap=(performance.now()-t0)/1000;stopBtn.hidden=true}}}
+  document.getElementById('bNew').disabled=document.getElementById('bAgain').disabled=true;
+  await tower.drop(curCopy.d,t,x=>{if(!manual)clk.textContent=f2(x)+' s'});
+  if(manual&&tap===null){await new Promise(r=>setTimeout(r,1200))}
+  stopBtn.hidden=true;
+  let msg;
+  if(manual){if(tap===null){msg=`沒有按到碼錶！真實時間 ${f2(t)} 秒。`;clk.textContent=f2(t)+' s'}else{clk.textContent=f2(tap)+' s';msg=`你按出 <b>${f2(tap)} 秒</b>，真實 ${f2(t)} 秒，差了 ${f2(tap-t)} 秒。這就是量測誤差。`}}
+  else msg=`滯空 <b>${f2(t)} 秒</b>`;
+  logDrop(curCopy.d,t,'試飛塔');
+  recent.unshift({id:curCopy.id,t});recent=recent.slice(0,12);
+  const same=recent.filter(r=>r.id===curCopy.id).map(r=>r.t);
+  document.getElementById('towerLog').innerHTML=`<p style="font-size:18px">${msg}</p>`+(same.length>1?`<p>第 ${curCopy.id} 架已放 ${same.length} 次：平均 ${f2(mean(same))} 秒，標準差 ${f2(sd(same))} 秒。</p>`:'')+
+    `<p class="hint">最近：${recent.map(r=>`#${r.id} ${f2(r.t)}`).join('、')}</p>`+(S.best?`<p class="hint">你的最佳紀錄 ${f2(S.best.t)} 秒（${esc(descD(S.best.d))}）</p>`:'');
+  document.getElementById('bNew').disabled=false;document.getElementById('bAgain').disabled=false;busy=false;
+}
+document.getElementById('bNew').onclick=()=>freeDrop(true);
+document.getElementById('bAgain').onclick=()=>freeDrop(false);
+document.getElementById('bPreset').onclick=()=>{Object.assign(TD,START);controls(document.getElementById('facsTower'),TD,onDesign);onDesign()};
+document.getElementById('bRand').onclick=()=>{FAC.forEach(f=>{TD[f.k]=f.lv?(Math.random()<.5?0:1):clampF(f.k,f.min+Math.random()*(f.max-f.min))});controls(document.getElementById('facsTower'),TD,onDesign);onDesign()};
+
+/* ---------- tabs ---------- */
+const tabs=[...document.querySelectorAll('nav button')];
+function show(id){tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.p===id));document.querySelectorAll('.page').forEach(p=>p.hidden=p.id!==id);if(id==='pMissions')renderMissionList();if(id==='pLog')renderLog();if(id==='pTower')tower.redraw()}
+tabs.forEach(t=>t.onclick=()=>show(t.dataset.p));
+
+/* ---------- missions ---------- */
+const STAGES=['重複與變異','因子設計','篩選','陡升','反應曲面','確認'];
+const MS=[null,
+ {t:'第一次試飛',s:'同一架放三次，為什麼不一樣？',st:[0]},
+ {t:'同一架 vs. 不同架',s:'克勞蒂最在意的事：真正的重複',st:[0]},
+ {t:'2³ 全因子實驗',s:'翼長、機身長、迴紋針，一次看三個',st:[1]},
+ {t:'八因子篩選',s:'16 架找出關鍵少數（2⁸⁻⁴）',st:[2]},
+ {t:'陡升法',s:'沿著最陡的方向往上爬',st:[3]},
+ {t:'中心複合設計',s:'畫出山頂的等高線，找最佳點',st:[4,5]},
+ {t:'總工程師挑戰',s:'40 架紙的預算，自由發揮',st:[2,3,4,5]}];
+const unlocked=n=>n===1||starsOf(n-1).some(Boolean);
+const pM=document.getElementById('pMissions');
+let openN=0,mTower=null;
+function renderMissionList(){
+  if(openN){return}
+  pM.innerHTML=`<h2>任務：跟著 Box 一步一步做實驗</h2><p class="hint">每關最多三顆星。過一關（至少一顆星）就能開下一關。</p><div class="mlist">${MS.slice(1).map((m,i)=>{const n=i+1,u=unlocked(n);return `<button class="mcard" data-n="${n}" ${u?'':'disabled'}><span class="no">${n}</span><span><b>${m.t}</b><small>${u?m.s:'先完成上一關'}</small></span>${starHtml(n)}</button>`}).join('')}</div>
+  <div class="boxnote">Box 的紙直升機課（Box &amp; Liu, 1999）：工程師不靠一次一因子亂試，而是 <b>篩選 → 陡升 → 反應曲面 → 確認</b>，每一步的結果決定下一步怎麼做。</div>`;
+  pM.querySelectorAll('.mcard').forEach(b=>b.onclick=()=>openMission(+b.dataset.n));
+}
+function openMission(n){
+  openN=n;const m=MS[n];S.m[n]=S.m[n]||{};
+  pM.innerHTML=`<button class="back" id="mBack">‹ 任務列表</button><h2>${n}. ${m.t} ${starHtml(n)}</h2><div class="stage">${STAGES.map((s,i)=>`<span class="${m.st.includes(i)?'on':''}">${s}</span>`).join('')}</div>
+  <div class="mtower"><canvas id="cvM"></canvas><div class="hud"><div class="clock" id="mClk">0.00 s</div></div></div><div id="mBody"></div>`;
+  document.getElementById('mBack').onclick=()=>{openN=0;renderMissionList()};
+  mTower=makeTower(document.getElementById('cvM'));
+  R[n]();pM.scrollTop=0;
+}
+function refreshHead(){const h=pM.querySelector('h2');if(h)h.innerHTML=`${openN}. ${MS[openN].t} ${starHtml(openN)}`}
+let mBusy=false;
+async function mDrop(copy,animate){
+  const t=throwT(copy);
+  if(animate){mBusy=true;const c=document.getElementById('mClk');await mTower.drop(copy.d,t,x=>c.textContent=f2(x)+' s');c.textContent=f2(t)+' s';mBusy=false}
+  logDrop(copy.d,t,'任務'+openN);return t;
+}
+function quiz(n,qid,star,q,opts,ok,explain){
+  const st=S.m[n];st.q=st.q||{};const a=st.q[qid];
+  return `<div class="quiz" data-q="${qid}" data-star="${star}" data-ok="${ok}"><b>${q}</b><div class="opts">${opts.map((o,i)=>`<button data-i="${i}" class="${a===undefined?'':(i===ok?'ok':(i===a?'no':''))}">${o}</button>`).join('')}</div>${a===undefined?'':`<div class="fb">${a===ok?'答對了！':'差一點。'}${explain}</div>`}</div>`;
+}
+function bindQuiz(n,rerender){
+  document.querySelectorAll('#mBody .quiz button').forEach(b=>b.onclick=()=>{const qz=b.closest('.quiz');const st=S.m[n];st.q=st.q||{};if(st.q[qz.dataset.q]!==undefined)return;const i=+b.dataset.i;st.q[qz.dataset.q]=i;save();if(i===+qz.dataset.ok)award(n,+qz.dataset.star);refreshHead();rerender()});
+}
+function resetBtn(n){return `<div class="btns"><button class="btn alt sm" id="mReset">整關重來（星星會保留）</button></div>`}
+function bindReset(n){const b=document.getElementById('mReset');if(b)b.onclick=()=>{if(b.dataset.c){S.m[n]={};save();R[n]()}else{b.dataset.c=1;b.textContent='再按一次確定重來';b.classList.add('danger')}}}
+function runTable(runs,cols,nextIdx){
+  return `<div class="scroll"><table><thead><tr><th>順序</th>${cols.map(c=>`<th>${c.h}</th>`).join('')}<th>秒</th></tr></thead><tbody>${runs.map((r,i)=>`<tr class="${i===nextIdx?'next':''}"><td>${i+1}</td>${cols.map(c=>`<td>${c.f(r)}</td>`).join('')}<td class="y">${r.y==null?'—':f2(r.y)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+const pmCell=x=>`<span class="pm ${x>0?'p':'m'}">${x>0?'+':'−'}</span>`;
+function effBars(list,scale){
+  const mx=scale||Math.max(...list.map(e=>Math.abs(e.e)),0.01);
+  return `<div class="bars">${list.map(e=>{const w=Math.abs(e.e)/mx*50;return `<span>${e.n}</span><div class="bar"><i style="${e.e>=0?`left:50%;width:${w}%;background:var(--org)`:`right:50%;width:${w}%;background:var(--teal)`}"></i></div><span class="v">${e.e>=0?'+':'−'}${f2(Math.abs(e.e))}</span>`}).join('')}</div>`;
+}
+async function runSeq(n,st,animateOne,rer){
+  if(mBusy)return;
+  const i=st.runs.findIndex(r=>r.y==null);if(i<0)return;
+  if(animateOne){st.runs[i].y=await mDrop(build(st.runs[i].d),true)}
+  else{for(const r of st.runs)if(r.y==null)r.y=await mDrop(build(r.d),false)}
+  save();rer();
+}
+const R={};
+
+/* M1 */
+R[1]=()=>{const n=1,st=S.m[n];st.ys=st.ys||[];const B=document.getElementById('mBody');mTower.set(START);
+  const done=st.ys.length>=3;
+  B.innerHTML=`<p>這是克勞蒂起始設計：翼長 7.5 cm、翼寬 3.75 cm、機身 7.5×3 cm、一般紙、加一個迴紋針。從 3 公尺放手。</p>
+  ${st.guess==null?`<div class="panel"><b>先猜猜看：會在空中停幾秒？</b><label class="fac" style="grid-template-columns:5.2em 1fr 4.4em"><b>我猜</b><input type="range" id="gs" min="1" max="4" step="0.05" value="2.5"><output>2.50 s</output></label><p class="hint">猜在平均值 ±0.3 秒內，得一顆星。</p><div class="btns"><button class="btn" id="gOk">鎖定我的猜測</button></div></div>`:
+  `<div class="panel"><p>你猜 <b>${f2(st.guess)} 秒</b>。</p>${runTable(st.ys.map(y=>({y})),[{h:'設計',f:()=>'起始設計'}],st.ys.length)}${done?'':`<div class="btns"><button class="btn" id="m1d">放手（第 ${st.ys.length+1} / 3 次）</button></div>`}
+  ${done?`<div class="kpis"><div class="kpi"><span>平均</span><b>${f2(mean(st.ys))} s</b></div><div class="kpi"><span>標準差</span><b>${f2(sd(st.ys))} s</b></div><div class="kpi"><span>你的猜測差</span><b>${f2(Math.abs(st.guess-mean(st.ys)))} s</b></div></div>`:''}</div>`}
+  ${done?quiz(n,'a',2,'同一架直升機放三次，時間卻不一樣，主要是因為？',['每次放手的角度、氣流都有微小差異，也就是「試驗誤差」','直升機每次都會被重新設計','試飛塔的高度每次都會變'],0,' 實驗永遠有雜訊。克勞蒂說，正因為有雜訊，才需要統計設計來分辨「真的效果」和「運氣」。'):''}
+  <div class="boxnote">Box (1992) 用的就是這種簡單的紙直升機：一張紙剪開、摺出兩片旋翼和機身，從固定高度放下量滯空時間。材料便宜，卻能教完一整套實驗設計。</div>${resetBtn(n)}`;
+  const gs=document.getElementById('gs');if(gs)gs.oninput=()=>gs.nextElementSibling.textContent=f2(+gs.value)+' s';
+  const gOk=document.getElementById('gOk');if(gOk)gOk.onclick=()=>{st.guess=+gs.value;st.copy=build(START);save();R[n]()};
+  const d1=document.getElementById('m1d');if(d1)d1.onclick=async()=>{if(mBusy)return;d1.disabled=true;st.copy=st.copy||build(START);st.ys.push(await mDrop(st.copy,true));if(st.ys.length>=3){award(n,0);if(Math.abs(st.guess-mean(st.ys))<=0.3)award(n,1)}save();refreshHead();R[n]()};
+  bindQuiz(n,R[n]);bindReset(n);
+};
+
+/* M2 */
+R[2]=()=>{const n=2,st=S.m[n];st.same=st.same||[];st.diff=st.diff||[];const B=document.getElementById('mBody');mTower.set(START);
+  const done=st.same.length>=6&&st.diff.length>=6;
+  if(done)award(n,0);
+  const strip=(a,c)=>{if(!a.length)return '';const lo=1.6,hi=3.2;return `<div style="position:relative;height:26px;background:var(--soft);border-radius:13px;margin:6px 0">${a.map(y=>`<i style="position:absolute;top:5px;width:16px;height:16px;border-radius:50%;background:${c};opacity:.8;left:calc(${Math.min(100,Math.max(0,(y-lo)/(hi-lo)*100))}% - 8px)"></i>`).join('')}</div>`};
+  B.innerHTML=`<p>同樣的設計，兩種「重複」：<b>同一架放 6 次</b>，以及<b>做 6 架、各放 1 次</b>。哪一種比較能代表「這個設計」的真實表現？</p>
+  <div class="panel"><h3>A. 同一架重放（${st.same.length}/6）</h3>${strip(st.same,'var(--teal)')}<p class="hint">${st.same.map(f2).join('、')||'還沒放'}</p>
+  <h3 style="margin-top:12px">B. 每次都重做一架（${st.diff.length}/6）</h3>${strip(st.diff,'var(--org)')}<p class="hint">${st.diff.map(f2).join('、')||'還沒放'}</p>
+  <div class="btns"><button class="btn teal" id="m2a" ${st.same.length>=6?'disabled':''}>同一架再放</button><button class="btn" id="m2b" ${st.diff.length>=6?'disabled':''}>重做一架並放</button></div>
+  <div class="btns"><button class="btn alt sm" id="m2f" ${done?'disabled':''}>其餘快轉</button></div>
+  ${done?`<div class="kpis"><div class="kpi"><span>A 同一架 標準差</span><b>${f2(sd(st.same))} s</b></div><div class="kpi"><span>B 不同架 標準差</span><b>${f2(sd(st.diff))} s</b></div></div><p class="hint">${sd(st.diff)>sd(st.same)?'B 比 A 分散，這是常態：每次剪紙、摺紙都會有小差異。':'這次 A 剛好比 B 分散，6 次太少時偶爾會這樣；多玩幾次會發現 B 通常比較大。'}</p>`:''}</div>
+  ${done?quiz(n,'a',1,'只重放同一架，會漏掉哪一種變異？',['放手時的隨機差異','製作時剪紙、摺紙造成的差異','碼錶的誤差'],1,' 同一架重放只看得到「放手」的雜訊；「做飛機」的雜訊被藏起來了。')+
+  quiz(n,'b',2,'要判斷「加長翼長有沒有用」，應該拿哪種變異當比較基準？',['A：同一架重放的變異','B：每次重做一架的變異（真正的重複）'],1,' 用 A 當基準會低估雜訊，讓不重要的因子看起來「顯著」。克勞蒂特別提醒：真正的重複要從頭再做一次。'):''}
+  <div class="boxnote">克勞蒂在紙直升機的課裡，讓學員分別估計「同一架重放」與「不同架」的變異，提醒工程師分清楚重複量測（repeated measurement）和真正的重複（genuine replicate）。</div>${resetBtn(n)}`;
+  const go=async(which,anim)=>{if(mBusy)return;if(which==='a'){st.sc=st.sc||build(START);st.same.push(await mDrop(st.sc,anim))}else st.diff.push(await mDrop(build(START),anim));save();refreshHead();R[n]()};
+  const a=document.getElementById('m2a'),b=document.getElementById('m2b'),f=document.getElementById('m2f');
+  a.onclick=()=>go('a',true);b.onclick=()=>go('b',true);
+  f.onclick=async()=>{st.sc=st.sc||build(START);while(st.same.length<6)st.same.push(await mDrop(st.sc,false));while(st.diff.length<6)st.diff.push(await mDrop(build(START),false));save();refreshHead();R[n]()};
+  bindQuiz(n,R[n]);bindReset(n);
+};
+
+/* M3: 2^3 */
+const M3F=['w','L','C'];
+R[3]=()=>{const n=3,st=S.m[n];const B=document.getElementById('mBody');
+  if(!st.runs){const rows=[];for(let i=0;i<8;i++){const x=[i&1?1:-1,i&2?1:-1,i&4?1:-1];const d={...START,w:x[0]>0?9:6,L:x[1]>0?9:6,C:x[2]>0?1:0};rows.push({x,d,y:null})}st.runs=shuffle(rows);save()}
+  const next=st.runs.findIndex(r=>r.y==null);const done=next<0;mTower.set(st.runs[done?0:next].d);
+  let ana='';
+  if(done){const y=st.runs.map(r=>r.y);const eff=(fn)=>{let p=[],m=[];st.runs.forEach(r=>(fn(r.x)>0?p:m).push(r.y));return mean(p)-mean(m)};
+    const list=[{n:'翼長',e:eff(x=>x[0])},{n:'機身長',e:eff(x=>x[1])},{n:'迴紋針',e:eff(x=>x[2])},{n:'翼長×機身長',e:eff(x=>x[0]*x[1])},{n:'翼長×迴紋針',e:eff(x=>x[0]*x[2])},{n:'機身長×迴紋針',e:eff(x=>x[1]*x[2])},{n:'三因子交互',e:eff(x=>x[0]*x[1]*x[2])}];
+    award(n,0);
+    ana=`<div class="panel"><h3>效果估計（高水準平均 − 低水準平均）</h3>${effBars(list)}<p class="hint">橘色＝讓滯空變長，綠色＝變短。每個效果都用到全部 8 架的資料，這就是因子設計比一次一因子有效率的地方。總平均 ${f2(mean(y))} 秒。</p></div>
+    ${quiz(n,'a',1,'哪個因子的影響最大？',['翼長','機身長','迴紋針'],0,' 翼長決定旋翼掃過的面積，影響最大。')}
+    ${quiz(n,'b',2,'加上迴紋針，滯空時間會？',['變長','變短'],1,' 迴紋針讓直升機變重、下降更快。不過它能讓飛行更穩，所以真實世界常常還是會加。')}`}
+  B.innerHTML=`<p>三個因子各兩個水準：翼長 6 / 9 cm、機身長 6 / 9 cm、迴紋針 無 / 有。全部組合共 2³ = 8 架，<b>依隨機順序</b>製作與試飛。</p>
+  <div class="panel">${runTable(st.runs,[{h:'翼長',f:r=>r.d.w},{h:'機身長',f:r=>r.d.L},{h:'迴紋針',f:r=>r.d.C?'有':'無'}],next)}
+  ${done?'':`<div class="btns"><button class="btn" id="m3a">做第 ${next+1} 架並放手</button><button class="btn alt" id="m3b">其餘快轉</button></div>`}</div>${ana}
+  <div class="boxnote">隨機順序可以避免時間趨勢（例如越做越熟練、空調風向改變）跟因子效果混在一起。</div>${resetBtn(n)}`;
+  const a=document.getElementById('m3a');if(a){a.onclick=()=>runSeq(n,st,true,()=>{refreshHead();R[n]()});document.getElementById('m3b').onclick=()=>runSeq(n,st,false,()=>{refreshHead();R[n]()})}
+  bindQuiz(n,R[n]);bindReset(n);
+};
+
+/* M4: 2^(8-4) res IV, generators E=BCD F=ACD G=ABC H=ABD */
+function m4Design(){const rows=[];for(let i=0;i<16;i++){const A=i&1?1:-1,B=i&2?1:-1,C=i&4?1:-1,D=i&8?1:-1;const x=[A,B,C,D,B*C*D,A*C*D,A*B*C,A*B*D];const d={};FAC.forEach((f,j)=>{d[f.k]=f.lv?(x[j]>0?1:0):(x[j]>0?f.hi:f.lo)});rows.push({x,d,y:null})}return rows}
+function m4Effects(runs,yf){
+  const eff=col=>{let p=[],m=[];runs.forEach((r,i)=>(col(r.x)>0?p:m).push(yf(r,i)));return mean(p)-mean(m)};
+  const main=FAC.map((f,j)=>({n:`${f.L} ${f.name}`,k:f.k,e:eff(x=>x[j])}));
+  const chains=[];const seen={};
+  for(let a=0;a<8;a++)for(let b=a+1;b<8;b++){const sig=runs.map(r=>r.x[a]*r.x[b]).join(',');if(!seen[sig]){seen[sig]=[];chains.push({sig,a,b})}seen[sig].push(FAC[a].L+FAC[b].L)}
+  const inter=chains.map(c=>({n:seen[c.sig].join('='),k:'',e:eff(x=>x[c.a]*x[c.b])}));
+  return {main,inter};
+}
+function halfNormal(all){
+  const s=[...all].sort((a,b)=>Math.abs(a.e)-Math.abs(b.e));const m=s.length;const mx=Math.abs(s[m-1].e)||1;
+  return W=>{const H=260,l=36,r=16,t=12,b=34;const pw=W-l-r,ph=H-t-b;const zmax=qnorm(0.5+0.5*(m-0.5)/m);
+    let o=`<line x1="${l}" y1="${H-b}" x2="${W-r}" y2="${H-b}" stroke="var(--line)" stroke-width="2"/><line x1="${l}" y1="${t}" x2="${l}" y2="${H-b}" stroke="var(--line)" stroke-width="2"/><text x="${W-r}" y="${H-8}" text-anchor="end">|效果|（秒）</text><text x="${l+4}" y="${t+10}">半常態分位數</text>`;
+    s.forEach((e,i)=>{const z=qnorm(0.5+0.5*(i+0.5)/m);const x=l+Math.abs(e.e)/mx*pw,y=H-b-z/zmax*ph;const big=i>=m-4;o+=`<circle cx="${x}" cy="${y}" r="5" fill="${e.k?(e.e>=0?'var(--org)':'var(--teal)'):'var(--muted)'}"/>`;if(big&&e.k)o+=`<text x="${x-8}" y="${y+4}" text-anchor="end">${e.n.slice(2)}</text>`});
+    const z1=qnorm(0.5+0.5*(0.5)/m),zh=qnorm(0.5+0.5*(m*0.6)/m);const e6=Math.abs(s[Math.floor(m*0.6)].e);const sl=(zh)/(e6/mx*pw||1);o+=`<line x1="${l}" y1="${H-b}" x2="${l+Math.min(pw,(zmax/sl))}" y2="${H-b-Math.min(1,(pw*sl)/zmax)*ph}" stroke="var(--muted)" stroke-dasharray="5 5"/>`;
+    return o}
+}
+function drawFig(id,fn){const el=document.getElementById(id);if(!el)return;const svg=el.querySelector("svg");const d=()=>{if(!el.isConnected||el.clientWidth<80)return;svg.innerHTML=fn(el.clientWidth)};d();const ro=new ResizeObserver(d);ro.observe(el)}
+R[4]=()=>{const n=4,st=S.m[n];const B=document.getElementById('mBody');
+  if(!st.runs){st.runs=shuffle(m4Design());save()}
+  const next=st.runs.findIndex(r=>r.y==null);const done=next<0;mTower.set(st.runs[done?0:next].d);
+  const cols=FAC.map((f,j)=>({h:f.L,f:r=>pmCell(r.x[j])}));
+  let ana='';
+  if(done){award(n,0);const E=m4Effects(st.runs,r=>r.y);st.est=Object.fromEntries(E.main.map(e=>[e.k,e.e]));save();
+    const sorted=[...E.main].sort((a,b)=>Math.abs(b.e)-Math.abs(a.e));
+    st.sel=st.sel||[];
+    ana=`<div class="panel"><h3>主效果（由大到小）</h3>${effBars(sorted)}<details style="margin-top:10px"><summary>七組交互作用鏈</summary>${effBars(E.inter,Math.abs(sorted[0].e))}<p class="hint">解析度 IV：主效果不和二因子交互作用混淆，但二因子交互作用彼此兩兩、四個一組混在一起。</p></details></div>
+    <div class="panel"><h3>半常態機率圖</h3><p class="hint">大部分效果其實是雜訊，會排成一條通過原點的直線；遠遠離開直線的點才是真的。</p><div class="fig" id="hn"><svg></svg></div></div>
+    <div class="panel"><h3>你的判斷：哪些因子是「關鍵少數」？</h3><div class="chips" id="selc">${FAC.map(f=>`<button data-k="${f.k}" aria-pressed="${st.sel.includes(f.k)}" ${st.judged?'disabled':''}>${f.L} ${f.name}</button>`).join('')}</div>
+    ${st.judged?'':`<div class="btns"><button class="btn" id="judge">送出判斷</button></div>`}<div id="jres">${st.judged?st.judged:''}</div></div>`}
+  B.innerHTML=`<p>八個因子一次篩選，只做 <b>16 架</b>（全因子要 256 架）。這是 2⁸⁻⁴ 部分因子設計，產生式 E=BCD、F=ACD、G=ABC、H=ABD。</p>
+  <p class="hint">${FAC.map(f=>`${f.L}=${f.name}（${f.lv?f.lv.join('/'):f.lo+'/'+f.hi}）`).join('、')}</p>
+  <div class="panel">${runTable(st.runs,cols,next)}${done?'':`<div class="btns"><button class="btn" id="m4a">做第 ${next+1} 架並放手</button><button class="btn alt" id="m4b">其餘快轉</button></div>`}</div>${ana}
+  <div class="boxnote">克勞蒂認為篩選的目的不是「證明」什麼，而是用最少的試驗，從許多候選因子中找出值得繼續研究的少數幾個，把資源留給下一輪。</div>${resetBtn(n)}`;
+  const a=document.getElementById('m4a');if(a){a.onclick=()=>runSeq(n,st,true,()=>{refreshHead();R[n]()});document.getElementById('m4b').onclick=()=>runSeq(n,st,false,()=>{refreshHead();R[n]()})}
+  if(done){const E=m4Effects(st.runs,r=>r.y);drawFig('hn',halfNormal([...E.main,...E.inter]));
+    document.querySelectorAll('#selc button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;st.sel=st.sel.includes(k)?st.sel.filter(x=>x!==k):[...st.sel,k];b.setAttribute('aria-pressed',st.sel.includes(k));save()});
+    const j=document.getElementById('judge');if(j)j.onclick=()=>{
+      const truth=m4Effects(st.runs,r=>mu(r.d)).main;const must=['w','C','L'],inert=['W','F'];
+      const hit=must.every(k=>st.sel.includes(k)),clean=!inert.some(k=>st.sel.includes(k));
+      if(hit)award(n,1);if(hit&&clean)award(n,2);
+      st.judged=`<p class="fb">${hit?'抓到關鍵少數了！':'漏掉了重要的因子。'}${clean?'':'有選到其實沒什麼作用的因子。'}</p><p class="hint">模擬世界的「真實」效果（不含雜訊）：</p>`+effBars([...truth].sort((a,b)=>Math.abs(b.e)-Math.abs(a.e)))+`<p class="hint">翼寬、紙種是灰色地帶，選不選都不扣分。下一關會把「沒作用」的因子固定在最方便的水準，只在連續因子上爬坡。</p>`;
+      save();refreshHead();R[n]()}}
+  bindReset(n);
+};
+
+/* M5: steepest ascent */
+const CONT=['w','b','L','W'];
+function m5Setup(){
+  const s4=S.m[4]||{},est=s4.est||{w:0.8,L:0.25,b:0.12,C:-0.35,P:-0.12,F:0.04,T:-0.06,W:0},sel=s4.sel&&s4.sel.length?s4.sel:['w','L','C'];
+  const base={};FAC.forEach(f=>{if(f.lv)base[f.k]=sel.includes(f.k)?(est[f.k]>0?1:0):0;else base[f.k]=(f.lo+f.hi)/2});
+  let act=CONT.filter(k=>sel.includes(k));if(!act.length)act=['w'];
+  const beta=Object.fromEntries(act.map(k=>[k,(est[k]||0)/2]));
+  const lead=act.reduce((a,k)=>Math.abs(beta[k])>Math.abs(beta[a])?k:a,act[0]);if(!beta[lead])beta[lead]=0.1;
+  return {base,act,beta,lead};
+}
+R[5]=()=>{const n=5,st=S.m[n];const B=document.getElementById('mBody');
+  if(!st.setup){st.setup=m5Setup();st.steps=[];save()}
+  const {base,act,beta,lead}=st.setup;const hr=k=>(FK[k].hi-FK[k].lo)/2;
+  const pt=(k,step)=>{const d={...base};act.forEach(f=>{d[f]=clampF(f,base[f]+step*st.dl*Math.sign(beta[lead])*(beta[f]/beta[lead])*hr(f)/hr(lead))});return d};
+  const last=st.steps[st.steps.length-1];mTower.set(last?last.d:base);
+  const best=st.steps.length?st.steps.reduce((a,s)=>s.m>a.m?s:a):null;
+  const chart=st.steps.length>1?`<div class="fig" id="sa" style="height:200px"><svg></svg></div>`:'';
+  B.innerHTML=`<p>上一關選出的連續因子：<b>${act.map(k=>FK[k].name).join('、')}</b>。從篩選中心出發，沿著效果估計算出的「最陡上升方向」前進。</p>
+  <p class="hint">固定：${FAC.filter(f=>f.lv||!act.includes(f.k)).map(f=>`${f.name} ${f.lv?f.lv[base[f.k]]:base[f.k]+' cm'}`).join('、')}。方向：每走一步，${act.map(k=>`${FK[k].name} ${beta[k]*Math.sign(beta[lead])>=0?'+':'−'}${f2(Math.abs((st.dl||1)*(beta[k]/beta[lead])*hr(k)/hr(lead)))} cm`).join('、')}。</p>
+  ${st.dl?'':`<div class="panel"><b>每一步讓「${FK[lead].name}」改變多少？</b><div class="chips" id="dlc">${[0.5,1,1.5].map(v=>`<button data-v="${v}">${v} cm</button>`).join('')}</div><p class="hint">步子太小爬很久；太大可能一步跨過山頂。</p></div>`}
+  ${st.dl?`<div class="panel">${runTable(st.steps.map(s=>({...s,y:s.m})),[{h:'步',f:r=>r.k},...act.map(k=>({h:FK[k].name,f:r=>r.d[k]})),{h:'兩架',f:r=>r.ys.map(f2).join(' / ')}],-1)}${chart}
+   ${st.ended?'':`<div class="btns"><button class="btn" id="m5go">${st.steps.length?'再走一步':'從中心開始'}（做 2 架）</button>${st.steps.length>=2?`<button class="btn alt" id="m5end">結束陡升</button>`:''}</div>`}
+   ${best?`<p>目前最好：第 ${best.k} 步，平均 <b>${f2(best.m)} 秒</b>。共用了 ${st.steps.length*2} 架紙。</p>`:''}${st.ended?`<p class="fb">${st.endMsg}</p>`:''}</div>`:''}
+  <div class="boxnote">Box 與 Wilson (1951) 的陡升法：先用一階模型找出往上的方向，一路走到不再進步，再在那附近做更細的實驗。每一步都做兩架，是為了別被一次運氣騙了。</div>${resetBtn(n)}`;
+  document.querySelectorAll('#dlc button').forEach(b=>b.onclick=()=>{st.dl=+b.dataset.v;save();R[n]()});
+  if(chart){const S2=st.steps;drawFig('sa',W=>{const H=200,l=40,r=14,t=14,b=28;const lo=Math.min(...S2.map(s=>s.m))-0.1,hi=Math.max(...S2.map(s=>s.m))+0.1;const X=i=>l+(W-l-r)*i/(S2.length-1),Y=v=>t+(H-t-b)*(1-(v-lo)/(hi-lo));
+    let o=`<line x1="${l}" y1="${H-b}" x2="${W-r}" y2="${H-b}" stroke="var(--line)" stroke-width="2"/><text x="${l-6}" y="${Y(hi-0.1)+4}" text-anchor="end">${f2(hi-0.1)}</text><text x="${l-6}" y="${Y(lo+0.1)+4}" text-anchor="end">${f2(lo+0.1)}</text><polyline fill="none" stroke="var(--org)" stroke-width="3" points="${S2.map((s,i)=>X(i)+','+Y(s.m)).join(' ')}"/>`;
+    S2.forEach((s,i)=>{o+=`<circle cx="${X(i)}" cy="${Y(s.m)}" r="5" fill="var(--org)"/><text x="${X(i)}" y="${H-10}" text-anchor="middle">${s.k}</text>`});return o})}
+  const go=document.getElementById('m5go');if(go)go.onclick=async()=>{if(mBusy)return;go.disabled=true;const k=st.steps.length;const d=pt(0,k);const ys=[await mDrop(build(d),true),await mDrop(build(d),false)];st.steps.push({k,d,ys,m:mean(ys)});save();R[n]()};
+  const en=document.getElementById('m5end');if(en)en.onclick=()=>{st.ended=true;const after=st.steps.length-1-best.k;if(st.steps.length>=4)award(n,0);if(best.m>=3.2)award(n,1);if(after>=1&&after<=2)award(n,2);
+    st.best=best.d;st.endMsg=`${st.steps.length>=4?'':'至少走 4 步才算完成。'}${best.m>=3.2?'爬到 3.2 秒以上了！':'還沒到 3.2 秒，可以重來試試不同步長。'}${after===0?'最後一步就是最好的，代表可能還沒到山頂。':after<=2?'看到下降後就停下，判斷得剛剛好。':'下降之後又多走了好幾步，浪費紙了。'} 最佳點會帶到下一關。`;save();refreshHead();R[n]()};
+  bindReset(n);
+};
+
+/* M6: CCD */
+R[6]=()=>{const n=6,st=S.m[n];const B=document.getElementById('mBody');
+  const s5=S.m[5]||{};const c0=s5.best||{...START,w:11,L:8.5,b:4,C:0};
+  if(!st.center){st.center={...c0};save()}
+  const c=st.center,a=Math.SQRT2;
+  const toD=(x1,x2)=>({...c,w:Math.round((c.w+x1*st.dl)*10)/10,L:Math.round((c.L+x2*st.dl)*10)/10});
+  if(st.dl&&!st.runs){const pts=[[-1,-1],[1,-1],[-1,1],[1,1],[-a,0],[a,0],[0,-a],[0,a],[0,0],[0,0],[0,0]];st.runs=shuffle(pts.map(x=>({x,d:toD(...x),y:null})));save()}
+  const next=st.runs?st.runs.findIndex(r=>r.y==null):-1;const done=st.runs&&next<0;
+  mTower.set(st.runs?st.runs[done?0:next].d:c);
+  let ana='';
+  if(done){award(n,0);const X=st.runs.map(r=>[1,r.x[0],r.x[1],r.x[0]**2,r.x[1]**2,r.x[0]*r.x[1]]),y=st.runs.map(r=>r.y);const bt=ols(X,y);st.beta=bt;
+    const [b0,b1,b2,b11,b22,b12]=bt;const det=4*b11*b22-b12*b12;let xs=null,kind='';
+    if(Math.abs(det)>1e-9){xs=[(-2*b22*b1+b12*b2)/det,(b12*b1-2*b11*b2)/det];kind=(b11<0&&det>0)?'最大值（山頂）':(b11>0&&det>0)?'最小值（谷底）':'鞍點'}
+    const pred=(x1,x2)=>b0+b1*x1+b2*x2+b11*x1*x1+b22*x2*x2+b12*x1*x2;
+    let opt;if(xs&&kind.startsWith('最大')&&Math.hypot(...xs)<=2.2)opt=xs;else{const bestR=st.runs.reduce((p,r)=>pred(...r.x)>pred(...p.x)?r:p);opt=bestR.x}
+    st.opt={w:clampF('w',c.w+opt[0]*st.dl),L:clampF('L',c.L+opt[1]*st.dl)};save();
+    const fmt=v=>(v>=0?'+ ':'− ')+f2(Math.abs(v));
+    ana=`<div class="panel"><h3>二次反應曲面</h3><p style="overflow-wrap:anywhere">ŷ = ${f2(b0)} ${fmt(b1)}x₁ ${fmt(b2)}x₂ ${fmt(b11)}x₁² ${fmt(b22)}x₂² ${fmt(b12)}x₁x₂</p><p class="hint">x₁ = (翼長 − ${c.w}) / ${st.dl}，x₂ = (機身長 − ${c.L}) / ${st.dl}</p>
+    <div class="fig" id="ct" style="height:300px"><svg></svg></div>
+    <p>穩定點：${xs?`翼長 ${f2(c.w+xs[0]*st.dl)} cm、機身長 ${f2(c.L+xs[1]*st.dl)} cm，型態是<b>${kind}</b>`:'無法求出'}。${xs&&kind.startsWith('最大')&&Math.hypot(...xs)<=2.2?'':'穩定點不是區域內的山頂，改用設計區域內預測最高的點。'}</p>
+    <p>建議試做：<b>翼長 ${st.opt.w} cm、機身長 ${st.opt.L} cm</b>（預測 ${f2(pred((st.opt.w-c.w)/st.dl,(st.opt.L-c.L)/st.dl))} 秒）</p>
+    ${st.conf?`<div class="kpis"><div class="kpi"><span>確認實驗 3 架平均</span><b>${f2(mean(st.conf))} s</b></div><div class="kpi"><span>各架</span><b style="font-size:17px">${st.conf.map(f2).join(' / ')}</b></div></div><p class="fb">${st.confMsg}</p>`:`<div class="btns"><button class="btn teal" id="m6c">照建議做 3 架確認</button></div>`}</div>`}
+  B.innerHTML=`<p>在陡升找到的區域，對<b>翼長</b>與<b>機身長</b>做中心複合設計：4 個角點、4 個軸點（α = 1.414）、3 個中心點，共 11 架。其他因子固定在：${esc(descD(c))}。</p>
+  ${st.dl?'':`<div class="panel"><b>設計半徑：x = ±1 代表改變幾公分？</b><div class="chips" id="dlc">${[1.5,2,2.5].map(v=>`<button data-v="${v}">${v} cm</button>`).join('')}</div><p class="hint">範圍太窄，曲率被雜訊淹沒；太寬，二次模型可能不夠用。</p></div>`}
+  ${st.runs?`<div class="panel">${runTable(st.runs,[{h:'x₁',f:r=>f2(r.x[0])},{h:'x₂',f:r=>f2(r.x[1])},{h:'翼長',f:r=>r.d.w},{h:'機身長',f:r=>r.d.L}],next)}${done?'':`<div class="btns"><button class="btn" id="m6a">做第 ${next+1} 架並放手</button><button class="btn alt" id="m6b">其餘快轉</button></div>`}</div>`:''}${ana}
+  <div class="boxnote">中心點重複三次，可以估計純誤差，也能檢查曲率；軸點讓我們估得到二次項。這是 Box 與 Wilson (1951) 提出、後來工業界最常用的反應曲面設計。</div>${resetBtn(n)}`;
+  document.querySelectorAll('#dlc button').forEach(b=>b.onclick=()=>{st.dl=+b.dataset.v;save();R[n]()});
+  const ra=document.getElementById('m6a');if(ra){ra.onclick=()=>runSeq(n,st,true,()=>{refreshHead();R[n]()});document.getElementById('m6b').onclick=()=>runSeq(n,st,false,()=>{refreshHead();R[n]()})}
+  if(done){const [b0,b1,b2,b11,b22,b12]=st.beta;const pred=(x1,x2)=>b0+b1*x1+b2*x2+b11*x1*x1+b22*x2*x2+b12*x1*x2;
+    drawFig('ct',W=>{const H=300,l=46,r=12,t=10,bm=38,R2=2;const pw=W-l-r,ph=H-t-bm;const X=x=>l+(x+R2)/(2*R2)*pw,Y=y=>t+(1-(y+R2)/(2*R2))*ph;const N=26;let vals=[];for(let i=0;i<N;i++)for(let j=0;j<N;j++){const x1=-R2+(i+.5)*2*R2/N,x2=-R2+(j+.5)*2*R2/N;vals.push([i,j,pred(x1,x2)])}
+      const lo=Math.min(...vals.map(v=>v[2])),hi=Math.max(...vals.map(v=>v[2]));let o='';const cw=pw/N+0.6,ch=ph/N+0.6;
+      vals.forEach(([i,j,v])=>{const q=(v-lo)/(hi-lo||1);o+=`<rect shape-rendering="crispEdges" x="${l+i*pw/N}" y="${t+(N-1-j)*ph/N}" width="${cw}" height="${ch}" fill="color-mix(in srgb,var(--org) ${Math.round(q*85)}%,var(--teal) ${Math.round((1-q)*40)}%)"/>`});
+      st.runs.forEach(rr=>{o+=`<circle cx="${X(rr.x[0])}" cy="${Y(rr.x[1])}" r="5" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>`});
+      const ox=(st.opt.w-c.w)/st.dl,oy=(st.opt.L-c.L)/st.dl;o+=`<path d="M${X(ox)} ${Y(oy)-10}l3 7h7l-6 4 2 7-6-4-6 4 2-7-6-4h7z" fill="var(--sun)" stroke="var(--ink)" stroke-width="1.5"/>`;
+      [-2,-1,0,1,2].forEach(v=>{o+=`<text x="${X(v)}" y="${H-20}" text-anchor="middle">${f2(c.w+v*st.dl).replace(/\.?0+$/,'')}</text><text x="${l-6}" y="${Y(v)+4}" text-anchor="end">${f2(c.L+v*st.dl).replace(/\.?0+$/,'')}</text>`});
+      o+=`<text x="${l+pw/2}" y="${H-3}" text-anchor="middle">翼長（cm）</text><text x="${l+4}" y="${t+14}">機身長</text><text x="${W-r-4}" y="${t+14}" text-anchor="end">預測 ${f2(lo)}–${f2(hi)} 秒</text>`;return o});
+    const cb=document.getElementById('m6c');if(cb)cb.onclick=async()=>{if(mBusy)return;cb.disabled=true;const d={...c,w:st.opt.w,L:st.opt.L};const ys=[await mDrop(build(d),true),await mDrop(build(d),false),await mDrop(build(d),false)];st.conf=ys;const m=mean(ys);
+      if(m>=3.3)award(n,1);const near=Math.abs(d.w-12)<=1.2&&Math.abs(d.L-10)<=1.5;if(near)award(n,2);
+      st.confMsg=`${m>=3.3?'突破 3.30 秒！':'還沒到 3.30 秒。'}${near?'而且你找到的點非常接近模擬世界真正的山頂。':'找到的點離真正的山頂還有一段距離，試試換個設計半徑，或回第 5 關把中心移近一點。'}${c.C?' 提醒：迴紋針還掛著，它會讓直升機掉得比較快。':''}`;save();refreshHead();R[n]()}}
+  bindReset(n);
+};
+
+/* M7: free challenge */
+R[7]=()=>{const n=7,st=S.m[n];const B=document.getElementById('mBody');
+  st.d=st.d||{...START};st.used=st.used||0;st.hist=st.hist||[];st.subs=st.subs||[];const left=40-st.used;mTower.set(st.d);
+  const best=st.subs.length?Math.max(...st.subs.map(s=>s.m)):null;
+  B.innerHTML=`<p>你是總工程師。預算 <b>40 架紙</b>，八個因子全部可以調。用你學到的策略找出最好的設計，最後「提交」時會再做 3 架取平均當成績。</p>
+  <div class="kpis"><div class="kpi"><span>剩下的紙</span><b>${left} 架</b></div><div class="kpi"><span>最佳提交</span><b>${best==null?'—':f2(best)+' s'}</b></div><div class="kpi"><span>星星門檻</span><b style="font-size:17px">3.00 / 3.25 / 3.36</b></div></div>
+  <div class="panel"><div class="facs" id="facs7"></div><div class="btns"><button class="btn" id="m7a" ${left<1?'disabled':''}>做一架並放手（−1）</button><button class="btn teal" id="m7s" ${left<3?'disabled':''}>提交設計（做 3 架，−3）</button></div></div>
+  <div class="panel"><h3>試驗紀錄</h3>${st.hist.length?`<div class="scroll"><table><thead><tr><th>#</th><th>設計</th><th>秒</th></tr></thead><tbody>${st.hist.slice().reverse().map((h,i)=>`<tr><td>${st.hist.length-i}</td><td style="white-space:normal;text-align:left">${esc(descD(h.d))}</td><td class="y">${f2(h.y)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="hint">還沒有試驗。提示：先篩選，再爬坡，最後在山頂附近細調。</p>'}
+  ${st.subs.length?`<p>提交：${st.subs.map(s=>f2(s.m)+' 秒').join('、')}</p>`:''}</div>
+  <div class="boxnote">克勞蒂常說：實驗是一個循序學習的過程，不要把所有預算押在第一個實驗上。一開始最多只花四分之一的資源。</div>${resetBtn(n)}`;
+  controls(document.getElementById('facs7'),st.d,d=>{mTower.set(d);save()});
+  document.getElementById('m7a').onclick=async()=>{if(mBusy||st.used>=40)return;st.used++;const y=await mDrop(build(st.d),true);st.hist.push({d:{...st.d},y});save();R[n]()};
+  document.getElementById('m7s').onclick=async()=>{if(mBusy||st.used>37)return;st.used+=3;const ys=[await mDrop(build(st.d),true),await mDrop(build(st.d),false),await mDrop(build(st.d),false)];const m=mean(ys);st.subs.push({d:{...st.d},m});if(m>=3.0)award(n,0);if(m>=3.25)award(n,1);if(m>=3.36)award(n,2);save();refreshHead();R[n]();toast(`提交成績 ${f2(m)} 秒`)};
+  bindReset(n);
+};
+
+/* ---------- log page ---------- */
+function renderLog(){
+  const p=document.getElementById('pLog');const L=S.log;const tot=FAC.length;
+  const allStars=[1,2,3,4,5,6,7].reduce((s,n)=>s+starsOf(n).reduce((a,b)=>a+b,0),0);
+  p.innerHTML=`<h2>我的紀錄</h2><div class="kpis"><div class="kpi"><span>最佳滯空</span><b>${S.best?f2(S.best.t)+' s':'—'}</b></div><div class="kpi"><span>總試飛次數</span><b>${L.length}</b></div><div class="kpi"><span>星星</span><b>${allStars} / 21</b></div></div>
+  ${S.best?`<p class="hint">最佳設計：${esc(descD(S.best.d))}</p>`:''}
+  <div class="panel"><h3>最近 40 次</h3>${L.length?`<div class="scroll"><table><thead><tr><th>來源</th><th>設計</th><th>秒</th></tr></thead><tbody>${L.slice(0,40).map(r=>`<tr><td>${esc(r.src)}</td><td style="white-space:normal;text-align:left">${esc(descD(r.d))}</td><td class="y">${f2(r.t)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="hint">還沒有紀錄。去試飛塔放一架吧。</p>'}</div>
+  <div class="panel"><details><summary>揭曉模擬世界的真相（會爆雷）</summary><p>這個遊戲的「真實世界」是一個平滑的反應曲面加上兩層雜訊：</p><ul><li>山頂大約在翼長 12 cm、機身長 10 cm、翼寬 5 cm、機身寬 3 cm，一般紙、不加迴紋針、加摺邊、不貼膠帶，約 3.44 秒。</li><li>翼長和機身長之間有輕微交互作用；翼寬太寬（超過翼長的 3/4）旋翼就轉不起來。</li><li>每做一架有製作誤差（標準差約 0.08 秒，翼越長越大），每放一次有放手誤差（約 0.05 秒）。</li></ul><p class="hint">這是為了教學設計的模型，不是真實紙直升機的物理數據。</p></details></div>
+  <div class="panel"><h3>資料存在哪裡</h3><p class="hint">紀錄只存在這台裝置的瀏覽器裡，不會上傳。換手機、清除瀏覽器資料或用無痕模式就會不見。</p><div class="btns"><button class="btn alt sm" id="clr">清除所有紀錄與星星</button></div></div>`;
+  const c=document.getElementById('clr');c.onclick=()=>{if(c.dataset.c){S={stars:{},m:{},log:[],best:null};save();updStars();renderLog();toast('已清除')}else{c.dataset.c=1;c.textContent='再按一次確定清除';c.classList.add('danger')}};
+}
+
+/* ---------- learn page ---------- */
+document.getElementById('pLearn').innerHTML=`<h2>Box 小教室</h2>
+<p>George E. P. Box（1919–2013）是二十世紀最重要的統計學家之一，在威斯康辛大學麥迪遜分校任教多年。他用一張紙、一把剪刀做成的紙直升機，讓工程師在一個下午裡親身走完整套實驗設計流程。這個遊戲以文字向他的教材致敬。</p>
+<div class="cycle"><div><b>1. 篩選</b>用部分因子或 Plackett–Burman 設計，從許多因子中找出關鍵少數。（任務 3、4）</div><div><b>2. 陡升</b>用一階模型找出方向，一路往反應變好的地方走。（任務 5）</div><div><b>3. 反應曲面</b>在山頂附近用中心複合設計估計曲率，找出最佳點。（任務 6）</div><div><b>4. 確認</b>在預測的最佳點重新做幾架，看結果是否站得住。（任務 6、7）</div></div>
+<div class="panel"><h3>克勞蒂整理的幾個核心想法</h3><ul><li><b>循序學習</b>：實驗是「猜想 → 設計 → 資料 → 分析 → 新猜想」的循環。第一個實驗通常不是最後一個，別一次把預算花光。</li><li><b>真正的重複</b>：同一架重放只量到放手的雜訊；從頭再做一架，才看得到製作的變異。</li><li><b>隨機化</b>：用隨機順序執行試驗，讓看不見的時間趨勢不會偽裝成因子效果。</li><li><b>關鍵少數</b>：多數因子影響不大，少數幾個決定了大部分結果，所以篩選值得做。</li><li>Box 有一句名言：「所有的模型都是錯的，但有些是有用的。」（Box, 1979, p. 202）二次曲面不是真理，但足以帶你找到山頂。</li></ul></div>
+<div class="panel"><h3>在課堂上怎麼用</h3><p>每位同學自己用手機玩，不需要實體投擲。建議：任務 1–2 談變異與重複，任務 3–4 談因子設計與篩選，任務 5–6 談反應曲面，任務 7 當成小組競賽或作業，比較大家用掉的紙和最後成績。紀錄頁可截圖當作業證明。</p></div>
+<div class="panel"><h3>參考文獻</h3><ol class="refs"><li>Box, G. E. P. (1992). Teaching engineers experimental design with a paper helicopter. <i>Quality Engineering, 4</i>(3), 453–459.</li><li>Box, G. E. P., &amp; Liu, P. Y. T. (1999). Statistics as a catalyst to learning by scientific method, Part I: An example. <i>Journal of Quality Technology, 31</i>(1), 1–15.</li><li>Box, G. E. P., &amp; Wilson, K. B. (1951). On the experimental attainment of optimum conditions. <i>Journal of the Royal Statistical Society, Series B, 13</i>(1), 1–45.</li><li>Box, G. E. P., Hunter, J. S., &amp; Hunter, W. G. (2005). <i>Statistics for Experimenters</i> (2nd ed.). Wiley.</li><li>Box, G. E. P. (1979). Robustness in the strategy of scientific model building. In R. L. Launer &amp; G. N. Wilkinson (Eds.), <i>Robustness in Statistics</i> (pp. 201–236). Academic Press.</li></ol>
+<p class="hint">本遊戲為非官方的教學致敬作品，與上述作者及期刊無關。遊戲中的數值來自教學用模擬模型，不是原論文的資料。書目依記憶整理，引用前請核對原文。</p></div>`;
+
+updStars();
+}
+</script>
+</body>
+</html>
