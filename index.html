@@ -20,16 +20,27 @@ a{color:var(--blue)}img{display:block}
 .entry .hi{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
 .entry h1{margin:0;font-size:30px;letter-spacing:.04em}.entry .lead{color:var(--sub);font-size:15.5px;margin:0}
 .entry .tag{display:inline-block;margin-top:20px;background:var(--blue);color:#fff;font-size:14px;letter-spacing:.12em;padding:3px 14px;border-radius:4px 4px 0 0}
-.stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;align-items:end;padding-top:18px}
-.pick{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:inherit}
-.pick .cv{width:min(200px,100%);box-shadow:0 14px 26px rgba(29,50,70,.25);transition:transform .2s}
-.pick:hover .cv{transform:translateY(-8px)}
-.pop{margin:-8px auto 0;width:min(240px,100%);background:#fffdf4;border:1px solid #eadfb8;border-radius:4px;padding:10px 14px 9px;
- transform:rotate(-1.5deg);box-shadow:0 4px 10px rgba(29,50,70,.12);font-family:"Kaiti TC","BiauKai","DFKai-SB","STKaiti",serif;position:relative}
-.pick:nth-child(2) .pop{transform:rotate(1.2deg)}
-.pop small{display:block;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:12px;color:#9a6200;letter-spacing:.1em}
-.pop b{display:block;font-size:17px;line-height:1.45}.pop span{font-size:15px;color:#4a5a6a;line-height:1.5}
-.ledge{height:20px;background:linear-gradient(#fdfefe,#dfeaf3);box-shadow:0 6px 14px rgba(29,50,70,.12)}
+.stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;align-items:end;padding:30px 6% 0;position:relative;z-index:2;margin-bottom:-30px}
+.pick{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-decoration:none;color:inherit}
+.pick .bkf{position:relative;display:block;width:min(170px,82%)}
+.pick.mid .bkf{width:min(210px,100%)}
+.pick .cv{position:relative;z-index:1;border-radius:2px 4px 4px 2px;box-shadow:inset 3px 0 0 rgba(0,0,0,.07),1px 1px 3px rgba(40,30,20,.25),5px 4px 10px rgba(40,30,20,.12);transition:transform .2s}
+.pick:hover .cv{transform:translateY(-3px)}
+.pick .leg{position:absolute;right:-9px;bottom:6px;width:12px;height:48%;background:linear-gradient(90deg,#d8e7f2,#b7cddd);border:1px solid #a9c0d2;border-radius:2px;transform:skewY(-28deg);transform-origin:bottom left}
+.pick::after{content:"";position:absolute;left:-6%;right:-6%;bottom:-10px;height:22px;z-index:-1;background:radial-gradient(closest-side,rgba(70,50,30,.38),rgba(70,50,30,0))}
+.stand{position:relative;z-index:2;display:block;width:calc(100% + 14px);margin:-12px -7px 0;height:14px;background:linear-gradient(#eef5facc,#cadcea);border:1px solid #b5cadb;border-radius:2px 2px 3px 3px;box-shadow:0 2px 0 #9fb8cb}
+.stack{width:min(186px,90%);display:flex;flex-direction:column;align-items:center}
+.stack i{display:block;height:9px;width:100%;border-radius:1px;box-shadow:0 1px 0 rgba(0,0,0,.12)}
+.stack i:nth-child(1){background:#f4efe4;width:96%;border:1px solid #ddd3bf}
+.stack i:nth-child(2){background:#4b8cc4;width:101%}
+.stack i:nth-child(3){background:#f7f3ea;width:98%;border:1px solid #ddd3bf}
+.stack i:nth-child(4){background:#2c6aa0;width:103%}
+.tabletop{height:58px;background:linear-gradient(#f1e5d1,#e6d5b9);clip-path:polygon(2.5% 0,97.5% 0,100% 100%,0 100%);position:relative;z-index:1}
+.tablebody{background:linear-gradient(#cbb08a 0,#bd9f77 10px,#b39467 100%);border-top:3px solid #a98a60;padding:16px 6% 22px;box-shadow:inset 0 10px 14px -10px rgba(60,40,20,.4)}
+.labels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.labels a{text-decoration:none;color:inherit;text-align:center;line-height:1.45;background:#fffaf0;border:1px solid #e4d6b8;border-radius:4px;padding:8px 10px;box-shadow:0 2px 4px rgba(60,40,20,.25)}
+.labels small{display:block;font-size:12.5px;color:#9a6200;letter-spacing:.06em}.labels b{display:block;font-size:16px}.labels span{display:block;font-size:13.5px;color:var(--sub)}
+.entry{border-bottom:6px solid #9fb6c8}
 .walk{text-align:center;color:var(--sub);font-size:14px;margin:26px 0 0}
 .aisle{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}
 .aisle a{text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-size:14.5px}
@@ -58,7 +69,7 @@ body.open .mask{opacity:1;pointer-events:auto}body.open .panel{transform:none}
 .panel p{font-size:15px}.panel .b{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
 .panel .lic{font-size:12.5px;color:var(--sub);border-top:1px dashed var(--line);padding-top:10px}
 @media(max-width:640px){.bar nav{display:none}.entry h1{font-size:23px}.entry .lead{display:none}
-.stage{display:flex;overflow-x:auto;gap:16px;scroll-snap-type:x mandatory;padding-bottom:6px}.pick{flex:0 0 70%;scroll-snap-align:center}.pick .cv{width:160px}
+.stage{gap:12px;padding:16px 2% 0;margin-bottom:-18px}.labels{gap:8px}.tablebody{padding:10px 2% 14px}.labels a{padding:6px 4px}.labels span,.labels small{display:none}.labels b{font-size:12px;line-height:1.4}.tabletop{height:36px}.tableedge{height:14px}.stack i{height:6px}.stand{height:10px;margin-top:-8px}.pick .leg{right:-6px;width:8px}
 .case{padding:14px 14px 4px}.shelf{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px}.bk .t{font-size:12px}
 .panel{top:auto;bottom:0;height:88%;width:100%;border-radius:16px 16px 0 0;transform:translateY(100%)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -66,10 +77,7 @@ body.open .mask{opacity:1;pointer-events:auto}body.open .panel{transform:none}
 <div class="bar"><div class="wrap"><a class="logo" href="#"><i>彬</i>彬彬公益出版社</a>
 <nav><a href="#books">書架</a><a href="#terms">授權與使用</a><a href="#about">關於出版社</a></nav></div></div>
 <section class="entry"><div class="wrap"><div class="hi"><h1>歡迎光臨彬彬公益出版社</h1><p class="lead">統計書也可以輕鬆逛：全部免費、免註冊、不放廣告。</p></div>
-<span class="tag">最新上架</span><div class="stage"><a class="pick" href="#zishuo"><img class="cv" src="books/zishuo/assets/cover/cover-300.png" srcset="books/zishuo/assets/cover/cover-300.png 300w, books/zishuo/assets/cover/cover-600.png 600w" sizes="200px" width="300" height="450" loading="lazy" alt="讓敘述統計學自說自話 書皮"><div class="pop"><small>新書・公益科普 007</small>
-<b>讓敘述統計學自說自話</b><span>125 隻天竺鼠，八位證人，一樁懸案</span></div></a><a class="pick" href="#tuilun"><img class="cv" src="books/tuilun/assets/cover/cover-300.png" srcset="books/tuilun/assets/cover/cover-300.png 300w, books/tuilun/assets/cover/cover-600.png 600w" sizes="200px" width="300" height="450" loading="lazy" alt="推論統計學的進化之旅 書皮"><div class="pop"><small>新書・公益科普 006</small>
-<b>推論統計學的進化之旅</b><span>信賴區間、假設檢定、p 值的祖祖孫孫</span></div></a><a class="pick" href="#wenjuan"><img class="cv" src="books/wenjuan/assets/cover/cover-300.png" srcset="books/wenjuan/assets/cover/cover-300.png 300w, books/wenjuan/assets/cover/cover-600.png 600w" sizes="200px" width="300" height="450" loading="lazy" alt="怎麼辦當大家都不懂問卷數據分析 書皮"><div class="pop"><small>新書・怎麼辦系列叢書 001</small>
-<b>怎麼辦當大家都不懂問卷數據分析</b><span>對話聊天學統計系列叢書</span></div></a></div></div><div class="ledge"></div></section>
+<div class="stage"><a class="pick side" href="#tuilun"><span class="bkf"><span class="leg"></span><img class="cv" src="books/tuilun/assets/cover/cover-300.png" srcset="books/tuilun/assets/cover/cover-300.png 300w, books/tuilun/assets/cover/cover-600.png 600w" sizes="170px" width="300" height="450" loading="lazy" alt="推論統計學的進化之旅 書皮"><span class="stand"></span></span><span class="stack"><i></i><i></i><i></i><i></i></span></a><a class="pick mid" href="#zishuo"><span class="bkf"><span class="leg"></span><img class="cv" src="books/zishuo/assets/cover/cover-300.png" srcset="books/zishuo/assets/cover/cover-300.png 300w, books/zishuo/assets/cover/cover-600.png 600w" sizes="210px" width="300" height="450" loading="lazy" alt="讓敘述統計學自說自話 書皮"><span class="stand"></span></span></a><a class="pick side" href="#wenjuan"><span class="bkf"><span class="leg"></span><img class="cv" src="books/wenjuan/assets/cover/cover-300.png" srcset="books/wenjuan/assets/cover/cover-300.png 300w, books/wenjuan/assets/cover/cover-600.png 600w" sizes="170px" width="300" height="450" loading="lazy" alt="怎麼辦當大家都不懂問卷數據分析 書皮"><span class="stand"></span></span><span class="stack"><i></i><i></i><i></i><i></i></span></a></div><div class="tabletop"></div><div class="tablebody"><div class="labels"><a href="#tuilun"><small>公益科普 006</small><b>推論統計學的進化之旅</b><span>信賴區間、假設檢定、p 值的祖祖孫孫</span></a><a href="#zishuo"><small>公益科普 007</small><b>讓敘述統計學自說自話</b><span>125 隻天竺鼠，八位證人，一樁懸案</span></a><a href="#wenjuan"><small>怎麼辦系列叢書 001</small><b>怎麼辦當大家都不懂問卷數據分析</b><span>對話聊天學統計系列叢書</span></a></div></div></div></section>
 <main class="wrap" id="books"><p class="walk">往前走，依種類找書 ↓（按書皮看介紹、閱讀或下載）</p><div class="aisle"><a href="#s0">開放教科書</a><a href="#s1">公益科普</a><a href="#s2">怎麼辦系列叢書</a><a href="#s3">公益互動</a><a href="#s4">公益工具書</a></div>
 <section class="case" id="s0"><div class="sign"><h2>開放教科書</h2><span>大學課堂用的統計教科書，附手遊、模擬器與自我測驗。</span><em>1 本</em></div>
 <div class="shelf"><a class="bk" href="#dox" title="統計實驗設計導論"><img class="cv" src="books/dox/assets/cover/cover-300.png" srcset="books/dox/assets/cover/cover-300.png 300w, books/dox/assets/cover/cover-600.png 600w" sizes="(max-width:640px) 30vw, 150px" width="300" height="450" loading="lazy" alt="統計實驗設計導論 書皮"><span class="t">統計實驗設計導論</span></a></div></section><section class="case" id="s1"><div class="sign"><h2>公益科普</h2><span>寫給一般讀者的統計科普：從漢字、巧克力到天竺鼠，看懂數字怎麼說話。</span><em>7 本</em></div>
