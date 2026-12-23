@@ -1,0 +1,517 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>想自己動手的人：R 程式｜讓敘述統計學自說自話</title>
+<style>:root{--bg:#fbf8f2;--fg:#1f2a37;--muted:#667085;--card:#fff;--line:#e7e1d6;--accent:#1d5fd1;--sky:#5cc2ff;--sun:#ffcd3c;--coral:#ff6b5a;--grass:#4fae3a;--soft:#f3efe6;--code:#f4f1ea}
+@media (prefers-color-scheme:dark){:root{--bg:#14171c;--fg:#e6e8eb;--muted:#9aa4b2;--card:#1c2128;--line:#2d343e;--accent:#84adff;--soft:#20262e;--code:#20262e}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.8 -apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+a{color:var(--accent)}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:10px 20px;background:var(--card);border-bottom:1px solid var(--line)}
+.bar .brand{font-weight:800;text-decoration:none;color:var(--fg);flex:1;white-space:nowrap}
+.bar nav{display:flex;gap:14px;font-size:15px;flex-wrap:wrap}
+.bar nav a{text-decoration:none;color:var(--muted)}
+.bar nav a:hover{color:var(--accent)}
+.wrap{max-width:780px;margin:0 auto;padding:28px 20px 56px}
+h1{font-size:32px;line-height:1.3;margin:4px 0 12px;font-family:"Noto Serif TC","Songti TC","PMingLiU",serif}
+h2{font-size:22px;line-height:1.4;margin:40px 0 10px;padding-top:12px;border-top:1px solid var(--line)}
+.box h2{border:0;margin-top:0;padding-top:0}
+.box>h3:first-child{margin-top:0}
+h3{font-size:18px;margin:18px 0 6px}
+.kicker{color:var(--coral);font-weight:800;letter-spacing:.08em;margin:0;font-size:14px}
+.lead{font-size:19px;color:var(--fg);opacity:.9}
+.sub{color:var(--muted);font-size:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:18px 0}
+.box.cox{border-left:5px solid var(--sun)}
+.box.goals{border-left:5px solid var(--sky)}
+.ask{font-weight:700;margin-bottom:0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0;background:var(--card)}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600}
+.scroll{overflow-x:auto}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:14px;line-height:1.55}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+blockquote{margin:10px 0;padding:6px 14px;border-left:4px solid var(--line);color:var(--muted)}
+ol,ul{padding-left:1.5em} li{margin:4px 0}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.btn{display:inline-block;font-weight:700;font-size:16px;text-decoration:none;border-radius:999px;padding:9px 18px;background:var(--accent);color:#fff}
+.btn.alt{background:var(--card);color:var(--accent);border:1px solid var(--line)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line)}
+.toc{list-style:none;padding:0;margin:0}
+.toc a{display:flex;gap:14px;align-items:center;padding:10px 12px;border-radius:12px;text-decoration:none;color:var(--fg)}
+.toc a:hover{background:var(--card)}
+.toc .n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--sky);color:#fff;font-weight:800;display:grid;place-items:center}
+.toc small{display:block;color:var(--muted);font-size:13px}
+.foot{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40px;border-top:1px solid var(--line)}
+/* cover */
+.hero{background:linear-gradient(180deg,#5cc2ff 0%,#c9ecff 70%,#fbf8f2 100%);color:#17324d;padding:56px 20px 40px}
+@media (prefers-color-scheme:dark){.hero{background:linear-gradient(180deg,#1b4f7a 0%,#14171c 100%);color:#e6e8eb}}
+.hero .in{max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 260px;gap:32px;align-items:center}
+@media (max-width:720px){.hero .in{grid-template-columns:1fr}.hero .cover{max-width:220px}}
+.hero h1{font-size:44px;margin:6px 0}
+.hero .pub{font-weight:800;letter-spacing:.1em;font-size:14px}
+.cover{aspect-ratio:3/4;border-radius:6px 14px 14px 6px;background:#fffdf6;box-shadow:0 18px 40px #17324d40, inset 8px 0 0 #ffcd3c;padding:22px 20px;display:flex;flex-direction:column;color:#17324d}
+.cover .ct{font:800 26px/1.25 "Noto Serif TC",serif;margin-top:8px}
+.cover .cs{font-size:13px;color:#4f6a83;margin-top:6px}
+.cover svg{margin-top:auto}
+.cover .cp{font-size:12px;font-weight:700;letter-spacing:.1em;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:16px 0}
+.grid .box{margin:0}
+.stat{font-size:34px;font-weight:800;color:var(--accent);line-height:1.2}
+.wide{max-width:960px}
+@media print{.bar,.links,.pager{display:none}body{background:#fff;font-size:12pt}.box{break-inside:avoid}.hero{padding:20px}}
+.hero .subt{font:700 24px/1.3 "Noto Serif TC","Songti TC",serif;margin:0 0 10px}
+.cover .ct+.cs{font-size:16px;font-weight:700;color:#17324d}
+/* 字裡藏數：彬彬公益出版社固定藍色系 */
+.hero{background:linear-gradient(180deg,#9fd3f5 0%,#d9eefb 70%,#fbf8f2 100%)}
+.cover{box-shadow:0 18px 40px #17324d40, inset 8px 0 0 #5cc2ff}
+.toc .zi-n{font:800 20px/1 "Noto Serif TC","Songti TC","PMingLiU",serif}
+h1 .zi-big{display:inline-grid;place-items:center;width:1.6em;height:1.6em;margin-right:.35em;border:3px solid var(--accent);border-radius:8px;color:var(--accent);font-size:1.15em;vertical-align:middle}
+.box.trick{border-left:5px solid var(--sky);background:var(--soft)}
+.box.card p:first-child{margin-top:0}
+.box.card b{color:var(--accent);font-size:18px}
+figure{margin:18px 0;text-align:center}
+figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+figcaption{font-size:14px;color:var(--muted);text-align:left;margin-top:6px}
+.zi-chip{display:inline-grid;place-items:center;width:44px;height:44px;margin:4px 6px 4px 0;border-radius:10px;border:2px solid var(--accent);color:var(--accent);text-decoration:none;font:800 22px/1 "Noto Serif TC","Songti TC","PMingLiU",serif}
+.zi-chip:hover{background:var(--accent);color:#fff}
+.nowrap{white-space:nowrap}
+.hero .subt.nowrap{font-size:clamp(16px,5.2vw,24px)}
+.cover .cs.nowrap{font-size:clamp(11px,3.6vw,15px);letter-spacing:0}
+/* 敘述統計學的進化之旅：矩形圖、webR 方塊 */
+figure.rect .fig{border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px;overflow-x:auto}
+figure.rect svg{display:block;width:100%;height:auto;min-width:520px}
+table.num td{text-align:right;font-variant-numeric:tabular-nums}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.webr{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:14px;padding:14px 16px;margin:20px 0}
+.webr-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin-bottom:8px}
+.webr-s{color:var(--muted);font-size:13px}
+.webr textarea{width:100%;font:13.5px/1.55 ui-monospace,Consolas,monospace;background:var(--code);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical;tab-size:2}
+.webr-b{display:flex;gap:8px;margin:8px 0}
+.webr button{font:700 15px/1 inherit;border:0;border-radius:999px;padding:9px 18px;background:var(--accent);color:#fff;cursor:pointer}
+.webr button.alt{background:var(--card);color:var(--accent);border:1px solid var(--line)}
+.webr button:disabled{opacity:.5;cursor:wait}
+.webr-o{margin:8px 0 0;max-height:260px}
+.webr-p canvas{display:block;max-width:100%;height:auto;margin-top:10px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.webr .sl{display:flex;align-items:center;gap:10px;font-weight:700}
+.webr .sl input{flex:1;max-width:320px}
+td.ok{color:#2c7a3f;font-weight:700;white-space:nowrap} td.todo{color:#b54708;font-weight:700}
+.toc a.dim{opacity:.55;pointer-events:none}
+.box.trick b{color:var(--accent)}
+/* 族譜後代卡 */
+.heir{border:1px solid var(--line);border-top:6px solid var(--c);border-radius:16px;padding:14px 18px 6px;margin:22px 0;background:var(--card)}
+.heir-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.heir-h h3{margin:0;font-size:22px;color:var(--c)}
+.heir .gen{background:var(--c);color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px}
+.heir .yr{color:var(--muted);font-size:14px}
+.heir dl{margin:8px 0}
+.heir dt{font-weight:800;color:var(--c);margin-top:10px}
+.heir dd{margin:2px 0 0}
+.heir dd i{font-style:italic}
+h3.gen-title{font-size:20px;margin-top:30px;padding:6px 12px;border-left:6px solid var(--accent);background:var(--soft);border-radius:6px}
+/* 2026-12-17 新書名：副標 16 字，封面卡片內不換行也不溢出 */
+.cover .ct+.cs.nowrap{font-size:12.5px;letter-spacing:-.02em}
+.cover .ct{font-size:24px}
+.hero .cover{max-width:260px}
+/* 2026-12-17 使用者：主標「敘述統計學的進化之旅」任何地方都不換行 */
+.hero h1.nowrap{font-size:clamp(26px,8.4vw,44px)}
+.cover .ct.nowrap{font-size:21px;letter-spacing:-.01em}
+.bar{flex-wrap:wrap}
+@media (max-width:480px){.bar .brand{font-size:15px}}
+.bar .brand{flex:1 0 auto}
+/* 推論統計學的進化之旅：書皮圖與目錄頁 */
+.hero{color:#17324d}
+.hero .coverimg{width:100%;max-width:260px;height:auto;display:block;border-radius:6px;box-shadow:0 18px 40px #17324d40}
+@media (max-width:720px){.hero .coverimg{max-width:200px}}
+h1.nowrap{font-size:clamp(22px,7vw,32px)}
+.st{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:18px 0}
+.st-h{display:flex;gap:14px;align-items:center}
+.st-h .n{flex:none;width:44px;height:44px;border-radius:50%;background:#1d4f91;color:#fff;font-weight:800;font-size:20px;display:grid;place-items:center}
+.st h2{border:0;margin:0;padding:0}
+.st .q{color:var(--accent);font-weight:700;margin:0}
+.st dl{display:grid;grid-template-columns:4.5em 1fr;gap:6px 12px;margin:12px 0 0}
+.st dt{color:var(--muted);font-weight:700}
+.st dd{margin:0}
+@media (max-width:480px){.st dl{grid-template-columns:1fr;gap:0}.st dd{margin-bottom:8px}}
+/* 讓敘述統計學自說自話：統計量開場 */
+.say{position:relative;background:#e8f1fd;color:#17324d;border-radius:18px;padding:18px 22px 10px;margin:30px 0 26px}
+.say .who{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:#1d4f91;margin:0 0 6px}
+.say .face{flex:none;width:44px;height:44px;border-radius:50%;background:#1d4f91;color:#fff;display:grid;place-items:center;font:700 23px/1 Georgia,"Times New Roman",serif}
+.say p{margin:0 0 12px}
+.me{font-weight:800;color:var(--muted);font-size:14px;letter-spacing:.06em;margin:0 0 -6px}
+.next{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;color:var(--muted)}
+@media (prefers-color-scheme:dark){.say{background:#1b2b40;color:#e6e8eb}.say .who{color:#a9c8ff}}
+.fig svg{min-width:0!important;width:100%;height:auto}
+.title{white-space:nowrap;font-size:clamp(22px,6.6vw,40px)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin:28px 0 8px;font-weight:700}
+.pager .fwd{margin-left:auto}
+.toc{list-style:none;padding:0;margin:26px 0}
+.toc a{display:flex;gap:16px;padding:13px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.toc span{flex:none;width:4em;color:var(--muted)}
+.line b{display:block;color:#1d4f91;font-size:15px}
+@media (prefers-color-scheme:dark){.line b{color:#a9c8ff}}
+</style></head><body>
+<header class="bar"><a class="brand" href="../index.html">讓敘述統計學自說自話</a><nav><a href="../index.html">目錄</a></nav></header>
+<main class="wrap"><p class="kicker">附錄</p><h1>想自己動手的人：R 程式</h1><p class="lead">正文只看圖。書裡的數字是怎麼算出來的，都收在這裡。跳過這一頁，完全不影響閱讀。</p><p>按「執行」，瀏覽器會下載 R，第一次需要網路，大約等幾十秒。之後就在你自己的電腦上運算。程式可以直接改，改壞了按「還原」。每一段的開頭都是同一份 125 隻天竺鼠的資料。</p><p>正文的圖為了排版，另外用 Python 繪製，數字相同，樣子略有不同。</p><h2>第二章　平均數：桶子與蹺蹺板</h2><div class="webr" data-name="a1_mean"><div class="webr-h"><b>動手跑 R：平均數：桶子與蹺蹺板</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" aria-label="平均數：桶子與蹺蹺板" rows="41"># 125 隻天竺鼠的壽命（天） ----
+# 沒打針的 65 隻
+control_text &lt;- &quot;
+18 36 50 52 86 87 89 91 102 108 114 114 115 118 119
+120 149 160 165 166 167 167 173 178 189 209 212 216
+273 278 279 292 341 355 367 380 382 421 421 432 446
+455 463 474 505 545 546 569 576 590 603 607 608 621
+634 634 637 638 641 650 663 685 688 725 735
+&quot;
+control &lt;- scan(text = control_text, quiet = TRUE)
+# 打了針的 60 隻
+treated_text &lt;- &quot;
+76 93 97 107 108 113 114 119 136 137 138 139 152 154
+154 160 164 164 166 168 178 179 181 181 183 185 194
+198 212 213 216 220 225 225 244 253 256 259 265 268
+268 270 283 289 291 311 315 326 326 361 373 373 376
+397 398 406 459 466 592 598
+&quot;
+treated &lt;- scan(text = treated_text, quiet = TRUE)
+
+# 平均數：一個大桶子 ----
+sum(control)
+sum(control) / length(control)
+mean(treated)
+mean(control) - mean(treated)
+
+# 蹺蹺板：左右兩邊的距離一樣重
+gap &lt;- control - mean(control)
+sum(gap[gap &gt; 0])
+sum(gap[gap &lt; 0])
+
+# 最長壽的那一隻多活 1000 天
+longer &lt;- control
+longer[65] &lt;- longer[65] + 1000
+mean(longer)
+
+# 平均數前後 30 天住了幾隻
+sum(abs(control - mean(control)) &lt;= 30)
+sum(abs(treated - mean(treated)) &lt;= 30)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h2>第三章　最小值、中位數與五個位置</h2><div class="webr" data-name="a2_median"><div class="webr-h"><b>動手跑 R：最小值、中位數與五個位置</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" aria-label="最小值、中位數與五個位置" rows="35"># 125 隻天竺鼠的壽命（天） ----
+# 沒打針的 65 隻
+control_text &lt;- &quot;
+18 36 50 52 86 87 89 91 102 108 114 114 115 118 119
+120 149 160 165 166 167 167 173 178 189 209 212 216
+273 278 279 292 341 355 367 380 382 421 421 432 446
+455 463 474 505 545 546 569 576 590 603 607 608 621
+634 634 637 638 641 650 663 685 688 725 735
+&quot;
+control &lt;- scan(text = control_text, quiet = TRUE)
+# 打了針的 60 隻
+treated_text &lt;- &quot;
+76 93 97 107 108 113 114 119 136 137 138 139 152 154
+154 160 164 164 166 168 178 179 181 181 183 185 194
+198 212 213 216 220 225 225 244 253 256 259 265 268
+268 270 283 289 291 311 315 326 326 361 373 373 376
+397 398 406 459 466 592 598
+&quot;
+treated &lt;- scan(text = treated_text, quiet = TRUE)
+
+# 最小值、中位數與五個位置 ----
+head(x = control, n = 10)
+head(x = treated, n = 10)
+median(control)
+median(treated)
+quantile(control)
+quantile(treated)
+
+# 中間以後的每一隻都多活 300 天，中位數不動
+moved &lt;- control
+moved[34:65] &lt;- moved[34:65] + 300
+median(moved)
+mean(moved)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h2>第四章　標準差：離家多遠</h2><div class="webr" data-name="a3_sd"><div class="webr-h"><b>動手跑 R：標準差：離家多遠</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" aria-label="標準差：離家多遠" rows="38"># 125 隻天竺鼠的壽命（天） ----
+# 沒打針的 65 隻
+control_text &lt;- &quot;
+18 36 50 52 86 87 89 91 102 108 114 114 115 118 119
+120 149 160 165 166 167 167 173 178 189 209 212 216
+273 278 279 292 341 355 367 380 382 421 421 432 446
+455 463 474 505 545 546 569 576 590 603 607 608 621
+634 634 637 638 641 650 663 685 688 725 735
+&quot;
+control &lt;- scan(text = control_text, quiet = TRUE)
+# 打了針的 60 隻
+treated_text &lt;- &quot;
+76 93 97 107 108 113 114 119 136 137 138 139 152 154
+154 160 164 164 166 168 178 179 181 181 183 185 194
+198 212 213 216 220 225 225 244 253 256 259 265 268
+268 270 283 289 291 311 315 326 326 361 373 373 376
+397 398 406 459 466 592 598
+&quot;
+treated &lt;- scan(text = treated_text, quiet = TRUE)
+
+# 標準差：離家多遠 ----
+mean(abs(control - mean(control)))
+mean(abs(treated - mean(treated)))
+sd(control)
+sd(treated)
+
+# 592 天和 598 天那兩隻佔了多少份量
+square &lt;- (treated - mean(treated))^2
+sum(square[59:60]) / sum(square)
+sd(treated[1:58])
+
+# 地毯：左右各一個標準差，站了幾隻
+mean(control) + c(-1, 1) * sd(control)
+mean(treated) + c(-1, 1) * sd(treated)
+sum(abs(control - mean(control)) &lt;= sd(control))
+sum(abs(treated - mean(treated)) &lt;= sd(treated))</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h2>第五章　莖葉圖、直方圖、盒鬚圖</h2><div class="webr" data-name="a4_plots"><div class="webr-h"><b>動手跑 R：莖葉圖、直方圖、盒鬚圖</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" aria-label="莖葉圖、直方圖、盒鬚圖" rows="54"># 125 隻天竺鼠的壽命（天） ----
+# 沒打針的 65 隻
+control_text &lt;- &quot;
+18 36 50 52 86 87 89 91 102 108 114 114 115 118 119
+120 149 160 165 166 167 167 173 178 189 209 212 216
+273 278 279 292 341 355 367 380 382 421 421 432 446
+455 463 474 505 545 546 569 576 590 603 607 608 621
+634 634 637 638 641 650 663 685 688 725 735
+&quot;
+control &lt;- scan(text = control_text, quiet = TRUE)
+# 打了針的 60 隻
+treated_text &lt;- &quot;
+76 93 97 107 108 113 114 119 136 137 138 139 152 154
+154 160 164 164 166 168 178 179 181 181 183 185 194
+198 212 213 216 220 225 225 244 253 256 259 265 268
+268 270 283 289 291 311 315 326 326 361 373 373 376
+397 398 406 459 466 592 598
+&quot;
+treated &lt;- scan(text = treated_text, quiet = TRUE)
+
+# 莖葉圖、直方圖、盒鬚圖 ----
+stem(x = control, scale = 2)
+stem(x = treated, scale = 2)
+
+# 三張圖上下排好
+par(mfrow = c(3, 1),
+    mar = c(4, 4, 2, 1))
+hist(x = control,
+     breaks = seq(from = 0, to = 750, by = 50),
+     right = FALSE,
+     col = &quot;#2e6fe0&quot;,
+     border = &quot;white&quot;,
+     xlab = &quot;活了幾天&quot;,
+     ylab = &quot;隻數&quot;,
+     main = &quot;沒打針&quot;)
+hist(x = treated,
+     breaks = seq(from = 0, to = 750, by = 50),
+     right = FALSE,
+     col = &quot;#e8791a&quot;,
+     border = &quot;white&quot;,
+     xlab = &quot;活了幾天&quot;,
+     ylab = &quot;隻數&quot;,
+     main = &quot;打了針&quot;)
+boxplot(x = list(treated, control),
+        names = c(&quot;打了針&quot;, &quot;沒打針&quot;),
+        horizontal = TRUE,
+        ylim = c(0, 750),
+        col = c(&quot;#f6c79c&quot;, &quot;#b9d0f7&quot;),
+        xlab = &quot;活了幾天&quot;)
+
+# 鬍鬚搆不到的
+boxplot.stats(treated)$out</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h2>第六章　比例：換一天再數一次</h2><div class="webr" data-name="a5_ratio"><div class="webr-h"><b>動手跑 R：比例：換一天再數一次</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" aria-label="比例：換一天再數一次" rows="37"># 125 隻天竺鼠的壽命（天） ----
+# 沒打針的 65 隻
+control_text &lt;- &quot;
+18 36 50 52 86 87 89 91 102 108 114 114 115 118 119
+120 149 160 165 166 167 167 173 178 189 209 212 216
+273 278 279 292 341 355 367 380 382 421 421 432 446
+455 463 474 505 545 546 569 576 590 603 607 608 621
+634 634 637 638 641 650 663 685 688 725 735
+&quot;
+control &lt;- scan(text = control_text, quiet = TRUE)
+# 打了針的 60 隻
+treated_text &lt;- &quot;
+76 93 97 107 108 113 114 119 136 137 138 139 152 154
+154 160 164 164 166 168 178 179 181 181 183 185 194
+198 212 213 216 220 225 225 244 253 256 259 265 268
+268 270 283 289 291 311 315 326 326 361 373 373 376
+397 398 406 459 466 592 598
+&quot;
+treated &lt;- scan(text = treated_text, quiet = TRUE)
+
+# 比例：換一天再數一次 ----
+days &lt;- c(50, 100, 150, 200, 365, 600)
+count_gone &lt;- function(day, life) {
+  mean(life &lt;= day)
+}
+gone_control &lt;- sapply(X = days,
+                       FUN = count_gone,
+                       life = control)
+gone_treated &lt;- sapply(X = days,
+                       FUN = count_gone,
+                       life = treated)
+gone_table &lt;- data.frame(day = days,
+                         control = 100 * gone_control,
+                         treated = 100 * gone_treated)
+round(x = gone_table, digits = 1)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h2>第七章　累加曲線與交叉</h2><div class="webr" data-name="a6_curve"><div class="webr-h"><b>動手跑 R：累加曲線與交叉</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" aria-label="累加曲線與交叉" rows="55"># 125 隻天竺鼠的壽命（天） ----
+# 沒打針的 65 隻
+control_text &lt;- &quot;
+18 36 50 52 86 87 89 91 102 108 114 114 115 118 119
+120 149 160 165 166 167 167 173 178 189 209 212 216
+273 278 279 292 341 355 367 380 382 421 421 432 446
+455 463 474 505 545 546 569 576 590 603 607 608 621
+634 634 637 638 641 650 663 685 688 725 735
+&quot;
+control &lt;- scan(text = control_text, quiet = TRUE)
+# 打了針的 60 隻
+treated_text &lt;- &quot;
+76 93 97 107 108 113 114 119 136 137 138 139 152 154
+154 160 164 164 166 168 178 179 181 181 183 185 194
+198 212 213 216 220 225 225 244 253 256 259 265 268
+268 270 283 289 291 311 315 326 326 361 373 373 376
+397 398 406 459 466 592 598
+&quot;
+treated &lt;- scan(text = treated_text, quiet = TRUE)
+
+# 累加曲線與交叉 ----
+curve_control &lt;- ecdf(control)
+curve_treated &lt;- ecdf(treated)
+plot(x = curve_control,
+     do.points = FALSE,
+     verticals = TRUE,
+     col = &quot;#2e6fe0&quot;,
+     lwd = 2,
+     xlab = &quot;第幾天&quot;,
+     ylab = &quot;走掉的比例&quot;,
+     main = &quot;兩道樓梯&quot;)
+lines(x = curve_treated,
+      do.points = FALSE,
+      verticals = TRUE,
+      col = &quot;#e8791a&quot;,
+      lwd = 2)
+abline(v = c(168, 181), lty = 2)
+
+# 誰在上面：1 是打了針的，-1 是沒打針的
+day &lt;- 0:735
+gap &lt;- curve_treated(day) - curve_control(day)
+side &lt;- sign(round(x = gap, digits = 10))
+turn &lt;- which(diff(side) != 0) + 1
+data.frame(day = day[turn], side = side[turn])
+
+# 兩個推估日子，兩組走掉的比例
+round(x = 100 * curve_control(c(168, 181)), digits = 1)
+round(x = 100 * curve_treated(c(168, 181)), digits = 1)
+
+# 兩塊面積：交叉以前、交叉以後，合起來
+sum(gap[day &lt; 181])
+sum(gap[day &gt;= 181])
+sum(gap)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h2>第八章　平方和與相關係數</h2><div class="webr" data-name="a7_squares"><div class="webr-h"><b>動手跑 R：平方和與相關係數</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" aria-label="平方和與相關係數" rows="41"># 125 隻天竺鼠的壽命（天） ----
+# 沒打針的 65 隻
+control_text &lt;- &quot;
+18 36 50 52 86 87 89 91 102 108 114 114 115 118 119
+120 149 160 165 166 167 167 173 178 189 209 212 216
+273 278 279 292 341 355 367 380 382 421 421 432 446
+455 463 474 505 545 546 569 576 590 603 607 608 621
+634 634 637 638 641 650 663 685 688 725 735
+&quot;
+control &lt;- scan(text = control_text, quiet = TRUE)
+# 打了針的 60 隻
+treated_text &lt;- &quot;
+76 93 97 107 108 113 114 119 136 137 138 139 152 154
+154 160 164 164 166 168 178 179 181 181 183 185 194
+198 212 213 216 220 225 225 244 253 256 259 265 268
+268 270 283 289 291 311 315 326 326 361 373 373 376
+397 398 406 459 466 592 598
+&quot;
+treated &lt;- scan(text = treated_text, quiet = TRUE)
+
+# 平方和：把不一樣拆成兩份 ----
+life &lt;- c(control, treated)
+group &lt;- rep(x = c(0, 1),
+             times = c(65, 60))
+total &lt;- sum((life - mean(life))^2)
+own_mean &lt;- ave(x = life, group)
+within &lt;- sum((life - own_mean)^2)
+between &lt;- total - within
+round(x = c(total, within, between), digits = 0)
+100 * between / total
+
+# 相關係數平方，是同一個數字
+cor(x = group, y = life)
+100 * cor(x = group, y = life)^2
+
+# 以第 181 天為界，兩段各算一次平均
+early &lt;- life &lt;= 181
+tapply(X = life[early], INDEX = group[early], FUN = mean)
+tapply(X = life[!early], INDEX = group[!early], FUN = mean)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><script>
+// 《敘述統計學的進化之旅》webR 執行器：按下「執行」才下載並啟動 R（webR 0.6.0）
+const WEBR_URL = 'https://webr.r-wasm.org/v0.6.0/webr.mjs';
+let webR = null, booting = null;
+
+async function boot(say) {
+  if (webR) return webR;
+  if (!booting) {
+    booting = (async () => {
+      say('第一次啟動 R，正在下載（約數十 MB，只需一次）…');
+      const { WebR, ChannelType } = await import(WEBR_URL);
+      const w = new WebR({ channelType: ChannelType.PostMessage });
+      await w.init();
+      webR = w;
+      return w;
+    })();
+  }
+  return booting;
+}
+
+async function runR(code, outEl, plotEl, say) {
+  const w = await boot(say);
+  say('R 執行中…');
+  const shelter = await new w.Shelter();
+  try {
+    const width = Math.min(900, Math.max(480, plotEl.clientWidth || 720));
+    const cap = await shelter.captureR(code, {
+      withAutoprint: true, captureStreams: true, captureConditions: false,
+      captureGraphics: { width, height: Math.round(width * 0.62) },
+    });
+    const text = cap.output.map(o => (o.type === 'stderr' ? '⚠ ' : '') + o.data).join('\n');
+    outEl.textContent = text; outEl.hidden = !text;
+    plotEl.innerHTML = '';
+    for (const img of cap.images) {
+      const c = document.createElement('canvas');
+      c.width = img.width; c.height = img.height;
+      c.getContext('2d').drawImage(img, 0, 0);
+      plotEl.appendChild(c);
+    }
+    say('完成。可以改程式再按一次。');
+  } catch (e) {
+    outEl.hidden = false; outEl.textContent = '錯誤：' + (e.message || e);
+    say('出錯了，看看下方訊息，或按「還原」。');
+  } finally {
+    await shelter.purge();
+  }
+}
+
+for (const box of document.querySelectorAll('.webr')) {
+  const status = box.querySelector('.webr-s');
+  const say = t => { status.textContent = t; };
+  const out = box.querySelector('.webr-o');
+  const plots = box.querySelector('.webr-p');
+  const ta = box.querySelector('textarea');
+  if (ta) {
+    const original = ta.value;
+    const run = box.querySelector('.run');
+    run.addEventListener('click', async () => {
+      run.disabled = true;
+      try { await runR(ta.value, out, plots, say); } catch (e) { say('R 無法啟動：' + (e.message || e) + '（需要網路）'); }
+      run.disabled = false;
+    });
+    box.querySelector('.reset').addEventListener('click', () => { ta.value = original; });
+  }
+  const sl = box.querySelector('input[type=range]');
+  if (sl) {
+    const o = box.querySelector('output');
+    const draw = async () => {
+      o.textContent = sl.value;
+      const code = `set.seed(1)
+y <- c(rnorm(150, 160, 6), rnorm(150, 175, 6))
+h <- ${Number(sl.value)}
+hist(y, breaks = seq(floor(min(y)), ceiling(max(y)) + h, by = h),
+     col = "#9fc3ee", border = "white",
+     main = paste0("組寬 ", h, " 公分"), xlab = "身高（公分）", ylab = "人數")`;
+      try { await runR(code, out, plots, say); } catch (e) { say('R 無法啟動：' + (e.message || e) + '（需要網路）'); }
+    };
+    sl.addEventListener('input', () => { o.textContent = sl.value; });
+    sl.addEventListener('change', draw);
+    say('拖動滑桿後放開，R 就會重畫');
+  }
+}
+
+</script><nav class="pager"><a href="epilogue.html">← 尾聲</a></nav></main>
+<footer class="foot">吳榮彬 著・彬彬公益出版社<br>初稿・2026 年 12 月 23 日。數據引自作者的統計學教科書。</footer></body></html>
