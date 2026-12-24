@@ -52,22 +52,22 @@
  {
   "id": "wjsheji",
   "title": "怎麼辦當大家都不懂問卷設計",
-  "zip_bytes": 406473
+  "zip_bytes": 405745
  },
  {
   "id": "chouyang",
   "title": "怎麼辦當大家都不懂抽樣",
-  "zip_bytes": 439831
+  "zip_bytes": 439845
  },
  {
   "id": "pzhi",
   "title": "怎麼辦當大家都不懂 p 值",
-  "zip_bytes": 402157
+  "zip_bytes": 402218
  },
  {
   "id": "yinguo",
   "title": "怎麼辦當大家都不懂因果",
-  "zip_bytes": 341397
+  "zip_bytes": 341648
  },
  {
   "id": "pingjun",
@@ -77,7 +77,7 @@
  {
   "id": "celiang",
   "title": "怎麼辦當大家都不懂測量",
-  "zip_bytes": 374818
+  "zip_bytes": 375160
  },
  {
   "id": "ww-crosstab",
@@ -98,6 +98,11 @@
   "id": "ww-reg",
   "title": "簡單線性迴歸分析",
   "zip_bytes": 331567
+ },
+ {
+  "id": "mindiao",
+  "title": "怎麼辦當大家都不懂民調",
+  "zip_bytes": 369310
  },
  {
   "id": "youlechang",
