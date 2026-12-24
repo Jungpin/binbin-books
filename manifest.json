@@ -80,6 +80,26 @@
   "zip_bytes": 374818
  },
  {
+  "id": "ww-crosstab",
+  "title": "列聯表分析",
+  "zip_bytes": 353857
+ },
+ {
+  "id": "ww-anova",
+  "title": "變異數分析",
+  "zip_bytes": 369972
+ },
+ {
+  "id": "ww-corr",
+  "title": "相關分析",
+  "zip_bytes": 335853
+ },
+ {
+  "id": "ww-reg",
+  "title": "簡單線性迴歸分析",
+  "zip_bytes": 331129
+ },
+ {
   "id": "youlechang",
   "title": "統計觀念遊樂場",
   "zip_bytes": 329695

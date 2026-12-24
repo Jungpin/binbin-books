@@ -1,0 +1,618 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>相關分析（對話式）</title>
+    <meta name="description" content="相關分析的對話式科普書。警衛伯伯說膝蓋一痠，隔天就會下雨。克勞蒂搬兩張椅子，自己跟自己把它想清楚。">
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet"><style>:root{color-scheme:light;--ink:#2a2620;--mu:#6a6251;--pap:#fffdf5;--yel:#ffd55a;--desk:#2f4a5c;--br:#8f6200;--q:#935400;--a:#17597f;--ln:#d9cda6;--hot:#c4432b;--c0:#fff1c2;--c1:#f3d471;--c2:#f0b929;--c3:#c98f12;--c4:#8f6200;--sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;--serif:"Noto Serif TC","Source Han Serif TC","Songti TC","PMingLiU",serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--desk);color:var(--ink);font:500 16px/1.6 var(--sans);overflow:hidden;display:flex;flex-direction:column}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:99px;background:#fff;color:var(--ink);min-height:36px;padding:2px 14px;white-space:nowrap}
+button:disabled{opacity:.4;cursor:default}:focus-visible{outline:3px solid #ff9f1c;outline-offset:2px}
+#bar{flex:none;position:relative;z-index:20;display:flex;align-items:center;gap:8px;padding:6px 14px;color:#fff;height:48px}
+#bar .y{background:var(--yel)}#bar #tb{background:var(--br);color:#fff}#now{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-left:6px;font-size:15px}
+#pager{display:flex;align-items:center;gap:8px;margin-right:10px}#pn{min-width:84px;text-align:center;font-size:15px;font-variant-numeric:tabular-nums}
+#pg{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--yel);transition:width .4s}
+#stage{flex:1;position:relative;overflow:hidden}
+#book{position:absolute;perspective:2600px}
+.pg{position:absolute;top:0;overflow:hidden;background:var(--pap);backface-visibility:hidden;border-radius:12px 0 0 12px;box-shadow:-3px 2px 0 #ece5cd,-6px 4px 0 #cfc7ac,0 12px 30px #0005}
+.pg.rt{border-radius:0 12px 12px 0;box-shadow:3px 2px 0 #ece5cd,6px 4px 0 #cfc7ac,0 12px 30px #0005}
+.pg::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to left,#2a262030,#2a26200c 5%,transparent 11%)}
+.pg.rt::after{background:linear-gradient(to right,#2a262028,#2a26200a 4%,transparent 10%)}
+.one .pg{border-radius:10px;box-shadow:0 6px 20px #0005}.one .pg::after{background:linear-gradient(to right,#2a26201c,transparent 4%)}
+.bd{position:absolute;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;font:500 var(--fs,19px)/1.8 var(--serif)}
+.fo{position:absolute;bottom:8px;left:0;right:0;text-align:center;font:500 14px/1.4 var(--sans);color:var(--mu)}
+.cn{position:absolute;bottom:0;width:46px;height:46px;min-height:0;padding:0;border-radius:0;z-index:2}
+.cn.r{right:0;background:linear-gradient(135deg,transparent 49%,#2a262044 50%,#fff 55%,#efe8d2 78%,#d9d1b8);clip-path:polygon(100% 0,100% 100%,0 100%)}
+.cn.l{left:0;background:linear-gradient(225deg,transparent 49%,#2a262044 50%,#fff 55%,#efe8d2 78%,#d9d1b8);clip-path:polygon(0 0,100% 100%,0 100%)}
+body:not(.one) .rt .cn.l,body:not(.one) .pg:not(.rt) .cn.r,.one .cn{display:none}
+/* 內文：像小說，一直線往下讀 */
+.bd p{margin:0 0 .55em;text-wrap:pretty;overflow-wrap:anywhere}
+.nr{color:var(--ink)}
+.t{padding-left:1.1em;text-indent:-1.1em}.t b{font-family:var(--sans);font-weight:700;font-size:.94em}.t i{font-style:normal;color:var(--mu);font-size:.9em}
+.tZ b{color:#a8322a}.tJ b{color:#256b4a}.tG b{color:#4d5f6c}.tD b{color:#5b4a2c}.tQ b{color:var(--q)}.tA b{color:var(--a)}.t.th span{color:var(--mu)}
+.bd h3{font:700 1.12em/1.5 var(--sans);color:var(--br);margin:.9em 0 .5em}.bd h3:first-child{margin-top:0}
+.sc{font-family:var(--sans);font-size:.86em;color:var(--mu);border-bottom:1px solid var(--ln);padding-bottom:.35em;text-wrap:balance;margin-bottom:.8em!important}
+.cs{font:700 1em/1.6 var(--sans)!important;color:var(--br)}.cs small{font-weight:500;color:var(--mu);margin-right:.8em;font-size:.86em}
+.tk1{text-align:center;padding:.7em 0 0;font-weight:700}.tk1 small{display:block;font:500 .8em/1.6 var(--sans);color:var(--mu)}.tk1 span{display:inline-block}
+.board{margin:.3em auto .9em;max-width:27rem;padding:7px 7px 9px;border-radius:14px;background:#cfa75c}.sf{background:#2c3f3a;color:#f3f1e4;border-radius:9px;padding:.4em .8em;font-family:var(--sans)}
+.sf table{border-collapse:collapse;margin:0 auto;font-size:.96em;line-height:1.5}.sf th,.sf td{padding:.32em .7em;text-align:center;font-weight:500;border-bottom:1px solid #6d847c;white-space:nowrap}.sf thead th,.sf tbody th{color:var(--yel)}.sf tr>:last-child{border-left:1px solid #6d847c}.sf tbody tr:last-child>*{border-bottom:0}
+figure{margin:.2em 0 .8em}.fg{display:block;margin:0 auto;width:100%;max-width:440px;font-family:var(--sans)}.fg text{fill:var(--ink);text-anchor:middle;dominant-baseline:central}.cap{text-align:center;text-wrap:balance!important;font:500 .78em/1.5 var(--sans)!important;color:var(--mu);margin:.3em 0 0!important}
+.fg .uy{fill:#f0b929;color:#8f6200}.fg .uk{fill:#33414b;color:#33414b}.fg .ux{fill:none;color:#a89a70;stroke:#a89a70;stroke-width:1.6;stroke-dasharray:4 3}
+/* 「克勞蒂說」：圓角的淺色框，跨頁時各自收邊 */
+.bd p.bx{background:var(--c0);margin:0;padding:.1em .9em .35em}.bd p.cs{border-radius:14px 14px 0 0;padding-top:.5em;margin-top:.5em}.bd p.bx:last-child{border-radius:0 0 14px 14px}.bd p.bz{border-radius:0 0 14px 14px;padding-bottom:.6em}.cs.two small{display:block;margin:0}.bd p.bx:first-child{border-radius:14px 14px 0 0;padding-top:.5em;margin-top:0}.bd p.bx:first-child:last-child,.bd p.bz:first-child{border-radius:14px}
+.solo .bd{display:flex;align-items:center;justify-content:center}.solo .tk1{font-size:1.2em;padding:0}
+.bd>:last-child{margin-bottom:0!important}
+@media(max-width:480px){.sf{padding:.4em .3em}.sf table{font-size:.88em}.sf th,.sf td{padding:.32em .5em}}
+.bd p.bz:not(:last-child){margin-bottom:.8em}.bd p.ab{font-size:.88em;line-height:1.7}
+/* 整頁 */
+.full{height:100%;display:flex;flex-direction:column}
+.pg.yel{background:var(--yel)}
+.cov{align-items:center;justify-content:space-between;text-align:center;font-family:var(--sans)}.cov p{margin:0}.cov .ser{font-size:15px;letter-spacing:.2em}.cov h1{font:900 clamp(38px,calc(var(--pw)*.125),62px)/1.25 var(--sans);letter-spacing:.06em;margin:0}.cov .ed{display:inline-block;background:#33270a;color:var(--yel);font-weight:700;font-size:18px;border-radius:99px;padding:.1em 1.2em}.cov .by{font-size:16px}.cov .art2{flex:1 1 0;min-height:60px;width:100%}
+.dedp{align-items:center;justify-content:center;text-align:center;color:var(--br);line-height:2.3!important;letter-spacing:.1em}.dedp span{display:block}
+.tocp{font-size:min(1em,calc(var(--ih)*.049))}.tocp h2{font:700 1.4em/1.4 var(--sans);margin:0 0 .4em}.tocp ol{list-style:none;margin:0;padding:0;flex:1;display:flex;flex-direction:column;justify-content:space-between}.tocp li{border-bottom:1px dotted #2a262055;padding:.14em 0;line-height:1.4}.tocp a,.tocp li>span{display:flex;gap:.7em;align-items:center;color:var(--ink);text-decoration:none;font-family:var(--sans);font-size:.95em}.tocp li>span{opacity:.5}.tocp b{flex:none;width:1.75em;height:1.75em;border-radius:50%;background:var(--br);color:#fff;display:grid;place-items:center;font-size:.86em}
+.open{justify-content:center}.open .no{flex:none;width:2.3em;height:2.3em;border-radius:50%;background:#33270a;color:var(--yel);display:grid;place-items:center;font:700 1.5em/1 var(--sans);margin-bottom:.5em}.open h2{font:900 1.85em/1.4 var(--sans);margin:0 0 .3em}.open p{font-family:var(--sans);font-size:1.05em}.open svg{flex:0 1 auto;min-height:0;width:min(190px,45%);margin:.6em 0 0 auto}
+
+.fg .b0{fill:var(--c0)}.fg .b1{fill:var(--c1)}.fg .b2{fill:var(--c2)}.fg .b3{fill:var(--c3)}.fg .b4{fill:var(--c4)}.fg .ln{stroke:var(--mu);fill:none;stroke-width:1.5}.fg .bk{stroke:var(--hot);fill:none;stroke-width:2}.fg .hot{fill:var(--hot)}.fg text.ht{fill:var(--hot);font-weight:700}.fg text.m{fill:var(--mu)}
+.tight .bd{line-height:1.7}.tight .bd p{margin-bottom:.42em}.tight .bd h3{margin:.7em 0 .35em}
+/* 黑板上的字 */
+.sf p{margin:.2em .3em;line-height:1.6}.sf .big{text-align:center;color:var(--yel);font-size:1.08em;margin:.5em 0 .2em;text-wrap:balance}.sf ol{margin:.1em 0;line-height:1.6;padding-left:1.8em}.sf .gap td:empty::after{content:"？";opacity:.4}.sf .six th,.sf .six td{padding:.35em .42em}.sf .six tr>:last-child{border-left:0}
+.jz{display:block;max-width:100%;height:auto;margin:.15em auto;font-family:var(--sans)}.jz text{dominant-baseline:central}
+.wbd{background:#aebac1}.wbd .sf{background:#fff;color:#24506e;box-shadow:inset 0 0 0 1px #dfe5e8}.wbd .sf .big{color:#b3261e}
+.jz:has(+.ck){max-height:calc(var(--ih)*.42)}.sf .ck{color:#9bdcff;font-size:.82em;text-align:center;margin:.1em 0 .2em}
+.pap{background:var(--ln);padding:1.5px}.pap .sf{background:#fff;color:var(--ink);border-radius:12.5px;padding-bottom:.6em}.pap .sf .pt{color:var(--mu);font-size:.8em;text-align:center;margin:0}.pap .sf .big{color:var(--br);font-weight:700}.pap .sf th,.pap .sf td{border-color:var(--ln)}.pap .sf thead th,.pap .sf tbody th{color:var(--br)}
+.slip{margin:.2em auto .9em;width:fit-content;background:#fff;border:1.5px solid var(--ln);border-radius:12px;padding:.4em 1.6em .5em;text-align:center;font-family:var(--sans);line-height:1.6;box-shadow:0 3px 10px #5a41001f}.slip b{display:block;font-size:.8em;color:var(--mu)}.slip span{font-size:1.1em}.slip s{color:var(--mu);text-decoration:line-through 2.5px var(--hot);margin-right:.35em}.slip em{font-style:normal;font-weight:700;color:var(--hot)}
+/* 會說話的人 */
+.castp{justify-content:space-between;font-size:min(.95em,calc(var(--ih)*.043))}.castp h3{margin:0;font-size:1.3em}.castp div{display:flex;gap:.8em;align-items:center}.castp p{margin:0;line-height:1.5;font-family:var(--sans)}.castp b{margin-right:.7em}.face{flex:none;width:2.9em;height:2.9em;border-radius:50%;overflow:hidden;background:var(--k)}.face svg{display:block;width:100%;height:100%}
+/* 故事路徑圖 */
+.mapp{font-family:var(--sans);font-size:min(.88em,calc(var(--ih)*.041));line-height:1.45}.mapp h2{font:700 1.5em/1.3 var(--sans);margin:0}.mapp>p{margin:.15em 0 .5em;color:var(--mu);font-size:.88em}.mapp ol{list-style:none;margin:0;padding:0;flex:1;display:flex;flex-direction:column;justify-content:space-between}.mapp a{display:flex;align-items:center;gap:.6em;background:var(--c0);border:1.5px solid var(--c1);border-radius:14px;padding:.3em .8em .3em .45em;color:var(--ink);text-decoration:none}.mapp a:hover{background:#ffe9a3}.mapp b{flex:none;width:1.65em;height:1.65em;border-radius:50%;background:var(--br);color:#fff;display:grid;place-items:center;font-size:.92em}.mapp a>span{flex:1}.mapp small{color:var(--mu);font-size:.84em;white-space:nowrap}.one .mapp a{padding-top:.5em;padding-bottom:.5em}
+.nar .mapp small,.nar .mapp>p{display:none}.nar .mapp h2{margin-bottom:.4em}
+/* 小遊戲 */
+.play{border:2px solid var(--c1);border-radius:18px;background:#fff;padding:.5em .9em .7em;margin:.2em 0 .7em;font:500 min(.88em,calc(var(--ih)*.043))/1.5 var(--sans)}.play .pt2{font-weight:700;color:var(--br);margin:0 0 .2em}.play label{display:block}.play output{font-weight:700;font-size:1.15em}.play input{display:block;width:100%;height:2.3em;margin:0;accent-color:var(--br);touch-action:none}.play table{border-collapse:collapse;margin:0 auto;line-height:1.4}.play th,.play td{padding:.26em .8em;text-align:center;font-weight:500;border-bottom:1px solid var(--ln);white-space:nowrap}.play thead th,.play tbody th{color:var(--br)}.play tr>:last-child{border-left:1px solid var(--ln)}.play tbody tr:last-child>*{border-bottom:0}.play .o,.play td b{display:inline-block;min-width:1.7em;text-align:center}
+.btns{display:flex;flex-wrap:wrap;gap:.4em}.btns button{background:var(--br);color:#fff;padding:2px 13px;min-height:36px}.btns .w{background:#fff;color:var(--br);box-shadow:inset 0 0 0 1.5px var(--c1)}
+.beads{display:grid;grid-template-columns:repeat(40,1fr);gap:2px;aspect-ratio:20/1;margin:.6em 0 .3em;align-content:start}.beads i{aspect-ratio:1;border-radius:50%;background:#fff;border:1.5px solid #8ea5b3}.beads i.b{background:#2f7fb0;border-color:#2f7fb0}.play .msg{margin:.4em 0 0;min-height:4.5em}.play[data-k=jar] .msg{min-height:3em}.play .jh{max-height:calc(var(--ih)*.4)!important}
+.gauge{position:relative;height:16px;border-radius:99px;background:var(--c0);overflow:hidden;margin-top:.5em}.gauge i{position:absolute;left:0;top:0;bottom:0;background:var(--c2);border-radius:99px}.gauge u{position:absolute;top:0;bottom:0;width:3px;background:var(--hot)}
+/* 筆電、給館長的一頁 */
+.screen{border:1.5px solid var(--ln);border-radius:14px;overflow:hidden;background:#fff;margin:.2em 0 .8em}.wbar{display:flex;gap:6px;align-items:center;background:var(--desk);color:#fff;padding:.25em .9em;font:500 .82em/1.6 var(--sans)}.wbar i{width:9px;height:9px;border-radius:50%;background:var(--yel)}.wbar span{margin-left:.4em}.wb{padding:.5em .9em .1em}
+.paper{margin:.1em 0 .9em;background:#fff;border:1.5px solid var(--ln);border-radius:14px;padding:.6em 1.1em .7em;box-shadow:0 4px 14px #5a41001f;font-size:.92em;line-height:1.6}.paper h4{text-align:center;margin:0 0 .3em;font:700 1.12em/1.5 var(--sans)}.bd .paper p{margin:.35em 0 0}.paper b{color:var(--br);font-family:var(--sans);margin-right:.7em}
+/* 書末 */
+.gr{display:grid;grid-template-columns:1fr 9.2em 5.2em;gap:.7em;border-bottom:1px solid var(--ln);padding:.42em 0;font-size:.84em;line-height:1.5}.gr b{font-family:var(--sans);color:var(--br)}.gr.gh{font-family:var(--sans);color:var(--mu);border-bottom:2px solid var(--c1)}.bd p.rf{font-family:"Times New Roman",var(--serif);font-size:.8em;line-height:1.6;padding-left:1.4em;text-indent:-1.4em}
+@media(max-width:480px){.open h2{font-size:1.6em}.gr{grid-template-columns:1fr 6.2em 4.2em;gap:.5em}.beads{grid-template-columns:repeat(20,1fr);aspect-ratio:5/1}.play th,.play td{padding:.3em .55em}.play[data-k=jar] .msg{min-height:4.5em}.play .msg{min-height:6em}.wdc{display:none!important}}
+@media(max-width:820px){.wdc{display:none!important}}
+#bar a.wdc{color:#fff;border:1.5px solid #ffffff88;border-radius:99px;padding:4px 14px;text-decoration:none;white-space:nowrap}
+/* 目錄抽屜 */
+#dr{position:absolute;z-index:15;left:0;top:0;bottom:0;width:300px;max-width:86vw;overflow-y:auto;background:var(--pap);border-radius:0 16px 16px 0;padding:12px 10px;transform:translateX(-105%);visibility:hidden;transition:transform .25s,visibility .25s}
+.dr #dr{transform:none;visibility:visible}
+#dr a,#dr span.off{display:flex;align-items:center;gap:10px;min-height:40px;padding:3px 10px;border-radius:12px;color:var(--ink);text-decoration:none}#dr a:hover{background:var(--c0)}#dr a.here{background:var(--br);color:#fff}#dr .off{opacity:.45}#dr .sub{padding:2px 10px 2px 48px;min-height:34px;font-size:15px}#dr b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--br);color:#fff;display:grid;place-items:center;font-size:14px}#dr a.here b{background:#fff;color:var(--br)}
+/* 筆記本：左邊有線圈，每一夜一頁 */
+#nb{position:absolute;z-index:16;right:10px;top:6px;bottom:10px;width:350px;background:var(--pap);border-radius:8px 16px 16px 8px;padding:10px 14px 12px 46px;overflow-y:auto;box-shadow:0 10px 30px #0006;display:flex;flex-direction:column}
+.ring{position:absolute;left:0;top:0;bottom:0;width:34px;background:radial-gradient(circle at 17px 17px,var(--desk) 6px,transparent 7px) 0 6px/34px 34px repeat-y,var(--yel)}
+.nh{display:flex;align-items:center;gap:8px;margin-bottom:6px}.nh b{font-size:18px;white-space:nowrap}.nh span{flex:1;color:var(--br);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+#nb button{font-size:15px;padding:2px 12px;box-shadow:inset 0 0 0 1.5px #2a262055}#nb button[aria-pressed=true]:not(.pen){background:var(--br);color:#fff;box-shadow:none}
+.row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:8px;align-items:center}
+#nmt{flex:1;display:flex}#nbt{flex:1;min-height:150px;width:100%;resize:none;border:1.5px solid #2a262055;border-radius:12px;padding:0 12px;background:repeating-linear-gradient(#fff 0 35px,#cfe0ea 35px 36px) local;font:500 18px/36px var(--serif)}
+#nmd{flex:1;display:flex;flex-direction:column;min-height:260px}#nbc{flex:1;min-height:180px;width:100%;touch-action:none;background:#fff;border:1.5px solid #2a262055;border-radius:12px;cursor:crosshair;margin-bottom:8px}
+#nb .pen{width:36px;padding:0;border:4px solid #fff}#nb .pen[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+#nal div{border-bottom:1.5px dotted #2a262066;padding:6px 0}#nal p{white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0}#nal svg{width:190px;max-width:100%;background:#fff;border:1px solid #2a262044;border-radius:10px;display:block}
+@media(max-width:820px){#bar{padding:6px 8px;gap:6px}#pager{position:fixed;left:0;right:0;bottom:0;height:50px;margin:0;justify-content:center;background:var(--desk);z-index:18;padding-bottom:env(safe-area-inset-bottom,0)}#stage{margin-bottom:50px}#nb{left:6px;right:6px;width:auto;top:auto;height:min(66%,460px)}button{padding:2px 11px}#bar .lbl{display:none}}
+@media(prefers-reduced-motion:reduce){#dr,#pg{transition:none}}
+.fg .b5{fill:#5f93ad}
+.play[data-k] .msg{min-height:3em}.play .sg,.play .pg3{max-height:calc(var(--ih)*.36)!important}
+.dr3{display:grid;gap:.15em;margin:.4em 0 .1em;min-height:5.6em;align-content:start}.dr3 p{margin:0;display:flex;align-items:center;gap:.45em;line-height:1.5}.dr3 b{width:3em}.dr3 i{font-style:normal;display:inline-grid;place-items:center;width:1.55em;height:1.55em;border:1.5px solid var(--c3);border-radius:.4em;background:#fff;font-weight:700;line-height:1}
+.play[data-k=dice] .jh{max-height:calc(var(--ih)*.3)!important}
+.slip{padding:.4em 1.2em .5em}.slip br{line-height:1.9}
+.log{max-width:19em}.log b{margin-right:.6em}
+.board .jz{max-height:calc(var(--ih)*.66)}.play .sg{max-height:calc(var(--ih)*.36)!important}
+.play[data-k=drag]{display:grid;grid-template-columns:1fr 1fr;gap:0 1em}.play[data-k=drag]>:not(label){grid-column:1/3}
+</style></head><body data-key="wws-xiangguan-">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="hQ" viewBox="0 0 64 64"><path d="M12 36C10 16 22 9 32 9s22 7 20 27l1 14H11z" fill="#17324d"/><ellipse cx="32" cy="36" rx="16" ry="17" fill="#f7fbff"/><path d="M15 32c4-1 9-5 11-10 5 6 14 9 23 9-1-12-8-18-17-18S15 20 15 32z" fill="#17324d"/><path d="M50 12c-1-5 7-6 7-1 0 3-4 3-4 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="53" cy="23" r="1.9" fill="#fff"/><path d="M12 64c2-9 10-11 20-11s18 2 20 11z" fill="#cfe3f5"/></symbol><symbol id="hA" viewBox="0 0 64 64"><path d="M12 36C10 16 22 9 32 9s22 7 20 27l1 14H11z" fill="#0d2136"/><ellipse cx="32" cy="36" rx="16" ry="17" fill="#f7fbff"/><path d="M49 32c-4-1-9-5-11-10-5 6-14 9-23 9 1-12 8-18 17-18s17 7 17 19z" fill="#0d2136"/><g fill="none" stroke="#2f76bb" stroke-width="1.8"><circle cx="25" cy="37" r="5.6"/><circle cx="39" cy="37" r="5.6"/><path d="M30.6 36h2.8"/></g><path d="M12 64c2-9 10-11 20-11s18 2 20 11z" fill="#7fb2e0"/></symbol><symbol id="hAI" viewBox="0 0 64 64"><path d="M32 8v7" stroke="#fff" stroke-width="3"/><circle cx="32" cy="7" r="3.4" fill="#fff"/><rect x="11" y="15" width="42" height="32" rx="7" fill="#f7fbff"/><rect x="16" y="20" width="32" height="22" rx="3" fill="#17324d"/><path d="M6 51h52l-4 6H10z" fill="#cfe3f5"/></symbol><symbol id="hD" viewBox="0 0 64 64"><ellipse cx="32" cy="34" rx="17" ry="19" fill="#f7fbff"/><path d="M14 33c-2-7 0-13 4-16 0 6 0 10-1 16zM50 33c2-7 0-13-4-16 0 6 0 10 1 16z" fill="#c3d3e2"/><path d="M20 17c5-7 19-7 24 0-7-3-17-3-24 0z" fill="#c3d3e2"/><g fill="none" stroke="#17324d" stroke-width="1.8"><rect x="19" y="32" width="11" height="9" rx="2"/><rect x="34" y="32" width="11" height="9" rx="2"/><path d="M30 36h4"/></g><path d="M12 64c2-9 10-11 20-11s18 2 20 11z" fill="#17324d"/><path d="M32 54l-4 4 4 6 4-6z" fill="#9dcdf0"/></symbol><symbol id="hZ" viewBox="0 0 64 64"><ellipse cx="32" cy="36" rx="16.5" ry="17" fill="#f7fbff"/><path d="M13 33c-1-9 3-12 6-14l-1-6 7 3 5-7 5 6 8-3 0 6c5 3 9 7 8 15-3-5-6-7-8-8-7 3-20 3-24 0-3 2-5 4-6 8z" fill="#2b4a68"/><path d="M12 64c2-9 10-11 20-11s18 2 20 11z" fill="#9dcdf0"/><path d="M24 53q8 8 16 0" fill="none" stroke="#17324d" stroke-width="2.4"/></symbol><symbol id="hJ" viewBox="0 0 64 64"><circle cx="11" cy="30" r="8" fill="#294766"/><circle cx="53" cy="30" r="8" fill="#294766"/><path d="M14 36C13 18 22 11 32 11s19 7 18 25z" fill="#294766"/><ellipse cx="32" cy="37" rx="16" ry="16.500" fill="#f7fbff"/><path d="M16 32c1-3 3-7 5-9h22c2 2 4 6 5 9-1-12-7-18-16-18s-15 6-16 18z" fill="#294766"/><path d="M12 64c2-9 10-11 20-11s18 2 20 11z" fill="#f7fbff"/></symbol><symbol id="hG" viewBox="0 0 64 64"><ellipse cx="32" cy="37" rx="17" ry="17" fill="#f7fbff"/><path d="M15 31c-3-2-3 6 0 8zM49 31c3-2 3 6 0 8z" fill="#c3d3e2"/><path d="M13 25C13 13 22 8 32 8s19 5 19 17z" fill="#17324d"/><path d="M10 25h44c0 5-8 6-22 6s-22-1-22-6z" fill="#0d2136"/><path d="M32 12l5 3-1 5-4 3-4-3-1-5z" fill="#9dcdf0"/><path d="M25 43q7-4 14 0-7 2-14 0z" fill="#c3d3e2"/><path d="M12 64c2-9 10-11 20-11s18 2 20 11z" fill="#2b5f92"/></symbol><symbol id="mn" viewBox="0 0 64 64"><circle cx="25" cy="37" r="2" fill="#17324d"/><circle cx="39" cy="37" r="2" fill="#17324d"/><path d="M27.500 45q4.500 3.600 9 0" fill="none" stroke="#17324d" stroke-width="2" stroke-linecap="round"/><g fill="#b9d8f2"><circle cx="21" cy="43" r="2.600"/><circle cx="43" cy="43" r="2.600"/></g></symbol><symbol id="mw" viewBox="0 0 64 64"><circle cx="25" cy="36.500" r="2.500" fill="#17324d"/><circle cx="39" cy="36.500" r="2.500" fill="#17324d"/><ellipse cx="32" cy="46" rx="3.600" ry="3.900" fill="#17324d"/><g fill="#b9d8f2"><circle cx="21" cy="43" r="2.600"/><circle cx="43" cy="43" r="2.600"/></g></symbol><symbol id="me" viewBox="0 0 64 64"><path d="M22.500 37h5M36.500 37h5" stroke="#17324d" stroke-width="2.200" stroke-linecap="round"/><path d="M28 46h8" stroke="#17324d" stroke-width="2" stroke-linecap="round"/></symbol><symbol id="man" viewBox="0 0 64 64"><g fill="#9dcdf0"><rect x="23" y="26" width="4" height="6" rx="1"/><rect x="37" y="26" width="4" height="6" rx="1"/></g><path d="M27 36.500h10" stroke="#9dcdf0" stroke-width="2.200" stroke-linecap="round"/></symbol><filter id="chalk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter><filter id="smear" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2.6"/></filter></defs></svg>
+    <div id="bar"><button id="tb" class="y" aria-expanded="false">目錄</button><a class="wdc" href="#map">故事路徑圖</a><button id="door" hidden>回到剛才</button><span id="now"></span><div id="pager"><button id="pv">上一頁</button><span id="pn"></span><button id="nx" class="y">下一頁</button></div><button id="fm" aria-label="字小一點">小</button><button id="fp" aria-label="字大一點">大</button><button id="nbb" class="y" aria-expanded="false">筆記本</button><i id="pg"></i></div>
+    <main id="stage"><div id="book"></div><nav id="dr" aria-label="目錄"><a href="#cov">封面</a><a href="#toc">目錄頁</a><a href="#map">故事路徑圖</a><a href="#n序"><b>序</b>開場的話</a><a class="sub" href="#n序_1">會說話的人</a><a class="sub" href="#n序_2">怎麼讀</a><a href="#n一"><b>一</b>伯伯的膝蓋</a><a class="sub" href="#n一_1">只記得準的那幾次</a><a class="sub" href="#n一_2">巡邏日誌</a><a href="#n二"><b>二</b>十個點</a><a class="sub" href="#n二_1">一個晚上，一個點</a><a class="sub" href="#n二_2">點會排成什麼樣子</a><a class="sub" href="#n二_3">眼睛不一樣</a><a href="#n三"><b>三</b>加分和扣分</a><a class="sub" href="#n三_1">同一邊，加分</a><a class="sub" href="#n三_2">最多可以拿幾分</a><a class="sub" href="#n三_3">走廊上的聲音</a><a href="#n四"><b>四</b>隨便翻一頁</a><a class="sub" href="#n四_1">兩本小說</a><a class="sub" href="#n四_2">一千回</a><a class="sub" href="#n四_3">畫線</a><a href="#n五"><b>五</b>離大家很遠的點</a><a class="sub" href="#n五_1">那個點是誰</a><a class="sub" href="#n五_2">為什麼可以拿掉</a><a class="sub" href="#n五_3">彎的也會騙人</a><a href="#n六"><b>六</b>四十個晚上</a><a class="sub" href="#n六_1">同一個膝蓋，四種分數</a><a class="sub" href="#n六_2">一段，不是一點</a><a href="#n七"><b>七</b>看不見的第三個</a><a class="sub" href="#n七_1">四種可能</a><a class="sub" href="#n七_2">不是原因，也有用</a><a class="sub" href="#n七_3">那本很厚的書</a><a href="#n末"><b>末</b>課本叫它什麼</a><a class="sub" href="#n末_1">名字對照表</a><a class="sub" href="#n末_2">接下來可以讀什麼</a><a class="sub" href="#n末_3">參考資料</a><a class="sub" href="#n末_4">關於這本書</a></nav>
+    <aside id="nb" aria-label="筆記本" hidden><div class="ring"></div><div class="nh"><b>筆記本</b><span id="nbw"></span><button id="nbx">收起</button></div><div class="row"><button class="nt" data-m="t">寫字</button><button class="nt" data-m="d">畫圖</button><button class="nt" data-m="a">全部筆記</button></div><div id="nmt"><textarea id="nbt" aria-label="這一夜的筆記" placeholder="在這裡寫筆記"></textarea></div><div id="nmd"><canvas id="nbc" width="680" height="680" role="img" aria-label="畫圖的紙"></canvas><div class="row" id="pens"></div></div><div id="nma"><div id="nal"></div><p><button id="nsv">存成文字檔</button></p></div></aside></main>
+    <div id="src"><div class="full cov" data-bg="yel" id="cov"><p class="ser">微微書系列　第三冊</p><h1>相關分析</h1><p class="ed">對話式</p><svg class="art2" viewBox="0 0 540 330" role="img" aria-label="一朵下雨的雲，雨滴落在一本翻開的日誌上，排成往右上角跑的點"><circle cx="270" cy="168" r="152" fill="#fff4cc"/><ellipse cx="270" cy="304" rx="220" ry="12" fill="#c98f12" opacity=".35"/><path d="M190 96a34 34 0 0 1 12-66a50 50 0 0 1 92-12a40 40 0 0 1 62 30a26 26 0 0 1-6 48z" fill="#5f7f8f"/><path d="M120 140Q196 118 270 142Q344 118 420 140V288Q344 268 270 292Q196 268 120 288z" fill="#fffdf6" stroke="#33270a" stroke-width="5" stroke-linejoin="round"/><path d="M270 142V292" stroke="#33270a" stroke-width="4"/><path d="M138 172Q196.0 163 254 175" stroke="#e6d9b0" stroke-width="3" fill="none"/><path d="M138 202Q196.0 193 254 205" stroke="#e6d9b0" stroke-width="3" fill="none"/><path d="M138 232Q196.0 223 254 235" stroke="#e6d9b0" stroke-width="3" fill="none"/><path d="M138 262Q196.0 253 254 265" stroke="#e6d9b0" stroke-width="3" fill="none"/><path d="M286 172Q344.0 163 402 175" stroke="#e6d9b0" stroke-width="3" fill="none"/><path d="M286 202Q344.0 193 402 205" stroke="#e6d9b0" stroke-width="3" fill="none"/><path d="M286 232Q344.0 223 402 235" stroke="#e6d9b0" stroke-width="3" fill="none"/><path d="M286 262Q344.0 253 402 265" stroke="#e6d9b0" stroke-width="3" fill="none"/><path transform="translate(146 232) scale(0.62)" d="M20 4C27 17 36 27 36 37A16 16 0 0 1 4 37C4 27 13 17 20 4z" fill="#2f7fb0"/><path transform="translate(178 212) scale(0.62)" d="M20 4C27 17 36 27 36 37A16 16 0 0 1 4 37C4 27 13 17 20 4z" fill="#2f7fb0"/><path transform="translate(212 216) scale(0.62)" d="M20 4C27 17 36 27 36 37A16 16 0 0 1 4 37C4 27 13 17 20 4z" fill="#2f7fb0"/><path transform="translate(238 186) scale(0.62)" d="M20 4C27 17 36 27 36 37A16 16 0 0 1 4 37C4 27 13 17 20 4z" fill="#2f7fb0"/><path transform="translate(290 188) scale(0.62)" d="M20 4C27 17 36 27 36 37A16 16 0 0 1 4 37C4 27 13 17 20 4z" fill="#2f7fb0"/><path transform="translate(322 156) scale(0.62)" d="M20 4C27 17 36 27 36 37A16 16 0 0 1 4 37C4 27 13 17 20 4z" fill="#2f7fb0"/><path transform="translate(350 168) scale(0.62)" d="M20 4C27 17 36 27 36 37A16 16 0 0 1 4 37C4 27 13 17 20 4z" fill="#2f7fb0"/><path transform="translate(380 142) scale(0.62)" d="M20 4C27 17 36 27 36 37A16 16 0 0 1 4 37C4 27 13 17 20 4z" fill="#2f7fb0"/></svg><p class="by">吳榮彬 著　彬彬公益出版社</p></div>
+    <div class="full dedp"><p><span>獻給願意慢慢來，</span><span>享受治學，</span><span>翻閱深度統計微微書的讀者！</span></p></div>
+    <div class="full tocp" id="toc"><h2>目錄</h2><ol><li><a href="#n序"><b>序</b>開場的話</a></li><li><a href="#n一"><b>一</b>伯伯的膝蓋</a></li><li><a href="#n二"><b>二</b>十個點</a></li><li><a href="#n三"><b>三</b>加分和扣分</a></li><li><a href="#n四"><b>四</b>隨便翻一頁</a></li><li><a href="#n五"><b>五</b>離大家很遠的點</a></li><li><a href="#n六"><b>六</b>四十個晚上</a></li><li><a href="#n七"><b>七</b>看不見的第三個</a></li><li><a href="#n末"><b>末</b>課本叫它什麼</a></li></ol></div>
+    <div class="full mapp" id="map"><h2>故事路徑圖</h2><p>右邊的小字是課本名字，現在不認識沒關係。</p><ol><li><a href="#n一"><b>一</b><span>膝蓋痠，明天就會下雨嗎？</span><small>成對的數據</small></a></li><li><a href="#n二"><b>二</b><span>畫出來，看得到什麼？</span><small>散布圖</small></a></li><li><a href="#n三"><b>三</b><span>怎麼把「一起變」變成數字？</span><small>相關係數</small></a></li><li><a href="#n四"><b>四</b><span>沒有關係，也會有高分嗎？</span><small>虛無假設、臨界值</small></a></li><li><a href="#n五"><b>五</b><span>一個點，能改變多少？</span><small>離群值</small></a></li><li><a href="#n六"><b>六</b><span>真正的分數，大概在哪裡？</span><small>信賴區間</small></a></li><li><a href="#n七"><b>七</b><span>一起變，就是誰造成誰嗎？</span><small>相關與因果</small></a></li></ol></div>
+    <div class="full open" data-bg="yel" id="n序" data-ch="序" data-t="序章　開場的話"><span class="no">序</span><h2>開場的話</h2><p>伯伯說，明天會下雨</p><svg viewBox="0 0 40 56" aria-hidden="true" style="fill:#33270a"><path d="M20 4C27 17 36 27 36 37A16 16 0 0 1 4 37C4 27 13 17 20 4z"/></svg></div>
+<p class="sc keep">青禾市立圖書館　很冷的十二月</p>
+<p class="nr">我叫克勞蒂，在大學念書，在圖書館當工讀生。我有一個習慣，遇到想不通的事，就搬兩張椅子，自己跟自己開會。左邊的椅子給「問」，右邊的椅子給「答」。講一句話，換一張椅子。</p>
+<p class="nr">這一次讓我想不通的，是警衛伯伯的膝蓋。他說，膝蓋一痠，隔天就會下雨。</p>
+<p class="nr">這種話，每個人都聽過幾句。貓洗臉，會下雨。喝了咖啡，考試就順利。兩件事好像總是一起出現，可是到底是真的，還是我們只記得湊巧的那幾次？</p>
+<p class="nr">我花了七個晚上，學會怎麼問這個問題。用到的東西只有一本巡邏日誌、一張畫滿點的圖，還有加減乘除。</p>
+<div class="full castp" id="n序_1"><h3>會說話的人</h3><div class="tQ"><span class="face" style="--k:#f0b929" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#hQ"/><use href="#mn"/></svg></span><p><b>問</b>克勞蒂的一半，坐左邊的椅子。專門不懂，專門插嘴。</p></div><div class="tA"><span class="face" style="--k:#2f5f7d" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#hA"/><use href="#mn"/></svg></span><p><b>答</b>克勞蒂的另一半，坐右邊的椅子。想辦法回答，有時候也會答錯。</p></div><div class="tZ"><span class="face" style="--k:#e08a3c" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#hZ"/><use href="#mn"/></svg></span><p><b>阿哲</b>同班同學。很會數東西，也很會下結論。</p></div><div class="tJ"><span class="face" style="--k:#7fb0a0" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#hJ"/><use href="#mn"/></svg></span><p><b>小婕</b>隔壁系的朋友。什麼都先問 AI，動作很快。</p></div><div class="tG"><span class="face" style="--k:#6f9cc4" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#hG"/><use href="#mn"/></svg></span><p><b>警衛伯伯</b>每天晚上來巡邏。不懂統計，可是什麼都看在眼裡。</p></div><div class="tD"><span class="face" style="--k:#8b9aa6" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#hD"/><use href="#mn"/></svg></span><p><b>館長</b>出題目的人，也是最後要做決定的人。</p></div></div>
+<h3 class="keep" id="n序_2">怎麼讀</h3>
+<p class="nr">想從頭讀，就從第一夜開始，一夜接一夜，是同一個故事。想跳著讀也可以，左上角的「目錄」一直都在，點一下就能走。</p>
+<p class="nr">書裡沒有練習題，也不會考試。遇到課本上的名字，我會先把事情講完，再告訴你它叫什麼。書的最後有一張對照表，哪天你想翻開課本，可以拿著它去認人。</p>
+<p class="cs bx keep"><small>克勞蒂說</small>先說清楚</p>
+<p class="bx bz nr">青禾市、圖書館、館長、阿哲、小婕、警衛伯伯，還有伯伯的膝蓋和書裡的雨量，都是為了說故事編出來的。第四夜那一千回翻書，是真的用電腦翻的。書裡提到的歷史人物和研究則是真的，出處寫在書末。</p>
+<div class="full open" data-bg="yel" id="n一" data-ch="一" data-t="第一夜　伯伯的膝蓋"><span class="no">一</span><h2>伯伯的膝蓋</h2><p>膝蓋痠，明天就會下雨嗎？</p><svg viewBox="0 0 40 56" aria-hidden="true" style="fill:#33270a"><path d="M20 4C27 17 36 27 36 37A16 16 0 0 1 4 37C4 27 13 17 20 4z"/></svg></div>
+<p class="sc keep">休息室　禮拜二晚上，九點十分，外面很冷</p>
+<p class="nr">閱覽室換了新椅子，休息室沒有換。我那兩張舊椅子還在，左邊那張一坐，還是會「嘎」一聲。</p>
+<p class="nr">警衛伯伯巡完最後一圈，扶著門慢慢走進來，揉了揉右邊的膝蓋。</p>
+<p class="t tG"><b>警衛伯伯</b>：<span>明天會下雨。</span></p>
+<p class="t tZ"><b>阿哲</b><i>（看看窗外）</i>：<span>哪有，外面一滴雨都沒有。</span></p>
+<p class="t tG"><b>警衛伯伯</b>：<span>我的膝蓋說會。痠了快二十年，很準的。</span></p>
+<p class="t tD"><b>館長</b><i>（跟在後面進來）</i>：<span>準的話就太好了。門口那桶愛心傘，一下雨就被借光。儲藏室還有一桶備用的，我每天都在想，晚上要不要先推出來。</span></p>
+<p class="t tQ"><b>問</b>：<span>看氣象預報呢？</span></p>
+<p class="t tD"><b>館長</b>：<span>預報說，下雨的機率是一半。</span></p>
+<p class="t tG"><b>警衛伯伯</b>：<span>預報報的是全縣。我的膝蓋，專門報這裡。</span></p>
+<p class="nr">館長看看伯伯，又看看我。</p>
+<p class="t tD"><b>館長</b>：<span>克勞蒂，下禮拜二以前告訴我，伯伯的膝蓋，信不信得過？</span></p>
+<h3 class="keep" id="n一_1">只記得準的那幾次</h3>
+<p class="nr">館長回辦公室以後，我把兩張椅子面對面放好。</p>
+<p class="t tQ"><b>問</b><i>（「嘎」的一聲坐下）</i>：<span>伯伯，準過幾次？</span></p>
+<p class="t tG"><b>警衛伯伯</b>：<span>上個月園遊會，一次。運動會，一次。我太太曬棉被那天，又一次。</span></p>
+<p class="t tQ"><b>問</b>：<span>三次都準，好厲害！</span></p>
+<p class="keep t tA"><b>答</b><i>（換到右邊的椅子，在黑板上畫了四個格子）</i>：<span>伯伯，膝蓋痠了，隔天卻沒下雨，有幾次？</span></p>
+<div class="board"><div class="sf"><svg class="jz" viewBox="0 0 380 154" role="img" aria-label="四個格子。膝蓋痠、隔天下雨：三次。其他三格都是問號。" style="width:19em"><text x="172" y="20" style="font-size:18px;font-weight:500;text-anchor:middle;fill:#ffd55a">隔天下雨</text><text x="310" y="20" style="font-size:18px;font-weight:500;text-anchor:middle;fill:#ffd55a">隔天沒下雨</text><text x="50" y="72" style="font-size:18px;font-weight:500;text-anchor:middle;fill:#ffd55a">膝蓋痠</text><text x="50" y="124" style="font-size:18px;font-weight:500;text-anchor:middle;fill:#ffd55a">膝蓋不痠</text><path d="M104 8q2 71.0 -1 142M240 8q-2 71.0 1 142M6 46q184.0 -2 368 1M6 98q184.0 2 368 -1" style="fill:none;stroke:#f3f1e4;stroke-width:3;stroke-linecap:round" filter="url(#chalk)"/><text x="172" y="73" style="font-size:21px;font-weight:500;text-anchor:middle;fill:#f3f1e4">三次</text><text x="310" y="73" style="font-size:21px;font-weight:500;text-anchor:middle;fill:#f3f1e4">？</text><text x="172" y="125" style="font-size:21px;font-weight:500;text-anchor:middle;fill:#f3f1e4">？</text><text x="310" y="125" style="font-size:21px;font-weight:500;text-anchor:middle;fill:#f3f1e4">？</text></svg></div></div>
+<p class="t tG"><b>警衛伯伯</b>：<span>……好像有吧。誰會去記那個？</span></p>
+<p class="t tA"><b>答</b>：<span>膝蓋不痠，隔天卻下雨的，有幾次？</span></p>
+<p class="t tG"><b>警衛伯伯</b>：<span>那更不會記了。</span></p>
+<p class="t tQ"><b>問</b>：<span>所以四個格子，我們只填得出一個。</span></p>
+<p class="t tA"><b>答</b>：<span>準的那幾次很好講，所以記得住。不準的那幾次沒有故事，就忘了。</span></p>
+<h3 class="keep" id="n一_2">巡邏日誌</h3>
+<p class="t tQ"><b>問</b>：<span>那怎麼辦？總不能從今天才開始記。</span></p>
+<p class="t tG"><b>警衛伯伯</b><i>（從腋下抽出一本厚厚的本子）</i>：<span>我有記啊。巡邏日誌，每天都要寫。</span></p>
+<p class="t tZ"><b>阿哲</b><i>（湊過去念）</i>：<span>「門窗鎖好。電燈關好。膝蓋 4 分。」</span></p>
+<p class="t tQ"><b>問</b>：<span>膝蓋也寫？</span></p>
+<p class="t tG"><b>警衛伯伯</b>：<span>有一欄叫「異常狀況」，空著不好看。不痠是 0 分，痠到走不動是 10 分。</span></p>
+<p class="t tA"><b>答</b>：<span>伯伯，您寫這個分數的時候，還不知道隔天會不會下雨，對不對？</span></p>
+<p class="t tG"><b>警衛伯伯</b>：<span>當然不知道，晚上就寫好了。</span></p>
+<p class="t tA"><b>答</b>：<span>這樣最好。先寫下來的，才不會被後來的天氣帶著走。</span></p>
+<p class="t tJ"><b>小婕</b><i>（打開筆電）</i>：<span>氣象站查得到每天的雨量，下了幾毫米都有。</span></p>
+<p class="keep t tQ"><b>問</b><i>（擦掉四個格子）</i>：<span>伯伯念膝蓋，小婕念隔天的雨，我來寫。最近十次值班。</span></p>
+<div class="board"><div class="sf"><svg class="jz" viewBox="0 0 380 230" role="img" aria-label="十個晚上，膝蓋 4 分配 9 毫米，膝蓋 4 分配 10 毫米，膝蓋 7 分配 25 毫米，膝蓋 5 分配 8 毫米，膝蓋 0 分配 0 毫米，膝蓋 1 分配 0 毫米，膝蓋 3 分配 10 毫米，膝蓋 7 分配 18 毫米，膝蓋 3 分配 13 毫米，膝蓋 6 分配 7 毫米" style="width:19em"><text x="50" y="20" style="font-size:16.5px;font-weight:500;text-anchor:middle;fill:#ffd55a">膝蓋</text><text x="135" y="20" style="font-size:16.5px;font-weight:500;text-anchor:middle;fill:#ffd55a">隔天的雨</text><text x="245" y="20" style="font-size:16.5px;font-weight:500;text-anchor:middle;fill:#ffd55a">膝蓋</text><text x="330" y="20" style="font-size:16.5px;font-weight:500;text-anchor:middle;fill:#ffd55a">隔天的雨</text><path d="M190 10q2 108.0 -1 216M8 40q182.0 -2 364 1" style="fill:none;stroke:#f3f1e4;stroke-width:2.8;stroke-linecap:round" filter="url(#chalk)"/><text x="50" y="64" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#f3f1e4">4 分</text><text x="135" y="64" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#f3f1e4">9 毫米</text><text x="50" y="99" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#f3f1e4">4 分</text><text x="135" y="99" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#f3f1e4">10 毫米</text><text x="50" y="134" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#f3f1e4">7 分</text><text x="135" y="134" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#f3f1e4">25 毫米</text><text x="50" y="169" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#f3f1e4">5 分</text><text x="135" y="169" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#f3f1e4">8 毫米</text><text x="50" y="204" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#f3f1e4">0 分</text><text x="135" y="204" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#f3f1e4">0 毫米</text><text x="245" y="64" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#f3f1e4">1 分</text><text x="330" y="64" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#f3f1e4">0 毫米</text><text x="245" y="99" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#f3f1e4">3 分</text><text x="330" y="99" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#f3f1e4">10 毫米</text><text x="245" y="134" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#f3f1e4">7 分</text><text x="330" y="134" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#f3f1e4">18 毫米</text><text x="245" y="169" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#f3f1e4">3 分</text><text x="330" y="169" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#f3f1e4">13 毫米</text><text x="245" y="204" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#f3f1e4">6 分</text><text x="330" y="204" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#f3f1e4">7 毫米</text></svg></div></div>
+<p class="t tZ"><b>阿哲</b>：<span>哇，不只寫下雨、沒下雨，連下多少都有。</span></p>
+<p class="t tA"><b>答</b>：<span>一個晚上，兩個數字，要寫在一起。拆開就沒有用了。</span></p>
+<p class="nr">散會的時候，十對數字留在黑板上。</p>
+<p class="t tG"><b>警衛伯伯</b><i>（關門前，又揉了一下膝蓋）</i>：<span>今天是 6 分，我去寫起來。</span></p>
+<p class="cs bx keep"><small>克勞蒂說</small>一個晚上，兩個數字</p>
+<p class="bx nr">同一個晚上的膝蓋，配上同一個晚上隔天的雨，課本叫「成對的數據」。膝蓋幾分、下雨幾毫米，都是可以比大小、可以算平均的數字，課本叫「量化變數」。</p>
+<p class="bx bz nr">想知道兩件事有沒有關係，先把它們一對一對寫下來。只靠記性，會漏掉不準的那幾次。</p>
+<p class="tk1"><small>今晚帶走一句話</small><span>記得的都是準的，</span><span>寫下來的才是真的。</span></p>
+<div class="full open" data-bg="yel" id="n二" data-ch="二" data-t="第二夜　十個點"><span class="no">二</span><h2>十個點</h2><p>畫出來，看得到什麼？</p><svg viewBox="0 0 40 56" aria-hidden="true" style="fill:#33270a"><path d="M20 4C27 17 36 27 36 37A16 16 0 0 1 4 37C4 27 13 17 20 4z"/></svg></div>
+<p class="sc keep">休息室　禮拜三晚上，九點十分，雨下了一整天</p>
+<p class="nr">伯伯進門的時候，雨衣還在滴水。</p>
+<p class="t tG"><b>警衛伯伯</b>：<span>我就說吧。</span></p>
+<p class="t tZ"><b>阿哲</b>：<span>好啦，這次算您準。</span></p>
+<p class="nr">昨天的十對數字還在黑板上。我盯著看了很久。</p>
+<p class="t tQ"><b>問</b>：<span>膝蓋 7 分，下了 25 毫米。可是膝蓋 6 分，只下了 7 毫米。膝蓋 3 分，反而下了 13 毫米。……我看得頭昏。</span></p>
+<p class="t tA"><b>答</b>：<span>數字排成一排，眼睛不會看。把它們畫成點。</span></p>
+<h3 class="keep" id="n二_1">一個晚上，一個點</h3>
+<p class="nr">小婕把十對數字存進筆電。我把黑板擦乾淨，畫了一橫一直兩條線。</p>
+<p class="t tA"><b>答</b>：<span>橫的是膝蓋，越往右越痠。直的是隔天的雨，越往上下得越多。</span></p>
+<p class="t tJ"><b>小婕</b>：<span>第一個晚上，膝蓋 4 分，雨 9 毫米。</span></p>
+<p class="keep t tQ"><b>問</b><i>（往右走到 4，往上走到 9，點了一點）</i>：<span>一個晚上，就是一個點。</span></p>
+<div class="board"><div class="sf"><svg class="jz" viewBox="0 0 380 256" role="img" aria-label="散布圖上只有一個點，膝蓋 4 分，雨 9 毫米" style="width:20em"><path d="M48 6q2 99.0 -1 198M48 204q160.0 -2 320 1" style="fill:none;stroke:#f3f1e4;stroke-width:3;stroke-linecap:round" filter="url(#chalk)"/><text x="73.1" y="220" style="font-size:15px;font-weight:500;text-anchor:middle;fill:#f3f1e4">0</text><text x="143.3" y="220" style="font-size:15px;font-weight:500;text-anchor:middle;fill:#f3f1e4">2</text><text x="213.5" y="220" style="font-size:15px;font-weight:500;text-anchor:middle;fill:#f3f1e4">4</text><text x="283.7" y="220" style="font-size:15px;font-weight:500;text-anchor:middle;fill:#f3f1e4">6</text><text x="354.0" y="220" style="font-size:15px;font-weight:500;text-anchor:middle;fill:#f3f1e4">8</text><text x="40" y="200.0" style="font-size:15px;font-weight:500;text-anchor:end;fill:#f3f1e4">0</text><text x="40" y="127.7" style="font-size:15px;font-weight:500;text-anchor:end;fill:#f3f1e4">10</text><text x="40" y="55.4" style="font-size:15px;font-weight:500;text-anchor:end;fill:#f3f1e4">20</text><text x="210.0" y="242" style="font-size:16px;font-weight:500;text-anchor:middle;fill:#ffd55a">膝蓋（分）</text><g transform="translate(12 106.0) rotate(-90)"><text x="0" y="0" style="font-size:16px;font-weight:500;text-anchor:middle;fill:#ffd55a">隔天的雨（毫米）</text></g><circle cx="213.5" cy="134.9" r="6.5" style="fill:#f3f1e4"/><text x="227.5" y="136.9" style="font-size:17px;font-weight:500;text-anchor:start;fill:#ffd55a">第一個晚上</text></svg></div></div>
+<p class="nr">小婕一對一對念，我一點一點畫。畫到第十個，阿哲往後退了兩步。</p>
+<p class="keep t tZ"><b>阿哲</b>：<span>咦，它們往右上角跑。</span></p>
+<div class="board"><div class="sf"><svg class="jz" viewBox="0 0 380 256" role="img" aria-label="散布圖上有十個點，往右上角跑。膝蓋 4 分配 9 毫米，膝蓋 4 分配 10 毫米，膝蓋 7 分配 25 毫米，膝蓋 5 分配 8 毫米，膝蓋 0 分配 0 毫米，膝蓋 1 分配 0 毫米，膝蓋 3 分配 10 毫米，膝蓋 7 分配 18 毫米，膝蓋 3 分配 13 毫米，膝蓋 6 分配 7 毫米" style="width:20em"><path d="M48 6q2 99.0 -1 198M48 204q160.0 -2 320 1" style="fill:none;stroke:#f3f1e4;stroke-width:3;stroke-linecap:round" filter="url(#chalk)"/><text x="73.1" y="220" style="font-size:15px;font-weight:500;text-anchor:middle;fill:#f3f1e4">0</text><text x="143.3" y="220" style="font-size:15px;font-weight:500;text-anchor:middle;fill:#f3f1e4">2</text><text x="213.5" y="220" style="font-size:15px;font-weight:500;text-anchor:middle;fill:#f3f1e4">4</text><text x="283.7" y="220" style="font-size:15px;font-weight:500;text-anchor:middle;fill:#f3f1e4">6</text><text x="354.0" y="220" style="font-size:15px;font-weight:500;text-anchor:middle;fill:#f3f1e4">8</text><text x="40" y="200.0" style="font-size:15px;font-weight:500;text-anchor:end;fill:#f3f1e4">0</text><text x="40" y="127.7" style="font-size:15px;font-weight:500;text-anchor:end;fill:#f3f1e4">10</text><text x="40" y="55.4" style="font-size:15px;font-weight:500;text-anchor:end;fill:#f3f1e4">20</text><text x="210.0" y="242" style="font-size:16px;font-weight:500;text-anchor:middle;fill:#ffd55a">膝蓋（分）</text><g transform="translate(12 106.0) rotate(-90)"><text x="0" y="0" style="font-size:16px;font-weight:500;text-anchor:middle;fill:#ffd55a">隔天的雨（毫米）</text></g><circle cx="213.5" cy="134.9" r="6.5" style="fill:#f3f1e4"/><circle cx="213.5" cy="127.7" r="6.5" style="fill:#f3f1e4"/><circle cx="318.8" cy="19.2" r="6.5" style="fill:#f3f1e4"/><circle cx="248.6" cy="142.2" r="6.5" style="fill:#f3f1e4"/><circle cx="73.1" cy="200.0" r="6.5" style="fill:#f3f1e4"/><circle cx="108.2" cy="200.0" r="6.5" style="fill:#f3f1e4"/><circle cx="178.4" cy="127.7" r="6.5" style="fill:#f3f1e4"/><circle cx="318.8" cy="69.8" r="6.5" style="fill:#f3f1e4"/><circle cx="178.4" cy="106.0" r="6.5" style="fill:#f3f1e4"/><circle cx="283.7" cy="149.4" r="6.5" style="fill:#f3f1e4"/></svg></div></div>
+<p class="t tA"><b>答</b>：<span>膝蓋越痠的晚上，點越靠右。隔天雨下得多，點就越高。</span></p>
+<p class="t tQ"><b>問</b>：<span>往右上角跑，就是痠得越多，雨也下得越多。</span></p>
+<p class="t tG"><b>警衛伯伯</b>：<span>看吧，連圖都站在我這邊。</span></p>
+<h3 class="keep" id="n二_2">點會排成什麼樣子</h3>
+<p class="t tZ"><b>阿哲</b>：<span>那如果往右下角跑呢？</span></p>
+<p class="t tA"><b>答</b>：<span>就是一個越多，另一個越少。像天氣越冷，賣掉的冰越少。</span></p>
+<p class="t tQ"><b>問</b>：<span>如果到處都是呢？</span></p>
+<p class="t tA"><b>答</b>：<span>那就是看不出關係。像你家的門牌號碼，跟你的身高。</span></p>
+<p class="t tJ"><b>小婕</b>：<span>也有彎的吧。房間太冷睡不好，太熱也睡不好。</span></p>
+<p class="t tA"><b>答</b><i>（拿了一張紙，畫了四個小圖）</i>：<span>對，這幾種都有。</span></p>
+<figure><svg class="fg" viewBox="0 0 440 280" role="img" aria-label="四張小圖：點往右上角跑、往右下角跑、到處都是、轉一個彎"><path class="ln" d="M22,8 V104 H200"/><circle cx="34" cy="86.6292" r="5" class="b5"/><circle cx="48" cy="79.8981" r="5" class="b5"/><circle cx="62" cy="79.1618" r="5" class="b5"/><circle cx="76" cy="76.564" r="5" class="b5"/><circle cx="90" cy="74.5853" r="5" class="b5"/><circle cx="104" cy="57.4607" r="5" class="b5"/><circle cx="118" cy="54.3569" r="5" class="b5"/><circle cx="132" cy="43.3477" r="5" class="b5"/><circle cx="146" cy="43.4256" r="5" class="b5"/><circle cx="160" cy="30.6533" r="5" class="b5"/><circle cx="174" cy="32.5496" r="5" class="b5"/><circle cx="188" cy="17.6086" r="5" class="b5"/><text x="111" y="124" style="font-weight:700;font-size:17px">往右上角跑</text><path class="ln" d="M242,8 V104 H420"/><circle cx="254" cy="17.7492" r="5" class="b5"/><circle cx="268" cy="23.5418" r="5" class="b5"/><circle cx="282" cy="35.3291" r="5" class="b5"/><circle cx="296" cy="45.2549" r="5" class="b5"/><circle cx="310" cy="55.7999" r="5" class="b5"/><circle cx="324" cy="51.1989" r="5" class="b5"/><circle cx="338" cy="60.6187" r="5" class="b5"/><circle cx="352" cy="62.1331" r="5" class="b5"/><circle cx="366" cy="74.7347" r="5" class="b5"/><circle cx="380" cy="74.4861" r="5" class="b5"/><circle cx="394" cy="88.9059" r="5" class="b5"/><circle cx="408" cy="86.4886" r="5" class="b5"/><text x="331" y="124" style="font-weight:700;font-size:17px">往右下角跑</text><path class="ln" d="M22,150 V246 H200"/><circle cx="34" cy="215.4" r="5" class="b5"/><circle cx="48" cy="170.3" r="5" class="b5"/><circle cx="62" cy="231.8" r="5" class="b5"/><circle cx="76" cy="189.16" r="5" class="b5"/><circle cx="90" cy="162.1" r="5" class="b5"/><circle cx="104" cy="221.96" r="5" class="b5"/><circle cx="118" cy="199" r="5" class="b5"/><circle cx="132" cy="235.9" r="5" class="b5"/><circle cx="146" cy="178.5" r="5" class="b5"/><circle cx="160" cy="208.84" r="5" class="b5"/><circle cx="174" cy="166.2" r="5" class="b5"/><circle cx="188" cy="227.7" r="5" class="b5"/><text x="111" y="266" style="font-weight:700;font-size:17px">到處都是</text><path class="ln" d="M242,150 V246 H420"/><circle cx="254" cy="228.914" r="5" class="b5"/><circle cx="268" cy="206.268" r="5" class="b5"/><circle cx="282" cy="191.693" r="5" class="b5"/><circle cx="296" cy="180.473" r="5" class="b5"/><circle cx="310" cy="174.097" r="5" class="b5"/><circle cx="324" cy="163.107" r="5" class="b5"/><circle cx="338" cy="165.002" r="5" class="b5"/><circle cx="352" cy="166.626" r="5" class="b5"/><circle cx="366" cy="179.375" r="5" class="b5"/><circle cx="380" cy="188.887" r="5" class="b5"/><circle cx="394" cy="211.673" r="5" class="b5"/><circle cx="408" cy="228.829" r="5" class="b5"/><text x="331" y="266" style="font-weight:700;font-size:17px">轉一個彎</text></svg><p class="cap">點會排成這幾種樣子</p></figure>
+<h3 class="keep" id="n二_3">眼睛不一樣</h3>
+<p class="t tG"><b>警衛伯伯</b>：<span>我看這圖，很準，有八分。</span></p>
+<p class="t tZ"><b>阿哲</b>：<span>我看只有五分。中間那幾個點亂七八糟的。</span></p>
+<p class="nr">小婕把筆電轉過來，左右各有一張圖。</p>
+<p class="t tJ"><b>小婕</b>：<span>那這兩張，哪一張的關係比較強？</span></p>
+<figure><svg class="fg" viewBox="0 0 440 216" role="img" aria-label="同樣的十個點，左圖雨量畫到三十毫米，看起來往右上角跑；右圖雨量畫到一百毫米，點看起來都躺平了"><path class="ln" d="M52,30 V170 H212"/><text x="61.4" y="185" style="font-size:14px">0</text><text x="99.1" y="185" style="font-size:14px">2</text><text x="136.7" y="185" style="font-size:14px">4</text><text x="174.4" y="185" style="font-size:14px">6</text><text x="212" y="185" style="font-size:14px">8</text><text x="45" y="170" style="text-anchor:end;font-size:14px">0</text><text x="45" y="123.3" style="text-anchor:end;font-size:14px">10</text><text x="45" y="76.7" style="text-anchor:end;font-size:14px">20</text><text x="45" y="30" style="text-anchor:end;font-size:14px">30</text><text x="132" y="206" class="m" style="font-size:14.500px">膝蓋（分）</text><text x="32" y="10" class="m" style="text-anchor:start;font-size:14.500px">隔天的雨（毫米）</text><circle cx="136.7" cy="128" r="5.5" class="b5"/><circle cx="136.7" cy="123.3" r="5.5" class="b5"/><circle cx="193.2" cy="53.3" r="5.5" class="b5"/><circle cx="155.5" cy="132.7" r="5.5" class="b5"/><circle cx="61.4" cy="170" r="5.5" class="b5"/><circle cx="80.2" cy="170" r="5.5" class="b5"/><circle cx="117.9" cy="123.3" r="5.5" class="b5"/><circle cx="193.2" cy="86" r="5.5" class="b5"/><circle cx="117.9" cy="109.3" r="5.5" class="b5"/><circle cx="174.4" cy="137.3" r="5.5" class="b5"/><path class="ln" d="M274,30 V170 H432"/><text x="283.3" y="185" style="font-size:14px">0</text><text x="320.5" y="185" style="font-size:14px">2</text><text x="357.6" y="185" style="font-size:14px">4</text><text x="394.8" y="185" style="font-size:14px">6</text><text x="432" y="185" style="font-size:14px">8</text><text x="267" y="170" style="text-anchor:end;font-size:14px">0</text><text x="267" y="100" style="text-anchor:end;font-size:14px">50</text><text x="267" y="30" style="text-anchor:end;font-size:14px">100</text><text x="353" y="206" class="m" style="font-size:14.500px">膝蓋（分）</text><text x="254" y="10" class="m" style="text-anchor:start;font-size:14.500px">隔天的雨（毫米）</text><circle cx="357.6" cy="157.4" r="5.5" class="b5"/><circle cx="357.6" cy="156" r="5.5" class="b5"/><circle cx="413.4" cy="135" r="5.5" class="b5"/><circle cx="376.2" cy="158.8" r="5.5" class="b5"/><circle cx="283.3" cy="170" r="5.5" class="b5"/><circle cx="301.9" cy="170" r="5.5" class="b5"/><circle cx="339.1" cy="156" r="5.5" class="b5"/><circle cx="413.4" cy="144.8" r="5.5" class="b5"/><circle cx="339.1" cy="151.8" r="5.5" class="b5"/><circle cx="394.8" cy="160.2" r="5.5" class="b5"/></svg><p class="cap">同樣的十個晚上，只有直的那把尺不一樣</p></figure>
+<p class="t tZ"><b>阿哲</b>：<span>左邊！右邊的點都躺平了。</span></p>
+<p class="t tJ"><b>小婕</b>：<span>是同樣的十個晚上。我只是把右邊那張圖的雨量，一路畫到 100 毫米。</span></p>
+<p class="t tQ"><b>問</b>：<span>點沒有動，是尺動了。……眼睛也會被騙。</span></p>
+<p class="t tA"><b>答</b>：<span>所以圖一定要畫，畫了才知道長什麼樣子。可是要說關係有多強，不能只靠眼睛。</span></p>
+<p class="t tQ"><b>問</b>：<span>要有一個數字。</span></p>
+<p class="t tA"><b>答</b>：<span>明天來做一個。</span></p>
+<p class="nr">十個點留在黑板上。伯伯關燈以前，走過去數了一遍。</p>
+<p class="cs bx keep"><small>克勞蒂說</small>一張畫滿點的圖</p>
+<p class="bx nr">每一對數字畫成一個點，課本叫「散布圖」。往右上角跑，叫「正相關」。往右下角跑，叫「負相關」。</p>
+<p class="bx bz nr">散布圖要先看三件事：往哪個方向跑，是直的還是彎的，有沒有哪一個點離大家特別遠。</p>
+<p class="tk1"><small>今晚帶走一句話</small><span>先畫出來，</span><span>再開口。</span></p>
+<div class="full open" data-bg="yel" id="n三" data-ch="三" data-t="第三夜　加分和扣分"><span class="no">三</span><h2>加分和扣分</h2><p>怎麼把「一起變」變成數字？</p><svg viewBox="0 0 40 56" aria-hidden="true" style="fill:#33270a"><path d="M20 4C27 17 36 27 36 37A16 16 0 0 1 4 37C4 27 13 17 20 4z"/></svg></div>
+<p class="sc keep">休息室　禮拜四晚上，九點十分，毛毛雨剛停</p>
+<p class="nr">十個點都還在黑板上，一個也沒有少。</p>
+<p class="t tQ"><b>問</b>：<span>怎麼把「往右上角跑」變成一個數字？</span></p>
+<p class="t tA"><b>答</b>：<span>先問，什麼叫做「痠得多」？多，是跟誰比？</span></p>
+<p class="t tQ"><b>問</b>：<span>跟平常比。……就是跟平均比！</span></p>
+<p class="t tA"><b>答</b>：<span>十個晚上，膝蓋平均 4 分，雨平均 10 毫米。在這兩個地方各畫一條線。</span></p>
+<p class="keep t tQ"><b>問</b><i>（換了黃色的粉筆，畫一條直的、一條橫的）</i>：<span>黑板變成四塊了。</span></p>
+<div class="board"><div class="sf"><svg class="jz" viewBox="0 0 380 256" role="img" aria-label="十個點上加了兩條黃線，直的在膝蓋平均 4 分，橫的在雨平均 10 毫米" style="width:20em"><path d="M213.5 8V200M52 127.7H368" style="fill:none;stroke:#ffd55a;stroke-width:2.6;stroke-linecap:round" filter="url(#chalk)"/><text x="220.5" y="16" style="font-size:15px;font-weight:500;text-anchor:start;fill:#ffd55a">平均 4 分</text><text x="372" y="115.7" style="font-size:15px;font-weight:500;text-anchor:end;fill:#ffd55a">平均 10 毫米</text><path d="M48 6q2 99.0 -1 198M48 204q160.0 -2 320 1" style="fill:none;stroke:#f3f1e4;stroke-width:3;stroke-linecap:round" filter="url(#chalk)"/><text x="73.1" y="220" style="font-size:15px;font-weight:500;text-anchor:middle;fill:#f3f1e4">0</text><text x="143.3" y="220" style="font-size:15px;font-weight:500;text-anchor:middle;fill:#f3f1e4">2</text><text x="213.5" y="220" style="font-size:15px;font-weight:500;text-anchor:middle;fill:#f3f1e4">4</text><text x="283.7" y="220" style="font-size:15px;font-weight:500;text-anchor:middle;fill:#f3f1e4">6</text><text x="354.0" y="220" style="font-size:15px;font-weight:500;text-anchor:middle;fill:#f3f1e4">8</text><text x="40" y="200.0" style="font-size:15px;font-weight:500;text-anchor:end;fill:#f3f1e4">0</text><text x="40" y="127.7" style="font-size:15px;font-weight:500;text-anchor:end;fill:#f3f1e4">10</text><text x="40" y="55.4" style="font-size:15px;font-weight:500;text-anchor:end;fill:#f3f1e4">20</text><text x="210.0" y="242" style="font-size:16px;font-weight:500;text-anchor:middle;fill:#ffd55a">膝蓋（分）</text><g transform="translate(12 106.0) rotate(-90)"><text x="0" y="0" style="font-size:16px;font-weight:500;text-anchor:middle;fill:#ffd55a">隔天的雨（毫米）</text></g><circle cx="213.5" cy="134.9" r="6.5" style="fill:#f3f1e4"/><circle cx="213.5" cy="127.7" r="6.5" style="fill:#f3f1e4"/><circle cx="318.8" cy="19.2" r="6.5" style="fill:#f3f1e4"/><circle cx="248.6" cy="142.2" r="6.5" style="fill:#f3f1e4"/><circle cx="73.1" cy="200.0" r="6.5" style="fill:#f3f1e4"/><circle cx="108.2" cy="200.0" r="6.5" style="fill:#f3f1e4"/><circle cx="178.4" cy="127.7" r="6.5" style="fill:#f3f1e4"/><circle cx="318.8" cy="69.8" r="6.5" style="fill:#f3f1e4"/><circle cx="178.4" cy="106.0" r="6.5" style="fill:#f3f1e4"/><circle cx="283.7" cy="149.4" r="6.5" style="fill:#f3f1e4"/></svg></div></div>
+<h3 class="keep" id="n三_1">同一邊，加分</h3>
+<p class="t tA"><b>答</b>：<span>右上角這一塊，是什麼樣的晚上？</span></p>
+<p class="t tQ"><b>問</b>：<span>比平常痠，雨也比平常多。</span></p>
+<p class="t tA"><b>答</b>：<span>左下角呢？</span></p>
+<p class="t tQ"><b>問</b>：<span>比平常不痠，雨也比平常少。……這兩塊都是「一起變」。</span></p>
+<p class="t tA"><b>答</b>：<span>一個往上，另一個也往上。一個往下，另一個也往下。這兩塊的點，加分。</span></p>
+<p class="keep t tQ"><b>問</b>：<span>左上角是不怎麼痠，雨卻很多。右下角是很痠，雨卻很少。這兩塊不同調，扣分。</span></p>
+<div class="board"><div class="sf"><svg class="jz" viewBox="0 0 380 256" role="img" aria-label="右上和左下兩塊寫著加分，左上和右下兩塊寫著扣分" style="width:20em"><path d="M213.5 8V200M52 127.7H368" style="fill:none;stroke:#ffd55a;stroke-width:2.6;stroke-linecap:round" filter="url(#chalk)"/><path d="M48 6q2 99.0 -1 198M48 204q160.0 -2 320 1" style="fill:none;stroke:#f3f1e4;stroke-width:3;stroke-linecap:round" filter="url(#chalk)"/><text x="73.1" y="220" style="font-size:15px;font-weight:500;text-anchor:middle;fill:#f3f1e4">0</text><text x="143.3" y="220" style="font-size:15px;font-weight:500;text-anchor:middle;fill:#f3f1e4">2</text><text x="213.5" y="220" style="font-size:15px;font-weight:500;text-anchor:middle;fill:#f3f1e4">4</text><text x="283.7" y="220" style="font-size:15px;font-weight:500;text-anchor:middle;fill:#f3f1e4">6</text><text x="354.0" y="220" style="font-size:15px;font-weight:500;text-anchor:middle;fill:#f3f1e4">8</text><text x="40" y="200.0" style="font-size:15px;font-weight:500;text-anchor:end;fill:#f3f1e4">0</text><text x="40" y="127.7" style="font-size:15px;font-weight:500;text-anchor:end;fill:#f3f1e4">10</text><text x="40" y="55.4" style="font-size:15px;font-weight:500;text-anchor:end;fill:#f3f1e4">20</text><text x="210.0" y="242" style="font-size:16px;font-weight:500;text-anchor:middle;fill:#ffd55a">膝蓋（分）</text><g transform="translate(12 106.0) rotate(-90)"><text x="0" y="0" style="font-size:16px;font-weight:500;text-anchor:middle;fill:#ffd55a">隔天的雨（毫米）</text></g><circle cx="213.5" cy="134.9" r="6.5" style="fill:#f3f1e4"/><circle cx="213.5" cy="127.7" r="6.5" style="fill:#f3f1e4"/><circle cx="318.8" cy="19.2" r="6.5" style="fill:#f3f1e4"/><circle cx="248.6" cy="142.2" r="6.5" style="fill:#f3f1e4"/><circle cx="73.1" cy="200.0" r="6.5" style="fill:#f3f1e4"/><circle cx="108.2" cy="200.0" r="6.5" style="fill:#f3f1e4"/><circle cx="178.4" cy="127.7" r="6.5" style="fill:#f3f1e4"/><circle cx="318.8" cy="69.8" r="6.5" style="fill:#f3f1e4"/><circle cx="178.4" cy="106.0" r="6.5" style="fill:#f3f1e4"/><circle cx="283.7" cy="149.4" r="6.5" style="fill:#f3f1e4"/><text x="252.1" y="29.4" style="font-size:24px;font-weight:700;text-anchor:middle;fill:#ffd55a">加分</text><text x="122.2" y="175.4" style="font-size:24px;font-weight:700;text-anchor:middle;fill:#ffd55a">加分</text><text x="129.2" y="29.4" style="font-size:24px;font-weight:700;text-anchor:middle;fill:#ffd55a">扣分</text><text x="325.9" y="185.5" style="font-size:24px;font-weight:700;text-anchor:middle;fill:#ffd55a">扣分</text></svg></div></div>
+<p class="t tZ"><b>阿哲</b>：<span>一個點加一分？</span></p>
+<p class="t tA"><b>答</b>：<span>離黃線越遠，分數越多。看最高的那個點，膝蓋 7 分，雨 25 毫米。</span></p>
+<p class="t tQ"><b>問</b>：<span>膝蓋比平均多 3，雨比平均多 15。</span></p>
+<p class="t tA"><b>答</b>：<span>兩個乘起來，加 45 分。</span></p>
+<p class="t tQ"><b>問</b>：<span>那右下角那個，膝蓋 6 分，雨 7 毫米。膝蓋多 2，雨少 3……乘起來是負 6，剛好就是扣 6 分！</span></p>
+<p class="t tA"><b>答</b>：<span>壓在黃線上的，乘起來是 0，不加也不扣。</span></p>
+<div class="play" data-k="signs"><p class="pt2">換你數：一個點一個點，加分還是扣分</p><svg class="fg sg" viewBox="0 0 440 216" role="img" aria-label="十個點和兩條平均線"></svg><p class="msg" aria-live="polite"></p><div class="btns"><button type="button" data-n="1">下一個點</button><button type="button" data-n="0" class="w">重新開始</button></div></div>
+<h3 class="keep" id="n三_2">最多可以拿幾分</h3>
+<p class="keep nr">小婕敲了幾下鍵盤，十個晚上全部算完。我把黑板擦乾淨，寫下她念的數字。</p>
+<div class="board"><div class="sf"><svg class="jz" viewBox="0 0 380 114" role="img" aria-label="加分的一共 139 分，扣分的一共 11 分，139 減 11 是 128 分" style="width:19em"><text x="16" y="22" style="font-size:20px;font-weight:500;text-anchor:start;fill:#f3f1e4">加分的，一共 139 分</text><text x="16" y="56" style="font-size:20px;font-weight:500;text-anchor:start;fill:#f3f1e4">扣分的，一共 11 分</text><text x="16" y="90" style="font-size:20px;font-weight:500;text-anchor:start;fill:#ffd55a">139 − 11 = 128 分</text></svg></div></div>
+<p class="t tQ"><b>問</b>：<span>128 分！……很高嗎？</span></p>
+<p class="t tA"><b>答</b>：<span>不知道。如果雨改用公分來記，每個數字都變成十分之一，就只剩 12.8 分。</span></p>
+<p class="t tQ"><b>問</b>：<span>雨又沒有變少，分數卻變少了。這個分數不能拿去跟別人比。</span></p>
+<p class="t tA"><b>答</b>：<span>所以要再問一句：如果膝蓋和雨的步調完全一致，最多可以拿幾分？</span></p>
+<p class="t tJ"><b>小婕</b>：<span>這十個晚上，最多是 160 分。雨如果用公分記，最多就是 16 分。</span></p>
+<p class="t tZ"><b>阿哲</b>：<span>最高分也會一起變小！</span></p>
+<p class="keep t tQ"><b>問</b><i>（接著寫）</i>：<span>拿到 128 分，滿分 160 分。128 除以 160……0.8。</span></p>
+<div class="board"><div class="sf"><svg class="jz" viewBox="0 0 380 182" role="img" aria-label="139 減 11 是 128 分，滿分 160 分，128 除以 160 是 0.80" style="width:19em"><text x="16" y="22" style="font-size:20px;font-weight:500;text-anchor:start;fill:#f3f1e4">加分的，一共 139 分</text><text x="16" y="56" style="font-size:20px;font-weight:500;text-anchor:start;fill:#f3f1e4">扣分的，一共 11 分</text><text x="16" y="90" style="font-size:20px;font-weight:500;text-anchor:start;fill:#ffd55a">139 − 11 = 128 分</text><text x="16" y="124" style="font-size:20px;font-weight:500;text-anchor:start;fill:#f3f1e4">滿分 160 分</text><text x="16" y="158" style="font-size:20px;font-weight:500;text-anchor:start;fill:#ffd55a">128 ÷ 160 = 0.80</text></svg></div></div>
+<p class="t tA"><b>答</b>：<span>現在不管用毫米還是公分，都是 0.8。</span></p>
+<p class="t tQ"><b>問</b>：<span>如果步調完全一致呢？</span></p>
+<p class="t tA"><b>答</b>：<span>就是 1。完全相反，每次都唱反調，就是負 1。看不出一起往上或往下，就在 0 附近。</span></p>
+<p class="t tG"><b>警衛伯伯</b><i>（從門口探頭）</i>：<span>0.8！我就說有八分。</span></p>
+<h3 class="keep" id="n三_3">走廊上的聲音</h3>
+<p class="keep nr">散會以前，我擦掉算式，把結果寫在黑板角落，照老規矩，外面畫一個框。</p>
+<div class="board"><div class="sf"><svg class="jz" viewBox="0 0 380 58" role="img" aria-label="黑板擦乾淨了，角落的框裡寫著：一起變的分數 0.80" style="width:19em"><g transform="translate(0 5)"><path d="M104 4q2 19.5 -1 39M372 4q-2 19.5 1 39M104 4q134.0 -2 268 1M104 43q134.0 2 268 -1" style="fill:none;stroke:#f3f1e4;stroke-width:2.6;stroke-linecap:round" filter="url(#chalk)"/><text x="238.0" y="24" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a">一起變的分數 0.80</text></g></svg></div></div>
+<p class="nr">伯伯看到框，點點頭，出去巡最後一圈。</p>
+<p class="nr">過了一會兒，走廊上傳來「碰」的一聲。</p>
+<p class="t tZ"><b>阿哲</b>：<span>伯伯？</span></p>
+<p class="t tG"><b>警衛伯伯</b><i>（在走廊那一頭）</i>：<span>沒事！誰把書車停在這裡啦。</span></p>
+<div class="play" data-k="guess"><p class="pt2">換你猜：這張圖，一起變的分數是多少</p><svg class="fg sg" viewBox="0 0 440 160" role="img" aria-label="隨機產生的二十個點"></svg><label>我猜 <output class="o">0.0</output><input type="range" min="-10" max="10" value="0" step="1" aria-label="猜一個分數"></label><p class="msg" aria-live="polite"></p><div class="btns"><button type="button" data-n="1">看答案</button><button type="button" data-n="0" class="w">換一張圖</button></div></div>
+<p class="cs bx keep"><small>克勞蒂說</small>這個分數叫做相關係數</p>
+<p class="bx nr">每個點離兩條平均線多遠，課本叫「離差」。兩個離差相乘，全部加起來，再平均一下，叫「共變異數」。</p>
+<p class="bx nr">共變異數除以它最多能到的大小，就是「相關係數」，用字母 r 表示，永遠在負 1 和 1 之間。</p>
+<p class="bx bz nr">英國的高爾頓在 1888 年發表了量「一起變」的想法，皮爾森在 1896 年把今天的算法整理出來。</p>
+<p class="tk1"><small>今晚帶走一句話</small><span>一起往上，</span><span>一起往下，</span><span>才叫一起變。</span></p>
+<div class="full open" data-bg="yel" id="n四" data-ch="四" data-t="第四夜　隨便翻一頁"><span class="no">四</span><h2>隨便翻一頁</h2><p>沒有關係，也會有高分嗎？</p><svg viewBox="0 0 40 56" aria-hidden="true" style="fill:#33270a"><path d="M20 4C27 17 36 27 36 37A16 16 0 0 1 4 37C4 27 13 17 20 4z"/></svg></div>
+<p class="sc keep">休息室　禮拜五晚上，九點十分，難得有星星</p>
+<p class="nr">黑板角落的框還在：一起變的分數，0.80。</p>
+<p class="t tQ"><b>問</b>：<span>0.8 很高了吧。散會。</span></p>
+<p class="t tA"><b>答</b>：<span>等一下。秋天換椅子的時候，我們學到什麼？</span></p>
+<p class="t tQ"><b>問</b>：<span>……先看運氣能跑多遠。</span></p>
+<p class="t tA"><b>答</b>：<span>所以要找兩個一定沒有關係的東西，照樣算一次分數。</span></p>
+<h3 class="keep" id="n四_1">兩本小說</h3>
+<p class="nr">書架旁邊有兩本還沒上架的小說。阿哲拿一本，小婕拿一本。</p>
+<p class="t tA"><b>答</b>：<span>兩個人同時隨便翻開，念出頁碼。阿哲翻到第幾頁，會影響小婕嗎？</span></p>
+<p class="t tZ"><b>阿哲</b>：<span>不會，我又沒有偷看她。</span></p>
+<p class="keep nr">翻了三次，我把頁碼寫上黑板。</p>
+<div class="board"><div class="sf"><svg class="jz" viewBox="0 0 380 196" role="img" aria-label="三次的頁碼。阿哲 50、120、162，小婕 70、268、270。角落的框：一起變的分數 0.80" style="width:19em"><text x="170" y="20" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a">阿哲</text><text x="290" y="20" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a">小婕</text><path d="M110 10q2 66.0 -1 132M20 38q170.0 -2 340 1" style="fill:none;stroke:#f3f1e4;stroke-width:2.8;stroke-linecap:round" filter="url(#chalk)"/><text x="62" y="62" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a">第 一 次</text><text x="170" y="62" style="font-size:20px;font-weight:500;text-anchor:middle;fill:#f3f1e4">50</text><text x="290" y="62" style="font-size:20px;font-weight:500;text-anchor:middle;fill:#f3f1e4">70</text><text x="62" y="94" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a">第 二 次</text><text x="170" y="94" style="font-size:20px;font-weight:500;text-anchor:middle;fill:#f3f1e4">120</text><text x="290" y="94" style="font-size:20px;font-weight:500;text-anchor:middle;fill:#f3f1e4">268</text><text x="62" y="126" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a">第 三 次</text><text x="170" y="126" style="font-size:20px;font-weight:500;text-anchor:middle;fill:#f3f1e4">162</text><text x="290" y="126" style="font-size:20px;font-weight:500;text-anchor:middle;fill:#f3f1e4">270</text><g transform="translate(0 146)"><path d="M104 4q2 19.5 -1 39M372 4q-2 19.5 1 39M104 4q134.0 -2 268 1M104 43q134.0 2 268 -1" style="fill:none;stroke:#f3f1e4;stroke-width:2.6;stroke-linecap:round" filter="url(#chalk)"/><text x="238.0" y="24" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a">一起變的分數 0.80</text></g></svg></div></div>
+<p class="t tJ"><b>小婕</b><i>（按了幾個鍵）</i>：<span>三對頁碼，分數是 0.93。</span></p>
+<p class="t tQ"><b>問</b>：<span>0.93？比伯伯的膝蓋還準！</span></p>
+<p class="t tZ"><b>阿哲</b>：<span>我跟小婕心有靈犀。</span></p>
+<p class="t tJ"><b>小婕</b>：<span>沒有。</span></p>
+<p class="t tA"><b>答</b>：<span>三個點，要排得像一條線很容易。你們再翻七次。</span></p>
+<p class="keep nr">書頁嘩啦嘩啦地響。翻完十次，小婕又算了一遍。</p>
+<div class="board"><div class="sf"><svg class="jz" viewBox="0 0 380 272" role="img" aria-label="十次的頁碼。阿哲 50、小婕 70，阿哲 120、小婕 268，阿哲 162、小婕 270，阿哲 30、小婕 65，阿哲 44、小婕 165，阿哲 126、小婕 245，阿哲 134、小婕 64，阿哲 250、小婕 18，阿哲 281、小婕 113，阿哲 239、小婕 287。角落的框：一起變的分數 0.80" style="width:19em"><text x="50" y="20" style="font-size:16.5px;font-weight:500;text-anchor:middle;fill:#ffd55a">阿哲</text><text x="135" y="20" style="font-size:16.5px;font-weight:500;text-anchor:middle;fill:#ffd55a">小婕</text><text x="245" y="20" style="font-size:16.5px;font-weight:500;text-anchor:middle;fill:#ffd55a">阿哲</text><text x="330" y="20" style="font-size:16.5px;font-weight:500;text-anchor:middle;fill:#ffd55a">小婕</text><path d="M190 10q2 103.0 -1 206M8 40q182.0 -2 364 1" style="fill:none;stroke:#f3f1e4;stroke-width:2.8;stroke-linecap:round" filter="url(#chalk)"/><text x="50" y="64" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#f3f1e4">50</text><text x="135" y="64" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#f3f1e4">70</text><text x="50" y="97" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#f3f1e4">120</text><text x="135" y="97" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#f3f1e4">268</text><text x="50" y="130" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#f3f1e4">162</text><text x="135" y="130" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#f3f1e4">270</text><text x="50" y="163" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#f3f1e4">30</text><text x="135" y="163" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#f3f1e4">65</text><text x="50" y="196" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#f3f1e4">44</text><text x="135" y="196" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#f3f1e4">165</text><text x="245" y="64" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#f3f1e4">126</text><text x="330" y="64" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#f3f1e4">245</text><text x="245" y="97" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#f3f1e4">134</text><text x="330" y="97" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#f3f1e4">64</text><text x="245" y="130" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#f3f1e4">250</text><text x="330" y="130" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#f3f1e4">18</text><text x="245" y="163" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#f3f1e4">281</text><text x="330" y="163" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#f3f1e4">113</text><text x="245" y="196" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#f3f1e4">239</text><text x="330" y="196" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#f3f1e4">287</text><g transform="translate(0 224)"><path d="M104 4q2 19.5 -1 39M372 4q-2 19.5 1 39M104 4q134.0 -2 268 1M104 43q134.0 2 268 -1" style="fill:none;stroke:#f3f1e4;stroke-width:2.6;stroke-linecap:round" filter="url(#chalk)"/><text x="238.0" y="24" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a">一起變的分數 0.80</text></g></svg></div></div>
+<p class="t tQ"><b>問</b>：<span>剩下 0.10。</span></p>
+<p class="t tZ"><b>阿哲</b>：<span>靈犀不見了。</span></p>
+<p class="t tJ"><b>小婕</b>：<span>本來就沒有。</span></p>
+<h3 class="keep" id="n四_2">一千回</h3>
+<p class="t tA"><b>答</b>：<span>一回看不出什麼，請電腦也來翻書。</span></p>
+<p class="t tJ"><b>小婕</b>：<span>我讓電腦每一回翻三次，翻了一千回。再換成每一回翻十次，也翻一千回。</span></p>
+<figure><svg class="fg" viewBox="0 0 440 292" role="img" aria-label="兩張分數的分布圖。每回翻三次，分數到處都是，靠近正負一的最多；每回翻十次，分數大多擠在零附近"><rect x="21.5" y="26.6324" width="17" height="85.3676" rx="2" class="b5"/><rect x="41.5" y="76.5882" width="17" height="35.4118" rx="2" class="b5"/><rect x="61.5" y="72.1618" width="17" height="39.8382" rx="2" class="b2"/><rect x="81.5" y="88.6029" width="17" height="23.3971" rx="2" class="b2"/><rect x="101.5" y="89.8676" width="17" height="22.1324" rx="2" class="b2"/><rect x="121.5" y="89.2353" width="17" height="22.7647" rx="2" class="b2"/><rect x="141.5" y="92.3971" width="17" height="19.6029" rx="2" class="b2"/><rect x="161.5" y="90.5" width="17" height="21.5" rx="2" class="b2"/><rect x="181.5" y="88.6029" width="17" height="23.3971" rx="2" class="b2"/><rect x="201.5" y="94.2941" width="17" height="17.7059" rx="2" class="b2"/><rect x="221.5" y="93.6618" width="17" height="18.3382" rx="2" class="b2"/><rect x="241.5" y="91.1324" width="17" height="20.8676" rx="2" class="b2"/><rect x="261.5" y="82.9118" width="17" height="29.0882" rx="2" class="b2"/><rect x="281.5" y="90.5" width="17" height="21.5" rx="2" class="b2"/><rect x="301.5" y="89.2353" width="17" height="22.7647" rx="2" class="b2"/><rect x="321.5" y="82.9118" width="17" height="29.0882" rx="2" class="b2"/><rect x="341.5" y="90.5" width="17" height="21.5" rx="2" class="b2"/><rect x="361.5" y="81.6471" width="17" height="30.3529" rx="2" class="b2"/><rect x="381.5" y="70.2647" width="17" height="41.7353" rx="2" class="b5"/><rect x="401.5" y="26" width="17" height="86" rx="2" class="b5"/><path class="ln" d="M14,112 H426"/><text x="20" y="127" style="font-size:14px">−1</text><text x="120" y="127" style="font-size:14px">−0.5</text><text x="220" y="127" style="font-size:14px">0</text><text x="320" y="127" style="font-size:14px">0.5</text><text x="420" y="127" style="font-size:14px">1</text><text x="220" y="12" style="font-weight:700;font-size:16px">每一回翻 3 次</text><rect x="41.5" y="259.902" width="17" height="2.09756" rx="2" class="b5"/><rect x="61.5" y="253.61" width="17" height="8.39024" rx="2" class="b2"/><rect x="81.5" y="253.61" width="17" height="8.39024" rx="2" class="b2"/><rect x="101.5" y="243.821" width="17" height="18.1789" rx="2" class="b2"/><rect x="121.5" y="213.756" width="17" height="48.2439" rx="2" class="b2"/><rect x="141.5" y="209.561" width="17" height="52.439" rx="2" class="b2"/><rect x="161.5" y="200.472" width="17" height="61.5285" rx="2" class="b2"/><rect x="181.5" y="191.382" width="17" height="70.6179" rx="2" class="b2"/><rect x="201.5" y="176" width="17" height="86" rx="2" class="b2"/><rect x="221.5" y="178.098" width="17" height="83.9024" rx="2" class="b2"/><rect x="241.5" y="189.285" width="17" height="72.7154" rx="2" class="b2"/><rect x="261.5" y="202.569" width="17" height="59.4309" rx="2" class="b2"/><rect x="281.5" y="217.252" width="17" height="44.748" rx="2" class="b2"/><rect x="301.5" y="228.439" width="17" height="33.561" rx="2" class="b2"/><rect x="321.5" y="238.228" width="17" height="23.7724" rx="2" class="b2"/><rect x="341.5" y="248.016" width="17" height="13.9837" rx="2" class="b2"/><rect x="361.5" y="253.61" width="17" height="8.39024" rx="2" class="b2"/><rect x="381.5" y="259.203" width="17" height="2.79675" rx="2" class="b5"/><path class="ln" d="M14,262 H426"/><text x="20" y="277" style="font-size:14px">−1</text><text x="120" y="277" style="font-size:14px">−0.5</text><text x="220" y="277" style="font-size:14px">0</text><text x="320" y="277" style="font-size:14px">0.5</text><text x="420" y="277" style="font-size:14px">1</text><text x="220" y="162" style="font-weight:700;font-size:16px">每一回翻 10 次</text></svg><p class="cap">柱子越高，回數越多。藍色的，是離 0 有 0.8 以上的。</p></figure>
+<p class="t tQ"><b>問</b>：<span>只翻三次的時候，分數到處都是，連 1 旁邊都有好多。</span></p>
+<p class="t tJ"><b>小婕</b>：<span>只翻三次，離 0 有 0.8 以上的，不管是正的還是負的，一千回裡有 393 回。</span></p>
+<p class="t tA"><b>答</b>：<span>翻十次呢？</span></p>
+<p class="t tJ"><b>小婕</b>：<span>只有 7 回。</span></p>
+<p class="t tQ"><b>問</b>：<span>同樣是 0.8，三個晚上的 0.8 不算什麼，十個晚上的 0.8 就很難得。</span></p>
+<h3 class="keep" id="n四_3">畫線</h3>
+<p class="t tA"><b>答</b>：<span>跟換椅子那次一樣，先畫一條分界線。光靠運氣，一百次裡大約只有五次會超過的地方。</span></p>
+<p class="t tZ"><b>阿哲</b>：<span>這我記得，像遊樂園的身高線。</span></p>
+<p class="t tA"><b>答</b>：<span>十對數字，這條線在 0.63。負的那一邊也有一條，在負 0.63。</span></p>
+<p class="t tJ"><b>小婕</b>：<span>我那一千回，跑到線外面的有 49 回。</span></p>
+<p class="keep t tQ"><b>問</b><i>（擦掉頁碼，畫了一條長長的尺）</i>：<span>伯伯的膝蓋是 0.80，在分界線外面。不容易只是運氣。</span></p>
+<div class="board"><div class="sf"><svg class="jz" viewBox="0 0 380 182" role="img" aria-label="從負一到一的一把尺，正負 0.63 各有一條分界線，伯伯的膝蓋 0.80 在線外面。角落的框：一起變的分數 0.80" style="width:19em"><path d="M25 82q2 8.0 -1 16M190 82q-2 8.0 1 16M355 82q-6 8.0 3 16" style="fill:none;stroke:#f3f1e4;stroke-width:2.8;stroke-linecap:round" filter="url(#chalk)"/><path d="M25 90q165.0 -2 330 1" style="fill:none;stroke:#f3f1e4;stroke-width:3;stroke-linecap:round" filter="url(#chalk)"/><text x="25" y="114" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#f3f1e4">−1</text><text x="190" y="114" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#f3f1e4">0</text><text x="355" y="114" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#f3f1e4">1</text><path d="M85.7 60V104M294.3 60V104" style="stroke:#ffd55a;stroke-width:4;stroke-linecap:round" filter="url(#chalk)"/><text x="85.7" y="46" style="font-size:16px;font-weight:500;text-anchor:middle;fill:#ffd55a">分界線 −0.63</text><text x="272.3" y="46" style="font-size:16px;font-weight:500;text-anchor:middle;fill:#ffd55a">分界線 0.63</text><circle cx="322.0" cy="90" r="8" style="fill:#f3f1e4"/><path d="M322.0 80V26" style="stroke:#f3f1e4;stroke-width:2;stroke-dasharray:4 5"/><text x="374" y="14" style="font-size:16px;font-weight:500;text-anchor:end;fill:#f3f1e4">伯伯的膝蓋 0.80</text><g transform="translate(0 134)"><path d="M104 4q2 19.5 -1 39M372 4q-2 19.5 1 39M104 4q134.0 -2 268 1M104 43q134.0 2 268 -1" style="fill:none;stroke:#f3f1e4;stroke-width:2.6;stroke-linecap:round" filter="url(#chalk)"/><text x="238.0" y="24" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a">一起變的分數 0.80</text></g></svg></div></div>
+<p class="t tG"><b>警衛伯伯</b><i>（一拐一拐走進來）</i>：<span>今天沒下雨？</span></p>
+<p class="t tZ"><b>阿哲</b>：<span>沒有，外面都是星星。</span></p>
+<p class="nr">伯伯摸摸膝蓋，沒有說話。</p>
+<p class="keep nr">散會以前，我擦掉那把尺，在框裡補上一行。</p>
+<div class="board"><div class="sf"><svg class="jz" viewBox="0 0 380 84" role="img" aria-label="角落的框：一起變的分數 0.80，分界線 0.63" style="width:19em"><g transform="translate(0 5)"><path d="M104 4q2 33.0 -1 66M372 4q-2 33.0 1 66M104 4q134.0 -2 268 1M104 70q134.0 2 268 -1" style="fill:none;stroke:#f3f1e4;stroke-width:2.6;stroke-linecap:round" filter="url(#chalk)"/><text x="238.0" y="24" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a">一起變的分數 0.80</text><text x="238.0" y="51" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a">分界線 0.63</text></g></svg></div></div>
+<div class="play" data-k="pages"><p class="pt2">換你翻：兩本沒有關係的書</p><label>每一回翻 <output class="o">10</output> 次<input type="range" min="3" max="40" value="10" step="1" aria-label="每一回翻幾次"></label><div class="btns"><button type="button" data-n="1">翻一回</button><button type="button" data-n="1000">翻一千回</button></div><p class="msg" aria-live="polite"></p><svg class="fg sg" viewBox="0 0 440 132" role="img" aria-label="分數的分布"></svg></div>
+<p class="cs bx keep"><small>克勞蒂說</small>點越少，分界線越遠</p>
+<p class="bx nr">數字越少，運氣越容易演出一場好戲，所以分界線越遠。三對數字，線在 0.997。十對，在 0.63。一百對，在 0.20。</p>
+<p class="bx bz nr">「膝蓋和雨完全沒有關係」這個想像中的世界，課本叫「虛無假設」。那條分界線，課本叫「臨界值」。</p>
+<p class="cs bx keep"><small>克勞蒂說</small>什麼時候要小心</p>
+<p class="bx bz nr">這條線假設每個晚上互不影響。可是天氣常常一連幾天都差不多，連著的十個晚上，沒有十個那麼多。所以剛好過線的時候，不要太得意。</p>
+<p class="tk1"><small>今晚帶走一句話</small><span>分數高不高，</span><span>要先看有幾個點。</span></p>
+<div class="full open" data-bg="yel" id="n五" data-ch="五" data-t="第五夜　離大家很遠的點"><span class="no">五</span><h2>離大家很遠的點</h2><p>一個點，能改變多少？</p><svg viewBox="0 0 40 56" aria-hidden="true" style="fill:#33270a"><path d="M20 4C27 17 36 27 36 37A16 16 0 0 1 4 37C4 27 13 17 20 4z"/></svg></div>
+<p class="sc keep">休息室　禮拜六晚上，九點十分，又冷又濕</p>
+<p class="nr">黑板上只有角落那個框。我把這個禮拜的日誌翻開。</p>
+<p class="t tQ"><b>問</b>：<span>禮拜二、禮拜三、禮拜四，這三個晚上也可以加進來了。</span></p>
+<p class="t tZ"><b>阿哲</b>：<span>昨天晚上的呢？</span></p>
+<p class="keep t tA"><b>答</b>：<span>昨晚的要配今天的雨。今天還沒過完。</span></p>
+<div class="paper log"><h4>巡邏日誌</h4><p><b>禮拜二</b>膝蓋 6 分，隔天 11 毫米</p><p><b>禮拜三</b>膝蓋 2 分，隔天 1 毫米</p><p><b>禮拜四</b>膝蓋 9 分，隔天 0 毫米</p></div>
+<p class="t tJ"><b>小婕</b>：<span>加上這三個，十三個晚上重算一次。</span></p>
+<p class="t tQ"><b>問</b>：<span>一定更高！</span></p>
+<p class="t tJ"><b>小婕</b>：<span>0.45。</span></p>
+<p class="t tQ"><b>問</b>：<span>……什麼？</span></p>
+<h3 class="keep" id="n五_1">那個點是誰</h3>
+<p class="keep t tA"><b>答</b><i>（在黑板上把十三個點重新畫一遍）</i>：<span>先別急著算，先看圖。</span></p>
+<div class="board"><div class="sf"><svg class="jz" viewBox="0 0 380 336" role="img" aria-label="散布圖上有十三個點，十二個往右上角跑，右下角有一個點離大家很遠，圈起來寫著禮拜四。角落的框：一起變的分數 0.80，分界線 0.63" style="width:20em"><path d="M48 6q2 99.0 -1 198M48 204q160.0 -2 320 1" style="fill:none;stroke:#f3f1e4;stroke-width:3;stroke-linecap:round" filter="url(#chalk)"/><text x="70.6" y="220" style="font-size:15px;font-weight:500;text-anchor:middle;fill:#f3f1e4">0</text><text x="163.5" y="220" style="font-size:15px;font-weight:500;text-anchor:middle;fill:#f3f1e4">3</text><text x="256.5" y="220" style="font-size:15px;font-weight:500;text-anchor:middle;fill:#f3f1e4">6</text><text x="349.4" y="220" style="font-size:15px;font-weight:500;text-anchor:middle;fill:#f3f1e4">9</text><text x="40" y="200.0" style="font-size:15px;font-weight:500;text-anchor:end;fill:#f3f1e4">0</text><text x="40" y="127.7" style="font-size:15px;font-weight:500;text-anchor:end;fill:#f3f1e4">10</text><text x="40" y="55.4" style="font-size:15px;font-weight:500;text-anchor:end;fill:#f3f1e4">20</text><text x="210.0" y="242" style="font-size:16px;font-weight:500;text-anchor:middle;fill:#ffd55a">膝蓋（分）</text><g transform="translate(12 106.0) rotate(-90)"><text x="0" y="0" style="font-size:16px;font-weight:500;text-anchor:middle;fill:#ffd55a">隔天的雨（毫米）</text></g><circle cx="194.5" cy="134.9" r="6.5" style="fill:#f3f1e4"/><circle cx="194.5" cy="127.7" r="6.5" style="fill:#f3f1e4"/><circle cx="287.5" cy="19.2" r="6.5" style="fill:#f3f1e4"/><circle cx="225.5" cy="142.2" r="6.5" style="fill:#f3f1e4"/><circle cx="70.6" cy="200.0" r="6.5" style="fill:#f3f1e4"/><circle cx="101.6" cy="200.0" r="6.5" style="fill:#f3f1e4"/><circle cx="163.5" cy="127.7" r="6.5" style="fill:#f3f1e4"/><circle cx="287.5" cy="69.8" r="6.5" style="fill:#f3f1e4"/><circle cx="163.5" cy="106.0" r="6.5" style="fill:#f3f1e4"/><circle cx="256.5" cy="149.4" r="6.5" style="fill:#f3f1e4"/><circle cx="256.5" cy="120.5" r="6.5" style="fill:#f3f1e4"/><circle cx="132.5" cy="192.8" r="6.5" style="fill:#f3f1e4"/><circle cx="349.4" cy="200.0" r="6.5" style="fill:#ffd55a"/><circle cx="349.4" cy="200.0" r="14" style="fill:none;stroke:#ffd55a;stroke-width:3" filter="url(#chalk)"/><text x="357.4" y="174.0" style="font-size:16px;font-weight:500;text-anchor:end;fill:#ffd55a">禮拜四</text><g transform="translate(0 254)"><path d="M104 4q2 33.0 -1 66M372 4q-2 33.0 1 66M104 4q134.0 -2 268 1M104 70q134.0 2 268 -1" style="fill:none;stroke:#f3f1e4;stroke-width:2.6;stroke-linecap:round" filter="url(#chalk)"/><text x="238.0" y="24" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a">一起變的分數 0.80</text><text x="238.0" y="51" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a">分界線 0.63</text></g></svg></div></div>
+<p class="t tZ"><b>阿哲</b><i>（指著右下角）</i>：<span>這裡有一個，離大家好遠。膝蓋 9 分，隔天一滴雨都沒有。</span></p>
+<p class="t tQ"><b>問</b>：<span>禮拜四晚上。</span></p>
+<p class="nr">大家一起轉頭看伯伯。伯伯把手從膝蓋上拿開。</p>
+<p class="t tG"><b>警衛伯伯</b>：<span>那天……我撞到書車。</span></p>
+<p class="t tZ"><b>阿哲</b>：<span>原來那個「碰」就是膝蓋！</span></p>
+<p class="t tG"><b>警衛伯伯</b>：<span>痛是真的痛，所以我照寫。可是那種痛，跟天氣沒有關係。</span></p>
+<p class="t tQ"><b>問</b>：<span>那就把它拿掉。拿掉以後，十二個晚上，分數是 0.80。太好了！</span></p>
+<p class="t tA"><b>答</b>：<span>妳等一下。如果那天有下雨，妳也會想把它拿掉嗎？</span></p>
+<p class="t tQ"><b>問</b>：<span>……不會。我會說，看，好準。</span></p>
+<h3 class="keep" id="n五_2">為什麼可以拿掉</h3>
+<p class="t tA"><b>答</b>：<span>不能因為它害分數變低，就說它不算。要有別的理由，而且這個理由，跟結果好不好看沒有關係。</span></p>
+<p class="t tG"><b>警衛伯伯</b>：<span>我撞到書車，這算不算理由？</span></p>
+<p class="t tA"><b>答</b>：<span>算。我們想知道的是「痠」，那天寫的是「撞到」，是兩件不同的事。</span></p>
+<p class="t tQ"><b>問</b>：<span>那要不要跟館長說？</span></p>
+<p class="t tA"><b>答</b>：<span>兩個都說。算進去是多少，不算是多少，為什麼不算，全部寫清楚。</span></p>
+<p class="keep nr">我把黑板擦乾淨，寫下兩行。</p>
+<div class="board"><div class="sf"><svg class="jz" viewBox="0 0 380 160" role="img" aria-label="十三個晚上全部算 0.45，不算撞到那一晚 0.80。角落的框：一起變的分數 0.80；分界線 0.63" style="width:19em"><text x="16" y="22" style="font-size:20px;font-weight:500;text-anchor:start;fill:#f3f1e4">十三個晚上全部算　0.45</text><text x="16" y="58" style="font-size:20px;font-weight:500;text-anchor:start;fill:#f3f1e4">不算撞到那一晚　　0.80</text><g transform="translate(0 82)"><path d="M104 4q2 33.0 -1 66M372 4q-2 33.0 1 66M104 4q134.0 -2 268 1M104 70q134.0 2 268 -1" style="fill:none;stroke:#f3f1e4;stroke-width:2.6;stroke-linecap:round" filter="url(#chalk)"/><text x="238.0" y="24" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a">一起變的分數 0.80</text><text x="238.0" y="51" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a">分界線 0.63</text></g></svg></div></div>
+<p class="t tJ"><b>小婕</b>：<span>分界線是 0.55。算進去，就沒有過線。</span></p>
+<p class="t tQ"><b>問</b>：<span>只差一個晚上，結論就不一樣了。</span></p>
+<p class="t tA"><b>答</b>：<span>所以十幾個點的時候，每一個點都很重。</span></p>
+<div class="play" data-k="drag"><p class="pt2">動動看：把第十三個點搬走</p><svg class="fg sg" viewBox="0 0 440 188" role="img" aria-label="十二個點和一個可以搬動的點"></svg><label>膝蓋 <output class="o">9</output> 分<input type="range" min="0" max="10" value="9" step="1" aria-label="膝蓋幾分"></label><label>隔天的雨 <output class="o2">0</output> 毫米<input type="range" min="0" max="25" value="0" step="1" aria-label="隔天下幾毫米"></label><p class="msg" aria-live="polite"></p></div>
+<h3 class="keep" id="n五_3">彎的也會騙人</h3>
+<p class="t tZ"><b>阿哲</b>：<span>那分數是 0，就是沒有關係了吧？</span></p>
+<p class="t tA"><b>答</b>：<span>你記不記得小婕說的，太冷睡不好，太熱也睡不好？</span></p>
+<p class="t tJ"><b>小婕</b><i>（在紙上畫了五個點，轉過來給阿哲看）</i>：<span>我睡得最好的溫度，在中間。這張圖的分數，剛好是 0。</span></p>
+<figure><svg class="fg" viewBox="0 0 440 196" role="img" aria-label="房間二十度睡五小時、二十二度七小時、二十四度八小時、二十六度七小時、二十八度五小時，點先往上再往下"><path class="ln" d="M60,12 V150 H400"/><text x="106.4" y="165" style="font-size:14px">20</text><text x="168.2" y="165" style="font-size:14px">22</text><text x="230" y="165" style="font-size:14px">24</text><text x="291.8" y="165" style="font-size:14px">26</text><text x="353.6" y="165" style="font-size:14px">28</text><text x="52" y="137.5" style="text-anchor:end;font-size:14px">4</text><text x="52" y="87.3" style="text-anchor:end;font-size:14px">6</text><text x="52" y="37.1" style="text-anchor:end;font-size:14px">8</text><text x="230" y="186" class="m" style="font-size:14.500px">房間的溫度（度）</text><g transform="translate(12 81.0) rotate(-90)"><text x="0" y="0" class="m" style="font-size:14.500px">睡了幾個小時</text></g><circle cx="106.4" cy="112.4" r="7" class="b5"/><circle cx="168.2" cy="62.2" r="7" class="b5"/><circle cx="230" cy="37.1" r="7" class="b5"/><circle cx="291.8" cy="62.2" r="7" class="b5"/><circle cx="353.6" cy="112.4" r="7" class="b5"/></svg><p class="cap">太冷太熱都睡不好，相關係數剛好是 0</p></figure>
+<p class="t tZ"><b>阿哲</b>：<span>明明就有關係！</span></p>
+<p class="t tA"><b>答</b>：<span>有，只是它會轉彎。這個分數只看得懂直的，看不懂彎的。</span></p>
+<p class="t tQ"><b>問</b>：<span>又是那句話。先畫出來，再開口。</span></p>
+<p class="nr">伯伯把書車推到牆邊，擦掉那兩行字，留下角落的框。</p>
+<p class="cs bx keep"><small>克勞蒂說</small>離大家很遠的點</p>
+<p class="bx nr">離大家特別遠的點，課本叫「離群值」。看到它，先去問它發生了什麼事，不要先想著把它刪掉。</p>
+<p class="bx bz nr">統計學家安斯庫姆在 1973 年做了四組數據，相關係數都是 0.82 左右，畫出來卻是四種完全不同的樣子。他想說的，就是要畫圖。</p>
+<p class="tk1"><small>今晚帶走一句話</small><span>有一個點不聽話，</span><span>先聽它說。</span></p>
+<div class="full open" data-bg="yel" id="n六" data-ch="六" data-t="第六夜　四十個晚上"><span class="no">六</span><h2>四十個晚上</h2><p>真正的分數，大概在哪裡？</p><svg viewBox="0 0 40 56" aria-hidden="true" style="fill:#33270a"><path d="M20 4C27 17 36 27 36 37A16 16 0 0 1 4 37C4 27 13 17 20 4z"/></svg></div>
+<p class="sc keep">休息室　禮拜日晚上，九點十分，冷風從門縫鑽進來</p>
+<p class="nr">伯伯抱著兩本書走進來。一本是舊日誌，一本厚得像枕頭。</p>
+<p class="t tQ"><b>問</b>：<span>這本是什麼？</span></p>
+<p class="t tG"><b>警衛伯伯</b><i>（把厚的那本放到一邊）</i>：<span>這是我借的小說，念給我太太聽的。你們要看的是這一本，去年冬天的日誌。</span></p>
+<p class="t tJ"><b>小婕</b>：<span>去年冬天！也查得到雨量。</span></p>
+<p class="nr">伯伯念，小婕打字，一共四十個晚上。伯伯說，去年沒有撞到書車。</p>
+<h3 class="keep" id="n六_1">同一個膝蓋，四種分數</h3>
+<p class="t tJ"><b>小婕</b>：<span>四十個晚上，分數是 0.60。</span></p>
+<p class="t tQ"><b>問</b>：<span>不是 0.80？伯伯的膝蓋，去年比較不準嗎？</span></p>
+<p class="t tA"><b>答</b>：<span>先不要怪膝蓋。小婕，把四十個晚上照順序切成四段，一段十個晚上。</span></p>
+<p class="keep nr">小婕一段一段念，我一行一行寫。</p>
+<div class="board"><div class="sf"><svg class="jz" viewBox="0 0 380 224" role="img" aria-label="四段的分數：0.78、0.33、0.63、0.68。角落的框：一起變的分數 0.80；分界線 0.63" style="width:19em"><text x="16" y="22" style="font-size:20px;font-weight:500;text-anchor:start;fill:#f3f1e4">第一段十個晚上　0.78</text><text x="16" y="56" style="font-size:20px;font-weight:500;text-anchor:start;fill:#f3f1e4">第二段十個晚上　0.33</text><text x="16" y="90" style="font-size:20px;font-weight:500;text-anchor:start;fill:#f3f1e4">第三段十個晚上　0.63</text><text x="16" y="124" style="font-size:20px;font-weight:500;text-anchor:start;fill:#f3f1e4">第四段十個晚上　0.68</text><g transform="translate(0 146)"><path d="M104 4q2 33.0 -1 66M372 4q-2 33.0 1 66M104 4q134.0 -2 268 1M104 70q134.0 2 268 -1" style="fill:none;stroke:#f3f1e4;stroke-width:2.6;stroke-linecap:round" filter="url(#chalk)"/><text x="238.0" y="24" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a">一起變的分數 0.80</text><text x="238.0" y="51" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a">分界線 0.63</text></g></svg></div></div>
+<p class="t tZ"><b>阿哲</b>：<span>從 0.33 到 0.78，差這麼多！</span></p>
+<p class="t tQ"><b>問</b>：<span>明明是同一個冬天，同一個膝蓋。</span></p>
+<p class="t tA"><b>答</b>：<span>每次只看十個晚上，分數就會這樣跳。我們上次那個 0.80，也只是跳到的其中一次。</span></p>
+<p class="t tQ"><b>問</b>：<span>所以 0.80 不是伯伯膝蓋「真正的」分數？</span></p>
+<p class="t tA"><b>答</b>：<span>真正的分數，要看很多很多年才知道。我們手上只有十個晚上，或四十個晚上。</span></p>
+<h3 class="keep" id="n六_2">一段，不是一點</h3>
+<p class="t tQ"><b>問</b>：<span>那要怎麼跟館長說？總不能說「不知道」。</span></p>
+<p class="t tA"><b>答</b>：<span>不要只說一個點，說一段。</span></p>
+<div class="screen"><div class="wbar"><i></i><i></i><i></i><span>小婕的筆電</span></div><div class="wb"><p class="t tJ"><b>小婕</b>：<span>膝蓋和雨的相關係數，十個晚上是 0.80，四十個晚上是 0.60。真正的相關係數大概在哪裡？</span></p><p class="t tAI"><b>AI</b>：<span>用 95% 信賴區間來說，十個晚上的，大約從 0.34 到 0.95。四十個晚上的，大約從 0.35 到 0.77。晚上越多，這一段越短。</span></p></div></div>
+<p class="keep t tQ"><b>問</b><i>（擦掉四行字，把兩段畫在黑板上）</i>：<span>十個晚上的這一段好長。</span></p>
+<div class="board"><div class="sf"><svg class="jz" viewBox="0 0 380 248" role="img" aria-label="兩段。十個晚上從 0.34 到 0.95，中間的點在 0.80。四十個晚上從 0.35 到 0.77，中間的點在 0.60。角落的框：一起變的分數 0.80，分界線 0.63" style="width:19em"><path d="M24 122q2 8.0 -1 16M356 122q-2 8.0 1 16" style="fill:none;stroke:#f3f1e4;stroke-width:2.8;stroke-linecap:round" filter="url(#chalk)"/><path d="M24 130q166.0 -2 332 1" style="fill:none;stroke:#f3f1e4;stroke-width:3;stroke-linecap:round" filter="url(#chalk)"/><text x="24" y="154" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#f3f1e4">0</text><text x="190.0" y="154" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#f3f1e4">0.5</text><text x="356" y="154" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#f3f1e4">1</text><path d="M136.9 44H339.4M136.9 36V52M339.4 36V52" style="stroke:#ffd55a;stroke-width:4;stroke-linecap:round" filter="url(#chalk)"/><circle cx="289.6" cy="44" r="7" style="fill:#f3f1e4"/><text x="126.9" y="44" style="font-size:16px;font-weight:500;text-anchor:end;fill:#f3f1e4">0.34</text><text x="136.9" y="20" style="font-size:16.5px;font-weight:500;text-anchor:start;fill:#ffd55a">十個晚上</text><text x="337.4" y="64" style="font-size:16px;font-weight:500;text-anchor:middle;fill:#f3f1e4">0.95</text><path d="M140.2 100H279.6M140.2 92V108M279.6 92V108" style="stroke:#ffd55a;stroke-width:4;stroke-linecap:round" filter="url(#chalk)"/><circle cx="223.2" cy="100" r="7" style="fill:#f3f1e4"/><text x="130.2" y="100" style="font-size:16px;font-weight:500;text-anchor:end;fill:#f3f1e4">0.35</text><text x="140.2" y="76" style="font-size:16.5px;font-weight:500;text-anchor:start;fill:#ffd55a">四十個晚上</text><text x="288.6" y="100" style="font-size:16px;font-weight:500;text-anchor:start;fill:#f3f1e4">0.77</text><g transform="translate(0 172)"><path d="M104 4q2 33.0 -1 66M372 4q-2 33.0 1 66M104 4q134.0 -2 268 1M104 70q134.0 2 268 -1" style="fill:none;stroke:#f3f1e4;stroke-width:2.6;stroke-linecap:round" filter="url(#chalk)"/><text x="238.0" y="24" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a">一起變的分數 0.80</text><text x="238.0" y="51" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a">分界線 0.63</text></g></svg></div></div>
+<p class="t tZ"><b>阿哲</b>：<span>0.34 到 0.95，跟沒說差不多嘛。</span></p>
+<p class="t tA"><b>答</b>：<span>還是說了一件事。兩段都在 0 的右邊，所以一起變，大概是真的。</span></p>
+<p class="t tQ"><b>問</b>：<span>可是有多準，還不能說得太滿。</span></p>
+<p class="t tA"><b>答</b>：<span>看四十個晚上的，比較踏實。有關係，中等，不是百發百中。</span></p>
+<p class="t tG"><b>警衛伯伯</b>：<span>中等啊。</span></p>
+<p class="t tZ"><b>阿哲</b>：<span>伯伯，中等很厲害了，我數學都沒有中等。</span></p>
+<p class="nr">伯伯笑了，站起來的時候又扶了一下膝蓋。小婕從背包裡拿出一個紙袋，遞給他。</p>
+<p class="t tJ"><b>小婕</b>：<span>大家合買的。護膝，很暖。</span></p>
+<p class="t tG"><b>警衛伯伯</b><i>（當場就戴上，走了兩步）</i>：<span>哎喲，這個好。</span></p>
+<p class="t tJ"><b>小婕</b>：<span>四十個晚上的分界線，是 0.31。</span></p>
+<p class="keep nr">散會以前，我擦掉那兩段，把框裡的數字改成四十個晚上的。</p>
+<div class="board"><div class="sf"><svg class="jz" viewBox="0 0 380 84" role="img" aria-label="角落的框：一起變的分數 0.60，分界線 0.31" style="width:19em"><g transform="translate(0 5)"><path d="M104 4q2 33.0 -1 66M372 4q-2 33.0 1 66M104 4q134.0 -2 268 1M104 70q134.0 2 268 -1" style="fill:none;stroke:#f3f1e4;stroke-width:2.6;stroke-linecap:round" filter="url(#chalk)"/><text x="238.0" y="24" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a">一起變的分數 0.60</text><text x="238.0" y="51" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a">分界線 0.31</text></g></svg></div></div>
+<p class="cs bx keep"><small>克勞蒂說</small>一段是怎麼來的</p>
+<p class="bx nr">這一段，課本叫「信賴區間」。意思是，如果很多人都照這個方法去量，一百個人畫出來的一百段裡，大約有 95 段會蓋住真正的分數。</p>
+<p class="bx bz nr">英國統計學家費雪在 1921 年的論文裡，討論了怎麼替相關係數算出這樣的誤差。</p>
+<p class="tk1"><small>今晚帶走一句話</small><span>說一段，</span><span>比說一點誠實。</span></p>
+<div class="full open" data-bg="yel" id="n七" data-ch="七" data-t="第七夜　看不見的第三個"><span class="no">七</span><h2>看不見的第三個</h2><p>一起變，就是誰造成誰嗎？</p><svg viewBox="0 0 40 56" aria-hidden="true" style="fill:#33270a"><path d="M20 4C27 17 36 27 36 37A16 16 0 0 1 4 37C4 27 13 17 20 4z"/></svg></div>
+<p class="sc keep">休息室　下一個禮拜二晚上，九點十分，外面下大雨</p>
+<p class="nr">館長甩甩傘上的水，走進來，看了一眼黑板角落的框。</p>
+<p class="t tD"><b>館長</b>：<span>0.60，過了分界線。所以是伯伯的膝蓋讓天空下雨的？</span></p>
+<p class="nr">大家都笑了，只有阿哲很認真。</p>
+<p class="t tZ"><b>阿哲</b>：<span>那把膝蓋治好，就不會下雨了！</span></p>
+<p class="t tG"><b>警衛伯伯</b><i>（捲起褲管，拍拍護膝）</i>：<span>禮拜天就治好了。昨天晚上一點都不痠，是 0 分。</span></p>
+<p class="nr">所有人一起看窗外。雨打在玻璃上，嘩啦嘩啦。</p>
+<p class="t tQ"><b>問</b>：<span>……雨照下。</span></p>
+<h3 class="keep" id="n七_1">四種可能</h3>
+<p class="keep t tA"><b>答</b><i>（走到黑板前面）</i>：<span>兩件事一起變，有四種可能。</span></p>
+<div class="board"><div class="sf"><svg class="jz" viewBox="0 0 380 232" role="img" aria-label="四種可能：膝蓋造成雨，雨造成膝蓋，只是巧合，看不見的那一個同時推膝蓋和雨。角落的框：一起變的分數 0.60；分界線 0.31" style="width:19em"><text x="16" y="22" style="font-size:20px;font-weight:500;text-anchor:start;fill:#f3f1e4">一　膝蓋 → 雨</text><text x="16" y="58" style="font-size:20px;font-weight:500;text-anchor:start;fill:#f3f1e4">二　雨 → 膝蓋</text><text x="16" y="94" style="font-size:20px;font-weight:500;text-anchor:start;fill:#f3f1e4">三　只是巧合</text><text x="16" y="130" style="font-size:20px;font-weight:500;text-anchor:start;fill:#f3f1e4">四　膝蓋 ← 看不見的 → 雨</text><g transform="translate(0 154)"><path d="M104 4q2 33.0 -1 66M372 4q-2 33.0 1 66M104 4q134.0 -2 268 1M104 70q134.0 2 268 -1" style="fill:none;stroke:#f3f1e4;stroke-width:2.6;stroke-linecap:round" filter="url(#chalk)"/><text x="238.0" y="24" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a">一起變的分數 0.60</text><text x="238.0" y="51" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a">分界線 0.31</text></g></svg></div></div>
+<p class="t tA"><b>答</b>：<span>第一種，膝蓋讓天下雨。</span></p>
+<p class="t tZ"><b>阿哲</b>：<span>剛剛試過了，不是。</span></p>
+<p class="t tA"><b>答</b>：<span>第二種，反過來，是雨讓膝蓋痠。</span></p>
+<p class="t tQ"><b>問</b>：<span>可是伯伯前一天晚上就痠了，那時候雨還沒有下。</span></p>
+<p class="t tA"><b>答</b>：<span>第三種，只是巧合。</span></p>
+<p class="t tJ"><b>小婕</b>：<span>四十個晚上的分數，在分界線外面很遠的地方。只靠運氣，很不容易。</span></p>
+<p class="t tQ"><b>問</b>：<span>那就剩下第四種。……有一個看不見的，在後面同時推他們兩個。</span></p>
+<p class="t tG"><b>警衛伯伯</b>：<span>要變天以前，空氣就先變冷、變濕了，我一進門就知道。</span></p>
+<p class="t tA"><b>答</b>：<span>又冷又濕的空氣先到。膝蓋先痠，雨後來才下。膝蓋和雨，可能都是跟著它走的。</span></p>
+<p class="keep t tQ"><b>問</b><i>（把前三行輕輕劃掉，剩下最後一行）</i>：<span>膝蓋沒有叫雨來。它只是比我們早一點知道。</span></p>
+<div class="board"><div class="sf"><svg class="jz" viewBox="0 0 380 232" role="img" aria-label="前三種可能都劃掉了，只剩下第四種：看不見的那一個，同時推膝蓋和雨" style="width:19em"><text x="16" y="22" style="font-size:20px;font-weight:500;text-anchor:start;fill:#f3f1e4">一　膝蓋 → 雨</text><text x="16" y="58" style="font-size:20px;font-weight:500;text-anchor:start;fill:#f3f1e4">二　雨 → 膝蓋</text><text x="16" y="94" style="font-size:20px;font-weight:500;text-anchor:start;fill:#f3f1e4">三　只是巧合</text><text x="16" y="130" style="font-size:20px;font-weight:500;text-anchor:start;fill:#ffd55a">四　膝蓋 ← 看不見的 → 雨</text><path d="M12 24q80 -5 136 -1" style="fill:none;stroke:#f3f1e4;stroke-width:3;stroke-linecap:round" filter="url(#chalk)"/><path d="M12 60q80 -5 136 -1" style="fill:none;stroke:#f3f1e4;stroke-width:3;stroke-linecap:round" filter="url(#chalk)"/><path d="M12 96q80 -5 136 -1" style="fill:none;stroke:#f3f1e4;stroke-width:3;stroke-linecap:round" filter="url(#chalk)"/><g transform="translate(0 154)"><path d="M104 4q2 33.0 -1 66M372 4q-2 33.0 1 66M104 4q134.0 -2 268 1M104 70q134.0 2 268 -1" style="fill:none;stroke:#f3f1e4;stroke-width:2.6;stroke-linecap:round" filter="url(#chalk)"/><text x="238.0" y="24" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a">一起變的分數 0.60</text><text x="238.0" y="51" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a">分界線 0.31</text></g></svg></div></div>
+<h3 class="keep" id="n七_2">不是原因，也有用</h3>
+<p class="t tD"><b>館長</b>：<span>既然不是原因，那這七個晚上，不就沒有用了？</span></p>
+<p class="t tA"><b>答</b>：<span>有用。公雞叫了，天就快亮。天不是公雞叫亮的，可是您可以聽著雞叫起床。</span></p>
+<p class="t tD"><b>館長</b>：<span>所以膝蓋痠的晚上，我可以先把傘推出來。</span></p>
+<p class="t tA"><b>答</b>：<span>可以。猜錯了，也只是多推一趟。</span></p>
+<p class="t tD"><b>館長</b><i>（想了一下）</i>：<span>等一下。伯伯戴了護膝，就不痠了。那我以後聽誰的？</span></p>
+<p class="t tG"><b>警衛伯伯</b><i>（伸手去解護膝）</i>：<span>那我值班的時候拿下來。</span></p>
+<p class="t tD"><b>館長</b>：<span>不准拿。</span></p>
+<p class="nr">館長說得很快，說完自己也愣了一下。</p>
+<p class="t tD"><b>館長</b>：<span>傘可以多推幾趟，膝蓋只有兩個。</span></p>
+<p class="t tQ"><b>問</b>：<span>那要怎麼知道會不會變天？</span></p>
+<p class="t tJ"><b>小婕</b>：<span>我們已經知道後面那個是誰了。直接去看它就好。掛一個濕度計，再看氣象預報。</span></p>
+<p class="t tA"><b>答</b>：<span>伯伯負責看。看錶就好，不用痠。</span></p>
+<div class="paper"><h4>給館長的一頁</h4><p><b>建議</b>請伯伯一直戴著護膝。晚上看濕度計和氣象預報，覺得會下雨，就先把備用的傘推出來。</p><p><b>理由</b>去年冬天四十個晚上，膝蓋越痠，隔天的雨大致越多，分數是 0.60。</p><p><b>要小心</b>真正的分數，大概在 0.35 到 0.77 之間，不是百發百中。</p><p><b>另外交代</b>最近十三個晚上，算進撞到書車那一晚，是 0.45。不算，是 0.80。</p><p><b>這份結果不能說的事</b>膝蓋會讓天下雨。</p><p><b>順便處理</b>書車不要停在走廊上。</p></div>
+<h3 class="keep" id="n七_3">那本很厚的書</h3>
+<p class="nr">館長去儲藏室推傘了，走廊上傳來輪子的聲音。</p>
+<p class="t tQ"><b>問</b>：<span>這七個晚上，我們到底學了什麼？</span></p>
+<p class="keep t tA"><b>答</b><i>（把黑板全部擦乾淨，寫了三行字）</i>：<span>就這三件事。</span></p>
+<div class="board"><div class="sf"><svg class="jz" viewBox="0 0 380 126" role="img" aria-label="三行字：成對寫下來，畫成圖。算一起變的分數，再看運氣。問問後面有沒有第三個。" style="width:19em"><text x="16" y="22" style="font-size:20px;font-weight:500;text-anchor:start;fill:#f3f1e4">一　成對寫下來，畫成圖</text><text x="16" y="60" style="font-size:20px;font-weight:500;text-anchor:start;fill:#f3f1e4">二　算一起變的分數，再看運氣</text><text x="16" y="98" style="font-size:20px;font-weight:500;text-anchor:start;fill:#f3f1e4">三　問問後面有沒有第三個</text></svg></div></div>
+<p class="nr">伯伯看完黑板，把那本厚得像枕頭的小說抱起來。</p>
+<p class="t tG"><b>警衛伯伯</b>：<span>你們這麼會算，順便幫我算一下。這一本 800 頁，要看多久？</span></p>
+<p class="t tQ"><b>問</b>：<span>這跟膝蓋不一樣。膝蓋是問有沒有關係，這個是要猜一個數字。</span></p>
+<p class="t tA"><b>答</b>：<span>要猜，就得先看看別人讀書花了多久。而且，還要有一條線。</span></p>
+<p class="t tZ"><b>阿哲</b>：<span>又要開會喔？</span></p>
+<p class="t tQ"><b>問</b>：<span>今天太晚了，春天再說吧。</span></p>
+<p class="t tG"><b>警衛伯伯</b>：<span>那我先慢慢念。</span></p>
+<p class="nr">伯伯抱著書，撐著一把黃色的傘，走進雨裡。他走得比上個禮拜快了一點。</p>
+<p class="nr">哪天有人告訴你，這兩件事總是一起發生，你可以笑一笑，然後問他有沒有寫下來。</p>
+<p class="nr">如果外面正在下雨，門口有傘。</p>
+<p class="tk1"><small>今晚帶走一句話</small><span>一起變，</span><span>不一定是誰造成誰。</span></p>
+<div class="full open" data-bg="yel" id="n末" data-ch="末" data-t="書末　課本叫它什麼"><span class="no">末</span><h2>課本叫它什麼</h2><p>想翻開課本的時候，拿這張去認人</p><svg viewBox="0 0 40 56" aria-hidden="true" style="fill:#33270a"><path d="M20 4C27 17 36 27 36 37A16 16 0 0 1 4 37C4 27 13 17 20 4z"/></svg></div>
+<h3 class="keep" id="n末_1">名字對照表</h3>
+<p class="nr">故事裡的東西，課本都有正式的名字。名字是為了讓大家說同一件事的時候，不會說成兩件事。</p>
+<div class="gr gh keep"><span>故事裡</span><span>課本叫它</span><span>第幾夜</span></div><div class="gr"><span>同一個晚上的兩個數字，寫在一起</span><b>成對的數據</b><span>一</span></div>
+<div class="gr"><span>可以比大小、可以算平均的數字</span><b>量化變數</b><span>一</span></div>
+<div class="gr"><span>一對數字畫一個點的那張圖</span><b>散布圖</b><span>二</span></div>
+<div class="gr"><span>往右上角跑</span><b>正相關</b><span>二</span></div>
+<div class="gr"><span>往右下角跑</span><b>負相關</b><span>二</span></div>
+<div class="gr"><span>跟平均比，多多少或少多少</span><b>離差</b><span>三</span></div>
+<div class="gr"><span>加分減掉扣分，再平均一下</span><b>共變異數</b><span>三</span></div>
+<div class="gr"><span>一起變的分數，從 −1 到 1</span><b>相關係數 r</b><span>三</span></div>
+<div class="gr"><span>「膝蓋和雨沒有關係」的世界</span><b>虛無假設</b><span>四</span></div>
+<div class="gr"><span>先畫好的分界線</span><b>臨界值</b><span>四</span></div>
+<div class="gr"><span>離大家很遠的點</span><b>離群值</b><span>五</span></div>
+<div class="gr"><span>說一段，不只說一點</span><b>信賴區間</b><span>六</span></div>
+<div class="gr"><span>在後面同時推兩個的那一個</span><b>共同原因</b><span>七</span></div>
+<div class="gr"><span>一起變，不一定是誰造成誰</span><b>相關不等於因果</b><span>七</span></div>
+<p class="cs bx keep"><small>克勞蒂說</small>膝蓋真的會知道天氣嗎</p>
+<p class="bx nr">研究的結果並不一致。英國有一個 2019 年發表的研究，請兩千六百多位長期疼痛的人用手機記錄。濕度高、氣壓低、風大的日子，疼痛稍微容易加重，但是影響不大，而且跟下不下雨看不出明顯的關係。</p>
+<p class="bx bz nr">伯伯的膝蓋是故事。關節不舒服，請找醫師。</p>
+<h3 class="keep" id="n末_2">接下來可以讀什麼</h3>
+<p class="nr">如果你讀到這裡，發現自己有一點想知道「怎麼算」，可以翻開同一系列的《相關分析》入門版。它會把每一步慢慢算給你看，也有練習題和解答。</p>
+<p class="nr">如果你只是想聽故事，讀到這裡也很好。伯伯那本很厚的書，在《簡單線性迴歸分析》的對話式版本裡，會有答案。</p>
+<h3 class="keep" id="n末_3">參考資料</h3>
+<p class="rf">Galton, F. (1888). Co-relations and their measurement, chiefly from anthropometric data. <i>Proceedings of the Royal Society of London, 45</i>, 135–145.（第三夜：一起變）</p>
+<p class="rf">Pearson, K. (1896). Mathematical contributions to the theory of evolution. III. Regression, heredity, and panmixia. <i>Philosophical Transactions of the Royal Society of London, Series A, 187</i>, 253–318.（第三夜：相關係數的算法）</p>
+<p class="rf">Anscombe, F. J. (1973). Graphs in statistical analysis. <i>The American Statistician, 27</i>(1), 17–21.（第五夜：四組數據）</p>
+<p class="rf">Fisher, R. A. (1921). On the “probable error” of a coefficient of correlation deduced from a small sample. <i>Metron, 1</i>, 3–32.（第六夜：相關係數的誤差）</p>
+<p class="rf">Dixon, W. G., et al. (2019). How the weather affects the pain of citizen scientists using a smartphone app. <i>npj Digital Medicine, 2</i>, 105.（書末：膝蓋與天氣）</p>
+<h3 class="keep" id="n末_4">關於這本書</h3>
+<p class="nr ab">這是微微書系列《相關分析》的對話式版本，寫給沒有學過統計的讀者。</p>
+<p class="nr ab">構想與審訂：吳榮彬。文字初稿、插圖與排版：克勞蒂（Claude，Anthropic 開發的 AI）。</p>
+<p class="nr ab">青禾市的人物、情節、膝蓋的分數與雨量，都是虛構的教學內容，不能當成真實的調查結果引用。</p></div><script>(function(){function q(e,s){return e.querySelector(s)}function each(k,f){[].forEach.call(document.querySelectorAll('.play[data-k='+k+']'),f)}
+var KN=[4,4,7,5,0,1,3,7,3,6],RN=[9,10,25,8,0,0,10,18,13,7];
+function T(x,y,t,s){return'<text x="'+x+'" y="'+y+'" style="font-size:14px;'+(s||"")+'">'+t+"</text>"}
+function C(x,y,c,r){return'<circle cx="'+x+'" cy="'+y+'" r="'+(r||6.5)+'" class="'+c+'"/>'}
+function corr(a,b){var n=a.length,m=0,k=0,p=0,s=0,u=0,i;for(i=0;i<n;i++){m+=a[i]/n;k+=b[i]/n}for(i=0;i<n;i++){p+=(a[i]-m)*(a[i]-m);s+=(b[i]-k)*(b[i]-k);u+=(a[i]-m)*(b[i]-k)}return p*s?u/Math.sqrt(p*s):0}
+function N(v){var t=Math.abs(v).toFixed(2);return(v<0&&t!="0.00"?"負 ":"")+t}
+function axes(X,Y,xs,ys,x0,x1,y0,y1){return'<path class="ln" d="M'+x0+","+y0+"V"+y1+"H"+x1+'"/>'+xs.map(function(v){return T(X(v),y1+15,v)}).join("")+ys.map(function(v){return T(x0-8,Y(v),v,"text-anchor:end")}).join("")+T((x0+x1)/2,y1+34,"膝蓋（分）")+T(x0+6,y0-2,"隔天的雨（毫米）","text-anchor:start")}
+each("signs",function(P){var G=q(P,"svg"),M=q(P,".msg"),k=-1,sum=0,X=function(v){return 62+(v+.5)*42},Y=function(v){return 166-v*5.6};
+function d(){var h=axes(X,Y,[0,2,4,6,8],[0,10,20],54,425,12,170),i;if(k>=0&&k<10)h+='<rect style="fill:'+((KN[k]-4)*(RN[k]-10)<0?"var(--hot)":"#ffd55a")+';opacity:.45" x="'+Math.min(X(4),X(KN[k]))+'" y="'+Math.min(Y(10),Y(RN[k]))+'" width="'+Math.abs(X(KN[k])-X(4))+'" height="'+Math.abs(Y(RN[k])-Y(10))+'"/>';h+='<path d="M'+X(4)+",14V170M54,"+Y(10)+'H425" style="stroke:var(--c3);stroke-width:2.5;fill:none"/>'+T(416,Y(10)-10,"平均 10","text-anchor:end")+T(X(4)+6,24,"平均 4","text-anchor:start");
+for(i=0;i<10;i++)h+=C(X(KN[i]),Y(RN[i]),i==k?"b4":i<k?"b5":"b2",i==k?9:6.5);G.innerHTML=h}
+function f(n){if(!n){k=-1;sum=0;M.textContent="兩條線是平均。按一下，從第一個點開始。"}else if(k>=9){M.textContent="十個點都數完了，一共 "+sum+" 分。滿分是 160 分，所以是 0.80。";k=10}else{k++;var a=KN[k]-4,b=RN[k]-10,p=a*b;sum+=p;M.textContent="膝蓋"+(a?"比平均"+(a>0?"多 ":"少 ")+Math.abs(a):"剛好是平均")+"，雨"+(b?"比平均"+(b>0?"多 ":"少 ")+Math.abs(b):"剛好是平均")+"。"+(p>0?"加 "+p+" 分":p<0?"扣 "+-p+" 分":"不加也不扣")+"，到現在 "+sum+" 分。"}d()}
+P.addEventListener("click",function(e){var b=e.target.closest("button");if(b)f(+b.dataset.n)});f(0)});
+each("guess",function(P){var G=q(P,"svg"),I=q(P,"input"),O=q(P,".o"),M=q(P,".msg"),r=0;
+function g(){for(;;){var t=Math.random()*1.96-.98,a=[],b=[],i,z=function(){return Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(6.283185*Math.random())};for(i=0;i<20;i++){var u=z(),v=t*u+Math.sqrt(1-t*t)*z();a.push(u);b.push(v)}if(a.concat(b).every(function(v){return Math.abs(v)<2.6}))break}r=corr(a,b);G.innerHTML='<path class="ln" d="M30,6V150H420"/>'+a.map(function(u,i){return C(225+u*70,78-b[i]*26,"b5")}).join("");M.textContent="拉一拉，猜一個分數，再看答案。"}
+I.addEventListener("input",function(){O.textContent=(I.value<0?"負 ":"")+Math.abs(I.value/10).toFixed(1)});
+P.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;if(+b.dataset.n){var d=Math.abs(I.value/10-r);M.textContent="答案是 "+N(r)+"。"+(d<.1?"好眼力！":d<.25?"很接近了。":"差了 "+d.toFixed(2)+"，眼睛很容易騙人。")}else g()});g()});
+each("pages",function(P){var G=q(P,"svg"),I=q(P,"input"),O=q(P,".o"),M=q(P,".msg"),B,n,far,TC=[0,12.706,4.303,3.182,2.776,2.571,2.447,2.365,2.306,2.262,2.228,2.201,2.179,2.16,2.145,2.131,2.12,2.11,2.101,2.093,2.086,2.08,2.074,2.069,2.064,2.06,2.056,2.052,2.048,2.045,2.042,2.04,2.037,2.035,2.032,2.03,2.028,2.026,2.024];
+function cut(){var f=+I.value-2,t=TC[f];return t/Math.sqrt(f+t*t)}
+function d(){var X=function(v){return 20+(v+1)*200},m=6,i,h="",c=cut();for(i=0;i<20;i++)m=Math.max(m,B[i]||0);for(i=0;i<20;i++)if(B[i]){var t=Math.max(3,B[i]/m*78);h+='<rect class="b2" rx="2" x="'+(X(-1+i*.1)+1.5)+'" y="'+(108-t)+'" width="17" height="'+t+'"/>'}
+h+='<path class="ln" d="M14,108H426"/>'+[[-1,"−1"],[-.5,"−0.5"],[0,"0"],[.5,"0.5"],[1,"1"]].map(function(v){return T(X(v[0]),123,v[1])}).join("");[-c,c].forEach(function(v){h+='<path d="M'+X(v)+',108V24" style="stroke:var(--hot);stroke-width:3"/>'});h+='<text class="ht" x="220" y="13" style="font-size:15px">兩條紅線是分界線：'+(c>.99?c.toFixed(3):c.toFixed(2))+" 和負 "+(c>.99?c.toFixed(3):c.toFixed(2))+"</text>";G.innerHTML=h}
+function z(){B=[];n=far=0;O.textContent=I.value;M.textContent="按一下，看看沒有關係的兩本書，會有幾分。";d()}
+I.addEventListener("input",z);P.addEventListener("click",function(e){var b=e.target.closest("button"),i,r,j;if(!b)return;var k=+b.dataset.n,m=+I.value,c=cut();for(i=0;i<k;i++){var a=[],w=[];for(j=0;j<m;j++){a.push(1+Math.floor(Math.random()*300));w.push(1+Math.floor(Math.random()*300))}r=corr(a,w);j=Math.min(19,Math.floor((r+1)*10));B[j]=(B[j]||0)+1;n++;if(Math.abs(r)>c)far++}
+M.textContent=(k==1?"這一回是 "+N(r)+"。":"")+"你一共翻了 "+n+" 回，跑到分界線外面的有 "+far+" 回。";d()});z()});
+each("drag",function(P){var G=q(P,"svg"),I=P.querySelectorAll("input"),A=KN.concat([6,2]),R=RN.concat([11,1]),X=function(v){return 62+(v+.5)*34},Y=function(v){return 138-v*4.7};
+function f(){var a=+I[0].value,b=+I[1].value,r=corr(A.concat([a]),R.concat([b]));q(P,".o").textContent=a;q(P,".o2").textContent=b;G.innerHTML=axes(X,Y,[0,2,4,6,8,10],[0,10,20],54,425,12,142)+A.map(function(v,i){return C(X(v),Y(R[i]),"b5")}).join("")+'<circle cx="'+X(a)+'" cy="'+Y(b)+'" r="10" style="fill:var(--hot)"/>';
+q(P,".msg").textContent="十三個點，分數是 "+N(r)+"。"+(r>.553?"過了分界線 0.55。":"沒有過分界線 0.55。")+"沒有這個點的時候，是 0.80。"}
+[].forEach.call(I,function(i){i.addEventListener("input",f)});f()})})();
+</script><script>(function(){
+var $=function(i){return document.getElementById(i)},B=document.body,book=$("book"),KEY=B.dataset.key;
+var store={get:function(k,d){try{var v=JSON.parse(localStorage.getItem(KEY+k));return v==null?d:v}catch(e){return d}},set:function(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}}};
+var BL=[].slice.call($("src").children),PG=[],cur=0,wide=true,W=0,H=0,hist=[],anims=[],at=0;/* at：讀到第幾段，換大小時靠它回到原處 */
+BL.forEach(function(e,i){e._i=i});$("src").remove();
+var fz=store.get("fz",innerWidth<820?19:20);
+function left(p){return p%2?p:p-1}
+function vis(p){return(wide?[left(p),left(p)+1]:[p]).filter(function(i){return i>=0&&i<PG.length})}
+function mk(){var p=document.createElement("section");p.className="pg";var b=document.createElement("div");b.className="bd";p.appendChild(b);book.appendChild(p);p._b=b;p._first=null;PG.push(p);return p}
+/* 依畫面大小，把段落一段一段排進書頁 */
+function flow(){anims.forEach(function(a){a.cancel()});anims=[];
+var S=$("stage"),nb=!$("nb").hidden&&innerWidth>820?366:0,aw=S.clientWidth-nb,ah=S.clientHeight;
+wide=aw>=900;W=Math.floor(wide?Math.min((aw-36)/2,640):Math.min(aw-(innerWidth>820?36:16),640));H=Math.floor(Math.min(ah-(innerWidth>820?18:10),wide?W*1.36:W*1.9));
+B.classList.toggle("one",!wide);B.classList.toggle("nar",W<430);B.style.setProperty("--fs",fz+"px");B.style.setProperty("--pw",W+"px");
+var px=Math.round(Math.max(18,Math.min(wide?46:40,W*.085))),pt=Math.round(Math.max(16,Math.min(44,H*.05))),pb=36,ih=H-pt-pb;
+book.innerHTML="";PG=[];book.style.setProperty("--ih",ih+"px");
+function page(){var p=mk();p.style.width=W+"px";p.style.height=H+"px";p._b.style.cssText="left:"+px+"px;right:"+px+"px;top:"+pt+"px;height:"+ih+"px";return p}
+/* 標題、目錄、路徑圖的每一項都放在一行：放不下就縮字，不換行 */
+function line(box,xs,min){if(!xs.length)return true;var f=parseFloat(getComputedStyle(box).fontSize),lo=min?f*min:12;xs.forEach(function(x){x.style.whiteSpace="nowrap"});
+while(xs.some(function(x){return x.scrollWidth>x.clientWidth+(x.clientWidth?0:1e4)})){f-=.5;if(f<lo){box.style.fontSize="";xs.forEach(function(x){x.style.whiteSpace=""});return false}box.style.fontSize=f+"px"}return true}
+function lines(e){var q=function(s){return[].slice.call(e.querySelectorAll(s))};
+if(e.matches(".mapp"))line(e,q("a>span,:scope>p"));else if(e.matches(".tocp"))line(e,q("a"));else if(e.matches(".cs")){e.classList.remove("two");if(!line(e,[e],.88)){e.classList.add("two");line(e,[e])}}else if(e.matches(".sc,h3"))line(e,[e]);
+else q(".pt2").concat(e.matches(".open")?q("h2,p"):[]).forEach(function(x){x.style.fontSize="";line(x,[x])})}
+function slim(e){lines(e);[].forEach.call(e.querySelectorAll("table"),function(t){t.style.fontSize="";var c=t.parentNode.closest(".sf,.tw"),f=parseFloat(getComputedStyle(t).fontSize);while(c&&t.offsetWidth>t.parentNode.clientWidth&&f>11){f-=.5;t.style.fontSize=f+"px"}})}
+var P=null,shut=true;
+function fit(p,e,all){/* 一塊東西比一頁還高時，縮小到放得下，不切斷 */
+var s=e.querySelector("svg.fg"),f=parseFloat(getComputedStyle(e).fontSize),h=ih-60,n=0;function o(){return all?p._b.scrollHeight>ih:low(p)>ih-1}
+while(o()&&n++<60){if(e.tagName=="FIGURE"&&s){h-=8;if(h<120)break;s.style.maxHeight=h+"px"}else{f-=.5;if(f<11)break;e.style.fontSize=f+"px"}}}
+function low(p){var l=p._b.lastElementChild;return l?l.offsetTop+l.offsetHeight:0}
+BL.forEach(function(e){e.style.fontSize="";
+[].forEach.call(e.querySelectorAll("svg.fg"),function(s){s.style.maxHeight=ih-60+"px"});
+if(e.classList.contains("full")){P=page();P._b.appendChild(e);lines(e);if(e.dataset.bg)P.classList.add(e.dataset.bg);P._first=e._i;shut=true;fit(P,e,true);return}
+if(shut){P=page();P._first=e._i;shut=false}
+P._b.appendChild(e);slim(e);
+if(low(P)>ih-1&&[].some.call(P._b.children,function(x){return x!=e&&!x.classList.contains("keep")})){var mv=[e],q=e.previousElementSibling;while(q&&q.classList.contains("keep")&&q.previousElementSibling){mv.unshift(q);q=q.previousElementSibling}
+P=page();P._first=mv[0]._i;mv.forEach(function(x){P._b.appendChild(x)})}if(low(P)>ih-1){fit(P,e);var b=e.previousElementSibling;/* 字調很大時，那句話和黑板放不進同一頁，就讓黑板自己一頁 */
+if(b&&b.matches("p.keep")&&(low(P)>ih-1||parseFloat(e.style.fontSize)<fz*.7)){e.style.fontSize="";P=page();P._first=e._i;P._b.appendChild(e);if(low(P)>ih-1)fit(P,e)}}});
+/* 只剩一兩行的頁：行距收緊一點，併回前一頁 */
+for(var n=1;n<PG.length;n++){var p=PG[n],o=PG[n-1],xs=[].slice.call(p._b.children);if(p._b.querySelector(".full")||o._b.querySelector(".full")||xs[0].matches(".tk1")||low(p)>ih*.45)continue;
+var was=o.classList.contains("tight");o.classList.add("tight");xs.forEach(function(x){o._b.appendChild(x)});if(low(o)<=ih-1){p.remove();PG.splice(n--,1)}else{if(!was)o.classList.remove("tight");xs.forEach(function(x){p._b.appendChild(x)})}}
+PG.forEach(function(p,i){p.dataset.n=i;if(p._b.children.length==1&&p._b.firstChild.classList.contains('tk1'))p.classList.add('solo');if(i)p.insertAdjacentHTML("beforeend",'<span class="fo">'+i+"</span>");
+if(i<PG.length-1)p.insertAdjacentHTML("beforeend",'<button class="cn r" data-go="1" aria-label="翻到下一頁"></button>');if(i)p.insertAdjacentHTML("beforeend",'<button class="cn l" data-go="-1" aria-label="翻到上一頁"></button>')});
+cur=pageOf(at);seat(nb);place();follow()}
+function pageOf(i){var k=0;PG.forEach(function(p,j){if(p._first<=i)k=j});return k}
+function seat(nb){if(nb==null)nb=!$("nb").hidden&&innerWidth>820?366:0;var aw=$("stage").clientWidth-nb,ah=$("stage").clientHeight,f=wide?W*2:W,L=left(cur),sh=wide?(L<0?-W/2:L==PG.length-1?W/2:0):0;
+book.style.cssText+=";width:"+f+"px;height:"+H+"px;left:"+Math.round((aw-f)/2+sh)+"px;top:"+Math.round((ah-H)/2)+"px"}
+function place(){var v=vis(cur);PG.forEach(function(p,i){p.style.visibility=v.indexOf(i)<0?"hidden":"";p.style.zIndex=1;p.style.left=(wide&&i%2==0?W:0)+"px";p.classList.toggle("rt",i%2==0)})}
+function settle(){anims.forEach(function(a){a.cancel()});anims=[];place()}
+function go(p,jump){p=Math.max(0,Math.min(PG.length-1,p));settle();var a=vis(cur),b=vis(p),fwd=p>cur,from=cur;if(jump&&b.indexOf(cur)<0)hist.push(at);
+cur=p;at=PG[wide?Math.max(0,left(p)):p]._first;store.set("at_v2",at);seat();follow();
+if(a[0]===b[0]||matchMedia("(prefers-reduced-motion:reduce)").matches||!book.animate){place();return}
+var T={duration:wide?620:360,easing:"cubic-bezier(.45,.05,.35,1)",fill:"both"},run=[];a.concat(b).forEach(function(i){PG[i].style.visibility=""});
+function turn(i,f,t,o){var e=PG[i];if(!e)return;e.style.zIndex=5;e.style.transformOrigin=o+" center";run.push(e.animate([{transform:"rotateY("+f+"deg)"},{transform:"rotateY("+t+"deg)"}],T))}
+if(wide){var x=left(from),y=left(p);if(fwd){turn(x+1,0,-180,"left");turn(y,180,0,"right")}else{turn(x,0,180,"right");turn(y+1,-180,0,"left")}}else if(fwd)turn(from,0,-100,"left");else turn(p,-100,0,"left");
+anims=run;Promise.all(run.map(function(r){return r.finished})).then(function(){if(anims===run)settle()}).catch(function(){})}
+function step(d){go(wide?Math.max(0,left(cur)+(d>0?2:-2)+(d<0&&left(cur)==1?1:0)):cur+d)}
+/* 目錄：跟著讀到的地方走 */
+var LK=[].slice.call(document.querySelectorAll("#dr a"));
+function idx(h){var e=null;BL.forEach(function(b){if(b.id==h)e=b});return e?e._i:-1}
+function chapAt(){var last=vis(cur).slice(-1)[0],end=last+1<PG.length?PG[last+1]._first:BL.length,c=null;BL.forEach(function(b){if(b._i<end&&b.dataset.ch)c=b});return c}
+function follow(){var last=vis(cur).slice(-1)[0],end=last+1<PG.length?PG[last+1]._first:BL.length,on=null;LK.forEach(function(a){if(idx(a.getAttribute("href").slice(1))<end)on=a});LK.forEach(function(a){a.classList.toggle("here",a==on);a==on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
+var c=chapAt(),v=vis(cur).filter(function(i){return i});$("now").textContent=c&&c.dataset.t||"";$("pn").textContent=v.length?v.join("–")+" / "+(PG.length-1):"封面";$("pv").disabled=vis(cur).indexOf(0)>=0;$("nx").disabled=last==PG.length-1;$("door").hidden=!hist.length;$("pg").style.width=last/(PG.length-1)*100+"%";show()}
+function drawer(on){B.classList.toggle("dr",on);$("tb").setAttribute("aria-expanded",on);$("dr").inert=!on}
+$("tb").onclick=function(){var o=!B.classList.contains("dr");drawer(o);var h=document.querySelector("#dr .here");if(o&&h)$("dr").scrollTop=h.offsetTop-$("dr").clientHeight/2};$("dr").inert=true;
+$("stage").addEventListener("click",function(e){if(!B.classList.contains("dr")||e.target.closest("#dr"))return;e.preventDefault();e.stopPropagation();drawer(false)},true);
+document.addEventListener("click",function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var i=idx(a.getAttribute("href").slice(1));e.preventDefault();if(i<0)return;go(pageOf(i),true);drawer(false)});
+$("pv").onclick=function(){step(-1)};$("nx").onclick=function(){step(1)};$("door").onclick=function(){if(hist.length){go(pageOf(hist.pop()));follow()}};
+book.addEventListener("click",function(e){var c=e.target.closest(".cn");if(c)step(+c.dataset.go)});
+addEventListener("keydown",function(e){if(e.key=="Escape"){if(B.classList.contains("dr"))drawer(false);else if(!$("nb").hidden)note(false);return}
+if(e.target.closest("input,textarea")||e.altKey||e.ctrlKey||e.metaKey)return;var d={ArrowRight:1,PageDown:1,ArrowLeft:-1,PageUp:-1}[e.key];if(d){e.preventDefault();step(d)}});
+var ts=null;book.addEventListener("touchstart",function(e){ts=e.touches.length==1&&!e.target.closest("input,canvas")?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
+book.addEventListener("touchend",function(e){if(!ts)return;var t=e.changedTouches[0],x=t.clientX-ts[0],y=t.clientY-ts[1];ts=null;if(Math.abs(x)>50&&Math.abs(x)>Math.abs(y)*1.6&&!String(getSelection()))step(x<0?1:-1)});
+var wt=0;book.addEventListener("wheel",function(e){if(e.ctrlKey||Math.abs(e.deltaY)<8)return;var b=e.target.closest(".bd");if(b&&b.scrollHeight>b.clientHeight+2)return;var n=Date.now();if(n-wt<700)return;wt=n;step(e.deltaY>0?1:-1)},{passive:true});
+function size(d){fz=Math.max(16,Math.min(30,fz+d));store.set("fz",fz);flow()}
+$("fm").onclick=function(){size(-2)};$("fp").onclick=function(){size(2)};
+/* 筆記本：每一夜一頁，可以寫字，也可以畫圖 */
+var NB=store.get("notes",{}),mode="t",pen=0,line=null,PEN=[["#2a2620","黑色"],["#c4432b","紅色"],["#17597f","藍色"],["#d99a00","黃色"]],cv=$("nbc"),g=cv.getContext("2d"),NAME={free:"隨手記"};
+BL.forEach(function(b){if(b.dataset.ch)NAME[b.dataset.ch]=b.dataset.t});
+function k(){var c=chapAt();return c&&c.dataset.ch||"free"}function get(q){return NB[q]||{t:"",s:[]}}function put(q,n){NB[q]=n;store.set("notes",NB)}
+function draw(){g.clearRect(0,0,680,680);g.lineCap=g.lineJoin="round";g.lineWidth=6;get(k()).s.concat(line?[line]:[]).forEach(function(s){g.strokeStyle=PEN[s.c][0];g.beginPath();s.p.forEach(function(p,i){i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])});if(s.p.length==1)g.lineTo(s.p[0][0]+.1,s.p[0][1]);g.stroke()});$("nun").disabled=!get(k()).s.length}
+$("pens").innerHTML=PEN.map(function(p,i){return'<button class="pen" data-i="'+i+'" aria-label="'+p[1]+'" style="background:'+p[0]+'"></button>'}).join("")+'<button id="nun">退一步</button>';
+$("pens").addEventListener("click",function(e){var b=e.target.closest(".pen");if(b){pen=+b.dataset.i;show()}});
+$("nun").onclick=function(){var n=get(k());n.s.pop();put(k(),n);draw()};
+function xy(e){var r=cv.getBoundingClientRect();return[Math.round((e.clientX-r.left)/r.width*680),Math.round((e.clientY-r.top)/r.height*680)]}
+cv.onpointerdown=function(e){cv.setPointerCapture(e.pointerId);line={c:pen,p:[xy(e)]};draw()};cv.onpointermove=function(e){if(!line)return;var p=xy(e),l=line.p[line.p.length-1];if(Math.hypot(p[0]-l[0],p[1]-l[1])>4){line.p.push(p);draw()}};
+cv.onpointerup=cv.onpointercancel=function(){if(!line)return;var n=get(k());n.s.push(line);line=null;put(k(),n);draw()};
+$("nbt").oninput=function(){var n=get(k());n.t=$("nbt").value;put(k(),n)};
+function keys(){return Object.keys(NAME).filter(function(q){return get(q).t.trim()||get(q).s.length})}
+function show(){if($("nb").hidden)return;var q=k();$("nbw").textContent=NAME[q];if($("nbt").value!==get(q).t)$("nbt").value=get(q).t;["t","d","a"].forEach(function(m){$("nm"+m).hidden=m!=mode});
+[].forEach.call(document.querySelectorAll(".nt"),function(b){b.setAttribute("aria-pressed",b.dataset.m==mode)});[].forEach.call(document.querySelectorAll(".pen"),function(b,i){b.setAttribute("aria-pressed",i==pen)});draw();
+if(mode=="a"){var L=$("nal");L.textContent="";keys().forEach(function(q){var d=document.createElement("div"),h=document.createElement("b"),p=document.createElement("p");h.textContent=NAME[q];p.textContent=get(q).t;d.appendChild(h);d.appendChild(p);if(get(q).s.length){var N="http://www.w3.org/2000/svg",s=document.createElementNS(N,"svg");s.setAttribute("viewBox","0 0 680 680");get(q).s.forEach(function(z){var l=document.createElementNS(N,"polyline");l.setAttribute("points",z.p.map(function(v){return v.join()}).join(" "));l.setAttribute("style","fill:none;stroke-width:6;stroke-linecap:round;stroke:"+PEN[z.c][0]);s.appendChild(l)});d.appendChild(s)}L.appendChild(d)});if(!L.children.length)L.textContent="還沒有筆記。"}}
+function note(on){$("nb").hidden=!on;$("nbb").setAttribute("aria-expanded",on);if(innerWidth>820)flow();show()}
+$("nbb").onclick=function(){note($("nb").hidden)};$("nbx").onclick=function(){note(false);$("nbb").focus()};
+[].forEach.call(document.querySelectorAll(".nt"),function(b){b.onclick=function(){mode=b.dataset.m;show()}});
+$("nsv").onclick=function(){var t=keys().filter(function(q){return get(q).t.trim()}).map(function(q){return NAME[q]+"\r\n"+get(q).t.replace(/\n/g,"\r\n")}).join("\r\n\r\n");if(!t){$("nsv").textContent="還沒有文字";setTimeout(function(){$("nsv").textContent="存成文字檔"},1600);return}var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+t],{type:"text/plain"}));a.download="相關分析_我的筆記.txt";a.click()};
+at=store.get("at_v2",0);if(at>=BL.length)at=0;flow();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(flow);
+var rw=innerWidth,rh=innerHeight;addEventListener("resize",function(){if(innerWidth==rw&&(innerHeight==rh||document.activeElement&&document.activeElement.matches("textarea")))return;rw=innerWidth;rh=innerHeight;flow()});
+window.__book={pages:function(){return PG},go:go};
+})();
+</script></body></html>

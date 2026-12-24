@@ -1,0 +1,570 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>變異數分析（對話式）</title>
+<meta name="description" content="變異數分析的對話式科普書。圖書館要換椅子，克勞蒂花了七個晚上，弄清楚平均的差別是真的，還是運氣。寫給沒有學過統計的讀者。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet"><style>:root{color-scheme:light;--ink:#2a2620;--mu:#6a6251;--pap:#fffdf5;--yel:#ffd55a;--desk:#2f4a5c;--br:#8f6200;--q:#935400;--a:#17597f;--ln:#d9cda6;--hot:#c4432b;--c0:#fff1c2;--c1:#f3d471;--c2:#f0b929;--c3:#c98f12;--c4:#8f6200;--sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;--serif:"Noto Serif TC","Source Han Serif TC","Songti TC","PMingLiU",serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--desk);color:var(--ink);font:500 16px/1.6 var(--sans);overflow:hidden;display:flex;flex-direction:column}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:99px;background:#fff;color:var(--ink);min-height:36px;padding:2px 14px;white-space:nowrap}
+button:disabled{opacity:.4;cursor:default}:focus-visible{outline:3px solid #ff9f1c;outline-offset:2px}
+#bar{flex:none;position:relative;z-index:20;display:flex;align-items:center;gap:8px;padding:6px 14px;color:#fff;height:48px}
+#bar .y{background:var(--yel)}#bar #tb{background:var(--br);color:#fff}#now{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-left:6px;font-size:15px}
+#pager{display:flex;align-items:center;gap:8px;margin-right:10px}#pn{min-width:84px;text-align:center;font-size:15px;font-variant-numeric:tabular-nums}
+#pg{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--yel);transition:width .4s}
+#stage{flex:1;position:relative;overflow:hidden}
+#book{position:absolute;perspective:2600px}
+.pg{position:absolute;top:0;overflow:hidden;background:var(--pap);backface-visibility:hidden;border-radius:12px 0 0 12px;box-shadow:-3px 2px 0 #ece5cd,-6px 4px 0 #cfc7ac,0 12px 30px #0005}
+.pg.rt{border-radius:0 12px 12px 0;box-shadow:3px 2px 0 #ece5cd,6px 4px 0 #cfc7ac,0 12px 30px #0005}
+.pg::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to left,#2a262030,#2a26200c 5%,transparent 11%)}
+.pg.rt::after{background:linear-gradient(to right,#2a262028,#2a26200a 4%,transparent 10%)}
+.one .pg{border-radius:10px;box-shadow:0 6px 20px #0005}.one .pg::after{background:linear-gradient(to right,#2a26201c,transparent 4%)}
+.bd{position:absolute;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;font:500 var(--fs,19px)/1.8 var(--serif)}
+.fo{position:absolute;bottom:8px;left:0;right:0;text-align:center;font:500 14px/1.4 var(--sans);color:var(--mu)}
+.cn{position:absolute;bottom:0;width:46px;height:46px;min-height:0;padding:0;border-radius:0;z-index:2}
+.cn.r{right:0;background:linear-gradient(135deg,transparent 49%,#2a262044 50%,#fff 55%,#efe8d2 78%,#d9d1b8);clip-path:polygon(100% 0,100% 100%,0 100%)}
+.cn.l{left:0;background:linear-gradient(225deg,transparent 49%,#2a262044 50%,#fff 55%,#efe8d2 78%,#d9d1b8);clip-path:polygon(0 0,100% 100%,0 100%)}
+body:not(.one) .rt .cn.l,body:not(.one) .pg:not(.rt) .cn.r,.one .cn{display:none}
+/* 內文：像小說，一直線往下讀 */
+.bd p{margin:0 0 .55em;text-wrap:pretty;overflow-wrap:anywhere}
+.nr{color:var(--ink)}
+.t{padding-left:1.1em;text-indent:-1.1em}.t b{font-family:var(--sans);font-weight:700;font-size:.94em}.t i{font-style:normal;color:var(--mu);font-size:.9em}
+.tZ b{color:#a8322a}.tJ b{color:#256b4a}.tG b{color:#4d5f6c}.tD b{color:#5b4a2c}.tQ b{color:var(--q)}.tA b{color:var(--a)}.t.th span{color:var(--mu)}
+.bd h3{font:700 1.12em/1.5 var(--sans);color:var(--br);margin:.9em 0 .5em}.bd h3:first-child{margin-top:0}
+.sc{font-family:var(--sans);font-size:.86em;color:var(--mu);border-bottom:1px solid var(--ln);padding-bottom:.35em;text-wrap:balance;margin-bottom:.8em!important}
+.cs{font:700 1em/1.6 var(--sans)!important;color:var(--br)}.cs small{font-weight:500;color:var(--mu);margin-right:.8em;font-size:.86em}
+.tk1{text-align:center;padding:.7em 0 0;font-weight:700}.tk1 small{display:block;font:500 .8em/1.6 var(--sans);color:var(--mu)}.tk1 span{display:inline-block}
+.board{margin:.3em auto .9em;max-width:27rem;padding:7px 7px 9px;border-radius:14px;background:#cfa75c}.sf{background:#2c3f3a;color:#f3f1e4;border-radius:9px;padding:.4em .8em;font-family:var(--sans)}
+.sf table{border-collapse:collapse;margin:0 auto;font-size:.96em;line-height:1.5}.sf th,.sf td{padding:.32em .7em;text-align:center;font-weight:500;border-bottom:1px solid #6d847c;white-space:nowrap}.sf thead th,.sf tbody th{color:var(--yel)}.sf tr>:last-child{border-left:1px solid #6d847c}.sf tbody tr:last-child>*{border-bottom:0}
+figure{margin:.2em 0 .8em}.fg{display:block;margin:0 auto;width:100%;max-width:440px;font-family:var(--sans)}.fg text{fill:var(--ink);text-anchor:middle;dominant-baseline:central}.cap{text-align:center;text-wrap:balance!important;font:500 .78em/1.5 var(--sans)!important;color:var(--mu);margin:.3em 0 0!important}
+.fg .uy{fill:#f0b929;color:#8f6200}.fg .uk{fill:#33414b;color:#33414b}.fg .ux{fill:none;color:#a89a70;stroke:#a89a70;stroke-width:1.6;stroke-dasharray:4 3}
+/* 「克勞蒂說」：圓角的淺色框，跨頁時各自收邊 */
+.bd p.bx{background:var(--c0);margin:0;padding:.1em .9em .35em}.bd p.cs{border-radius:14px 14px 0 0;padding-top:.5em;margin-top:.5em}.bd p.bx:last-child{border-radius:0 0 14px 14px}.bd p.bz{border-radius:0 0 14px 14px;padding-bottom:.6em}.cs.two small{display:block;margin:0}.bd p.bx:first-child{border-radius:14px 14px 0 0;padding-top:.5em;margin-top:0}.bd p.bx:first-child:last-child,.bd p.bz:first-child{border-radius:14px}
+.solo .bd{display:flex;align-items:center;justify-content:center}.solo .tk1{font-size:1.2em;padding:0}
+.bd>:last-child{margin-bottom:0!important}
+@media(max-width:480px){.sf{padding:.4em .3em}.sf table{font-size:.88em}.sf th,.sf td{padding:.32em .5em}}
+.bd p.bz:not(:last-child){margin-bottom:.8em}.bd p.ab{font-size:.88em;line-height:1.7}
+/* 整頁 */
+.full{height:100%;display:flex;flex-direction:column}
+.pg.yel{background:var(--yel)}
+.cov{align-items:center;justify-content:space-between;text-align:center;font-family:var(--sans)}.cov p{margin:0}.cov .ser{font-size:15px;letter-spacing:.2em}.cov h1{font:900 clamp(38px,calc(var(--pw)*.125),62px)/1.25 var(--sans);letter-spacing:.06em;margin:0}.cov .ed{display:inline-block;background:#33270a;color:var(--yel);font-weight:700;font-size:18px;border-radius:99px;padding:.1em 1.2em}.cov .by{font-size:16px}.cov .art2{flex:1 1 0;min-height:60px;width:100%}
+.dedp{align-items:center;justify-content:center;text-align:center;color:var(--br);line-height:2.3!important;letter-spacing:.1em}.dedp span{display:block}
+.tocp{font-size:min(1em,calc(var(--ih)*.049))}.tocp h2{font:700 1.4em/1.4 var(--sans);margin:0 0 .4em}.tocp ol{list-style:none;margin:0;padding:0;flex:1;display:flex;flex-direction:column;justify-content:space-between}.tocp li{border-bottom:1px dotted #2a262055;padding:.14em 0;line-height:1.4}.tocp a,.tocp li>span{display:flex;gap:.7em;align-items:center;color:var(--ink);text-decoration:none;font-family:var(--sans);font-size:.95em}.tocp li>span{opacity:.5}.tocp b{flex:none;width:1.75em;height:1.75em;border-radius:50%;background:var(--br);color:#fff;display:grid;place-items:center;font-size:.86em}
+.open{justify-content:center}.open .no{flex:none;width:2.3em;height:2.3em;border-radius:50%;background:#33270a;color:var(--yel);display:grid;place-items:center;font:700 1.5em/1 var(--sans);margin-bottom:.5em}.open h2{font:900 1.85em/1.4 var(--sans);margin:0 0 .3em}.open p{font-family:var(--sans);font-size:1.05em}.open svg{flex:0 1 auto;min-height:0;width:min(190px,45%);margin:.6em 0 0 auto}
+
+.fg .b0{fill:var(--c0)}.fg .b1{fill:var(--c1)}.fg .b2{fill:var(--c2)}.fg .b3{fill:var(--c3)}.fg .b4{fill:var(--c4)}.fg .ln{stroke:var(--mu);fill:none;stroke-width:1.5}.fg .bk{stroke:var(--hot);fill:none;stroke-width:2}.fg .hot{fill:var(--hot)}.fg text.ht{fill:var(--hot);font-weight:700}.fg text.m{fill:var(--mu)}
+.tight .bd{line-height:1.7}.tight .bd p{margin-bottom:.42em}.tight .bd h3{margin:.7em 0 .35em}
+/* 黑板上的字 */
+.sf p{margin:.2em .3em;line-height:1.6}.sf .big{text-align:center;color:var(--yel);font-size:1.08em;margin:.5em 0 .2em;text-wrap:balance}.sf ol{margin:.1em 0;line-height:1.6;padding-left:1.8em}.sf .gap td:empty::after{content:"？";opacity:.4}.sf .six th,.sf .six td{padding:.35em .42em}.sf .six tr>:last-child{border-left:0}
+.jz{display:block;max-width:100%;height:auto;margin:.15em auto;font-family:var(--sans)}.jz text{dominant-baseline:central}
+.wbd{background:#aebac1}.wbd .sf{background:#fff;color:#24506e;box-shadow:inset 0 0 0 1px #dfe5e8}.wbd .sf .big{color:#b3261e}
+.jz:has(+.ck){max-height:calc(var(--ih)*.42)}.sf .ck{color:#9bdcff;font-size:.82em;text-align:center;margin:.1em 0 .2em}
+.pap{background:var(--ln);padding:1.5px}.pap .sf{background:#fff;color:var(--ink);border-radius:12.5px;padding-bottom:.6em}.pap .sf .pt{color:var(--mu);font-size:.8em;text-align:center;margin:0}.pap .sf .big{color:var(--br);font-weight:700}.pap .sf th,.pap .sf td{border-color:var(--ln)}.pap .sf thead th,.pap .sf tbody th{color:var(--br)}
+.slip{margin:.2em auto .9em;width:fit-content;background:#fff;border:1.5px solid var(--ln);border-radius:12px;padding:.4em 1.6em .5em;text-align:center;font-family:var(--sans);line-height:1.6;box-shadow:0 3px 10px #5a41001f}.slip b{display:block;font-size:.8em;color:var(--mu)}.slip span{font-size:1.1em}.slip s{color:var(--mu);text-decoration:line-through 2.5px var(--hot);margin-right:.35em}.slip em{font-style:normal;font-weight:700;color:var(--hot)}
+/* 會說話的人 */
+.castp{justify-content:space-between;font-size:min(.95em,calc(var(--ih)*.043))}.castp h3{margin:0;font-size:1.3em}.castp div{display:flex;gap:.8em;align-items:center}.castp p{margin:0;line-height:1.5;font-family:var(--sans)}.castp b{margin-right:.7em}.face{flex:none;width:2.9em;height:2.9em;border-radius:50%;overflow:hidden;background:var(--k)}.face svg{display:block;width:100%;height:100%}
+/* 故事路徑圖 */
+.mapp{font-family:var(--sans);font-size:min(.88em,calc(var(--ih)*.041));line-height:1.45}.mapp h2{font:700 1.5em/1.3 var(--sans);margin:0}.mapp>p{margin:.15em 0 .5em;color:var(--mu);font-size:.88em}.mapp ol{list-style:none;margin:0;padding:0;flex:1;display:flex;flex-direction:column;justify-content:space-between}.mapp a{display:flex;align-items:center;gap:.6em;background:var(--c0);border:1.5px solid var(--c1);border-radius:14px;padding:.3em .8em .3em .45em;color:var(--ink);text-decoration:none}.mapp a:hover{background:#ffe9a3}.mapp b{flex:none;width:1.65em;height:1.65em;border-radius:50%;background:var(--br);color:#fff;display:grid;place-items:center;font-size:.92em}.mapp a>span{flex:1}.mapp small{color:var(--mu);font-size:.84em;white-space:nowrap}.one .mapp a{padding-top:.5em;padding-bottom:.5em}
+.nar .mapp small,.nar .mapp>p{display:none}.nar .mapp h2{margin-bottom:.4em}
+/* 小遊戲 */
+.play{border:2px solid var(--c1);border-radius:18px;background:#fff;padding:.5em .9em .7em;margin:.2em 0 .7em;font:500 min(.88em,calc(var(--ih)*.043))/1.5 var(--sans)}.play .pt2{font-weight:700;color:var(--br);margin:0 0 .2em}.play label{display:block}.play output{font-weight:700;font-size:1.15em}.play input{display:block;width:100%;height:2.3em;margin:0;accent-color:var(--br);touch-action:none}.play table{border-collapse:collapse;margin:0 auto;line-height:1.4}.play th,.play td{padding:.26em .8em;text-align:center;font-weight:500;border-bottom:1px solid var(--ln);white-space:nowrap}.play thead th,.play tbody th{color:var(--br)}.play tr>:last-child{border-left:1px solid var(--ln)}.play tbody tr:last-child>*{border-bottom:0}.play .o,.play td b{display:inline-block;min-width:1.7em;text-align:center}
+.btns{display:flex;flex-wrap:wrap;gap:.4em}.btns button{background:var(--br);color:#fff;padding:2px 13px;min-height:36px}.btns .w{background:#fff;color:var(--br);box-shadow:inset 0 0 0 1.5px var(--c1)}
+.beads{display:grid;grid-template-columns:repeat(40,1fr);gap:2px;aspect-ratio:20/1;margin:.6em 0 .3em;align-content:start}.beads i{aspect-ratio:1;border-radius:50%;background:#fff;border:1.5px solid #8ea5b3}.beads i.b{background:#2f7fb0;border-color:#2f7fb0}.play .msg{margin:.4em 0 0;min-height:4.5em}.play[data-k=jar] .msg{min-height:3em}.play .jh{max-height:calc(var(--ih)*.4)!important}
+.gauge{position:relative;height:16px;border-radius:99px;background:var(--c0);overflow:hidden;margin-top:.5em}.gauge i{position:absolute;left:0;top:0;bottom:0;background:var(--c2);border-radius:99px}.gauge u{position:absolute;top:0;bottom:0;width:3px;background:var(--hot)}
+/* 筆電、給館長的一頁 */
+.screen{border:1.5px solid var(--ln);border-radius:14px;overflow:hidden;background:#fff;margin:.2em 0 .8em}.wbar{display:flex;gap:6px;align-items:center;background:var(--desk);color:#fff;padding:.25em .9em;font:500 .82em/1.6 var(--sans)}.wbar i{width:9px;height:9px;border-radius:50%;background:var(--yel)}.wbar span{margin-left:.4em}.wb{padding:.5em .9em .1em}
+.paper{margin:.1em 0 .9em;background:#fff;border:1.5px solid var(--ln);border-radius:14px;padding:.6em 1.1em .7em;box-shadow:0 4px 14px #5a41001f;font-size:.92em;line-height:1.6}.paper h4{text-align:center;margin:0 0 .3em;font:700 1.12em/1.5 var(--sans)}.bd .paper p{margin:.35em 0 0}.paper b{color:var(--br);font-family:var(--sans);margin-right:.7em}
+/* 書末 */
+.gr{display:grid;grid-template-columns:1fr 9.2em 5.2em;gap:.7em;border-bottom:1px solid var(--ln);padding:.42em 0;font-size:.84em;line-height:1.5}.gr b{font-family:var(--sans);color:var(--br)}.gr.gh{font-family:var(--sans);color:var(--mu);border-bottom:2px solid var(--c1)}.bd p.rf{font-family:"Times New Roman",var(--serif);font-size:.8em;line-height:1.6;padding-left:1.4em;text-indent:-1.4em}
+@media(max-width:480px){.open h2{font-size:1.6em}.gr{grid-template-columns:1fr 6.2em 4.2em;gap:.5em}.beads{grid-template-columns:repeat(20,1fr);aspect-ratio:5/1}.play th,.play td{padding:.3em .55em}.play[data-k=jar] .msg{min-height:4.5em}.play .msg{min-height:6em}.wdc{display:none!important}}
+@media(max-width:820px){.wdc{display:none!important}}
+#bar a.wdc{color:#fff;border:1.5px solid #ffffff88;border-radius:99px;padding:4px 14px;text-decoration:none;white-space:nowrap}
+/* 目錄抽屜 */
+#dr{position:absolute;z-index:15;left:0;top:0;bottom:0;width:300px;max-width:86vw;overflow-y:auto;background:var(--pap);border-radius:0 16px 16px 0;padding:12px 10px;transform:translateX(-105%);visibility:hidden;transition:transform .25s,visibility .25s}
+.dr #dr{transform:none;visibility:visible}
+#dr a,#dr span.off{display:flex;align-items:center;gap:10px;min-height:40px;padding:3px 10px;border-radius:12px;color:var(--ink);text-decoration:none}#dr a:hover{background:var(--c0)}#dr a.here{background:var(--br);color:#fff}#dr .off{opacity:.45}#dr .sub{padding:2px 10px 2px 48px;min-height:34px;font-size:15px}#dr b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--br);color:#fff;display:grid;place-items:center;font-size:14px}#dr a.here b{background:#fff;color:var(--br)}
+/* 筆記本：左邊有線圈，每一夜一頁 */
+#nb{position:absolute;z-index:16;right:10px;top:6px;bottom:10px;width:350px;background:var(--pap);border-radius:8px 16px 16px 8px;padding:10px 14px 12px 46px;overflow-y:auto;box-shadow:0 10px 30px #0006;display:flex;flex-direction:column}
+.ring{position:absolute;left:0;top:0;bottom:0;width:34px;background:radial-gradient(circle at 17px 17px,var(--desk) 6px,transparent 7px) 0 6px/34px 34px repeat-y,var(--yel)}
+.nh{display:flex;align-items:center;gap:8px;margin-bottom:6px}.nh b{font-size:18px;white-space:nowrap}.nh span{flex:1;color:var(--br);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+#nb button{font-size:15px;padding:2px 12px;box-shadow:inset 0 0 0 1.5px #2a262055}#nb button[aria-pressed=true]:not(.pen){background:var(--br);color:#fff;box-shadow:none}
+.row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:8px;align-items:center}
+#nmt{flex:1;display:flex}#nbt{flex:1;min-height:150px;width:100%;resize:none;border:1.5px solid #2a262055;border-radius:12px;padding:0 12px;background:repeating-linear-gradient(#fff 0 35px,#cfe0ea 35px 36px) local;font:500 18px/36px var(--serif)}
+#nmd{flex:1;display:flex;flex-direction:column;min-height:260px}#nbc{flex:1;min-height:180px;width:100%;touch-action:none;background:#fff;border:1.5px solid #2a262055;border-radius:12px;cursor:crosshair;margin-bottom:8px}
+#nb .pen{width:36px;padding:0;border:4px solid #fff}#nb .pen[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+#nal div{border-bottom:1.5px dotted #2a262066;padding:6px 0}#nal p{white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0}#nal svg{width:190px;max-width:100%;background:#fff;border:1px solid #2a262044;border-radius:10px;display:block}
+@media(max-width:820px){#bar{padding:6px 8px;gap:6px}#pager{position:fixed;left:0;right:0;bottom:0;height:50px;margin:0;justify-content:center;background:var(--desk);z-index:18;padding-bottom:env(safe-area-inset-bottom,0)}#stage{margin-bottom:50px}#nb{left:6px;right:6px;width:auto;top:auto;height:min(66%,460px)}button{padding:2px 11px}#bar .lbl{display:none}}
+@media(prefers-reduced-motion:reduce){#dr,#pg{transition:none}}
+.fg .b5{fill:#5f93ad}
+.play[data-k] .msg{min-height:3em}.play .sg,.play .pg3{max-height:calc(var(--ih)*.36)!important}
+.dr3{display:grid;gap:.15em;margin:.4em 0 .1em;min-height:5.6em;align-content:start}.dr3 p{margin:0;display:flex;align-items:center;gap:.45em;line-height:1.5}.dr3 b{width:3em}.dr3 i{font-style:normal;display:inline-grid;place-items:center;width:1.55em;height:1.55em;border:1.5px solid var(--c3);border-radius:.4em;background:#fff;font-weight:700;line-height:1}
+.play[data-k=dice] .jh{max-height:calc(var(--ih)*.3)!important}
+.slip{padding:.4em 1.2em .5em}.slip br{line-height:1.9}
+</style></head><body data-key="wws-bianyishu-">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="hQ" viewBox="0 0 64 64"><path d="M12 36C10 16 22 9 32 9s22 7 20 27l1 14H11z" fill="#17324d"/><ellipse cx="32" cy="36" rx="16" ry="17" fill="#f7fbff"/><path d="M15 32c4-1 9-5 11-10 5 6 14 9 23 9-1-12-8-18-17-18S15 20 15 32z" fill="#17324d"/><path d="M50 12c-1-5 7-6 7-1 0 3-4 3-4 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="53" cy="23" r="1.9" fill="#fff"/><path d="M12 64c2-9 10-11 20-11s18 2 20 11z" fill="#cfe3f5"/></symbol><symbol id="hA" viewBox="0 0 64 64"><path d="M12 36C10 16 22 9 32 9s22 7 20 27l1 14H11z" fill="#0d2136"/><ellipse cx="32" cy="36" rx="16" ry="17" fill="#f7fbff"/><path d="M49 32c-4-1-9-5-11-10-5 6-14 9-23 9 1-12 8-18 17-18s17 7 17 19z" fill="#0d2136"/><g fill="none" stroke="#2f76bb" stroke-width="1.8"><circle cx="25" cy="37" r="5.6"/><circle cx="39" cy="37" r="5.6"/><path d="M30.6 36h2.8"/></g><path d="M12 64c2-9 10-11 20-11s18 2 20 11z" fill="#7fb2e0"/></symbol><symbol id="hAI" viewBox="0 0 64 64"><path d="M32 8v7" stroke="#fff" stroke-width="3"/><circle cx="32" cy="7" r="3.4" fill="#fff"/><rect x="11" y="15" width="42" height="32" rx="7" fill="#f7fbff"/><rect x="16" y="20" width="32" height="22" rx="3" fill="#17324d"/><path d="M6 51h52l-4 6H10z" fill="#cfe3f5"/></symbol><symbol id="hD" viewBox="0 0 64 64"><ellipse cx="32" cy="34" rx="17" ry="19" fill="#f7fbff"/><path d="M14 33c-2-7 0-13 4-16 0 6 0 10-1 16zM50 33c2-7 0-13-4-16 0 6 0 10 1 16z" fill="#c3d3e2"/><path d="M20 17c5-7 19-7 24 0-7-3-17-3-24 0z" fill="#c3d3e2"/><g fill="none" stroke="#17324d" stroke-width="1.8"><rect x="19" y="32" width="11" height="9" rx="2"/><rect x="34" y="32" width="11" height="9" rx="2"/><path d="M30 36h4"/></g><path d="M12 64c2-9 10-11 20-11s18 2 20 11z" fill="#17324d"/><path d="M32 54l-4 4 4 6 4-6z" fill="#9dcdf0"/></symbol><symbol id="hZ" viewBox="0 0 64 64"><ellipse cx="32" cy="36" rx="16.5" ry="17" fill="#f7fbff"/><path d="M13 33c-1-9 3-12 6-14l-1-6 7 3 5-7 5 6 8-3 0 6c5 3 9 7 8 15-3-5-6-7-8-8-7 3-20 3-24 0-3 2-5 4-6 8z" fill="#2b4a68"/><path d="M12 64c2-9 10-11 20-11s18 2 20 11z" fill="#9dcdf0"/><path d="M24 53q8 8 16 0" fill="none" stroke="#17324d" stroke-width="2.4"/></symbol><symbol id="hJ" viewBox="0 0 64 64"><circle cx="11" cy="30" r="8" fill="#294766"/><circle cx="53" cy="30" r="8" fill="#294766"/><path d="M14 36C13 18 22 11 32 11s19 7 18 25z" fill="#294766"/><ellipse cx="32" cy="37" rx="16" ry="16.500" fill="#f7fbff"/><path d="M16 32c1-3 3-7 5-9h22c2 2 4 6 5 9-1-12-7-18-16-18s-15 6-16 18z" fill="#294766"/><path d="M12 64c2-9 10-11 20-11s18 2 20 11z" fill="#f7fbff"/></symbol><symbol id="hG" viewBox="0 0 64 64"><ellipse cx="32" cy="37" rx="17" ry="17" fill="#f7fbff"/><path d="M15 31c-3-2-3 6 0 8zM49 31c3-2 3 6 0 8z" fill="#c3d3e2"/><path d="M13 25C13 13 22 8 32 8s19 5 19 17z" fill="#17324d"/><path d="M10 25h44c0 5-8 6-22 6s-22-1-22-6z" fill="#0d2136"/><path d="M32 12l5 3-1 5-4 3-4-3-1-5z" fill="#9dcdf0"/><path d="M25 43q7-4 14 0-7 2-14 0z" fill="#c3d3e2"/><path d="M12 64c2-9 10-11 20-11s18 2 20 11z" fill="#2b5f92"/></symbol><symbol id="mn" viewBox="0 0 64 64"><circle cx="25" cy="37" r="2" fill="#17324d"/><circle cx="39" cy="37" r="2" fill="#17324d"/><path d="M27.500 45q4.500 3.600 9 0" fill="none" stroke="#17324d" stroke-width="2" stroke-linecap="round"/><g fill="#b9d8f2"><circle cx="21" cy="43" r="2.600"/><circle cx="43" cy="43" r="2.600"/></g></symbol><symbol id="mw" viewBox="0 0 64 64"><circle cx="25" cy="36.500" r="2.500" fill="#17324d"/><circle cx="39" cy="36.500" r="2.500" fill="#17324d"/><ellipse cx="32" cy="46" rx="3.600" ry="3.900" fill="#17324d"/><g fill="#b9d8f2"><circle cx="21" cy="43" r="2.600"/><circle cx="43" cy="43" r="2.600"/></g></symbol><symbol id="me" viewBox="0 0 64 64"><path d="M22.500 37h5M36.500 37h5" stroke="#17324d" stroke-width="2.200" stroke-linecap="round"/><path d="M28 46h8" stroke="#17324d" stroke-width="2" stroke-linecap="round"/></symbol><symbol id="man" viewBox="0 0 64 64"><g fill="#9dcdf0"><rect x="23" y="26" width="4" height="6" rx="1"/><rect x="37" y="26" width="4" height="6" rx="1"/></g><path d="M27 36.500h10" stroke="#9dcdf0" stroke-width="2.200" stroke-linecap="round"/></symbol><symbol id="cW" viewBox="0 0 60 84"><g stroke="#33270a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="#d9a441"><path d="M14 4h5v78h-5zM41 4h5v78h-5z"/><path d="M19 10h22v7H19zM19 24h22v7H19z"/><path d="M9 42h42v8H9z"/><path d="M19 64h22v5H19z"/></g></symbol>
+<symbol id="cC" viewBox="0 0 60 84"><g stroke="#33270a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M13 58v24M47 58v24" fill="none" stroke-width="4.500"/><path d="M12 12Q12 3 21 3h18q9 0 9 9v32H12z" fill="#6f9cb4"/><path d="M6 44q0-6 6-6h36q6 0 6 6v10q0 6-6 6H12q-6 0-6-6z" fill="#8fb8cc"/><path d="M18 11v26M42 11v26" fill="none" stroke-width="1.600" stroke="#33270a" opacity=".45"/></g></symbol>
+<symbol id="cR" viewBox="0 0 60 84"><g stroke="#33270a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M15 48L11 82M45 48l4 34M13 68h34" fill="none" stroke-width="3.400"/><path d="M12 46C6 14 18 4 30 4s24 10 18 42z" fill="#f6e3b4"/><path d="M19 12l22 32M30 5l17 26M12 24l15 21M41 12L19 44M30 5L13 31M48 24L33 45" fill="none" stroke-width="1.300" stroke="#8f6200"/><ellipse cx="30" cy="48" rx="23" ry="6" fill="#e2bd6b"/></g></symbol>
+<symbol id="cO" viewBox="0 0 40 56"><path d="M7 3.500Q7 2 8.500 2h1.600q1.500 0 1.700 1.500L14 27h18q2.500 0 2.500 2.500T32 32h-1.200l1.900 22h-3.800L27.300 32H14.500l-2.300 22H8.300L10.600 31z"/></symbol><filter id="chalk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter><filter id="smear" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2.6"/></filter></defs></svg>
+<div id="bar"><button id="tb" class="y" aria-expanded="false">目錄</button><a class="wdc" href="#map">故事路徑圖</a><button id="door" hidden>回到剛才</button><span id="now"></span><div id="pager"><button id="pv">上一頁</button><span id="pn"></span><button id="nx" class="y">下一頁</button></div><button id="fm" aria-label="字小一點">小</button><button id="fp" aria-label="字大一點">大</button><button id="nbb" class="y" aria-expanded="false">筆記本</button><i id="pg"></i></div>
+<main id="stage"><div id="book"></div><nav id="dr" aria-label="目錄"><a href="#cov">封面</a><a href="#toc">目錄頁</a><a href="#map">故事路徑圖</a><a href="#n序"><b>序</b>開場的話</a><a class="sub" href="#n序_1">會說話的人</a><a class="sub" href="#n序_2">怎麼讀</a><a href="#n一"><b>一</b>三張新椅子</a><a class="sub" href="#n一_1">阿哲坐過了</a><a class="sub" href="#n一_2">換過來坐</a><a class="sub" href="#n一_3">抽籤</a><a href="#n二"><b>二</b>一個數字，三塊積木</a><a class="sub" href="#n二_1">一個數字，拆成三塊</a><a class="sub" href="#n二_2">兩堆差距</a><a href="#n三"><b>三</b>一份一份比</a><a class="sub" href="#n三_1">最後一個沒得選</a><a class="sub" href="#n三_2">是幾倍</a><a href="#n四"><b>四</b>伯伯的骰子</a><a class="sub" href="#n四_1">手氣</a><a class="sub" href="#n四_2">一千回</a><a class="sub" href="#n四_3">先畫一條線</a><a href="#n五"><b>五</b>分館的記錄紙</a><a class="sub" href="#n五_1">把點畫出來</a><a class="sub" href="#n五_2">太吵了</a><a href="#n六"><b>六</b>誰跟誰不一樣</a><a class="sub" href="#n六_1">同一把尺</a><a class="sub" href="#n六_2">看不出來的藤椅</a><a href="#n七"><b>七</b>背面的字</a><a class="sub" href="#n七_1">背面的字</a><a class="sub" href="#n七_2">左邊那張椅子</a><a href="#n末"><b>末</b>課本叫它什麼</a><a class="sub" href="#n末_1">名字對照表</a><a class="sub" href="#n末_2">接下來可以讀什麼</a><a class="sub" href="#n末_3">參考資料</a><a class="sub" href="#n末_4">關於這本書</a></nav>
+<aside id="nb" aria-label="筆記本" hidden><div class="ring"></div><div class="nh"><b>筆記本</b><span id="nbw"></span><button id="nbx">收起</button></div><div class="row"><button class="nt" data-m="t">寫字</button><button class="nt" data-m="d">畫圖</button><button class="nt" data-m="a">全部筆記</button></div><div id="nmt"><textarea id="nbt" aria-label="這一夜的筆記" placeholder="在這裡寫筆記"></textarea></div><div id="nmd"><canvas id="nbc" width="680" height="680" role="img" aria-label="畫圖的紙"></canvas><div class="row" id="pens"></div></div><div id="nma"><div id="nal"></div><p><button id="nsv">存成文字檔</button></p></div></aside></main>
+<div id="src"><div class="full cov" data-bg="yel" id="cov"><p class="ser">微微書系列　第二冊</p><h1>變異數分析</h1><p class="ed">對話式</p><svg class="art2" viewBox="0 0 540 330" role="img" aria-label="三張椅子：木椅、布椅、藤椅"><circle cx="270" cy="168" r="152" fill="#fff4cc"/><ellipse cx="270" cy="296" rx="236" ry="13" fill="#c98f12" opacity=".35"/><use href="#cW" x="40" y="86" width="150" height="210"/><use href="#cR" x="350" y="86" width="150" height="210"/><use href="#cC" x="180" y="44" width="180" height="252"/></svg><p class="by">吳榮彬 著　彬彬公益出版社</p></div>
+<div class="full dedp"><p><span>獻給願意慢慢來，</span><span>享受治學，</span><span>翻閱深度統計微微書的讀者！</span></p></div>
+<div class="full tocp" id="toc"><h2>目錄</h2><ol><li><a href="#n序"><b>序</b>開場的話</a></li><li><a href="#n一"><b>一</b>三張新椅子</a></li><li><a href="#n二"><b>二</b>一個數字，三塊積木</a></li><li><a href="#n三"><b>三</b>一份一份比</a></li><li><a href="#n四"><b>四</b>伯伯的骰子</a></li><li><a href="#n五"><b>五</b>分館的記錄紙</a></li><li><a href="#n六"><b>六</b>誰跟誰不一樣</a></li><li><a href="#n七"><b>七</b>背面的字</a></li><li><a href="#n末"><b>末</b>課本叫它什麼</a></li></ol></div>
+<div class="full mapp" id="map"><h2>故事路徑圖</h2><p>右邊的小字是課本名字，現在不認識沒關係。</p><ol><li><a href="#n一"><b>一</b><span>坐得比較久，是椅子的關係嗎？</span><small>隨機分派</small></a></li><li><a href="#n二"><b>二</b><span>差距是從哪裡來的？</span><small>組間、組內</small></a></li><li><a href="#n三"><b>三</b><span>兩堆差距，怎麼比才公平？</span><small>自由度、均方</small></a></li><li><a href="#n四"><b>四</b><span>光靠運氣，會跑到幾倍？</span><small>F、臨界值</small></a></li><li><a href="#n五"><b>五</b><span>平均一樣，結論也一樣嗎？</span><small>虛無假設</small></a></li><li><a href="#n六"><b>六</b><span>到底是哪兩張不一樣？</span><small>多重比較</small></a></li><li><a href="#n七"><b>七</b><span>坐得最久，就是最好嗎？</span><small>變異數分析表</small></a></li></ol></div>
+<div class="full open" data-bg="yel" id="n序" data-ch="序" data-t="序章　開場的話"><span class="no">序</span><h2>開場的話</h2><p>先搬兩張椅子</p><svg viewBox="0 0 40 56" aria-hidden="true" style="fill:#33270a"><use href="#cO"/></svg></div>
+<p class="sc keep">青禾市立圖書館　剛開學的九月</p>
+<p class="nr">我叫克勞蒂，在大學念書，在圖書館當工讀生。我有一個習慣，遇到想不通的事，就搬兩張椅子，自己跟自己開會。左邊的椅子給「問」，右邊的椅子給「答」。講一句話，換一張椅子。</p>
+<p class="nr">這一次，讓我想不通的，剛好就是椅子。</p>
+<p class="nr">我們每天都在比平均。哪一班考得比較好、哪一條路比較快、哪一家便當店等得比較久。算出兩個平均，比一比大小，就有答案了，聽起來很公平。</p>
+<p class="nr">可是平均本來就不會剛好一樣。差一點點，算不算有差？我花了七個晚上，才想清楚這件事。用到的東西只有十二個數字、一顆骰子，還有加減乘除。</p>
+<div class="full castp" id="n序_1"><h3>會說話的人</h3><div class="tQ"><span class="face" style="--k:#f0b929" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#hQ"/><use href="#mn"/></svg></span><p><b>問</b>克勞蒂的一半，坐左邊的椅子。專門不懂，專門插嘴。</p></div><div class="tA"><span class="face" style="--k:#2f5f7d" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#hA"/><use href="#mn"/></svg></span><p><b>答</b>克勞蒂的另一半，坐右邊的椅子。想辦法回答，有時候也會答錯。</p></div><div class="tZ"><span class="face" style="--k:#e08a3c" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#hZ"/><use href="#mn"/></svg></span><p><b>阿哲</b>同班同學。很會數東西，也很會下結論。</p></div><div class="tJ"><span class="face" style="--k:#7fb0a0" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#hJ"/><use href="#mn"/></svg></span><p><b>小婕</b>隔壁系的朋友。什麼都先問 AI，動作很快。</p></div><div class="tG"><span class="face" style="--k:#6f9cc4" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#hG"/><use href="#mn"/></svg></span><p><b>警衛伯伯</b>每天晚上來巡邏。不懂統計，可是什麼都看在眼裡。</p></div><div class="tD"><span class="face" style="--k:#8b9aa6" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#hD"/><use href="#mn"/></svg></span><p><b>館長</b>出題目的人，也是最後要做決定的人。</p></div></div>
+<h3 class="keep" id="n序_2">怎麼讀</h3>
+<p class="nr">想從頭讀，就從第一夜開始，一夜接一夜，是同一個故事。想跳著讀也可以，左上角的「目錄」一直都在，點一下就能走。</p>
+<p class="nr">書裡沒有練習題，也不會考試。遇到課本上的名字，我會先把事情講完，再告訴你它叫什麼。書的最後有一張對照表，哪天你想翻開課本，可以拿著它去認人。</p>
+<p class="cs bx keep"><small>克勞蒂說</small>先說清楚</p>
+<p class="bx bz nr">青禾市、圖書館、館長、阿哲、小婕、警衛伯伯，還有書裡每個人坐了幾分鐘，都是為了說故事編出來的。第四夜那一千回擲骰子，是真的用電腦擲的。書裡提到的歷史人物則是真的，出處寫在書末。</p>
+<div class="full open" data-bg="yel" id="n一" data-ch="一" data-t="第一夜　三張新椅子"><span class="no">一</span><h2>三張新椅子</h2><p>坐得比較久，是椅子的關係嗎？</p><svg viewBox="0 0 40 56" aria-hidden="true" style="fill:#33270a"><use href="#cO"/></svg></div>
+<p class="sc keep">休息室　禮拜二晚上，九點十分，窗外有蟲聲</p>
+<p class="nr">閱覽室的椅子用了二十年，一坐下去就嘎嘎叫。館長想全部換新，椅子工廠先借來三張樣品，放在休息室。一張木椅，一張布椅，一張藤椅。</p>
+<figure><svg class="fg" viewBox="0 0 440 212" role="img" aria-label="三張樣品椅子並排：木椅、布椅、藤椅"><ellipse cx="220" cy="172" rx="205" ry="9" class="b0"/><use href="#cW" x="30" y="14" width="112" height="157"/><text x="86" y="198" style="font-weight:700;font-size:18px">木椅</text><use href="#cC" x="170" y="14" width="112" height="157"/><text x="226" y="198" style="font-weight:700;font-size:18px">布椅</text><use href="#cR" x="310" y="14" width="112" height="157"/><text x="366" y="198" style="font-weight:700;font-size:18px">藤椅</text></svg><p class="cap">工廠借來的三張樣品。</p></figure>
+<p class="t tD"><b>館長</b><i>（拿著空白的訂購單）</i>：<span>克勞蒂，閱覽室要換 60 張椅子。下禮拜三，我要告訴工廠買哪一種。</span></p>
+<p class="t tQ"><b>問</b>：<span>哪一種坐起來最舒服？</span></p>
+<p class="t tD"><b>館長</b>：<span>這就是我要問妳的。</span></p>
+<p class="nr">館長走了以後，我從閱覽室搬來兩張舊椅子，面對面放好。我往左邊那張一坐，它就「嘎」了一聲。</p>
+<h3 class="keep" id="n一_1">阿哲坐過了</h3>
+<p class="keep t tZ"><b>阿哲</b><i>（在黑板上寫字）</i>：<span>不用開會啦，我們下午試過了。坐著看書，看到想站起來為止。我坐木椅，20 分鐘。小婕坐布椅，50 分鐘。</span></p>
+<div class="board"><div class="sf"><svg class="jz" viewBox="0 0 380 140" role="img" aria-label="阿哲坐木椅 20 分鐘，小婕坐布椅 50 分鐘" style="width:19em"><path d="M82 8q2 64.0 -1 128M8 40.0q182.0 -2 364 1M8 89.0q182.0 2 364 -1" style="fill:none;stroke:#f3f1e4;stroke-width:2.8;stroke-linecap:round" filter="url(#chalk)"/><text x="150" y="20" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a">坐哪一張</text><text x="290" y="20" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a">坐了幾分鐘</text><text x="40" y="64" style="font-size:18px;font-weight:500;text-anchor:middle;fill:#ffd55a">阿哲</text><text x="150" y="64" style="font-size:21px;font-weight:500;text-anchor:middle;fill:#f3f1e4">木椅</text><text x="290" y="64" style="font-size:21px;font-weight:500;text-anchor:middle;fill:#f3f1e4">20</text><text x="40" y="112" style="font-size:18px;font-weight:500;text-anchor:middle;fill:#ffd55a">小婕</text><text x="150" y="112" style="font-size:21px;font-weight:500;text-anchor:middle;fill:#f3f1e4">布椅</text><text x="290" y="112" style="font-size:21px;font-weight:500;text-anchor:middle;fill:#f3f1e4">50</text></svg></div></div>
+<p class="t tZ"><b>阿哲</b>：<span>布椅贏！</span></p>
+<p class="t tQ"><b>問</b>：<span>差了 30 分鐘！那就買布椅。</span></p>
+<p class="t tA"><b>答</b><i>（換到右邊的椅子）</i>：<span>等一下。小婕，妳平常坐得住嗎？</span></p>
+<p class="t tJ"><b>小婕</b><i>（眼睛沒有離開筆電）</i>：<span>我上次寫報告，從中午坐到晚上。</span></p>
+<p class="t tA"><b>答</b>：<span>阿哲呢？</span></p>
+<p class="t tZ"><b>阿哲</b><i>（已經站起來了）</i>：<span>……我比較喜歡走動。</span></p>
+<h3 class="keep" id="n一_2">換過來坐</h3>
+<p class="t tA"><b>答</b>：<span>你們兩個換過來坐。現在就坐。</span></p>
+<p class="nr">阿哲坐上布椅，小婕闔上筆電，拿了一本書，坐上木椅。窗外的蟲叫了很久。</p>
+<p class="t tZ"><b>阿哲</b><i>（站起來，看看牆上的鐘）</i>：<span>29 分鐘。我盡力了。</span></p>
+<p class="nr">又過了一會兒，小婕也站起來了。</p>
+<p class="t tJ"><b>小婕</b>：<span>38 分鐘。</span></p>
+<p class="keep t tQ"><b>問</b><i>（把兩個數字補到黑板上）</i>：<span>咦。</span></p>
+<div class="board"><div class="sf"><svg class="jz" viewBox="0 0 380 140" role="img" aria-label="阿哲：木椅 20 分鐘，布椅 29 分鐘。小婕：木椅 38 分鐘，布椅 50 分鐘" style="width:19em"><path d="M82 8q2 64.0 -1 128M228 8q-2 64.0 1 128M8 40.0q182.0 -2 364 1M8 89.0q182.0 2 364 -1" style="fill:none;stroke:#f3f1e4;stroke-width:2.8;stroke-linecap:round" filter="url(#chalk)"/><text x="156" y="20" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a">木椅</text><text x="300" y="20" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a">布椅</text><text x="40" y="64" style="font-size:18px;font-weight:500;text-anchor:middle;fill:#ffd55a">阿哲</text><text x="156" y="64" style="font-size:21px;font-weight:500;text-anchor:middle;fill:#f3f1e4">20 分鐘</text><text x="300" y="64" style="font-size:21px;font-weight:500;text-anchor:middle;fill:#f3f1e4">29 分鐘</text><text x="40" y="112" style="font-size:18px;font-weight:500;text-anchor:middle;fill:#ffd55a">小婕</text><text x="156" y="112" style="font-size:21px;font-weight:500;text-anchor:middle;fill:#f3f1e4">38 分鐘</text><text x="300" y="112" style="font-size:21px;font-weight:500;text-anchor:middle;fill:#f3f1e4">50 分鐘</text></svg></div></div>
+<p class="t tA"><b>答</b>：<span>妳先看木椅。椅子沒有換，只有人換了。</span></p>
+<p class="t tQ"><b>問</b>：<span>阿哲 20 分鐘，小婕 38 分鐘。人一換，就差了 18 分鐘。</span></p>
+<p class="t tA"><b>答</b>：<span>所以下午那 30 分鐘，有一部分是椅子的關係，有一部分是人的關係，混在一起了。</span></p>
+<p class="t tQ"><b>問</b>：<span>分得開嗎？</span></p>
+<p class="t tA"><b>答</b>：<span>只有兩個人，分不開。</span></p>
+<h3 class="keep" id="n一_3">抽籤</h3>
+<p class="t tQ"><b>問</b>：<span>那就多找幾個人。</span></p>
+<p class="t tA"><b>答</b>：<span>找十二個。一張椅子四個人，有坐得住的，也有坐不住的。</span></p>
+<p class="t tQ"><b>問</b>：<span>誰坐哪一張？讓他們自己挑嗎？</span></p>
+<p class="t tA"><b>答</b>：<span>不行。坐得住的人，說不定都跑去挑布椅。用抽籤的。</span></p>
+<p class="nr">門開了。警衛伯伯拿著手電筒，看看三張新椅子，又看看我那兩張舊的。</p>
+<p class="t tG"><b>警衛伯伯</b>：<span>坐椅子也要抽籤喔？</span></p>
+<p class="t tQ"><b>問</b>：<span>伯伯，這樣才公平。</span></p>
+<p class="keep t tA"><b>答</b><i>（把黑板擦乾淨，寫上明天的做法）</i>：<span>就這麼辦。</span></p>
+<div class="board"><div class="sf"><svg class="jz" viewBox="0 0 380 182" role="img" aria-label="明天的做法：找十二個人，抽籤決定誰坐哪一張，一張椅子四個人，看同一本書看到想站起來，記下坐了幾分鐘" style="width:19em"><text x="16" y="22" style="font-size:20px;font-weight:500;text-anchor:start;fill:#ffd55a">明天下午，找十二個人</text><text x="16" y="56" style="font-size:20px;font-weight:500;text-anchor:start;fill:#f3f1e4">一、抽籤決定誰坐哪一張</text><text x="16" y="90" style="font-size:20px;font-weight:500;text-anchor:start;fill:#f3f1e4">二、一張椅子四個人</text><text x="16" y="124" style="font-size:20px;font-weight:500;text-anchor:start;fill:#f3f1e4">三、看同一本書，看到想站起來</text><text x="16" y="158" style="font-size:20px;font-weight:500;text-anchor:start;fill:#f3f1e4">四、記下坐了幾分鐘</text></svg></div></div>
+<p class="cs bx keep"><small>克勞蒂說</small>一個人坐一張，看不出來</p>
+<p class="bx nr">一張椅子只坐一個人，就分不出是椅子的關係，還是人的關係。人多一點，再用抽籤決定誰坐哪一張，坐得住和坐不住的人，才會散到每一張椅子上。</p>
+<p class="bx bz nr">這種用抽籤分組的做法，課本叫「隨機分派」。</p>
+<p class="tk1"><small>今晚帶走一句話</small><span>坐得久，</span><span>可能是椅子，</span><span>也可能是人。</span></p>
+<div class="full open" data-bg="yel" id="n二" data-ch="二" data-t="第二夜　一個數字，三塊積木"><span class="no">二</span><h2>一個數字，三塊積木</h2><p>差距是從哪裡來的？</p><svg viewBox="0 0 40 56" aria-hidden="true" style="fill:#33270a"><use href="#cO"/></svg></div>
+<p class="sc keep">休息室　禮拜三晚上，九點十分，蟲聲還在</p>
+<p class="nr">昨天寫的做法還在黑板上。阿哲把一張記錄紙放在桌上。下午十二個人都坐完了，每個人坐了幾分鐘，都寫在正面。</p>
+<p class="t tQ"><b>問</b>：<span>背面好像也有字？</span></p>
+<p class="t tZ"><b>阿哲</b><i>（把紙壓回桌上）</i>：<span>那個不重要，我隨手記的。</span></p>
+<p class="t tQ"><b>問</b><i>（擦掉昨天的字，照著記錄紙抄）</i>：<span>木椅四個人，布椅四個人，藤椅四個人。</span></p>
+<p class="keep t tA"><b>答</b><i>（在最右邊添上一欄）</i>：<span>再算平均。木椅 40 分鐘，布椅 58 分鐘，藤椅 49 分鐘。</span></p>
+<div class="board"><div class="sf"><svg class="jz" viewBox="0 0 380 188" role="img" aria-label="木椅 33、39、41、47，平均 40。布椅 52、54、60、66，平均 58。藤椅 44、46、52、54，平均 49" style="width:19em"><path d="M76 8q2 88.0 -1 176M308 8q-2 88.0 1 176M8 40.0q182.0 -2 364 1M8 89.0q182.0 2 364 -1M8 137.0q182.0 6 364 -3" style="fill:none;stroke:#f3f1e4;stroke-width:2.8;stroke-linecap:round" filter="url(#chalk)"/><text x="112" y="20" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a"></text><text x="166" y="20" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a"></text><text x="220" y="20" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a"></text><text x="274" y="20" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a"></text><text x="342" y="20" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a">平均</text><text x="40" y="64" style="font-size:18px;font-weight:500;text-anchor:middle;fill:#ffd55a">木椅</text><text x="112" y="64" style="font-size:21px;font-weight:500;text-anchor:middle;fill:#f3f1e4">33</text><text x="166" y="64" style="font-size:21px;font-weight:500;text-anchor:middle;fill:#f3f1e4">39</text><text x="220" y="64" style="font-size:21px;font-weight:500;text-anchor:middle;fill:#f3f1e4">41</text><text x="274" y="64" style="font-size:21px;font-weight:500;text-anchor:middle;fill:#f3f1e4">47</text><text x="342" y="64" style="font-size:21px;font-weight:500;text-anchor:middle;fill:#ffd55a">40</text><text x="40" y="112" style="font-size:18px;font-weight:500;text-anchor:middle;fill:#ffd55a">布椅</text><text x="112" y="112" style="font-size:21px;font-weight:500;text-anchor:middle;fill:#f3f1e4">52</text><text x="166" y="112" style="font-size:21px;font-weight:500;text-anchor:middle;fill:#f3f1e4">54</text><text x="220" y="112" style="font-size:21px;font-weight:500;text-anchor:middle;fill:#f3f1e4">60</text><text x="274" y="112" style="font-size:21px;font-weight:500;text-anchor:middle;fill:#f3f1e4">66</text><text x="342" y="112" style="font-size:21px;font-weight:500;text-anchor:middle;fill:#ffd55a">58</text><text x="40" y="160" style="font-size:18px;font-weight:500;text-anchor:middle;fill:#ffd55a">藤椅</text><text x="112" y="160" style="font-size:21px;font-weight:500;text-anchor:middle;fill:#f3f1e4">44</text><text x="166" y="160" style="font-size:21px;font-weight:500;text-anchor:middle;fill:#f3f1e4">46</text><text x="220" y="160" style="font-size:21px;font-weight:500;text-anchor:middle;fill:#f3f1e4">52</text><text x="274" y="160" style="font-size:21px;font-weight:500;text-anchor:middle;fill:#f3f1e4">54</text><text x="342" y="160" style="font-size:21px;font-weight:500;text-anchor:middle;fill:#ffd55a">49</text><text x="193" y="20" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a">四個人各坐幾分鐘</text></svg></div></div>
+<p class="t tQ"><b>問</b>：<span>布椅第一名！</span></p>
+<p class="t tA"><b>答</b>：<span>平均是第一名。可是妳看布椅的 52，再看藤椅的 54。</span></p>
+<p class="t tQ"><b>問</b>：<span>坐藤椅的那個人，反而坐得比較久。</span></p>
+<p class="t tA"><b>答</b>：<span>把十二個人都畫出來，就看得更清楚。</span></p>
+<figure><svg class="fg" viewBox="0 0 440 224" role="img" aria-label="十二個人坐的分鐘數，每張椅子一排，粗線是那張椅子的平均"><path class="bk" style="stroke-dasharray:5 4" d="M241.2,24 V178"/><text x="241.2" y="12" class="ht" style="font-size:15px">大家的平均 49</text><path class="ln" style="opacity:.35" d="M64,48 H432"/><text x="54" y="48" style="text-anchor:end;font-weight:700;font-size:16px">木椅</text><circle cx="100.4" cy="48" r="7" class="b3"/><circle cx="153.2" cy="48" r="7" class="b3"/><circle cx="170.8" cy="48" r="7" class="b3"/><circle cx="223.6" cy="48" r="7" class="b3"/><path d="M162,33 v30" style="stroke:var(--ink);stroke-width:4.500;stroke-linecap:round"/><path class="ln" style="opacity:.35" d="M64,96 H432"/><text x="54" y="96" style="text-anchor:end;font-weight:700;font-size:16px">布椅</text><circle cx="267.6" cy="96" r="7" class="b5"/><circle cx="285.2" cy="96" r="7" class="b5"/><circle cx="338" cy="96" r="7" class="b5"/><circle cx="390.8" cy="96" r="7" class="b5"/><path d="M320.4,81 v30" style="stroke:var(--ink);stroke-width:4.500;stroke-linecap:round"/><path class="ln" style="opacity:.35" d="M64,144 H432"/><text x="54" y="144" style="text-anchor:end;font-weight:700;font-size:16px">藤椅</text><circle cx="197.2" cy="144" r="7" class="b4"/><circle cx="214.8" cy="144" r="7" class="b4"/><circle cx="267.6" cy="144" r="7" class="b4"/><circle cx="285.2" cy="144" r="7" class="b4"/><path d="M241.2,129 v30" style="stroke:var(--ink);stroke-width:4.500;stroke-linecap:round"/><text x="74" y="194" style="font-size:14px">30</text><text x="162" y="194" style="font-size:14px">40</text><text x="250" y="194" style="font-size:14px">50</text><text x="338" y="194" style="font-size:14px">60</text><text x="426" y="194" style="font-size:14px">70</text><text x="250" y="214" class="m" style="font-size:14px">坐了幾分鐘</text></svg><p class="cap">一個圓點是一個人，粗直線是那張椅子的平均。</p></figure>
+<h3 class="keep" id="n二_1">一個數字，拆成三塊</h3>
+<p class="t tA"><b>答</b>：<span>我們挑一個數字來拆。布椅上坐最久的那個人，66 分鐘。</span></p>
+<p class="t tQ"><b>問</b>：<span>怎麼拆？</span></p>
+<p class="t tA"><b>答</b>：<span>十二個人全部平均，是 49 分鐘。先不管椅子，也不管是誰，這是第一塊。</span></p>
+<p class="t tQ"><b>問</b>：<span>布椅平均 58，比 49 多 9 分鐘。這 9 分鐘是椅子的關係，第二塊。</span></p>
+<p class="t tA"><b>答</b>：<span>可是他坐了 66 分鐘，還多出 8 分鐘。</span></p>
+<p class="t tQ"><b>問</b>：<span>那是他自己比較坐得住。第三塊！</span></p>
+<p class="keep t tA"><b>答</b><i>（擦掉那張表，畫了三塊積木）</i>：<span>49 加 9 加 8，就是 66。</span></p>
+<div class="board"><div class="sf"><svg class="jz" viewBox="0 0 380 120" role="img" aria-label="三塊積木：大家的平均 49，椅子的關係 9，人的關係 8，加起來 66" style="width:19em"><text x="190" y="18" style="font-size:20px;font-weight:500;text-anchor:middle;fill:#f3f1e4">66 分鐘＝49＋9＋8</text><rect x="8" y="42" width="176" height="48" rx="8" style="fill:none;stroke:#f3d471;stroke-width:3" filter="url(#chalk)"/><text x="96.0" y="67" style="font-size:24px;font-weight:500;text-anchor:middle;fill:#f3d471">49</text><text x="96.0" y="106" style="font-size:16px;font-weight:500;text-anchor:middle;fill:#f3d471">大家的平均</text><rect x="189" y="42" width="88" height="48" rx="8" style="fill:none;stroke:#9bdcff;stroke-width:3" filter="url(#chalk)"/><text x="233.0" y="67" style="font-size:24px;font-weight:500;text-anchor:middle;fill:#9bdcff">9</text><text x="233.0" y="106" style="font-size:16px;font-weight:500;text-anchor:middle;fill:#9bdcff">椅子的關係</text><rect x="282" y="42" width="88" height="48" rx="8" style="fill:none;stroke:#f2a68b;stroke-width:3" filter="url(#chalk)"/><text x="326.0" y="67" style="font-size:24px;font-weight:500;text-anchor:middle;fill:#f2a68b">8</text><text x="326.0" y="106" style="font-size:16px;font-weight:500;text-anchor:middle;fill:#f2a68b">人的關係</text></svg></div></div>
+<p class="t tG"><b>警衛伯伯</b><i>（探頭進來）</i>：<span>這跟買便當一樣嘛。白飯每個人都有。多一塊排骨，是因為點了排骨飯。再多一顆滷蛋，是我自己想吃。</span></p>
+<p class="t tQ"><b>問</b>：<span>伯伯，您一句話就講完了。</span></p>
+<h3 class="keep" id="n二_2">兩堆差距</h3>
+<p class="t tA"><b>答</b>：<span>十二個數字都這樣拆。然後把「椅子的關係」收成一堆，把「人的關係」收成另一堆，看看哪一堆大。</span></p>
+<p class="t tQ"><b>問</b>：<span>木椅少 9，布椅多 9，藤椅剛好是 0。加起來……是零？</span></p>
+<p class="t tA"><b>答</b>：<span>有多有少，一加就抵消了。所以每個差距先自己乘自己，再加起來。</span></p>
+<p class="t tQ"><b>問</b>：<span>9 乘 9 是 81。負 9 乘負 9，也是 81。負的不見了！</span></p>
+<p class="t tA"><b>答</b>：<span>一張椅子坐四個人，所以每張椅子要算四次。</span></p>
+<p class="t tQ"><b>問</b><i>（按計算機）</i>：<span>木椅四個 81，布椅四個 81，藤椅都是 0。全部是 648。</span></p>
+<p class="t tA"><b>答</b>：<span>再來是人的關係。每個人，跟自己那張椅子的平均比。</span></p>
+<p class="t tQ"><b>問</b>：<span>第一個人坐木椅 33 分鐘，比 40 少 7，自己乘自己是 49。……十二個人全部算完，是 288。</span></p>
+<p class="keep t tA"><b>答</b><i>（擦掉黑板，只寫下兩行）</i>：<span>一堆叫「椅子的差」，一堆叫「人的差」。</span></p>
+<div class="board"><div class="sf"><svg class="jz" viewBox="0 0 380 96" role="img" aria-label="黑板上兩行字：椅子的差 648，人的差 288" style="width:19em"><text x="16" y="26" style="font-size:23px;font-weight:500;text-anchor:start;fill:#f3f1e4">椅子的差　648</text><text x="16" y="66" style="font-size:23px;font-weight:500;text-anchor:start;fill:#f3f1e4">人的差　　288</text></svg></div></div>
+<p class="t tJ"><b>小婕</b><i>（敲著鍵盤）</i>：<span>我不拆。十二個數字直接跟 49 比，一樣自己乘自己再加起來，是 936。</span></p>
+<p class="t tQ"><b>問</b>：<span>648 加 288……也是 936！一點都沒有少。</span></p>
+<p class="t tA"><b>答</b>：<span>差距不會不見。我們只是弄清楚，它是從哪裡來的。</span></p>
+<p class="cs bx keep"><small>克勞蒂說</small>比的是平均，為什麼叫變異數分析</p>
+<p class="bx nr">數字有大有小，課本把這種差距叫「變異」。我們把全部的差距拆開，看看各有多少，就是在「分析變異」。所以它比的是平均，名字卻叫「變異數分析」。</p>
+<p class="bx bz nr">「變異數」的英文 variance，是英國統計學家費雪在 1918 年的論文裡開始用的。</p>
+<p class="tk1"><small>今晚帶走一句話</small><span>先別問誰贏，</span><span>先問差距是從哪裡來的。</span></p>
+<div class="full open" data-bg="yel" id="n三" data-ch="三" data-t="第三夜　一份一份比"><span class="no">三</span><h2>一份一份比</h2><p>兩堆差距，怎麼比才公平？</p><svg viewBox="0 0 40 56" aria-hidden="true" style="fill:#33270a"><use href="#cO"/></svg></div>
+<p class="sc keep">休息室　禮拜四晚上，九點十分，外面起風了</p>
+<p class="nr">椅子的差 648，人的差 288，兩行字還在黑板上。</p>
+<p class="t tQ"><b>問</b><i>（「嘎」的一聲坐下）</i>：<span>648 比較大。椅子贏了，散會。</span></p>
+<p class="t tA"><b>答</b>：<span>等一下。這兩堆，各是由多少東西堆出來的？</span></p>
+<p class="t tQ"><b>問</b>：<span>椅子的差，是三張椅子。人的差，是十二個人。</span></p>
+<p class="t tA"><b>答</b>：<span>如果今天來一百個人呢？</span></p>
+<p class="t tQ"><b>問</b>：<span>人的差會一直堆高，椅子就輸了。……這樣不公平。</span></p>
+<p class="t tA"><b>答</b>：<span>所以不能一堆跟一堆比。要一份跟一份比。</span></p>
+<h3 class="keep" id="n三_1">最後一個沒得選</h3>
+<p class="t tQ"><b>問</b>：<span>簡單。三張椅子，就除以 3。</span></p>
+<p class="keep t tA"><b>答</b><i>（在兩行字下面接著寫）</i>：<span>先別急。木椅比大家的平均少 9，布椅多 9。藤椅呢？</span></p>
+<div class="board"><div class="sf"><svg class="jz" viewBox="0 0 380 128" role="img" aria-label="兩行差距下面，寫著木椅負 9，布椅正 9，藤椅問號" style="width:19em"><text x="16" y="24" style="font-size:21px;font-weight:500;text-anchor:start;fill:#f3f1e4">椅子的差　648</text><text x="16" y="62" style="font-size:21px;font-weight:500;text-anchor:start;fill:#f3f1e4">人的差　　288</text><text x="16" y="100" style="font-size:21px;font-weight:500;text-anchor:start;fill:#ffd55a">木椅 －9　　布椅 ＋9　　藤椅 ？</text></svg></div></div>
+<p class="t tQ"><b>問</b><i>（把問號改成 0）</i>：<span>0 啊。</span></p>
+<p class="t tA"><b>答</b>：<span>妳沒有看記錄紙，怎麼知道？</span></p>
+<p class="t tQ"><b>問</b>：<span>因為多的跟少的一定要抵消。前面兩個說完了，最後一個就……沒得選了。</span></p>
+<p class="t tA"><b>答</b>：<span>所以三張椅子，只有兩份是自由的。</span></p>
+<p class="t tZ"><b>阿哲</b><i>（舉手）</i>：<span>那十二個人，就是十一份！</span></p>
+<p class="t tA"><b>答</b>：<span>差一點。每張椅子上的四個人，都要跟自己那張椅子的平均比，也都要抵消一次。</span></p>
+<p class="t tZ"><b>阿哲</b>：<span>四個人裡面，三個自由。三張椅子……九份。</span></p>
+<p class="t tQ"><b>問</b>：<span>阿哲，你今天很快。</span></p>
+<p class="t tZ"><b>阿哲</b>：<span>我站著想的。</span></p>
+<h3 class="keep" id="n三_2">是幾倍</h3>
+<p class="keep t tA"><b>答</b><i>（在兩行字後面接著寫）</i>：<span>648 分成 2 份，一份是 324。288 分成 9 份，一份是 32。</span></p>
+<div class="board"><div class="sf"><svg class="jz" viewBox="0 0 380 128" role="img" aria-label="椅子的差 648 除以 2 份等於 324，人的差 288 除以 9 份等於 32" style="width:19em"><text x="16" y="24" style="font-size:21px;font-weight:500;text-anchor:start;fill:#f3f1e4">椅子的差　648 ÷ 2 份 ＝ 324</text><text x="16" y="62" style="font-size:21px;font-weight:500;text-anchor:start;fill:#f3f1e4">人的差　　288 ÷ 9 份 ＝ 32</text><text x="16" y="100" style="font-size:21px;font-weight:500;text-anchor:start;fill:#ffd55a">木椅 －9　　布椅 ＋9　　藤椅 0</text></svg></div></div>
+<p class="t tQ"><b>問</b>：<span>一份對一份。324 除以 32……10.1。</span></p>
+<p class="t tQ"><b>問</b>：<span>10.1 什麼？10.1 分鐘嗎？</span></p>
+<p class="t tA"><b>答</b>：<span>不是分鐘，是幾倍。椅子的差，是人的差的 10.1 倍。</span></p>
+<p class="t tJ"><b>小婕</b>：<span>如果三張椅子其實都一樣呢？</span></p>
+<p class="t tA"><b>答</b>：<span>那椅子之間，也只剩下人跟人的差。一份對一份，大概就是 1 倍上下。</span></p>
+<p class="t tQ"><b>問</b>：<span>我們是 10.1 倍。這樣算很多嗎？</span></p>
+<p class="t tA"><b>答</b>：<span>我不知道。</span></p>
+<p class="t tQ"><b>問</b>：<span>妳是「答」耶。</span></p>
+<p class="t tA"><b>答</b>：<span>要先看看，光靠運氣，能跑到幾倍。明天再說。</span></p>
+<p class="keep nr">散會以前，我把黑板擦乾淨，在角落寫下今天的結果，外面畫了一個框。</p>
+<div class="board"><div class="sf"><svg class="jz" viewBox="0 0 380 62" role="img" aria-label="黑板擦乾淨了，角落的框裡寫著：椅子的差，是人的差的 10.1 倍" style="width:19em"><g filter="url(#smear)" style="fill:none;stroke:#fff;stroke-linecap:round"><path d="M10 33q40 -16 80 -7" style="stroke-opacity:.13;stroke-width:17"/><path d="M16 39q40 -8 66 -5" style="stroke-opacity:.1;stroke-width:9"/></g><g transform="translate(0 6)"><path d="M104 4q2 19.5 -1 39M372 4q-2 19.5 1 39M104 4q134.0 -2 268 1M104 43q134.0 2 268 -1" style="fill:none;stroke:#f3f1e4;stroke-width:2.6;stroke-linecap:round" filter="url(#chalk)"/><text x="238" y="24" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a">椅子的差，是人的差的 10.1 倍</text></g></svg></div></div>
+<p class="t tG"><b>警衛伯伯</b><i>（看著那個框）</i>：<span>有框的，就是不能擦，對吧？</span></p>
+<p class="cs bx keep"><small>克勞蒂說</small>一份是多少</p>
+<p class="bx nr">可以自由變動的份數，課本叫「自由度」。差距除以自由度，叫「均方」，就是平均一份有多少。</p>
+<p class="bx bz nr">組數減一，是椅子的自由度：3 減 1 是 2。總人數減組數，是人的自由度：12 減 3 是 9。</p>
+<p class="tk1"><small>今晚帶走一句話</small><span>要比大小，</span><span>先切成一份一份。</span></p>
+<div class="full open" data-bg="yel" id="n四" data-ch="四" data-t="第四夜　伯伯的骰子"><span class="no">四</span><h2>伯伯的骰子</h2><p>光靠運氣，會跑到幾倍？</p><svg viewBox="0 0 40 56" aria-hidden="true" style="fill:#33270a"><use href="#cO"/></svg></div>
+<p class="sc keep">休息室　禮拜五晚上，九點十分，外面下小雨</p>
+<p class="nr">黑板角落的框還在，伯伯真的沒有擦。</p>
+<p class="t tQ"><b>問</b>：<span>要怎麼知道，光靠運氣會跑到幾倍？</span></p>
+<p class="t tA"><b>答</b>：<span>找一件一定沒有差別的事，照樣算一次。</span></p>
+<p class="t tQ"><b>問</b>：<span>什麼事一定沒有差別？</span></p>
+<p class="t tG"><b>警衛伯伯</b><i>（從口袋裡掏出一顆骰子）</i>：<span>兒童室地上撿到的。要放回哪裡？</span></p>
+<p class="t tA"><b>答</b><i>（看著那顆骰子）</i>：<span>伯伯，先借我們一下。</span></p>
+<h3 class="keep" id="n四_1">手氣</h3>
+<p class="keep nr">同一顆骰子，阿哲、小婕、伯伯，一個人擲四次。我把點數寫上黑板。</p>
+<div class="board"><div class="sf"><svg class="jz" viewBox="0 0 380 246" role="img" aria-label="阿哲擲出 1、3、4、4，平均 3。小婕 2、3、5、6，平均 4。伯伯 4、5、5、6，平均 5" style="width:19em"><path d="M76 8q2 88.0 -1 176M308 8q-2 88.0 1 176M8 40.0q182.0 -2 364 1M8 89.0q182.0 2 364 -1M8 137.0q182.0 6 364 -3" style="fill:none;stroke:#f3f1e4;stroke-width:2.8;stroke-linecap:round" filter="url(#chalk)"/><text x="112" y="20" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a"></text><text x="166" y="20" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a"></text><text x="220" y="20" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a"></text><text x="274" y="20" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a"></text><text x="342" y="20" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a">平均</text><text x="40" y="64" style="font-size:18px;font-weight:500;text-anchor:middle;fill:#ffd55a">阿哲</text><text x="112" y="64" style="font-size:21px;font-weight:500;text-anchor:middle;fill:#f3f1e4">1</text><text x="166" y="64" style="font-size:21px;font-weight:500;text-anchor:middle;fill:#f3f1e4">3</text><text x="220" y="64" style="font-size:21px;font-weight:500;text-anchor:middle;fill:#f3f1e4">4</text><text x="274" y="64" style="font-size:21px;font-weight:500;text-anchor:middle;fill:#f3f1e4">4</text><text x="342" y="64" style="font-size:21px;font-weight:500;text-anchor:middle;fill:#ffd55a">3</text><text x="40" y="112" style="font-size:18px;font-weight:500;text-anchor:middle;fill:#ffd55a">小婕</text><text x="112" y="112" style="font-size:21px;font-weight:500;text-anchor:middle;fill:#f3f1e4">2</text><text x="166" y="112" style="font-size:21px;font-weight:500;text-anchor:middle;fill:#f3f1e4">3</text><text x="220" y="112" style="font-size:21px;font-weight:500;text-anchor:middle;fill:#f3f1e4">5</text><text x="274" y="112" style="font-size:21px;font-weight:500;text-anchor:middle;fill:#f3f1e4">6</text><text x="342" y="112" style="font-size:21px;font-weight:500;text-anchor:middle;fill:#ffd55a">4</text><text x="40" y="160" style="font-size:18px;font-weight:500;text-anchor:middle;fill:#ffd55a">伯伯</text><text x="112" y="160" style="font-size:21px;font-weight:500;text-anchor:middle;fill:#f3f1e4">4</text><text x="166" y="160" style="font-size:21px;font-weight:500;text-anchor:middle;fill:#f3f1e4">5</text><text x="220" y="160" style="font-size:21px;font-weight:500;text-anchor:middle;fill:#f3f1e4">5</text><text x="274" y="160" style="font-size:21px;font-weight:500;text-anchor:middle;fill:#f3f1e4">6</text><text x="342" y="160" style="font-size:21px;font-weight:500;text-anchor:middle;fill:#ffd55a">5</text><text x="193" y="20" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a">四次的點數</text><g transform="translate(0 192)"><path d="M104 4q2 19.5 -1 39M372 4q-2 19.5 1 39M104 4q134.0 -2 268 1M104 43q134.0 2 268 -1" style="fill:none;stroke:#f3f1e4;stroke-width:2.6;stroke-linecap:round" filter="url(#chalk)"/><text x="238" y="24" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a">椅子的差，是人的差的 10.1 倍</text></g></svg></div></div>
+<p class="t tZ"><b>阿哲</b>：<span>伯伯手氣好好！平均 5 點，我才 3 點。</span></p>
+<p class="t tG"><b>警衛伯伯</b>：<span>年輕的時候更好。</span></p>
+<p class="t tA"><b>答</b>：<span>阿哲，骰子認得人嗎？</span></p>
+<p class="t tZ"><b>阿哲</b>：<span>……不認得。</span></p>
+<p class="t tA"><b>答</b>：<span>所以這三個人，本來就沒有差別。可是平均還是 3 點、4 點、5 點。</span></p>
+<p class="t tQ"><b>問</b>：<span>沒有差別，也會有差距。</span></p>
+<p class="t tA"><b>答</b>：<span>照椅子的算法，算算看是幾倍。</span></p>
+<p class="keep t tQ"><b>問</b><i>（擦掉點數，一邊按計算機一邊寫）</i>：<span>三個人之間的差，加起來是 8，分成 2 份，一份是 4。每個人自己四次的差，加起來是 18，分成 9 份，一份是 2。4 除以 2，2 倍。</span></p>
+<div class="board"><div class="sf"><svg class="jz" viewBox="0 0 380 163" role="img" aria-label="三個人之間的差 8 除以 2 份等於 4，每個人自己的差 18 除以 9 份等於 2，4 除以 2 是 2 倍。角落的框：椅子的差，是人的差的 10.1 倍" style="width:19em"><text x="16" y="22" style="font-size:20px;font-weight:500;text-anchor:start;fill:#f3f1e4">三個人之間的差　8 ÷ 2 份 ＝ 4</text><text x="16" y="56" style="font-size:20px;font-weight:500;text-anchor:start;fill:#f3f1e4">每個人自己的差　18 ÷ 9 份 ＝ 2</text><text x="16" y="90" style="font-size:20px;font-weight:500;text-anchor:start;fill:#ffd55a">4 ÷ 2 ＝ 2 倍</text><g transform="translate(0 112)"><path d="M104 4q2 19.5 -1 39M372 4q-2 19.5 1 39M104 4q134.0 -2 268 1M104 43q134.0 2 268 -1" style="fill:none;stroke:#f3f1e4;stroke-width:2.6;stroke-linecap:round" filter="url(#chalk)"/><text x="238" y="24" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a">椅子的差，是人的差的 10.1 倍</text></g></svg></div></div>
+<p class="t tA"><b>答</b>：<span>所以就算看到 2 倍，也不用大驚小怪。運氣自己就做得到。</span></p>
+<h3 class="keep" id="n四_2">一千回</h3>
+<p class="t tJ"><b>小婕</b><i>（把筆電轉過來）</i>：<span>一回看不出什麼。我讓電腦照樣擲了一千回。</span></p>
+<figure><svg class="fg" viewBox="0 0 440 218" role="img" aria-label="一千回擲骰子的結果，大多數不到兩倍，十倍以上非常少"><rect x="24" y="34.875" width="26.5" height="135.125" rx="3" class="b2"/><text x="37" y="24.875" style="font-size:13.500px">575</text><rect x="54.5" y="116.655" width="26.5" height="53.345" rx="3" class="b2"/><text x="67.5" y="106.655" style="font-size:13.500px">227</text><rect x="85" y="148.615" width="26.5" height="21.385" rx="3" class="b2"/><text x="98" y="138.615" style="font-size:13.500px">91</text><rect x="115.5" y="158.25" width="26.5" height="11.75" rx="3" class="b2"/><text x="128.5" y="148.25" style="font-size:13.500px">50</text><rect x="146" y="164.83" width="26.5" height="5.17" rx="3" class="b1"/><text x="159" y="154.83" style="font-size:13.500px">22</text><rect x="176.5" y="167.885" width="26.5" height="2.115" rx="3" class="b1"/><text x="189.5" y="157.885" style="font-size:13.500px">9</text><rect x="207" y="168" width="26.5" height="2" rx="3" class="b1"/><text x="220" y="158" style="font-size:13.500px">8</text><rect x="237.5" y="168" width="26.5" height="2" rx="3" class="b1"/><text x="250.5" y="158" style="font-size:13.500px">3</text><rect x="268" y="168" width="26.5" height="2" rx="3" class="b1"/><text x="281" y="158" style="font-size:13.500px">7</text><rect x="298.5" y="168" width="26.5" height="2" rx="3" class="b1"/><text x="311.5" y="158" style="font-size:13.500px">2</text><rect x="329" y="168" width="26.5" height="2" rx="3" class="b1"/><text x="342" y="158" style="font-size:13.500px">2</text><rect x="359.5" y="168" width="26.5" height="2" rx="3" class="b1"/><text x="372.5" y="158" style="font-size:13.500px">1</text><rect x="390" y="168" width="26.5" height="2" rx="3" class="b1"/><text x="403" y="158" style="font-size:13.500px">3</text><path class="ln" d="M14,170 H432"/><text x="22" y="185" style="font-size:14px">0</text><text x="83" y="185" style="font-size:14px">2</text><text x="144" y="185" style="font-size:14px">4</text><text x="205" y="185" style="font-size:14px">6</text><text x="266" y="185" style="font-size:14px">8</text><text x="327" y="185" style="font-size:14px">10</text><text x="388" y="185" style="font-size:14px">12</text><text x="408" y="185" class="m" style="font-size:13px">以上</text><path class="bk" d="M330.812,136 V100"/><text x="330.812" y="66" class="ht" style="font-size:15px">我們的椅子</text><text x="330.812" y="85" class="ht" style="font-size:15px">10.1 倍</text><text x="220" y="206" class="m" style="font-size:14px">三個人之間的差，是每個人自己的差的幾倍</text></svg><p class="cap">柱子上的數字是回數。沒有差別的時候，大多擠在左邊。</p></figure>
+<p class="t tJ"><b>小婕</b>：<span>一千回裡，有 802 回不到 2 倍。</span></p>
+<p class="t tQ"><b>問</b>：<span>那超過 10.1 倍的呢？</span></p>
+<p class="t tJ"><b>小婕</b>：<span>五回。</span></p>
+<p class="t tZ"><b>阿哲</b>：<span>有五回！那我們的椅子，也可能只是運氣！</span></p>
+<p class="t tA"><b>答</b>：<span>對，有可能。只是一千回才碰到五回。</span></p>
+<h3 class="keep" id="n四_3">先畫一條線</h3>
+<p class="t tQ"><b>問</b>：<span>到底要幾倍，才可以不再說是運氣？</span></p>
+<p class="t tA"><b>答</b>：<span>要先講好，不然每次都會吵架。</span></p>
+<p class="t tQ"><b>問</b>：<span>像遊樂園的身高線。先畫在牆上，誰來都量同一條。</span></p>
+<p class="t tA"><b>答</b>：<span>就是那樣。大家常用的規矩是，光靠運氣，一百次裡大約只有五次會超過的地方。三張椅子、十二個人，數學家算過，在 4.26 倍。</span></p>
+<p class="t tJ"><b>小婕</b>：<span>我的一千回裡，超過 4.26 倍的有 51 回。</span></p>
+<p class="t tQ"><b>問</b>：<span>真的差不多是一百次裡五次。</span></p>
+<p class="keep t tA"><b>答</b><i>（擦掉骰子的算式，在框裡加上一行）</i>：<span>這條線，我們叫它「分界線」。</span></p>
+<div class="board"><div class="sf"><svg class="jz" viewBox="0 0 380 88" role="img" aria-label="角落的框裡有兩行：椅子的差，是人的差的 10.1 倍；分界線，4.26 倍" style="width:19em"><g filter="url(#smear)" style="fill:none;stroke:#fff;stroke-linecap:round"><path d="M10 45q40 -16 80 -7" style="stroke-opacity:.13;stroke-width:17"/><path d="M16 51q40 -8 66 -5" style="stroke-opacity:.1;stroke-width:9"/></g><g transform="translate(0 6)"><path d="M104 4q2 33.0 -1 66M372 4q-2 33.0 1 66M104 4q134.0 -2 268 1M104 70q134.0 2 268 -1" style="fill:none;stroke:#f3f1e4;stroke-width:2.6;stroke-linecap:round" filter="url(#chalk)"/><text x="238" y="24" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a">椅子的差，是人的差的 10.1 倍</text><text x="238" y="51" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a">分界線：4.26 倍</text></g></svg></div></div>
+<p class="t tZ"><b>阿哲</b>：<span>可是我們先算了 10.1，才畫線。這樣算不算偷看？</span></p>
+<p class="t tA"><b>答</b>：<span>問得好。這條線只看有幾張椅子、幾個人，不看誰坐了幾分鐘，所以沒有偷看。不過，下次還是先畫比較好。</span></p>
+<p class="t tQ"><b>問</b>：<span>10.1 倍，過了分界線。所以三張椅子，不是都一樣。</span></p>
+<p class="nr">伯伯把骰子收回口袋，說要放回兒童室。走到門口，他又擲了一次。</p>
+<p class="t tG"><b>警衛伯伯</b>：<span>六點。</span></p>
+<div class="play" data-k="dice"><p class="pt2">換你擲：三個人，一人四次，同一顆骰子</p><div class="btns"><button type="button" data-n="1">擲一回</button><button type="button" data-n="1000">擲一千回</button><button type="button" data-n="0" class="w">重新開始</button></div><div class="dr3" aria-hidden="true"></div><p class="msg" aria-live="polite">按一下，看看是幾倍。</p><svg class="fg jh" viewBox="0 0 440 150" role="img" aria-label="你擲骰子的結果"></svg></div>
+<p class="cs bx keep"><small>克勞蒂說</small>這個「幾倍」叫做 F</p>
+<p class="bx bz nr">課本用一個字母 F，代表這個「幾倍」。這是美國統計學家史奈德克在 1934 年取的，用費雪（Fisher）的第一個字母向他致意。那條分界線，課本叫「臨界值」。</p>
+<p class="cs bx keep"><small>克勞蒂說</small>什麼時候不能這樣比</p>
+<p class="bx bz nr">每個人只能算一次，而且不能互相影響。每張椅子上，人跟人的差也要差不多大。如果一張椅子上的人幾乎都一樣，另一張卻忽長忽短，這條分界線就不準了。</p>
+<p class="tk1"><small>今晚帶走一句話</small><span>沒有差別，</span><span>也會有差距。</span><span>先看運氣能跑多遠。</span></p>
+<div class="full open" data-bg="yel" id="n五" data-ch="五" data-t="第五夜　分館的記錄紙"><span class="no">五</span><h2>分館的記錄紙</h2><p>平均一樣，結論也一樣嗎？</p><svg viewBox="0 0 40 56" aria-hidden="true" style="fill:#33270a"><use href="#cO"/></svg></div>
+<p class="sc keep">休息室　禮拜六晚上，九點十分，雨停了</p>
+<p class="keep nr">館長難得禮拜六來，手上拿著一張紙。工廠也借了三張一樣的椅子給分館，分館也找了十二個人來坐。</p>
+<div class="board pap"><div class="sf"><p class="pt">分館的記錄紙</p><div class="tw"><table class="bt"><thead><tr><th></th><th colspan="4">四個人各坐幾分鐘</th><th>平均</th></tr></thead><tbody><tr><th>木椅</th><td>10</td><td>35</td><td>45</td><td>70</td><td>40</td></tr><tr><th>布椅</th><td>28</td><td>48</td><td>68</td><td>88</td><td>58</td></tr><tr><th>藤椅</th><td>19</td><td>39</td><td>59</td><td>79</td><td>49</td></tr></tbody></table></div></div></div>
+<p class="t tD"><b>館長</b>：<span>三個平均，跟妳們一模一樣。那結論也一樣，對吧？</span></p>
+<p class="t tQ"><b>問</b>：<span>對！</span></p>
+<p class="t tA"><b>答</b>：<span>等一下。</span></p>
+<p class="t tD"><b>館長</b><i>（把筆蓋蓋回去）</i>：<span>我就在等這一句。</span></p>
+<h3 class="keep" id="n五_1">把點畫出來</h3>
+<p class="t tA"><b>答</b>：<span>平均一樣，可是請您看看每一個人。</span></p>
+<figure><svg class="fg" viewBox="0 0 440 204" role="img" aria-label="左右兩張圖。粗直線的位置一模一樣，左邊的點靠得很近，右邊的點散得很開"><text x="128.96" y="12" style="font-weight:700;font-size:16px">我們的十二個人</text><path class="ln" style="opacity:.35" d="M44,46 H222"/><text x="34" y="46" style="text-anchor:end;font-weight:700;font-size:16px">木椅</text><circle cx="100.16" cy="46" r="5.5" class="b3"/><circle cx="111.68" cy="46" r="5.5" class="b3"/><circle cx="115.52" cy="46" r="5.5" class="b3"/><circle cx="127.04" cy="46" r="5.5" class="b3"/><path d="M113.6,31 v30" style="stroke:var(--ink);stroke-width:4.500;stroke-linecap:round"/><path class="ln" style="opacity:.35" d="M44,92 H222"/><text x="34" y="92" style="text-anchor:end;font-weight:700;font-size:16px">布椅</text><circle cx="136.64" cy="92" r="5.5" class="b5"/><circle cx="140.48" cy="92" r="5.5" class="b5"/><circle cx="152" cy="92" r="5.5" class="b5"/><circle cx="163.52" cy="92" r="5.5" class="b5"/><path d="M148.16,77 v30" style="stroke:var(--ink);stroke-width:4.500;stroke-linecap:round"/><path class="ln" style="opacity:.35" d="M44,138 H222"/><text x="34" y="138" style="text-anchor:end;font-weight:700;font-size:16px">藤椅</text><circle cx="121.28" cy="138" r="5.5" class="b4"/><circle cx="125.12" cy="138" r="5.5" class="b4"/><circle cx="136.64" cy="138" r="5.5" class="b4"/><circle cx="140.48" cy="138" r="5.5" class="b4"/><path d="M130.88,123 v30" style="stroke:var(--ink);stroke-width:4.500;stroke-linecap:round"/><text x="56" y="172" style="font-size:13.500px">10</text><text x="94.4" y="172" style="font-size:13.500px">30</text><text x="132.8" y="172" style="font-size:13.500px">50</text><text x="171.2" y="172" style="font-size:13.500px">70</text><text x="209.6" y="172" style="font-size:13.500px">90</text><text x="334.96" y="12" style="font-weight:700;font-size:16px">分館的十二個人</text><path class="ln" style="opacity:.35" d="M250,46 H428"/><circle cx="262" cy="46" r="5.5" class="b3"/><circle cx="310" cy="46" r="5.5" class="b3"/><circle cx="329.2" cy="46" r="5.5" class="b3"/><circle cx="377.2" cy="46" r="5.5" class="b3"/><path d="M319.6,31 v30" style="stroke:var(--ink);stroke-width:4.500;stroke-linecap:round"/><path class="ln" style="opacity:.35" d="M250,92 H428"/><circle cx="296.56" cy="92" r="5.5" class="b5"/><circle cx="334.96" cy="92" r="5.5" class="b5"/><circle cx="373.36" cy="92" r="5.5" class="b5"/><circle cx="411.76" cy="92" r="5.5" class="b5"/><path d="M354.16,77 v30" style="stroke:var(--ink);stroke-width:4.500;stroke-linecap:round"/><path class="ln" style="opacity:.35" d="M250,138 H428"/><circle cx="279.28" cy="138" r="5.5" class="b4"/><circle cx="317.68" cy="138" r="5.5" class="b4"/><circle cx="356.08" cy="138" r="5.5" class="b4"/><circle cx="394.48" cy="138" r="5.5" class="b4"/><path d="M336.88,123 v30" style="stroke:var(--ink);stroke-width:4.500;stroke-linecap:round"/><text x="262" y="172" style="font-size:13.500px">10</text><text x="300.4" y="172" style="font-size:13.500px">30</text><text x="338.8" y="172" style="font-size:13.500px">50</text><text x="377.2" y="172" style="font-size:13.500px">70</text><text x="415.6" y="172" style="font-size:13.500px">90</text><text x="230" y="194" class="m" style="font-size:14px">坐了幾分鐘</text></svg><p class="cap">兩邊的粗直線，也就是平均，位置一模一樣。不一樣的是圓點有多散。</p></figure>
+<p class="t tQ"><b>問</b>：<span>分館的點好散。一樣是木椅，有人坐 10 分鐘，有人坐 70 分鐘。</span></p>
+<p class="t tA"><b>答</b>：<span>平均一樣，所以椅子的差也一樣，一份還是 324。</span></p>
+<p class="t tQ"><b>問</b><i>（按計算機）</i>：<span>人的差就不一樣了。我們一份是 32，分館一份是……650！</span></p>
+<p class="keep t tA"><b>答</b><i>（把兩邊寫在一起）</i>：<span>再算是幾倍。</span></p>
+<div class="board"><div class="sf"><svg class="jz" viewBox="0 0 380 156" role="img" aria-label="我們：324 除以 32，10.1 倍。分館：324 除以 650，0.5 倍。角落的框：椅子的差，是人的差的 10.1 倍；分界線，4.26 倍" style="width:19em"><text x="16" y="22" style="font-size:21px;font-weight:500;text-anchor:start;fill:#f3f1e4">我們　324 ÷ 32 ＝ 10.1 倍</text><text x="16" y="56" style="font-size:21px;font-weight:500;text-anchor:start;fill:#f3f1e4">分館　324 ÷ 650 ＝ 0.5 倍</text><g transform="translate(0 78)"><path d="M104 4q2 33.0 -1 66M372 4q-2 33.0 1 66M104 4q134.0 -2 268 1M104 70q134.0 2 268 -1" style="fill:none;stroke:#f3f1e4;stroke-width:2.6;stroke-linecap:round" filter="url(#chalk)"/><text x="238" y="24" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a">椅子的差，是人的差的 10.1 倍</text><text x="238" y="51" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a">分界線：4.26 倍</text></g></svg></div></div>
+<p class="t tQ"><b>問</b>：<span>分館只有 0.5 倍，連 1 倍都不到，離分界線好遠。</span></p>
+<p class="t tD"><b>館長</b>：<span>所以分館證明了，三張椅子都一樣？</span></p>
+<p class="t tA"><b>答</b>：<span>沒有證明。分館只能說，看不出來。</span></p>
+<p class="t tG"><b>警衛伯伯</b><i>（在門口）</i>：<span>就像在菜市場講電話，聽不清楚，不是對方沒有說話。</span></p>
+<h3 class="keep" id="n五_2">太吵了</h3>
+<p class="t tD"><b>館長</b><i>（把紙拿遠一點，讀下面的小字）</i>：<span>「下午四點，公車來了，有三個人先走。」</span></p>
+<p class="t tZ"><b>阿哲</b>：<span>難怪有人只坐 10 分鐘！</span></p>
+<p class="t tJ"><b>小婕</b>：<span>還有這一行。「書由讀者自己挑。」有人看漫畫，有人看字典。</span></p>
+<p class="t tQ"><b>問</b>：<span>我們是十二個人看同一本書，也沒有人趕公車。</span></p>
+<p class="t tA"><b>答</b>：<span>所以我們這邊比較安靜。別的差別變小了，椅子的差別才聽得見。</span></p>
+<p class="nr">散會以前，我們把黑板擦乾淨。角落的框，誰也沒有碰。</p>
+<div class="play" data-k="spread"><p class="pt2">動動看：平均不變，只改變人跟人的差</p><label>往右拉，每張椅子上的人，差得越多<input type="range" min="2" max="18" value="4" step="1" aria-label="人跟人的差"></label><svg class="fg sg" viewBox="0 0 440 150" role="img" aria-label="三張椅子上的十二個人"></svg><p class="msg" aria-live="polite"></p></div>
+<p class="cs bx keep"><small>克勞蒂說</small>看不出來，不是一樣</p>
+<p class="bx nr">「三張椅子都一樣」這個想像中的世界，課本叫「虛無假設」。過了分界線，我們就不相信它。沒有過分界線，只能說證據還不夠，不能說它就是真的。</p>
+<p class="bx bz nr">想看得更清楚，有兩個辦法：多找一些人，或是像我們這樣，先把別的差別變小。</p>
+<p class="tk1"><small>今晚帶走一句話</small><span>太吵的時候，</span><span>聽不見，</span><span>不等於沒有聲音。</span></p>
+<div class="full open" data-bg="yel" id="n六" data-ch="六" data-t="第六夜　誰跟誰不一樣"><span class="no">六</span><h2>誰跟誰不一樣</h2><p>到底是哪兩張不一樣？</p><svg viewBox="0 0 40 56" aria-hidden="true" style="fill:#33270a"><use href="#cO"/></svg></div>
+<p class="sc keep">休息室　禮拜日晚上，九點十分，月亮很亮</p>
+<p class="nr">禮拜日的圖書館關得早，走廊上只有伯伯的腳步聲。黑板角落的框裡，還是那兩行字：10.1 倍，分界線 4.26 倍。</p>
+<p class="t tQ"><b>問</b>：<span>過了分界線，我們就知道三張椅子不是都一樣。可是，是誰跟誰不一樣？</span></p>
+<p class="keep t tZ"><b>阿哲</b><i>（走到黑板前面）</i>：<span>這個簡單。兩張兩張比，比三次。</span></p>
+<div class="board"><div class="sf"><svg class="jz" viewBox="0 0 380 190" role="img" aria-label="三行字：布椅比木椅多 18 分鐘，布椅比藤椅多 9 分鐘，藤椅比木椅多 9 分鐘。角落的框：椅子的差，是人的差的 10.1 倍；分界線，4.26 倍" style="width:19em"><text x="16" y="22" style="font-size:20px;font-weight:500;text-anchor:start;fill:#f3f1e4">布椅比木椅，多 18 分鐘</text><text x="16" y="56" style="font-size:20px;font-weight:500;text-anchor:start;fill:#f3f1e4">布椅比藤椅，多 9 分鐘</text><text x="16" y="90" style="font-size:20px;font-weight:500;text-anchor:start;fill:#f3f1e4">藤椅比木椅，多 9 分鐘</text><g transform="translate(0 112)"><path d="M104 4q2 33.0 -1 66M372 4q-2 33.0 1 66M104 4q134.0 -2 268 1M104 70q134.0 2 268 -1" style="fill:none;stroke:#f3f1e4;stroke-width:2.6;stroke-linecap:round" filter="url(#chalk)"/><text x="238" y="24" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a">椅子的差，是人的差的 10.1 倍</text><text x="238" y="51" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a">分界線：4.26 倍</text></g></svg></div></div>
+<p class="t tA"><b>答</b>：<span>阿哲，每比一次，就有一點點機會把運氣當成真的。一百次裡五次，記得嗎？</span></p>
+<p class="t tZ"><b>阿哲</b>：<span>五次很少啊。</span></p>
+<p class="t tA"><b>答</b>：<span>比一次很少。比三次，至少出錯一次的機會，就變成一百次裡大約十四次。</span></p>
+<p class="t tJ"><b>小婕</b><i>（翻著工廠的目錄）</i>：<span>目錄上有六種椅子。</span></p>
+<p class="t tQ"><b>問</b><i>（數手指）</i>：<span>六種椅子，兩張兩張比……要比十五次。</span></p>
+<p class="t tA"><b>答</b>：<span>那就有一半以上的機會，至少說錯一次。</span></p>
+<p class="t tG"><b>警衛伯伯</b>：<span>跟抽獎一樣，多抽幾次，總會中一次。</span></p>
+<p class="t tQ"><b>問</b>：<span>中獎不是很好嗎？</span></p>
+<p class="t tA"><b>答</b>：<span>這種獎，中了就是冤枉一張椅子。</span></p>
+<div class="play" data-k="pairs"><p class="pt2">動動看：椅子越多，越容易說錯</p><label>有 <output class="o">3</output> 種椅子<input type="range" min="2" max="10" value="3" step="1" aria-label="有幾種椅子"></label><svg class="fg pg3" viewBox="0 0 440 150" role="img" aria-label="兩張兩張比的連線"></svg><p class="msg" aria-live="polite"></p></div>
+<h3 class="keep" id="n六_1">同一把尺</h3>
+<p class="t tJ"><b>小婕</b>：<span>我問問看有沒有別的辦法。</span></p>
+<div class="screen"><div class="wbar"><i></i><i></i><i></i><span>小婕的筆電</span></div><div class="wb"><p class="t tJ"><b>小婕</b>：<span>三種椅子不是都一樣。要怎麼找出是哪兩種不一樣，又不會越比越容易出錯？</span></p><p class="t tAI"><b>AI</b>：<span>可以用 Tukey 的方法。它先算出一段「最少要差多少」，三種椅子都用同一段去量。照妳的資料，兩種椅子的平均要差 11.2 分鐘以上，才算不一樣。</span></p></div></div>
+<p class="t tQ"><b>問</b>：<span>Tukey 是誰？</span></p>
+<p class="t tA"><b>答</b>：<span>圖基，美國的統計學家。他這把尺，把三次比較一起考慮進去了。三次合起來，一百次裡還是大約只有五次會出錯。</span></p>
+<p class="keep t tZ"><b>阿哲</b><i>（在最上面添一行，再一對一對往下量）</i>：<span>那我來量。</span></p>
+<div class="board"><div class="sf"><svg class="jz" viewBox="0 0 380 224" role="img" aria-label="最少要差 11.2 分鐘。布椅比木椅多 18，不一樣。布椅比藤椅多 9，看不出來。藤椅比木椅多 9，看不出來。角落的框：椅子的差，是人的差的 10.1 倍；分界線，4.26 倍" style="width:19em"><text x="16" y="22" style="font-size:20px;font-weight:500;text-anchor:start;fill:#ffd55a">最少要差　11.2 分鐘</text><text x="16" y="56" style="font-size:20px;font-weight:500;text-anchor:start;fill:#f3f1e4">布椅比木椅，多 18　不一樣</text><text x="16" y="90" style="font-size:20px;font-weight:500;text-anchor:start;fill:#f3f1e4">布椅比藤椅，多 9　　看不出來</text><text x="16" y="124" style="font-size:20px;font-weight:500;text-anchor:start;fill:#f3f1e4">藤椅比木椅，多 9　　看不出來</text><g transform="translate(0 146)"><path d="M104 4q2 33.0 -1 66M372 4q-2 33.0 1 66M104 4q134.0 -2 268 1M104 70q134.0 2 268 -1" style="fill:none;stroke:#f3f1e4;stroke-width:2.6;stroke-linecap:round" filter="url(#chalk)"/><text x="238" y="24" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a">椅子的差，是人的差的 10.1 倍</text><text x="238" y="51" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a">分界線：4.26 倍</text></g></svg></div></div>
+<h3 class="keep" id="n六_2">看不出來的藤椅</h3>
+<p class="t tQ"><b>問</b>：<span>布椅跟木椅不一樣。布椅跟藤椅，看不出來。藤椅跟木椅，也看不出來。……等一下，這樣不對。</span></p>
+<p class="t tA"><b>答</b>：<span>哪裡不對？</span></p>
+<p class="t tQ"><b>問</b>：<span>布椅跟藤椅一樣，藤椅跟木椅一樣，那布椅跟木椅怎麼會不一樣？</span></p>
+<p class="t tA"><b>答</b>：<span>妳把「看不出來」說成「一樣」了。</span></p>
+<p class="t tG"><b>警衛伯伯</b><i>（走到阿哲旁邊站好）</i>：<span>我跟館長差不多高，館長跟阿哲也差不多高。可是你們看，我跟阿哲站在一起，一看就知道誰高。</span></p>
+<p class="nr">阿哲偷偷踮起腳。</p>
+<figure><svg class="fg" viewBox="0 0 440 154" role="img" aria-label="木椅四十、藤椅四十九、布椅五十八排成一列。木椅和藤椅用一條線連起來，藤椅和布椅用另一條線連起來"><path class="ln" d="M20,78 H420"/><use href="#cW" x="38" y="2" width="44" height="62"/><circle cx="60" cy="78" r="6" class="b4"/><text x="60" y="100" style="font-weight:700;font-size:16px">木椅 40</text><use href="#cR" x="198.2" y="2" width="44" height="62"/><circle cx="220.2" cy="78" r="6" class="b4"/><text x="220.2" y="100" style="font-weight:700;font-size:16px">藤椅 49</text><use href="#cC" x="358.4" y="2" width="44" height="62"/><circle cx="380.4" cy="78" r="6" class="b4"/><text x="380.4" y="100" style="font-weight:700;font-size:16px">布椅 58</text><path d="M34,124 H246.2M194.2,140 H406.4" style="stroke:var(--c3);stroke-width:7;stroke-linecap:round"/></svg><p class="cap">用線連起來的，看不出差別。木椅和布椅沒有連在一起。</p></figure>
+<p class="nr">散會以前，黑板又擦乾淨了，只剩下角落的框。</p>
+<p class="cs bx keep"><small>克勞蒂說</small>用線連起來</p>
+<p class="bx nr">看不出差別的，就用同一條線連起來。木椅和藤椅一條，藤椅和布椅一條。木椅和布椅沒有連在一起，才說它們不一樣。</p>
+<p class="bx bz nr">這種一次比很多對的做法，課本叫「多重比較」。圖基那把尺，叫「Tukey HSD」。</p>
+<p class="tk1"><small>今晚帶走一句話</small><span>知道有差別以後，</span><span>還要問是誰跟誰。</span></p>
+<div class="full open" data-bg="yel" id="n七" data-ch="七" data-t="第七夜　背面的字"><span class="no">七</span><h2>背面的字</h2><p>坐得最久，就是最好嗎？</p><svg viewBox="0 0 40 56" aria-hidden="true" style="fill:#33270a"><use href="#cO"/></svg></div>
+<p class="sc keep">休息室　下一個禮拜二晚上，九點十分，桌上有茶</p>
+<p class="keep nr">明天館長就要回覆工廠。小婕把這幾天的計算整理成一張表。伯伯幫大家倒茶，茶杯在表上留下兩個圈，剛好蓋住兩個數字。</p>
+<div class="board pap"><div class="sf"><p class="pt">小婕整理的表</p><svg class="jz" viewBox="0 0 380 158" role="img" aria-label="小婕整理的表。椅子的差：差距 648，分成 2 份，一份多少被茶漬蓋住，10.1 倍。人的差：差距 288，分成幾份被茶漬蓋住，一份 32。合計：936，11 份" style="width:19em"><text x="52" y="16" style="font-size:15px;font-weight:500;text-anchor:middle;fill:#8f6200"></text><text x="142" y="16" style="font-size:15px;font-weight:500;text-anchor:middle;fill:#8f6200">差距</text><text x="216" y="16" style="font-size:15px;font-weight:500;text-anchor:middle;fill:#8f6200">分成幾份</text><text x="292" y="16" style="font-size:15px;font-weight:500;text-anchor:middle;fill:#8f6200">一份多少</text><text x="352" y="16" style="font-size:15px;font-weight:500;text-anchor:middle;fill:#8f6200">幾倍</text><path d="M6 34H374" style="stroke:#d9cda6;stroke-width:1.500"/><text x="52" y="54" style="font-size:16px;font-weight:500;text-anchor:middle;fill:#8f6200">椅子的差</text><text x="142" y="54" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#2a2620">648</text><text x="216" y="54" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#2a2620">2</text><text x="352" y="54" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#2a2620">10.1</text><path d="M6 74H374" style="stroke:#d9cda6;stroke-width:1.500"/><text x="52" y="94" style="font-size:16px;font-weight:500;text-anchor:middle;fill:#8f6200">人的差</text><text x="142" y="94" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#2a2620">288</text><text x="292" y="94" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#2a2620">32</text><text x="352" y="94" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#2a2620"></text><path d="M6 114H374" style="stroke:#d9cda6;stroke-width:1.500"/><text x="52" y="134" style="font-size:16px;font-weight:500;text-anchor:middle;fill:#8f6200">合計</text><text x="142" y="134" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#2a2620">936</text><text x="216" y="134" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#2a2620">11</text><text x="292" y="134" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#2a2620"></text><text x="352" y="134" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#2a2620"></text><circle cx="216" cy="94" r="21" style="fill:#b5793a;fill-opacity:0.62;stroke:#8a5520;stroke-opacity:0.9;stroke-width:3.500"/><circle cx="292" cy="54" r="21" style="fill:#b5793a;fill-opacity:0.62;stroke:#8a5520;stroke-opacity:0.9;stroke-width:3.500"/></svg></div></div>
+<p class="t tG"><b>警衛伯伯</b>：<span>哎呀，對不起。</span></p>
+<p class="t tQ"><b>問</b>：<span>完蛋了，要重算。</span></p>
+<p class="t tA"><b>答</b>：<span>不用。看看旁邊剩下的數字。</span></p>
+<p class="t tQ"><b>問</b>：<span>合計是 11 份，椅子是 2 份。……人就是 9 份！</span></p>
+<p class="t tA"><b>答</b>：<span>另外一個圈呢？</span></p>
+<p class="t tQ"><b>問</b>：<span>648 分成 2 份，一份是 324。兩個都回來了！</span></p>
+<p class="keep t tD"><b>館長</b><i>（站在門口，不知道聽了多久）</i>：<span>324 除以 32，10.1 倍。過了分界線。這張表，我自己看得懂。</span></p>
+<div class="board pap"><div class="sf"><p class="pt">小婕整理的表</p><svg class="jz" viewBox="0 0 380 158" role="img" aria-label="補回來的表。椅子的差：差距 648，分成 2 份，一份 324，10.1 倍。人的差：差距 288，分成 9 份，一份 32。合計：936，11 份" style="width:19em"><text x="52" y="16" style="font-size:15px;font-weight:500;text-anchor:middle;fill:#8f6200"></text><text x="142" y="16" style="font-size:15px;font-weight:500;text-anchor:middle;fill:#8f6200">差距</text><text x="216" y="16" style="font-size:15px;font-weight:500;text-anchor:middle;fill:#8f6200">分成幾份</text><text x="292" y="16" style="font-size:15px;font-weight:500;text-anchor:middle;fill:#8f6200">一份多少</text><text x="352" y="16" style="font-size:15px;font-weight:500;text-anchor:middle;fill:#8f6200">幾倍</text><path d="M6 34H374" style="stroke:#d9cda6;stroke-width:1.500"/><text x="52" y="54" style="font-size:16px;font-weight:500;text-anchor:middle;fill:#8f6200">椅子的差</text><text x="142" y="54" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#2a2620">648</text><text x="216" y="54" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#2a2620">2</text><text x="292" y="54" style="font-size:19px;font-weight:700;text-anchor:middle;fill:#2a2620">324</text><text x="352" y="54" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#2a2620">10.1</text><path d="M6 74H374" style="stroke:#d9cda6;stroke-width:1.500"/><text x="52" y="94" style="font-size:16px;font-weight:500;text-anchor:middle;fill:#8f6200">人的差</text><text x="142" y="94" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#2a2620">288</text><text x="216" y="94" style="font-size:19px;font-weight:700;text-anchor:middle;fill:#2a2620">9</text><text x="292" y="94" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#2a2620">32</text><text x="352" y="94" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#2a2620"></text><path d="M6 114H374" style="stroke:#d9cda6;stroke-width:1.500"/><text x="52" y="134" style="font-size:16px;font-weight:500;text-anchor:middle;fill:#8f6200">合計</text><text x="142" y="134" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#2a2620">936</text><text x="216" y="134" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#2a2620">11</text><text x="292" y="134" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#2a2620"></text><text x="352" y="134" style="font-size:19px;font-weight:500;text-anchor:middle;fill:#2a2620"></text><circle cx="216" cy="94" r="21" style="fill:#b5793a;fill-opacity:0.1;stroke:#8a5520;stroke-opacity:0.35;stroke-width:3.500"/><circle cx="292" cy="54" r="21" style="fill:#b5793a;fill-opacity:0.1;stroke:#8a5520;stroke-opacity:0.35;stroke-width:3.500"/></svg></div></div>
+<h3 class="keep" id="n七_1">背面的字</h3>
+<p class="t tD"><b>館長</b>：<span>布椅坐得最久。那我就買 60 張布椅，對吧？</span></p>
+<p class="t tQ"><b>問</b>：<span>對！</span></p>
+<p class="keep t tZ"><b>阿哲</b><i>（把記錄紙翻到背面，推到桌子中間）</i>：<span>……等一下。這次換我說。</span></p>
+<div class="slip"><b>記錄紙的背面：布椅</b><span>60 分鐘，睡著了，書掉了</span><br><span>66 分鐘，睡著了，還打呼</span></div>
+<p class="t tZ"><b>阿哲</b>：<span>布椅上坐 60 分鐘和 66 分鐘的那兩個人，都睡著了。</span></p>
+<p class="t tQ"><b>問</b>：<span>你不是說背面不重要？</span></p>
+<p class="t tZ"><b>阿哲</b>：<span>我以為妳們只要幾分鐘。</span></p>
+<p class="t tA"><b>答</b>：<span>是我們沒有問清楚。我們量的是「坐了多久」。館長想知道的，是「適不適合看書」。</span></p>
+<p class="t tD"><b>館長</b><i>（慢慢坐下來）</i>：<span>那七個晚上，都白算了？</span></p>
+<p class="t tA"><b>答</b>：<span>沒有白算。坐布椅的人坐得比較久，這件事我們相信。只是坐得久，不一定是在看書。</span></p>
+<p class="t tG"><b>警衛伯伯</b>：<span>中午很多老人家來吹冷氣，坐在硬椅子上打瞌睡。我看了都替他們腰痛。</span></p>
+<p class="nr">館長看著那張木椅，又看看那張布椅。</p>
+<p class="t tD"><b>館長</b>：<span>靠窗那一區，本來就是給人休息的。那裡放布椅。看書的大桌子，放木椅。</span></p>
+<p class="t tJ"><b>小婕</b>：<span>藤椅呢？</span></p>
+<p class="t tA"><b>答</b>：<span>藤椅跟誰比，都看不出差別。不能說它比較好，也不能說它比較差。</span></p>
+<p class="t tD"><b>館長</b><i>（翻翻目錄，在訂購單上寫字）</i>：<span>它最貴，這次先不買。布椅和木椅，一共 60 張。</span></p>
+<div class="paper"><h4>給館長的一頁</h4><p><b>建議</b>靠窗的休息區放布椅，看書的大桌子放木椅。</p><p><b>理由</b>十二個人抽籤坐三種椅子。布椅平均坐 58 分鐘，木椅 40 分鐘。這個差別，光靠運氣不容易發生。</p><p><b>要小心</b>只有十二個人，只坐了一個下午。</p><p><b>這份結果不能說的事</b>坐哪一種椅子比較專心。我們只量了時間，而且有兩個人睡著了。</p><p><b>順便處理</b>舊椅子裡，有兩張我們還在用，請不要丟掉。</p></div>
+<p class="t tD"><b>館長</b><i>（讀到最後一條，抬起頭）</i>：<span>哪兩張？</span></p>
+<p class="nr">我往左邊那張一坐，它「嘎」了一聲。</p>
+<p class="keep nr">館長又拿起訂購單，把 60 劃掉，改成 58。</p>
+<div class="slip"><b>訂購單</b><span>布椅和木椅，一共 <s>60</s><em>58</em> 張</span></div>
+<h3 class="keep" id="n七_2">左邊那張椅子</h3>
+<p class="nr">大家都走了以後，只剩下伯伯還在收茶杯。</p>
+<p class="t tQ"><b>問</b>：<span>這七個晚上，我們到底算了什麼？</span></p>
+<p class="keep t tA"><b>答</b><i>（在黑板上寫了三行字）</i>：<span>就這三件事。</span></p>
+<div class="board"><div class="sf"><svg class="jz" viewBox="0 0 380 190" role="img" aria-label="三行字：一、椅子之間，差多少。二、同一張椅子上，人跟人差多少。三、是幾倍，有沒有過分界線。角落的框：椅子的差，是人的差的 10.1 倍；分界線，4.26 倍" style="width:19em"><text x="16" y="22" style="font-size:20px;font-weight:500;text-anchor:start;fill:#f3f1e4">一、椅子之間，差多少</text><text x="16" y="56" style="font-size:20px;font-weight:500;text-anchor:start;fill:#f3f1e4">二、同一張椅子上，人跟人差多少</text><text x="16" y="90" style="font-size:20px;font-weight:500;text-anchor:start;fill:#f3f1e4">三、是幾倍，有沒有過分界線</text><g transform="translate(0 112)"><path d="M104 4q2 33.0 -1 66M372 4q-2 33.0 1 66M104 4q134.0 -2 268 1M104 70q134.0 2 268 -1" style="fill:none;stroke:#f3f1e4;stroke-width:2.6;stroke-linecap:round" filter="url(#chalk)"/><text x="238" y="24" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a">椅子的差，是人的差的 10.1 倍</text><text x="238" y="51" style="font-size:17px;font-weight:500;text-anchor:middle;fill:#ffd55a">分界線：4.26 倍</text></g></svg></div></div>
+<p class="t tQ"><b>問</b>：<span>就這樣？</span></p>
+<p class="t tA"><b>答</b>：<span>就這樣。課本只是把字印得比較小。</span></p>
+<p class="nr">伯伯放下茶杯，從口袋裡拿出一支螺絲起子。</p>
+<p class="t tG"><b>警衛伯伯</b>：<span>左邊那張叫了一個禮拜，我來鎖一鎖。</span></p>
+<p class="nr">他蹲下來，轉了幾圈。我坐上去，沒有聲音了。休息室忽然變得好安靜。</p>
+<p class="t tQ"><b>問</b>：<span>……怪怪的。</span></p>
+<p class="t tG"><b>警衛伯伯</b><i>（又蹲下來，往回轉了半圈）</i>：<span>這樣呢？</span></p>
+<p class="nr">嘎。</p>
+<p class="t tQ"><b>問</b>：<span>這樣剛好。</span></p>
+<p class="nr">我關了燈。兩張舊椅子面對面放著，一張會叫，一張不會。</p>
+<p class="nr">哪天你來圖書館，挑一張喜歡的坐下，想坐多久都可以。</p>
+<p class="nr">記得起來走一走就好。</p>
+<p class="tk1"><small>今晚帶走一句話</small><span>看到平均不一樣，</span><span>先問差距從哪裡來，</span><span>再問要拿來做什麼。</span></p>
+<div class="full open" data-bg="yel" id="n末" data-ch="末" data-t="書末　課本叫它什麼"><span class="no">末</span><h2>課本叫它什麼</h2><p>想翻開課本的時候，拿這張去認人</p><svg viewBox="0 0 40 56" aria-hidden="true" style="fill:#33270a"><use href="#cO"/></svg></div>
+<h3 class="keep" id="n末_1">名字對照表</h3>
+<p class="nr">故事裡的東西，課本都有正式的名字。名字是為了讓大家說同一件事的時候，不會說成兩件事。</p>
+<div class="gr gh keep"><span>故事裡</span><span>課本叫它</span><span>第幾夜</span></div><div class="gr"><span>抽籤決定誰坐哪一張</span><b>隨機分派</b><span>一</span></div>
+<div class="gr"><span>數字有大有小的差距</span><b>變異</b><span>二</span></div>
+<div class="gr"><span>全部的差距，936</span><b>總平方和</b><span>二</span></div>
+<div class="gr"><span>椅子的差，648</span><b>組間平方和</b><span>二</span></div>
+<div class="gr"><span>人的差，288</span><b>組內平方和</b><span>二</span></div>
+<div class="gr"><span>可以自由變動的份數</span><b>自由度</b><span>三</span></div>
+<div class="gr"><span>平均一份有多少差距</span><b>均方</b><span>三</span></div>
+<div class="gr"><span>椅子的差，是人的差的幾倍</span><b>F 檢定統計量</b><span>三、四</span></div>
+<div class="gr"><span>先畫好的分界線</span><b>臨界值</b><span>四</span></div>
+<div class="gr"><span>光靠運氣也會過分界線的機會，一百次裡五次</span><b>顯著水準</b><span>四</span></div>
+<div class="gr"><span>光靠運氣，也能到 10.1 倍以上的機會</span><b>p 值</b><span>四</span></div>
+<div class="gr"><span>「三張椅子都一樣」的世界</span><b>虛無假設</b><span>五</span></div>
+<div class="gr"><span>把運氣當成真的</span><b>型一錯誤</b><span>六</span></div>
+<div class="gr"><span>一次比很多對，還要顧到不出錯</span><b>多重比較</b><span>六</span></div>
+<div class="gr"><span>最少要差多少，才算不一樣</span><b>Tukey HSD</b><span>六</span></div>
+<div class="gr"><span>小婕整理的那張表</span><b>變異數分析表</b><span>七</span></div>
+<h3 class="keep" id="n末_2">接下來可以讀什麼</h3>
+<p class="nr">如果你讀到這裡，發現自己有一點想知道「怎麼算」，可以翻開同一系列的《變異數分析》入門版。它會從兩組開始，把每一步慢慢算給你看，也有練習題和解答。</p>
+<p class="nr">如果你只是想聽故事，讀到這裡也很好。下次聽到「這邊的平均比較高」的時候，記得問一句：自己人之間，差多少呢？</p>
+<h3 class="keep" id="n末_3">參考資料</h3>
+<p class="rf">Fisher, R. A. (1918). The correlation between relatives on the supposition of Mendelian inheritance. <i>Transactions of the Royal Society of Edinburgh, 52</i>(2), 399–433.（第二夜：變異數這個名字）</p>
+<p class="rf">Fisher, R. A. (1925). <i>Statistical Methods for Research Workers</i>. Oliver and Boyd.（第二到第四夜：變異數分析）</p>
+<p class="rf">Snedecor, G. W. (1934). <i>Calculation and Interpretation of Analysis of Variance and Covariance</i>. Collegiate Press.（第四夜：字母 F）</p>
+<p class="rf">Tukey, J. W. (1949). Comparing individual means in the analysis of variance. <i>Biometrics, 5</i>(2), 99–114.（第六夜：圖基的尺）</p>
+<h3 class="keep" id="n末_4">關於這本書</h3>
+<p class="nr ab">這是微微書系列《變異數分析》的對話式版本，寫給沒有學過統計的讀者。</p>
+<p class="nr ab">構想與審訂：吳榮彬。文字初稿、插圖與排版：克勞蒂（Claude，Anthropic 開發的 AI）。</p>
+<p class="nr ab">青禾市的人物、情節與每個人坐的時間，都是虛構的教學內容，不能當成真實的調查結果引用。</p></div><script>(function(){function q(e,s){return e.querySelector(s)}function each(k,f){[].forEach.call(document.querySelectorAll('.play[data-k='+k+']'),f)}
+var NM=["木椅","布椅","藤椅"],AV=[40,58,49],DV=[[-7,-1,1,7],[-6,-4,2,8],[-5,-3,3,5]],CL=["b3","b5","b4"];
+each("spread",function(P){var I=q(P,"input"),G=q(P,".sg");function f(){var s=+I.value/4,ms=32*s*s,F=324/ms,X=function(v){return 74+(v-8)*3.85},h="";
+NM.forEach(function(n,i){var y=24+i*44;h+='<path class="ln" style="opacity:.35" d="M64,'+y+' H436"/><text x="54" y="'+y+'" style="text-anchor:end;font-weight:700;font-size:16px">'+n+"</text>"+DV[i].map(function(d){return'<circle r="7" class="'+CL[i]+'" cx="'+X(AV[i]+d*s)+'" cy="'+y+'"/>'}).join("")+'<path d="M'+X(AV[i])+","+(y-14)+'v28" style="stroke:var(--ink);stroke-width:4.5;stroke-linecap:round"/>'});
+[10,30,50,70,90].forEach(function(v){h+='<text x="'+X(v)+'" y="142" style="font-size:14px">'+v+"</text>"});G.innerHTML=h;
+q(P,".msg").textContent="椅子的差，一份 324。人的差，一份 "+Math.round(ms)+"。是 "+F.toFixed(1)+" 倍，"+(F>4.26?"過了分界線 4.26 倍。":"沒有過分界線 4.26 倍，看不出來。")}
+I.addEventListener("input",f);f()});
+each("pairs",function(P){var I=q(P,"input"),G=q(P,".pg3");function f(){var n=+I.value,m=n*(n-1)/2,p=1-Math.pow(.95,m),h="",i,j,c=[];for(i=0;i<n;i++){var a=-Math.PI/2+i*2*Math.PI/n;c.push([110+Math.cos(a)*62,75+Math.sin(a)*62])}
+for(i=0;i<n;i++)for(j=i+1;j<n;j++)h+='<path d="M'+c[i]+"L"+c[j]+'" style="stroke:var(--c3);stroke-width:2"/>';c.forEach(function(d){h+='<circle class="b4" r="9" cx="'+d[0]+'" cy="'+d[1]+'"/>'});
+h+='<text x="320" y="40" style="font-size:17px">要比 '+m+' 次</text><rect class="b0" x="220" y="62" width="200" height="24" rx="12"/><rect style="fill:var(--hot)" x="220" y="62" width="'+Math.max(24,200*p)+'" height="24" rx="12"/><text x="320" y="110" class="ht" style="font-size:16px">一百次裡約 '+Math.round(p*100)+" 次</text>";
+G.innerHTML=h;q(P,".o").textContent=n;q(P,".msg").textContent=n+" 種椅子，兩張兩張比，要比 "+m+" 次。就算椅子其實都一樣，至少說錯一次的機會，一百次裡大約有 "+Math.round(p*100)+" 次。"}
+I.addEventListener("input",f);f()});
+each("dice",function(P){var C=[],n=0,far=0,G=q(P,".jh"),M=q(P,".msg"),D=q(P,".dr3"),WHO=["第一人","第二人","第三人"];
+function one(){for(;;){var g=[0,1,2].map(function(){return[0,1,2,3].map(function(){return 1+Math.floor(Math.random()*6)})}),a=g.map(function(r){return(r[0]+r[1]+r[2]+r[3])/4}),m=(a[0]+a[1]+a[2])/3,b=0,w=0;g.forEach(function(r,i){b+=4*(a[i]-m)*(a[i]-m);r.forEach(function(v){w+=(v-a[i])*(v-a[i])})});if(w){var F=b/2/(w/9),k=Math.min(12,Math.floor(F));C[k]=(C[k]||0)+1;n++;if(F>4.26)far++;return{g:g,a:a,F:F}}}}
+function draw(){var X=function(v){return 22+v*30.5},m=8,h='<path class="ln" d="M14,122 H432"/>',v;for(v=0;v<13;v++)m=Math.max(m,C[v]||0);for(v=0;v<13;v++){if(C[v]){var t=Math.max(3,C[v]/m*100);h+='<rect class="'+(v<4?"b2":"b1")+'" rx="3" x="'+(X(v)+2)+'" y="'+(122-t)+'" width="26.5" height="'+t+'"/>'}if(v%2==0)h+='<text x="'+X(v)+'" y="138" style="font-size:14px">'+v+"</text>"}
+h+='<path class="bk" d="M'+X(4.26)+',122 V46"/><text class="ht" x="'+(X(4.26)+8)+'" y="38" style="font-size:15px;text-anchor:start">分界線 4.26 倍</text>';G.innerHTML=h}
+P.addEventListener("click",function(e){var b=e.target.closest("button"),i,r;if(!b)return;var k=+b.dataset.n;if(!k){C=[];n=far=0;D.innerHTML="";M.textContent="重新開始了。按一下，看看是幾倍。"}else{for(i=0;i<k;i++)r=one();
+if(k==1){D.innerHTML=r.g.map(function(x,i){return"<p><b>"+WHO[i]+"</b>"+x.map(function(v){return"<i>"+v+"</i>"}).join("")+"<span>平均 "+(Math.round(r.a[i]*100)/100)+"</span></p>"}).join("");M.textContent="這一回是 "+r.F.toFixed(1)+" 倍。"+(r.F>4.26?"只靠運氣，也過了分界線！":"沒有過分界線。")+"你一共擲了 "+n+" 回。"}
+else{D.innerHTML="";M.textContent="你一共擲了 "+n+" 回，過了分界線的有 "+far+" 回。"}}draw()});D.innerHTML=WHO.map(function(w){return"<p><b>"+w+"</b><i>？</i><i>？</i><i>？</i><i>？</i></p>"}).join("");draw()})})();
+</script><script>(function(){
+var $=function(i){return document.getElementById(i)},B=document.body,book=$("book"),KEY=B.dataset.key;
+var store={get:function(k,d){try{var v=JSON.parse(localStorage.getItem(KEY+k));return v==null?d:v}catch(e){return d}},set:function(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}}};
+var BL=[].slice.call($("src").children),PG=[],cur=0,wide=true,W=0,H=0,hist=[],anims=[],at=0;/* at：讀到第幾段，換大小時靠它回到原處 */
+BL.forEach(function(e,i){e._i=i});$("src").remove();
+var fz=store.get("fz",innerWidth<820?19:20);
+function left(p){return p%2?p:p-1}
+function vis(p){return(wide?[left(p),left(p)+1]:[p]).filter(function(i){return i>=0&&i<PG.length})}
+function mk(){var p=document.createElement("section");p.className="pg";var b=document.createElement("div");b.className="bd";p.appendChild(b);book.appendChild(p);p._b=b;p._first=null;PG.push(p);return p}
+/* 依畫面大小，把段落一段一段排進書頁 */
+function flow(){anims.forEach(function(a){a.cancel()});anims=[];
+var S=$("stage"),nb=!$("nb").hidden&&innerWidth>820?366:0,aw=S.clientWidth-nb,ah=S.clientHeight;
+wide=aw>=900;W=Math.floor(wide?Math.min((aw-36)/2,640):Math.min(aw-(innerWidth>820?36:16),640));H=Math.floor(Math.min(ah-(innerWidth>820?18:10),wide?W*1.36:W*1.9));
+B.classList.toggle("one",!wide);B.classList.toggle("nar",W<430);B.style.setProperty("--fs",fz+"px");B.style.setProperty("--pw",W+"px");
+var px=Math.round(Math.max(18,Math.min(wide?46:40,W*.085))),pt=Math.round(Math.max(16,Math.min(44,H*.05))),pb=36,ih=H-pt-pb;
+book.innerHTML="";PG=[];book.style.setProperty("--ih",ih+"px");
+function page(){var p=mk();p.style.width=W+"px";p.style.height=H+"px";p._b.style.cssText="left:"+px+"px;right:"+px+"px;top:"+pt+"px;height:"+ih+"px";return p}
+/* 標題、目錄、路徑圖的每一項都放在一行：放不下就縮字，不換行 */
+function line(box,xs,min){if(!xs.length)return true;var f=parseFloat(getComputedStyle(box).fontSize),lo=min?f*min:12;xs.forEach(function(x){x.style.whiteSpace="nowrap"});
+while(xs.some(function(x){return x.scrollWidth>x.clientWidth+(x.clientWidth?0:1e4)})){f-=.5;if(f<lo){box.style.fontSize="";xs.forEach(function(x){x.style.whiteSpace=""});return false}box.style.fontSize=f+"px"}return true}
+function lines(e){var q=function(s){return[].slice.call(e.querySelectorAll(s))};
+if(e.matches(".mapp"))line(e,q("a>span,:scope>p"));else if(e.matches(".tocp"))line(e,q("a"));else if(e.matches(".cs")){e.classList.remove("two");if(!line(e,[e],.88)){e.classList.add("two");line(e,[e])}}else if(e.matches(".sc,h3"))line(e,[e]);
+else q(".pt2").concat(e.matches(".open")?q("h2,p"):[]).forEach(function(x){x.style.fontSize="";line(x,[x])})}
+function slim(e){lines(e);[].forEach.call(e.querySelectorAll("table"),function(t){t.style.fontSize="";var c=t.parentNode.closest(".sf,.tw"),f=parseFloat(getComputedStyle(t).fontSize);while(c&&t.offsetWidth>t.parentNode.clientWidth&&f>11){f-=.5;t.style.fontSize=f+"px"}})}
+var P=null,shut=true;
+function fit(p,e,all){/* 一塊東西比一頁還高時，縮小到放得下，不切斷 */
+var s=e.querySelector("svg.fg"),f=parseFloat(getComputedStyle(e).fontSize),h=ih-60,n=0;function o(){return all?p._b.scrollHeight>ih:low(p)>ih-1}
+while(o()&&n++<60){if(e.tagName=="FIGURE"&&s){h-=8;if(h<120)break;s.style.maxHeight=h+"px"}else{f-=.5;if(f<11)break;e.style.fontSize=f+"px"}}}
+function low(p){var l=p._b.lastElementChild;return l?l.offsetTop+l.offsetHeight:0}
+BL.forEach(function(e){e.style.fontSize="";
+[].forEach.call(e.querySelectorAll("svg.fg"),function(s){s.style.maxHeight=ih-60+"px"});
+if(e.classList.contains("full")){P=page();P._b.appendChild(e);lines(e);if(e.dataset.bg)P.classList.add(e.dataset.bg);P._first=e._i;shut=true;fit(P,e,true);return}
+if(shut){P=page();P._first=e._i;shut=false}
+P._b.appendChild(e);slim(e);
+if(low(P)>ih-1&&[].some.call(P._b.children,function(x){return x!=e&&!x.classList.contains("keep")})){var mv=[e],q=e.previousElementSibling;while(q&&q.classList.contains("keep")&&q.previousElementSibling){mv.unshift(q);q=q.previousElementSibling}
+P=page();P._first=mv[0]._i;mv.forEach(function(x){P._b.appendChild(x)})}if(low(P)>ih-1){fit(P,e);var b=e.previousElementSibling;/* 字調很大時，那句話和黑板放不進同一頁，就讓黑板自己一頁 */
+if(b&&b.matches("p.keep")&&(low(P)>ih-1||parseFloat(e.style.fontSize)<fz*.7)){e.style.fontSize="";P=page();P._first=e._i;P._b.appendChild(e);if(low(P)>ih-1)fit(P,e)}}});
+/* 只剩一兩行的頁：行距收緊一點，併回前一頁 */
+for(var n=1;n<PG.length;n++){var p=PG[n],o=PG[n-1],xs=[].slice.call(p._b.children);if(p._b.querySelector(".full")||o._b.querySelector(".full")||xs[0].matches(".tk1")||low(p)>ih*.45)continue;
+o.classList.add("tight");xs.forEach(function(x){o._b.appendChild(x)});if(low(o)<=ih-1){p.remove();PG.splice(n--,1)}else{o.classList.remove("tight");xs.forEach(function(x){p._b.appendChild(x)})}}
+PG.forEach(function(p,i){p.dataset.n=i;if(p._b.children.length==1&&p._b.firstChild.classList.contains('tk1'))p.classList.add('solo');if(i)p.insertAdjacentHTML("beforeend",'<span class="fo">'+i+"</span>");
+if(i<PG.length-1)p.insertAdjacentHTML("beforeend",'<button class="cn r" data-go="1" aria-label="翻到下一頁"></button>');if(i)p.insertAdjacentHTML("beforeend",'<button class="cn l" data-go="-1" aria-label="翻到上一頁"></button>')});
+cur=pageOf(at);seat(nb);place();follow()}
+function pageOf(i){var k=0;PG.forEach(function(p,j){if(p._first<=i)k=j});return k}
+function seat(nb){if(nb==null)nb=!$("nb").hidden&&innerWidth>820?366:0;var aw=$("stage").clientWidth-nb,ah=$("stage").clientHeight,f=wide?W*2:W,L=left(cur),sh=wide?(L<0?-W/2:L==PG.length-1?W/2:0):0;
+book.style.cssText+=";width:"+f+"px;height:"+H+"px;left:"+Math.round((aw-f)/2+sh)+"px;top:"+Math.round((ah-H)/2)+"px"}
+function place(){var v=vis(cur);PG.forEach(function(p,i){p.style.visibility=v.indexOf(i)<0?"hidden":"";p.style.zIndex=1;p.style.left=(wide&&i%2==0?W:0)+"px";p.classList.toggle("rt",i%2==0)})}
+function settle(){anims.forEach(function(a){a.cancel()});anims=[];place()}
+function go(p,jump){p=Math.max(0,Math.min(PG.length-1,p));settle();var a=vis(cur),b=vis(p),fwd=p>cur,from=cur;if(jump&&b.indexOf(cur)<0)hist.push(at);
+cur=p;at=PG[wide?Math.max(0,left(p)):p]._first;store.set("at_v2",at);seat();follow();
+if(a[0]===b[0]||matchMedia("(prefers-reduced-motion:reduce)").matches||!book.animate){place();return}
+var T={duration:wide?620:360,easing:"cubic-bezier(.45,.05,.35,1)",fill:"both"},run=[];a.concat(b).forEach(function(i){PG[i].style.visibility=""});
+function turn(i,f,t,o){var e=PG[i];if(!e)return;e.style.zIndex=5;e.style.transformOrigin=o+" center";run.push(e.animate([{transform:"rotateY("+f+"deg)"},{transform:"rotateY("+t+"deg)"}],T))}
+if(wide){var x=left(from),y=left(p);if(fwd){turn(x+1,0,-180,"left");turn(y,180,0,"right")}else{turn(x,0,180,"right");turn(y+1,-180,0,"left")}}else if(fwd)turn(from,0,-100,"left");else turn(p,-100,0,"left");
+anims=run;Promise.all(run.map(function(r){return r.finished})).then(function(){if(anims===run)settle()}).catch(function(){})}
+function step(d){go(wide?Math.max(0,left(cur)+(d>0?2:-2)+(d<0&&left(cur)==1?1:0)):cur+d)}
+/* 目錄：跟著讀到的地方走 */
+var LK=[].slice.call(document.querySelectorAll("#dr a"));
+function idx(h){var e=null;BL.forEach(function(b){if(b.id==h)e=b});return e?e._i:-1}
+function chapAt(){var last=vis(cur).slice(-1)[0],end=last+1<PG.length?PG[last+1]._first:BL.length,c=null;BL.forEach(function(b){if(b._i<end&&b.dataset.ch)c=b});return c}
+function follow(){var last=vis(cur).slice(-1)[0],end=last+1<PG.length?PG[last+1]._first:BL.length,on=null;LK.forEach(function(a){if(idx(a.getAttribute("href").slice(1))<end)on=a});LK.forEach(function(a){a.classList.toggle("here",a==on);a==on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
+var c=chapAt(),v=vis(cur).filter(function(i){return i});$("now").textContent=c&&c.dataset.t||"";$("pn").textContent=v.length?v.join("–")+" / "+(PG.length-1):"封面";$("pv").disabled=vis(cur).indexOf(0)>=0;$("nx").disabled=last==PG.length-1;$("door").hidden=!hist.length;$("pg").style.width=last/(PG.length-1)*100+"%";show()}
+function drawer(on){B.classList.toggle("dr",on);$("tb").setAttribute("aria-expanded",on);$("dr").inert=!on}
+$("tb").onclick=function(){var o=!B.classList.contains("dr");drawer(o);var h=document.querySelector("#dr .here");if(o&&h)$("dr").scrollTop=h.offsetTop-$("dr").clientHeight/2};$("dr").inert=true;
+$("stage").addEventListener("click",function(e){if(!B.classList.contains("dr")||e.target.closest("#dr"))return;e.preventDefault();e.stopPropagation();drawer(false)},true);
+document.addEventListener("click",function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var i=idx(a.getAttribute("href").slice(1));e.preventDefault();if(i<0)return;go(pageOf(i),true);drawer(false)});
+$("pv").onclick=function(){step(-1)};$("nx").onclick=function(){step(1)};$("door").onclick=function(){if(hist.length){go(pageOf(hist.pop()));follow()}};
+book.addEventListener("click",function(e){var c=e.target.closest(".cn");if(c)step(+c.dataset.go)});
+addEventListener("keydown",function(e){if(e.key=="Escape"){if(B.classList.contains("dr"))drawer(false);else if(!$("nb").hidden)note(false);return}
+if(e.target.closest("input,textarea")||e.altKey||e.ctrlKey||e.metaKey)return;var d={ArrowRight:1,PageDown:1,ArrowLeft:-1,PageUp:-1}[e.key];if(d){e.preventDefault();step(d)}});
+var ts=null;book.addEventListener("touchstart",function(e){ts=e.touches.length==1&&!e.target.closest("input,canvas")?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
+book.addEventListener("touchend",function(e){if(!ts)return;var t=e.changedTouches[0],x=t.clientX-ts[0],y=t.clientY-ts[1];ts=null;if(Math.abs(x)>50&&Math.abs(x)>Math.abs(y)*1.6&&!String(getSelection()))step(x<0?1:-1)});
+var wt=0;book.addEventListener("wheel",function(e){if(e.ctrlKey||Math.abs(e.deltaY)<8)return;var b=e.target.closest(".bd");if(b&&b.scrollHeight>b.clientHeight+2)return;var n=Date.now();if(n-wt<700)return;wt=n;step(e.deltaY>0?1:-1)},{passive:true});
+function size(d){fz=Math.max(16,Math.min(30,fz+d));store.set("fz",fz);flow()}
+$("fm").onclick=function(){size(-2)};$("fp").onclick=function(){size(2)};
+/* 筆記本：每一夜一頁，可以寫字，也可以畫圖 */
+var NB=store.get("notes",{}),mode="t",pen=0,line=null,PEN=[["#2a2620","黑色"],["#c4432b","紅色"],["#17597f","藍色"],["#d99a00","黃色"]],cv=$("nbc"),g=cv.getContext("2d"),NAME={free:"隨手記"};
+BL.forEach(function(b){if(b.dataset.ch)NAME[b.dataset.ch]=b.dataset.t});
+function k(){var c=chapAt();return c&&c.dataset.ch||"free"}function get(q){return NB[q]||{t:"",s:[]}}function put(q,n){NB[q]=n;store.set("notes",NB)}
+function draw(){g.clearRect(0,0,680,680);g.lineCap=g.lineJoin="round";g.lineWidth=6;get(k()).s.concat(line?[line]:[]).forEach(function(s){g.strokeStyle=PEN[s.c][0];g.beginPath();s.p.forEach(function(p,i){i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])});if(s.p.length==1)g.lineTo(s.p[0][0]+.1,s.p[0][1]);g.stroke()});$("nun").disabled=!get(k()).s.length}
+$("pens").innerHTML=PEN.map(function(p,i){return'<button class="pen" data-i="'+i+'" aria-label="'+p[1]+'" style="background:'+p[0]+'"></button>'}).join("")+'<button id="nun">退一步</button>';
+$("pens").addEventListener("click",function(e){var b=e.target.closest(".pen");if(b){pen=+b.dataset.i;show()}});
+$("nun").onclick=function(){var n=get(k());n.s.pop();put(k(),n);draw()};
+function xy(e){var r=cv.getBoundingClientRect();return[Math.round((e.clientX-r.left)/r.width*680),Math.round((e.clientY-r.top)/r.height*680)]}
+cv.onpointerdown=function(e){cv.setPointerCapture(e.pointerId);line={c:pen,p:[xy(e)]};draw()};cv.onpointermove=function(e){if(!line)return;var p=xy(e),l=line.p[line.p.length-1];if(Math.hypot(p[0]-l[0],p[1]-l[1])>4){line.p.push(p);draw()}};
+cv.onpointerup=cv.onpointercancel=function(){if(!line)return;var n=get(k());n.s.push(line);line=null;put(k(),n);draw()};
+$("nbt").oninput=function(){var n=get(k());n.t=$("nbt").value;put(k(),n)};
+function keys(){return Object.keys(NAME).filter(function(q){return get(q).t.trim()||get(q).s.length})}
+function show(){if($("nb").hidden)return;var q=k();$("nbw").textContent=NAME[q];if($("nbt").value!==get(q).t)$("nbt").value=get(q).t;["t","d","a"].forEach(function(m){$("nm"+m).hidden=m!=mode});
+[].forEach.call(document.querySelectorAll(".nt"),function(b){b.setAttribute("aria-pressed",b.dataset.m==mode)});[].forEach.call(document.querySelectorAll(".pen"),function(b,i){b.setAttribute("aria-pressed",i==pen)});draw();
+if(mode=="a"){var L=$("nal");L.textContent="";keys().forEach(function(q){var d=document.createElement("div"),h=document.createElement("b"),p=document.createElement("p");h.textContent=NAME[q];p.textContent=get(q).t;d.appendChild(h);d.appendChild(p);if(get(q).s.length){var N="http://www.w3.org/2000/svg",s=document.createElementNS(N,"svg");s.setAttribute("viewBox","0 0 680 680");get(q).s.forEach(function(z){var l=document.createElementNS(N,"polyline");l.setAttribute("points",z.p.map(function(v){return v.join()}).join(" "));l.setAttribute("style","fill:none;stroke-width:6;stroke-linecap:round;stroke:"+PEN[z.c][0]);s.appendChild(l)});d.appendChild(s)}L.appendChild(d)});if(!L.children.length)L.textContent="還沒有筆記。"}}
+function note(on){$("nb").hidden=!on;$("nbb").setAttribute("aria-expanded",on);if(innerWidth>820)flow();show()}
+$("nbb").onclick=function(){note($("nb").hidden)};$("nbx").onclick=function(){note(false);$("nbb").focus()};
+[].forEach.call(document.querySelectorAll(".nt"),function(b){b.onclick=function(){mode=b.dataset.m;show()}});
+$("nsv").onclick=function(){var t=keys().filter(function(q){return get(q).t.trim()}).map(function(q){return NAME[q]+"\r\n"+get(q).t.replace(/\n/g,"\r\n")}).join("\r\n\r\n");if(!t){$("nsv").textContent="還沒有文字";setTimeout(function(){$("nsv").textContent="存成文字檔"},1600);return}var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+t],{type:"text/plain"}));a.download="變異數分析_我的筆記.txt";a.click()};
+at=store.get("at_v2",0);if(at>=BL.length)at=0;flow();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(flow);
+var rw=innerWidth,rh=innerHeight;addEventListener("resize",function(){if(innerWidth==rw&&(innerHeight==rh||document.activeElement&&document.activeElement.matches("textarea")))return;rw=innerWidth;rh=innerHeight;flow()});
+window.__book={pages:function(){return PG},go:go};
+})();
+</script></body></html>
