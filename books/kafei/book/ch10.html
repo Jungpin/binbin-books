@@ -1,0 +1,220 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>把時間疊在地圖上｜咖啡豆時空移動玩數字</title>
+<style>:root{--bg:#fbf8f2;--fg:#1f2a37;--muted:#667085;--card:#fff;--line:#e7e1d6;--accent:#1d5fd1;--sky:#5cc2ff;--sun:#ffcd3c;--coral:#ff6b5a;--grass:#4fae3a;--soft:#f3efe6;--code:#f4f1ea}
+@media (prefers-color-scheme:dark){:root{--bg:#14171c;--fg:#e6e8eb;--muted:#9aa4b2;--card:#1c2128;--line:#2d343e;--accent:#84adff;--soft:#20262e;--code:#20262e}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.8 -apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+a{color:var(--accent)}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:10px 20px;background:var(--card);border-bottom:1px solid var(--line)}
+.bar .brand{font-weight:800;text-decoration:none;color:var(--fg);flex:1;white-space:nowrap}
+.bar nav{display:flex;gap:14px;font-size:15px;flex-wrap:wrap}
+.bar nav a{text-decoration:none;color:var(--muted)}
+.bar nav a:hover{color:var(--accent)}
+.wrap{max-width:780px;margin:0 auto;padding:28px 20px 56px}
+h1{font-size:32px;line-height:1.3;margin:4px 0 12px;font-family:"Noto Serif TC","Songti TC","PMingLiU",serif}
+h2{font-size:22px;line-height:1.4;margin:40px 0 10px;padding-top:12px;border-top:1px solid var(--line)}
+.box h2{border:0;margin-top:0;padding-top:0}
+.box>h3:first-child{margin-top:0}
+h3{font-size:18px;margin:18px 0 6px}
+.kicker{color:var(--coral);font-weight:800;letter-spacing:.08em;margin:0;font-size:14px}
+.lead{font-size:19px;color:var(--fg);opacity:.9}
+.sub{color:var(--muted);font-size:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:18px 0}
+.box.cox{border-left:5px solid var(--sun)}
+.box.goals{border-left:5px solid var(--sky)}
+.ask{font-weight:700;margin-bottom:0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0;background:var(--card)}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600}
+.scroll{overflow-x:auto}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:14px;line-height:1.55}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+blockquote{margin:10px 0;padding:6px 14px;border-left:4px solid var(--line);color:var(--muted)}
+ol,ul{padding-left:1.5em} li{margin:4px 0}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.btn{display:inline-block;font-weight:700;font-size:16px;text-decoration:none;border-radius:999px;padding:9px 18px;background:var(--accent);color:#fff}
+.btn.alt{background:var(--card);color:var(--accent);border:1px solid var(--line)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line)}
+.toc{list-style:none;padding:0;margin:0}
+.toc a{display:flex;gap:14px;align-items:center;padding:10px 12px;border-radius:12px;text-decoration:none;color:var(--fg)}
+.toc a:hover{background:var(--card)}
+.toc .n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--sky);color:#fff;font-weight:800;display:grid;place-items:center}
+.toc small{display:block;color:var(--muted);font-size:13px}
+.foot{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40px;border-top:1px solid var(--line)}
+/* cover */
+.hero{background:linear-gradient(180deg,#5cc2ff 0%,#c9ecff 70%,#fbf8f2 100%);color:#17324d;padding:56px 20px 40px}
+@media (prefers-color-scheme:dark){.hero{background:linear-gradient(180deg,#1b4f7a 0%,#14171c 100%);color:#e6e8eb}}
+.hero .in{max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 260px;gap:32px;align-items:center}
+@media (max-width:720px){.hero .in{grid-template-columns:1fr}.hero .cover{max-width:220px}}
+.hero h1{font-size:44px;margin:6px 0}
+.hero .pub{font-weight:800;letter-spacing:.1em;font-size:14px}
+.cover{aspect-ratio:3/4;border-radius:6px 14px 14px 6px;background:#fffdf6;box-shadow:0 18px 40px #17324d40, inset 8px 0 0 #ffcd3c;padding:22px 20px;display:flex;flex-direction:column;color:#17324d}
+.cover .ct{font:800 26px/1.25 "Noto Serif TC",serif;margin-top:8px}
+.cover .cs{font-size:13px;color:#4f6a83;margin-top:6px}
+.cover svg{margin-top:auto}
+.cover .cp{font-size:12px;font-weight:700;letter-spacing:.1em;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:16px 0}
+.grid .box{margin:0}
+.stat{font-size:34px;font-weight:800;color:var(--accent);line-height:1.2}
+.wide{max-width:960px}
+@media print{.bar,.links,.pager{display:none}body{background:#fff;font-size:12pt}.box{break-inside:avoid}.hero{padding:20px}}
+.hero .subt{font:700 24px/1.3 "Noto Serif TC","Songti TC",serif;margin:0 0 10px}
+.cover .ct+.cs{font-size:16px;font-weight:700;color:#17324d}
+/* 字裡藏數：彬彬公益出版社固定藍色系 */
+.hero{background:linear-gradient(180deg,#9fd3f5 0%,#d9eefb 70%,#fbf8f2 100%)}
+.cover{box-shadow:0 18px 40px #17324d40, inset 8px 0 0 #5cc2ff}
+.toc .zi-n{font:800 20px/1 "Noto Serif TC","Songti TC","PMingLiU",serif}
+h1 .zi-big{display:inline-grid;place-items:center;width:1.6em;height:1.6em;margin-right:.35em;border:3px solid var(--accent);border-radius:8px;color:var(--accent);font-size:1.15em;vertical-align:middle}
+.box.trick{border-left:5px solid var(--sky);background:var(--soft)}
+.box.card p:first-child{margin-top:0}
+.box.card b{color:var(--accent);font-size:18px}
+figure{margin:18px 0;text-align:center}
+figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+figcaption{font-size:14px;color:var(--muted);text-align:left;margin-top:6px}
+.zi-chip{display:inline-grid;place-items:center;width:44px;height:44px;margin:4px 6px 4px 0;border-radius:10px;border:2px solid var(--accent);color:var(--accent);text-decoration:none;font:800 22px/1 "Noto Serif TC","Songti TC","PMingLiU",serif}
+.zi-chip:hover{background:var(--accent);color:#fff}
+.nowrap{white-space:nowrap}
+.hero .subt.nowrap{font-size:clamp(16px,5.2vw,24px)}
+.cover .cs.nowrap{font-size:clamp(11px,3.6vw,15px);letter-spacing:0}
+/* 敘述統計學的進化之旅：矩形圖、webR 方塊 */
+figure.rect .fig{border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px;overflow-x:auto}
+figure.rect svg{display:block;width:100%;height:auto;min-width:520px}
+table.num td{text-align:right;font-variant-numeric:tabular-nums}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.webr{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:14px;padding:14px 16px;margin:20px 0}
+.webr-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin-bottom:8px}
+.webr-s{color:var(--muted);font-size:13px}
+.webr textarea{width:100%;font:13.5px/1.55 ui-monospace,Consolas,monospace;background:var(--code);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical;tab-size:2}
+.webr-b{display:flex;gap:8px;margin:8px 0}
+.webr button{font:700 15px/1 inherit;border:0;border-radius:999px;padding:9px 18px;background:var(--accent);color:#fff;cursor:pointer}
+.webr button.alt{background:var(--card);color:var(--accent);border:1px solid var(--line)}
+.webr button:disabled{opacity:.5;cursor:wait}
+.webr-o{margin:8px 0 0;max-height:260px}
+.webr-p canvas{display:block;max-width:100%;height:auto;margin-top:10px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.webr .sl{display:flex;align-items:center;gap:10px;font-weight:700}
+.webr .sl input{flex:1;max-width:320px}
+td.ok{color:#2c7a3f;font-weight:700;white-space:nowrap} td.todo{color:#b54708;font-weight:700}
+.toc a.dim{opacity:.55;pointer-events:none}
+.box.trick b{color:var(--accent)}
+/* 族譜後代卡 */
+.heir{border:1px solid var(--line);border-top:6px solid var(--c);border-radius:16px;padding:14px 18px 6px;margin:22px 0;background:var(--card)}
+.heir-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.heir-h h3{margin:0;font-size:22px;color:var(--c)}
+.heir .gen{background:var(--c);color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px}
+.heir .yr{color:var(--muted);font-size:14px}
+.heir dl{margin:8px 0}
+.heir dt{font-weight:800;color:var(--c);margin-top:10px}
+.heir dd{margin:2px 0 0}
+.heir dd i{font-style:italic}
+h3.gen-title{font-size:20px;margin-top:30px;padding:6px 12px;border-left:6px solid var(--accent);background:var(--soft);border-radius:6px}
+/* 2026-12-17 新書名：副標 16 字，封面卡片內不換行也不溢出 */
+.cover .ct+.cs.nowrap{font-size:12.5px;letter-spacing:-.02em}
+.cover .ct{font-size:24px}
+.hero .cover{max-width:260px}
+/* 2026-12-17 使用者：主標「敘述統計學的進化之旅」任何地方都不換行 */
+.hero h1.nowrap{font-size:clamp(26px,8.4vw,44px)}
+.cover .ct.nowrap{font-size:21px;letter-spacing:-.01em}
+.bar{flex-wrap:wrap}
+@media (max-width:480px){.bar .brand{font-size:15px}}
+.bar .brand{flex:1 0 auto}
+/* 推論統計學的進化之旅：書皮圖與目錄頁 */
+.hero{color:#17324d}
+.hero .coverimg{width:100%;max-width:260px;height:auto;display:block;border-radius:6px;box-shadow:0 18px 40px #17324d40}
+@media (max-width:720px){.hero .coverimg{max-width:200px}}
+h1.nowrap{font-size:clamp(22px,7vw,32px)}
+.st{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:18px 0}
+.st-h{display:flex;gap:14px;align-items:center}
+.st-h .n{flex:none;width:44px;height:44px;border-radius:50%;background:#1d4f91;color:#fff;font-weight:800;font-size:20px;display:grid;place-items:center}
+.st h2{border:0;margin:0;padding:0}
+.st .q{color:var(--accent);font-weight:700;margin:0}
+.st dl{display:grid;grid-template-columns:4.5em 1fr;gap:6px 12px;margin:12px 0 0}
+.st dt{color:var(--muted);font-weight:700}
+.st dd{margin:0}
+@media (max-width:480px){.st dl{grid-template-columns:1fr;gap:0}.st dd{margin-bottom:8px}}
+/* 讓敘述統計學自說自話：統計量開場 */
+.say{position:relative;background:#e8f1fd;color:#17324d;border-radius:18px;padding:18px 22px 10px;margin:30px 0 26px}
+.say .who{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:#1d4f91;margin:0 0 6px}
+.say .face{flex:none;width:44px;height:44px;border-radius:50%;background:#1d4f91;color:#fff;display:grid;place-items:center;font:700 23px/1 Georgia,"Times New Roman",serif}
+.say p{margin:0 0 12px}
+.me{font-weight:800;color:var(--muted);font-size:14px;letter-spacing:.06em;margin:0 0 -6px}
+.next{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;color:var(--muted)}
+@media (prefers-color-scheme:dark){.say{background:#1b2b40;color:#e6e8eb}.say .who{color:#a9c8ff}}
+.fig svg{min-width:0!important;width:100%;height:auto}
+.title{white-space:nowrap;font-size:clamp(22px,6.6vw,40px)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin:28px 0 8px;font-weight:700}
+.pager .fwd{margin-left:auto}
+.toc{list-style:none;padding:0;margin:26px 0}
+.toc a{display:flex;gap:16px;padding:13px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.toc span{flex:none;width:4em;color:var(--muted)}
+.line b{display:block;color:#1d4f91;font-size:15px}
+@media (prefers-color-scheme:dark){.line b{color:#a9c8ff}}
+/* 一顆咖啡豆的時空旅行：大圖、年份地圖 */
+@media (min-width:1000px){figure.big{margin-left:-90px;margin-right:-90px}}
+.play .ctl{display:flex;gap:14px;align-items:center;padding:10px 4px 0}
+.play button{flex:none;border:0;border-radius:999px;background:#1d4f91;color:#fff;font:700 15px/1 inherit;font-family:inherit;padding:11px 16px;cursor:pointer}
+.play input{flex:1;accent-color:#1d4f91;height:32px}
+.play output{font-weight:800;font-variant-numeric:tabular-nums;color:#1f2a37}
+.play .top5{font-size:15px;color:#1f2a37;margin:4px 4px 2px;min-height:1.8em}
+.play .yr{font-size:22px;font-weight:800;fill:#1f2a37}
+.mt{font-size:9px}
+@media (max-width:640px){.mt{font-size:14px}.play .yr{font-size:26px}}
+.aside{border-left:4px solid #a35a26;padding:4px 0 4px 18px;margin:28px 0;color:var(--fg)}
+.terms dt{font-weight:800;margin-top:10px}.terms dd{margin:0}
+.coverimg{display:block;width:100%;max-width:300px;height:auto;border-radius:6px;box-shadow:0 18px 40px #17324d40;margin:0 auto 26px}
+.play .yrs{justify-content:center}.play .yrs button{background:#e8f1fd;color:#1d4f91}.play .yrs button.on{background:#1d4f91;color:#fff}
+.play .ctl span{color:#1f2a37;font-size:15px}
+@media (max-width:640px){figure.rect .fig{padding:4px}.fig svg text{font-size:16px}.fig svg .mt{font-size:15px}.fig svg .yr{font-size:26px}}
+/* 全書互動圖 */
+.play .yrs{flex-wrap:wrap;gap:8px}
+.play .many button{padding:9px 12px;font-size:14px}
+.play button.lite{background:#eef1f4;color:#667085}
+.play .top5{line-height:1.7}
+.toc a.now{font-weight:700}
+.pager a{text-decoration:none;font-weight:700}
+</style></head><body><header class="bar"><a class="brand" href="../index.html">咖啡豆時空移動玩數字</a><nav><a href="../index.html">目錄</a><a href="../book/appendix.html">附錄</a></nav></header>
+<main class="wrap"><p class="kicker">尾聲</p><h1>把時間疊在地圖上</h1>
+<p class="lead">走到最後一站，手上已經有好幾張地圖和好幾條線。能不能把它們收進同一個盒子裡？</p>
+<p>先把地圖平放在桌上。再拿一根尺，直直立在地圖上，尺上刻的不是公分，是年份。1961 年在桌面，2024 年在頂端。</p>
+<p>現在，每一個國家都不再是一個點了。它是一根柱子，那一年產得多，柱子在那個高度就粗一點。</p>
+<figure class="rect big"><div class="fig"><div class="play" id="cube"><svg viewBox="0 0 520 420" role="img" aria-label="咖啡產地的時空立方體，底面是地圖，高度是年份" font-family="-apple-system,Noto Sans TC,PingFang TC,Microsoft JhengHei,sans-serif" fill="#1f2a37"><rect width="520" height="420" rx="14" fill="#ffffff"/><g class="cb"></g></svg><div class="ctl"><span>轉一轉</span><input type="range" min="-70" max="70" value="-18" aria-label="旋轉角度"></div><div class="ctl"><span>往上爬</span><input type="range" min="0" max="21" value="21" aria-label="年份"><output>2024</output></div><p class="top5" aria-live="polite"></p></div><script>(function(){var b=document.getElementById("cube"),q=function(s){return b.querySelector(s)},qa=function(s){return [].slice.call(b.querySelectorAll(s))},p=q(".top5");var D={"r":[[[127.9,40.0],[127.4,39.2],[129.2,37.4],[129.5,35.7],[129.0,35.1],[126.8,34.4],[126.4,34.7],[126.3,36.4],[126.8,36.9],[126.2,37.7],[124.9,38.2],[125.3,39.5],[124.3,39.9],[121.9,39.1],[121.5,39.7],[121.7,40.0],[127.9,40.0]],[[119.7,39.9],[117.5,38.7],[119.7,37.2],[120.8,37.8],[121.9,37.3],[121.8,36.8],[119.7,35.6],[119.2,34.9],[120.2,34.3],[121.9,31.7],[121.9,31.0],[121.3,30.7],[122.0,29.7],[121.8,28.4],[121.1,28.1],[118.7,24.6],[115.9,22.8],[114.2,22.3],[113.8,22.5],[113.2,22.0],[110.8,21.4],[110.2,20.3],[109.7,20.8],[109.8,21.4],[108.5,21.7],[106.7,20.7],[105.9,19.8],[105.7,19.1],[108.9,15.3],[109.3,13.4],[109.1,11.6],[105.3,8.8],[104.8,9.2],[105.1,9.9],[103.4,10.7],[102.6,12.2],[101.1,12.7],[101.0,13.4],[100.1,13.4],[99.3,10.2],[98.6,10.1],[98.5,13.1],[97.2,16.9],[95.4,15.7],[94.4,16.0],[94.5,17.3],[93.7,19.7],[92.4,20.7],[91.4,22.8],[90.5,22.8],[90.3,22.0],[87.0,21.5],[87.0,20.8],[86.5,20.2],[85.1,19.5],[82.2,17.0],[82.0,16.5],[80.3,15.9],[79.8,10.6],[77.9,8.2],[77.4,8.1],[76.6,9.0],[74.9,12.7],[74.4,14.6],[73.5,16.0],[72.6,21.3],[71.2,20.8],[70.4,20.9],[69.4,21.8],[69.6,22.5],[69.3,22.8],[67.5,24.0],[66.4,25.4],[61.5,25.1],[57.5,25.7],[57.0,27.0],[56.5,27.1],[54.7,26.5],[53.5,26.8],[51.5,27.9],[50.1,30.1],[48.9,30.3],[48.0,30.0],[48.1,29.3],[48.8,27.7],[50.1,26.7],[50.1,25.9],[50.8,24.8],[50.8,25.6],[51.3,25.9],[51.6,25.3],[51.2,24.8],[51.8,24.0],[54.0,24.1],[56.0,25.7],[56.9,24.2],[58.7,23.6],[59.7,22.2],[58.6,20.6],[57.8,20.2],[57.6,19.1],[56.6,18.6],[56.3,17.9],[55.3,17.6],[55.1,17.1],[52.4,16.4],[52.0,15.5],[49.6,14.7],[48.7,14.0],[43.6,12.6],[42.8,15.0],[42.6,16.8],[40.9,19.5],[39.2,21.2],[39.1,22.6],[38.5,23.7],[37.5,24.3],[36.9,25.6],[34.8,28.3],[34.9,29.5],[34.3,28.0],[33.8,27.8],[32.4,29.8],[34.1,26.2],[35.5,24.1],[35.5,23.1],[36.9,22.0],[37.5,18.6],[38.4,17.9],[39.3,15.9],[43.2,12.5],[43.2,12.0],[42.7,11.7],[44.1,10.5],[44.6,10.5],[50.8,11.9],[51.1,10.7],[49.5,6.8],[47.8,4.2],[40.3,-2.6],[39.2,-4.7],[38.8,-5.9],[38.8,-6.5],[39.4,-7.0],[39.2,-8.5],[40.5,-10.8],[40.8,-14.7],[40.2,-16.5],[37.4,-17.6],[34.8,-19.8],[34.7,-20.5],[35.6,-22.4],[35.5,-24.1],[32.6,-25.7],[32.9,-26.5],[32.5,-28.3],[30.1,-31.1],[28.2,-32.8],[25.6,-33.9],[22.6,-33.9],[20.0,-34.8],[18.8,-34.4],[18.1,-32.9],[18.2,-31.7],[15.2,-27.1],[14.2,-22.1],[11.8,-18.1],[11.5,-16.5],[12.5,-13.5],[13.6,-12.0],[13.7,-10.7],[12.9,-9.2],[13.2,-8.6],[11.9,-5.0],[8.8,-1.2],[9.8,3.1],[8.5,4.8],[6.0,4.3],[4.3,6.3],[2.7,6.2],[-1.9,4.7],[-4.6,5.2],[-8.0,4.4],[-12.9,7.7],[-13.7,9.5],[-16.6,12.2],[-16.7,13.6],[-17.3,14.6],[-16.5,16.1],[-16.2,18.1],[-16.3,20.1],[-17.0,21.0],[-17.0,21.7],[-16.0,23.7],[-13.1,27.7],[-11.7,28.2],[-9.6,29.9],[-9.8,31.2],[-9.3,32.6],[-6.9,34.1],[-5.8,35.8],[-2.2,35.2],[1.5,36.6],[9.9,37.3],[10.9,35.6],[10.8,34.8],[10.2,34.3],[10.3,33.8],[11.5,33.1],[15.1,32.3],[15.7,31.4],[19.1,30.3],[20.0,31.0],[20.1,32.2],[21.5,32.8],[25.2,31.6],[26.5,31.6],[28.9,30.9],[31.0,31.6],[32.0,31.0],[33.8,31.0],[34.5,31.6],[36.0,34.6],[36.1,36.6],[34.7,36.8],[34.0,36.2],[32.6,36.1],[31.7,36.6],[30.6,36.7],[29.8,36.2],[27.7,36.7],[26.5,38.2],[26.8,39.0],[26.4,39.6],[26.8,40.0],[49.5,40.0],[48.9,38.8],[49.2,37.6],[52.3,36.7],[53.9,37.2],[53.9,38.9],[53.2,39.3],[53.3,40.0],[119.7,39.9]],[[22.7,40.0],[23.5,38.3],[22.5,36.4],[21.6,36.9],[21.1,38.3],[19.8,40.0],[22.7,40.0]],[[-0.3,39.3],[-0.0,38.7],[-0.7,37.7],[-2.1,36.7],[-4.4,36.7],[-5.5,36.0],[-6.5,36.9],[-8.6,37.0],[-8.8,38.3],[-9.5,38.8],[-9.0,40.0],[0.1,40.0],[-0.3,39.3]],[[-74.1,39.8],[-74.8,39.2],[-75.5,39.5],[-75.1,38.6],[-75.4,38.0],[-76.2,38.3],[-76.4,39.1],[-76.9,38.2],[-76.3,37.9],[-75.9,36.6],[-75.8,35.6],[-76.3,34.9],[-78.6,33.8],[-81.3,31.4],[-81.3,30.0],[-80.1,26.9],[-80.5,25.1],[-81.1,25.2],[-81.8,25.9],[-82.8,27.8],[-82.7,28.6],[-83.7,29.9],[-85.2,29.7],[-86.4,30.4],[-89.2,30.3],[-89.6,30.2],[-89.5,29.4],[-90.2,29.1],[-91.6,29.7],[-93.9,29.7],[-96.6,28.3],[-97.4,27.4],[-97.2,25.8],[-97.9,22.4],[-97.2,20.6],[-95.9,18.8],[-94.4,18.2],[-91.4,18.9],[-90.8,19.3],[-90.2,21.0],[-88.6,21.5],[-87.0,21.4],[-86.8,20.9],[-87.6,19.7],[-87.7,18.8],[-88.3,18.5],[-88.3,16.6],[-88.9,15.9],[-84.9,16.0],[-83.3,15.2],[-83.8,11.1],[-82.2,9.0],[-79.8,9.1],[-79.8,8.6],[-80.8,7.8],[-83.4,8.4],[-84.7,9.9],[-85.7,10.0],[-85.7,11.1],[-87.3,12.6],[-87.5,13.3],[-88.5,13.2],[-91.3,13.9],[-94.7,16.2],[-96.5,15.7],[-98.0,16.1],[-103.4,18.3],[-105.0,19.3],[-105.6,20.1],[-105.3,21.4],[-106.0,22.8],[-109.3,25.6],[-109.3,26.4],[-110.3,27.1],[-110.6,27.9],[-112.2,28.9],[-113.2,31.2],[-114.8,31.8],[-114.4,29.5],[-114.7,29.2],[-115.4,29.5],[-117.3,33.0],[-118.5,34.0],[-120.0,34.4],[-120.0,40.0],[-74.1,39.8]],[[114.2,-25.8],[113.4,-24.2],[113.8,-22.8],[114.7,-21.8],[116.7,-20.7],[120.9,-19.7],[122.2,-18.2],[122.6,-16.8],[123.1,-16.8],[123.4,-17.3],[123.8,-17.1],[123.6,-16.2],[124.3,-16.1],[125.1,-14.7],[126.4,-14.0],[127.1,-13.9],[128.4,-14.9],[129.6,-15.0],[129.5,-14.3],[130.6,-12.6],[132.6,-12.1],[132.9,-11.4],[135.3,-12.2],[136.7,-12.1],[136.9,-12.6],[136.0,-13.3],[135.5,-15.0],[137.4,-16.1],[138.2,-16.1],[138.3,-16.8],[140.2,-17.7],[140.9,-17.4],[141.0,-16.3],[141.7,-15.0],[141.7,-12.3],[142.5,-11.2],[143.5,-12.8],[143.9,-14.5],[144.6,-14.3],[145.3,-14.9],[146.4,-19.0],[148.6,-20.2],[149.7,-22.3],[150.7,-22.6],[150.9,-23.5],[152.9,-25.3],[153.5,-28.9],[152.9,-31.7],[151.7,-33.0],[150.2,-36.0],[139.4,-36.0],[138.5,-35.6],[138.2,-34.4],[137.8,-34.2],[137.8,-32.9],[135.7,-34.7],[134.3,-32.6],[131.3,-31.5],[126.1,-32.2],[124.2,-33.0],[123.6,-33.9],[119.9,-34.0],[118.0,-35.1],[116.7,-35.0],[115.1,-34.0],[115.7,-33.3],[115.8,-32.2],[115.0,-29.5],[113.7,-26.9],[114.2,-25.8]],[[133.0,-4.0],[132.7,-2.6],[134.0,-2.4],[135.5,-3.4],[136.3,-2.3],[138.3,-1.7],[144.6,-3.8],[145.8,-4.8],[146.0,-5.5],[147.4,-6.0],[147.4,-6.5],[147.0,-6.7],[147.2,-7.4],[149.6,-10.1],[147.9,-10.1],[146.0,-8.1],[144.7,-7.6],[143.3,-8.3],[143.3,-9.0],[142.6,-9.3],[141.1,-9.1],[140.1,-8.3],[138.1,-8.4],[137.9,-7.8],[138.7,-7.3],[137.9,-5.4],[133.7,-3.6],[133.0,-4.0]],[[131.5,34.3],[132.7,35.5],[135.7,35.5],[136.6,37.1],[137.4,36.8],[139.4,38.2],[140.0,40.0],[141.9,40.0],[141.9,39.2],[141.0,38.2],[140.7,35.8],[140.2,35.1],[137.2,34.6],[135.8,33.5],[135.2,33.9],[135.1,34.6],[131.8,33.9],[131.5,34.3]],[[131.4,-1.5],[131.3,-0.9],[132.5,-0.4],[133.9,-0.8],[134.3,-1.9],[133.9,-2.3],[132.4,-2.2],[131.4,-1.5]],[[129.6,33.0],[130.9,33.9],[131.9,33.1],[131.4,31.5],[130.8,31.1],[130.3,31.4],[130.4,32.3],[129.6,33.0]],[[124.2,7.4],[123.8,8.2],[124.8,8.9],[125.8,9.4],[126.2,9.2],[126.5,7.5],[125.4,6.8],[125.5,5.8],[124.2,6.2],[124.0,6.8],[124.2,7.4]],[[118.8,-2.9],[119.7,-0.5],[120.9,-1.4],[122.2,-0.9],[122.3,-1.5],[121.5,-1.9],[122.4,-3.1],[122.6,-4.4],[121.7,-4.6],[120.9,-3.6],[121.0,-2.6],[120.3,-2.9],[120.4,-5.4],[119.6,-5.6],[119.4,-5.2],[119.8,-4.3],[118.8,-2.9]],[[119.9,15.7],[120.3,16.0],[120.7,18.4],[122.0,18.2],[122.5,17.0],[121.7,15.9],[121.7,13.8],[120.8,13.8],[121.0,14.5],[120.2,14.8],[119.9,15.7]],[[121.2,22.8],[120.5,22.4],[120.1,23.5],[121.5,25.1],[121.9,24.7],[121.2,22.8]],[[110.1,-1.6],[109.1,-0.4],[109.1,1.3],[109.5,1.8],[111.2,1.9],[111.5,2.7],[113.0,3.1],[116.8,6.9],[118.6,5.6],[118.5,4.5],[117.3,3.2],[118.4,1.1],[117.8,0.8],[117.4,-0.9],[116.6,-1.5],[116.2,-3.6],[115.0,-4.0],[113.3,-3.1],[112.2,-3.4],[111.7,-3.0],[110.4,-3.0],[110.1,-1.6]],[[106.7,-7.4],[105.7,-6.5],[106.2,-5.9],[107.3,-6.0],[108.6,-6.8],[110.5,-6.9],[111.0,-6.5],[112.6,-6.9],[113.2,-8.0],[112.9,-8.4],[111.5,-8.3],[106.7,-7.4]],[[109.6,18.3],[108.7,18.5],[108.7,19.4],[109.2,19.8],[110.6,20.0],[110.8,19.6],[110.4,18.7],[109.6,18.3]],[[95.5,4.8],[95.8,5.4],[97.5,5.2],[100.6,2.1],[101.7,2.1],[102.5,1.4],[103.7,0.1],[103.5,-0.7],[104.4,-1.2],[104.9,-2.3],[106.0,-3.0],[105.7,-5.8],[104.7,-5.8],[102.6,-4.2],[99.3,0.2],[98.6,1.8],[95.5,4.8]],[[98.4,9.6],[98.9,9.8],[99.2,9.2],[99.9,9.1],[100.5,7.4],[103.0,5.5],[103.4,4.8],[103.5,2.8],[104.2,1.7],[104.0,1.3],[103.5,1.3],[101.4,2.8],[100.7,4.0],[100.1,6.5],[98.3,8.6],[98.4,9.6]],[[80.6,9.5],[81.8,7.5],[81.7,6.6],[80.4,6.0],[79.9,6.8],[79.7,8.1],[80.0,9.4],[80.6,9.5]],[[44.0,-24.9],[43.2,-22.1],[44.4,-20.1],[44.0,-17.5],[44.3,-16.3],[46.3,-15.8],[47.7,-14.6],[48.9,-12.5],[49.5,-12.4],[50.3,-15.1],[49.7,-15.7],[49.9,-16.5],[47.2,-24.8],[45.3,-25.5],[44.0,-24.9]],[[13.3,37.3],[13.1,37.7],[13.4,38.0],[15.2,37.9],[15.0,36.8],[13.3,37.3]],[[-81.0,-6.3],[-81.4,-4.6],[-79.8,-2.7],[-80.0,-2.2],[-80.7,-2.3],[-80.9,-1.1],[-80.0,0.8],[-78.9,1.4],[-78.5,2.5],[-77.9,2.7],[-77.1,3.8],[-77.5,6.7],[-78.2,7.6],[-78.6,9.1],[-78.2,9.3],[-76.8,8.6],[-75.7,9.5],[-75.5,10.6],[-75.0,11.0],[-73.4,11.2],[-71.7,12.3],[-71.3,11.9],[-71.9,11.5],[-71.6,10.6],[-72.1,9.9],[-71.7,9.1],[-71.3,9.1],[-71.1,9.9],[-71.3,10.9],[-69.9,11.6],[-68.8,11.4],[-68.2,10.6],[-66.3,10.6],[-64.9,10.1],[-64.1,10.7],[-62.9,10.7],[-62.4,10.0],[-60.9,9.4],[-60.7,8.6],[-59.1,8.0],[-58.4,6.8],[-57.1,6.0],[-54.0,5.8],[-51.9,4.6],[-51.2,4.0],[-50.5,1.9],[-50.0,1.6],[-50.7,0.2],[-50.4,-0.1],[-48.8,-0.3],[-48.6,-1.2],[-47.7,-0.6],[-45.0,-1.5],[-44.5,-2.1],[-44.6,-2.7],[-43.4,-2.4],[-39.9,-2.9],[-37.2,-4.8],[-35.5,-5.2],[-34.7,-7.4],[-35.1,-9.0],[-38.7,-13.1],[-38.9,-16.4],[-39.8,-19.6],[-40.8,-20.9],[-41.0,-21.9],[-42.1,-22.9],[-44.6,-23.4],[-47.6,-24.9],[-48.5,-25.9],[-48.9,-28.7],[-53.8,-34.4],[-54.9,-34.9],[-56.2,-34.8],[-58.4,-33.9],[-58.5,-34.4],[-57.3,-35.3],[-57.3,-36.0],[-72.8,-36.0],[-71.4,-32.4],[-71.5,-28.9],[-70.9,-27.6],[-70.1,-21.4],[-70.4,-18.4],[-71.5,-17.4],[-73.8,-16.6],[-73.9,-16.1],[-76.0,-14.6],[-76.3,-13.5],[-79.0,-8.4],[-79.8,-7.2],[-81.0,-6.3]],[[-72.8,19.5],[-72.5,19.8],[-70.8,19.9],[-69.4,19.2],[-69.2,18.7],[-71.5,17.9],[-72.3,18.3],[-72.8,19.5]],[[-81.8,22.6],[-81.6,23.1],[-80.7,23.1],[-79.3,22.4],[-78.3,22.5],[-76.5,21.2],[-75.0,20.7],[-74.8,20.2],[-76.8,19.9],[-78.4,21.0],[-78.7,21.6],[-81.5,22.2],[-81.8,22.6]],[[-114.6,27.2],[-114.0,29.0],[-113.3,28.7],[-111.6,26.6],[-110.7,24.8],[-110.8,24.3],[-112.1,24.7],[-112.3,26.0],[-114.6,27.2]]],"c":[["巴西",-53.1,-10.8,[1.493,1.021,1.228,0.869,0.934,0.613,1.154,0.979,1.382,1.161,1.233,1.143,1.108,1.38,1.41,1.604,1.562,1.743,1.627,1.885,1.728,1.841]],["越南",106.3,16.7,[0.064,0.074,0.084,0.085,0.081,0.098,0.071,0.073,0.111,0.205,0.316,0.424,0.648,0.896,0.891,0.993,1.028,1.123,1.205,1.271,1.358,1.42]],["哥倫比亞",-73.1,3.9,[0.671,0.684,0.675,0.712,0.727,0.695,0.845,0.88,0.802,0.842,0.985,0.85,0.801,0.798,0.833,0.851,0.685,0.68,0.91,0.902,0.749,0.916]],["印尼",114.0,-0.2,[0.321,0.344,0.392,0.43,0.388,0.44,0.523,0.53,0.558,0.625,0.654,0.671,0.653,0.745,0.815,0.826,0.826,0.831,0.8,0.87,0.887,0.899]],["衣索比亞",39.6,8.6,[0.357,0.413,0.394,0.412,0.424,0.423,0.434,0.449,0.394,0.436,0.458,0.455,0.477,0.48,0.355,0.491,0.515,0.671,0.708,0.758,0.768,0.759]],["烏干達",32.4,1.3,[0.307,0.415,0.408,0.449,0.461,0.37,0.321,0.402,0.379,0.389,0.384,0.445,0.469,0.379,0.388,0.365,0.443,0.431,0.479,0.533,0.643,0.634]],["宏都拉斯",-86.6,14.8,[0.146,0.171,0.187,0.199,0.204,0.22,0.269,0.269,0.274,0.307,0.319,0.355,0.403,0.44,0.419,0.462,0.481,0.586,0.577,0.692,0.646,0.569]],["墨西哥",-102.5,23.9,[0.356,0.396,0.474,0.43,0.471,0.461,0.469,0.502,0.51,0.65,0.578,0.57,0.607,0.582,0.558,0.529,0.514,0.496,0.435,0.398,0.418,0.441]],["象牙海岸",-5.6,7.6,[0.431,0.511,0.362,0.529,0.549,0.555,0.526,0.498,0.526,0.432,0.446,0.382,0.528,0.616,0.374,0.432,0.378,0.348,0.356,0.352,0.248,0.269]],["秘魯",-74.4,-9.2,[0.207,0.23,0.23,0.256,0.265,0.256,0.325,0.282,0.301,0.315,0.287,0.302,0.365,0.438,0.451,0.523,0.493,0.566,0.502,0.608,0.603,0.599]],["印度",79.6,22.9,[0.208,0.263,0.28,0.252,0.302,0.29,0.332,0.39,0.442,0.35,0.412,0.456,0.453,0.54,0.525,0.523,0.512,0.56,0.572,0.562,0.578,0.602]],["瓜地馬拉",-90.4,15.7,[0.317,0.324,0.32,0.356,0.382,0.398,0.406,0.435,0.426,0.424,0.443,0.462,0.521,0.559,0.494,0.49,0.497,0.522,0.475,0.49,0.476,0.474]],["安哥拉",17.6,-12.3,[0.411,0.445,0.485,0.452,0.458,0.24,0.132,0.132,0.11,0.105,0.071,0.046,0.062,0.065,0.045,0.071,0.109,0.108,0.122,0.115,0.102,0.087]]],"m":[[-39.1,-2.4],[-28.6,1.1],[-30.9,-0.1],[-23.5,2.2],[-25.3,2.2],[-20.4,4.8],[-27.6,2.0],[-22.8,3.7],[-25.9,1.2],[-23.6,2.8],[-23.7,2.7],[-17.3,3.4],[-13.2,4.6],[-6.6,4.0],[-5.6,3.2],[-6.5,2.4],[-1.3,2.9],[-2.5,2.7],[2.2,3.7],[-1.4,2.7],[7.1,3.8],[6.2,3.4]]},Y=[1961,1964,1967,1970,1973,1976,1979,1982,1985,1988,1991,1994,1997,2000,2003,2006,2009,2012,2015,2018,2021,2024],a=qa("input")[0],r=qa("input")[1],o=q("output"),N=Y.length;
+function P(lo,la,z,t){var x=(lo-18)/138,y=(la-2)/138,c=Math.cos(t),s=Math.sin(t);return[260+(x*c+y*s)*205,330+(x*s-y*c)*92-z*250]}
+function F(e){return e[0].toFixed(1)+","+e[1].toFixed(1)}
+function box(z,t,st){return'<polygon points="'+[[-120,-40],[156,-40],[156,44],[-120,44]].map(function(e){return F(P(e[0],e[1],z,t))}).join(" ")+'" '+st+'/>'}
+function draw(){var t=+a.value*Math.PI/180,i=+r.value,h=box(0,t,'fill="#f7f9fb" stroke="#8b98a6" stroke-width=".8"');
+h+='<path fill="#cfd6de" d="'+D.r.map(function(g){return"M"+g.map(function(e){return F(P(e[0],e[1],0,t))}).join("L")+"Z"}).join("")+'"/>';
+[[-120,-40],[156,-40],[156,44],[-120,44]].forEach(function(e){var u=P(e[0],e[1],0,t),v=P(e[0],e[1],1,t);h+='<line x1="'+u[0]+'" y1="'+u[1]+'" x2="'+v[0]+'" y2="'+v[1]+'" stroke="#c9d1da" stroke-width=".8"/>'});
+var it=D.c.map(function(c){return[P(c[1],c[2],0,t)[1],c]}).sort(function(x,y){return x[0]-y[0]});
+for(var k=0;k<N;k++){if(k===i)h+=box(k/(N-1),t,'fill="#fff" fill-opacity=".62" stroke="#1f2a37" stroke-width="1"');
+it.forEach(function(e){var c=e[1],R=c[3][k]*11;if(R<.7)return;var u=P(c[1],c[2],k/(N-1),t),f=c[0]==="巴西"?"#a35a26":c[0]==="越南"?"#1d4f91":"#8b98a6";
+h+='<ellipse cx="'+u[0].toFixed(1)+'" cy="'+u[1].toFixed(1)+'" rx="'+R.toFixed(1)+'" ry="'+(R*.46).toFixed(1)+'" fill="'+f+'" fill-opacity="'+(k===i?1:k>i?.13:.5)+'" stroke="#fff" stroke-width=".4"/>'})}
+h+='<polyline fill="none" stroke="#1f2a37" stroke-width="2.6" stroke-linejoin="round" points="'+D.m.slice(0,i+1).map(function(e,k){return F(P(e[0],e[1],k/(N-1),t))}).join(" ")+'"/>';
+var u=P(D.m[i][0],D.m[i][1],i/(N-1),t);h+='<circle cx="'+u[0]+'" cy="'+u[1]+'" r="4.5" fill="#1f2a37" stroke="#fff" stroke-width="1.4"/>';
+q(".cb").innerHTML=h;o.textContent=Y[i];p.innerHTML="切在 <b>"+Y[i]+"</b> 年。咖啡色柱子是巴西，藍色是越南，黑線是全球產地的平均位置。"}
+a.addEventListener("input",draw);r.addEventListener("input",draw);draw()})();</script></div><figcaption>圖 尾聲-1　咖啡的時空盒子。底面是地圖，高度是時間。每三年畫一層，圓盤越大，產量越多。第九章提到的中非等有疑問的數字，沒有畫成柱子。</figcaption></figure>
+<p>轉一轉，從不同的方向看它。然後把「往上爬」拉到最左邊，再慢慢往右推，像搭電梯一樣，一層一層往上。</p>
+<p>你會認出一些老朋友。左邊那根粗粗的柱子是巴西，在 1976 年附近突然細了一圈，那是一夜黑霜。右邊有一根藍色的柱子，下半截幾乎看不見，過了 1990 年代才像樹一樣張開。非洲西南邊有一根柱子，長到一半就斷了，那是安哥拉。</p>
+<p>中間那條黑線，慢慢往東邊斜過去。它是整個盒子的重心，用一根手指就能頂住。</p>
+
+<h2>從上面看，從旁邊看</h2>
+<p>這個盒子還有一個秘密：這本書裡大部分的圖，都是它的一個角度。</p>
+<ul><li>從正上方往下看，時間被壓扁了，你看到的是<b>地圖</b>。</li>
+<li>從旁邊看過去，地點被壓扁了，你看到的是<b>一條隨時間起伏的線</b>。</li>
+<li>攔腰切一刀，你看到的是<b>某一年的世界</b>。</li>
+<li>只盯著一根柱子，你看到的是<b>一個國家的一生</b>。</li></ul>
+<p>每壓扁一次，我們就看清楚一件事，也丟掉一件事。沒有哪一個角度是錯的。會出錯的，是忘記自己正站在哪一個角度。</p>
+
+<h2>放進口袋的六個問題</h2>
+<p>以後看到一張地圖、一條曲線，不管說的是咖啡、房價，還是傳染病，都可以拿這六句話來問。</p>
+<ol><li>這是<b>什麼時候</b>的？這是<b>哪裡</b>的？</li>
+<li>它從哪一年算起？那一年是山頂還是谷底？</li>
+<li>變大的是它自己，還是整個蛋糕？</li>
+<li>這種畫法，讓誰看起來特別大？</li>
+<li>一個點、一個平均，裡面藏了多少不一樣的人？</li>
+<li>這是量出來的，還是推出來的？誰說的？</li></ol>
+
+<h2>回到你手上這一杯</h2>
+<p>六十幾萬年前，兩種樹在森林裡相遇。六百年前，有人開始種它。三百年前，一棵樹坐船到了巴西。五十年前，一夜寒霜改了一張地圖。四十年前，越南的紅土上種下一排一排的樹苗。去年，或者前年，有一雙手把一顆紅色的果子摘下來。</p>
+<p>然後是今天，然後是這裡。</p>
+<p>咖啡喝完，杯底會留下一圈印子。那個印子也有一個地點，和一個時間。</p>
+<nav class="pager"><a href="ch09.html">← 台灣這一杯</a><a class="fwd" href="appendix.html">附錄 →</a></nav></main>
+<footer class="foot">吳榮彬 著・彬彬公益出版社<br>初稿・2026 年 12 月 24 日<br>資料：FAO、世界銀行、ERA5、IBGE、農業部，詳見<a href="../book/appendix.html#src">附錄</a>；底圖：Natural Earth</footer></body></html>

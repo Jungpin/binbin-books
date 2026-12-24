@@ -1,0 +1,176 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>查證清單｜咖啡豆時空移動玩數字</title>
+<style>:root{--bg:#fbf8f2;--fg:#1f2a37;--muted:#667085;--card:#fff;--line:#e7e1d6;--accent:#1d5fd1;--sky:#5cc2ff;--sun:#ffcd3c;--coral:#ff6b5a;--grass:#4fae3a;--soft:#f3efe6;--code:#f4f1ea}
+@media (prefers-color-scheme:dark){:root{--bg:#14171c;--fg:#e6e8eb;--muted:#9aa4b2;--card:#1c2128;--line:#2d343e;--accent:#84adff;--soft:#20262e;--code:#20262e}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.8 -apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+a{color:var(--accent)}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:10px 20px;background:var(--card);border-bottom:1px solid var(--line)}
+.bar .brand{font-weight:800;text-decoration:none;color:var(--fg);flex:1;white-space:nowrap}
+.bar nav{display:flex;gap:14px;font-size:15px;flex-wrap:wrap}
+.bar nav a{text-decoration:none;color:var(--muted)}
+.bar nav a:hover{color:var(--accent)}
+.wrap{max-width:780px;margin:0 auto;padding:28px 20px 56px}
+h1{font-size:32px;line-height:1.3;margin:4px 0 12px;font-family:"Noto Serif TC","Songti TC","PMingLiU",serif}
+h2{font-size:22px;line-height:1.4;margin:40px 0 10px;padding-top:12px;border-top:1px solid var(--line)}
+.box h2{border:0;margin-top:0;padding-top:0}
+.box>h3:first-child{margin-top:0}
+h3{font-size:18px;margin:18px 0 6px}
+.kicker{color:var(--coral);font-weight:800;letter-spacing:.08em;margin:0;font-size:14px}
+.lead{font-size:19px;color:var(--fg);opacity:.9}
+.sub{color:var(--muted);font-size:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:18px 0}
+.box.cox{border-left:5px solid var(--sun)}
+.box.goals{border-left:5px solid var(--sky)}
+.ask{font-weight:700;margin-bottom:0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0;background:var(--card)}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600}
+.scroll{overflow-x:auto}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:14px;line-height:1.55}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+blockquote{margin:10px 0;padding:6px 14px;border-left:4px solid var(--line);color:var(--muted)}
+ol,ul{padding-left:1.5em} li{margin:4px 0}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.btn{display:inline-block;font-weight:700;font-size:16px;text-decoration:none;border-radius:999px;padding:9px 18px;background:var(--accent);color:#fff}
+.btn.alt{background:var(--card);color:var(--accent);border:1px solid var(--line)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line)}
+.toc{list-style:none;padding:0;margin:0}
+.toc a{display:flex;gap:14px;align-items:center;padding:10px 12px;border-radius:12px;text-decoration:none;color:var(--fg)}
+.toc a:hover{background:var(--card)}
+.toc .n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--sky);color:#fff;font-weight:800;display:grid;place-items:center}
+.toc small{display:block;color:var(--muted);font-size:13px}
+.foot{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40px;border-top:1px solid var(--line)}
+/* cover */
+.hero{background:linear-gradient(180deg,#5cc2ff 0%,#c9ecff 70%,#fbf8f2 100%);color:#17324d;padding:56px 20px 40px}
+@media (prefers-color-scheme:dark){.hero{background:linear-gradient(180deg,#1b4f7a 0%,#14171c 100%);color:#e6e8eb}}
+.hero .in{max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 260px;gap:32px;align-items:center}
+@media (max-width:720px){.hero .in{grid-template-columns:1fr}.hero .cover{max-width:220px}}
+.hero h1{font-size:44px;margin:6px 0}
+.hero .pub{font-weight:800;letter-spacing:.1em;font-size:14px}
+.cover{aspect-ratio:3/4;border-radius:6px 14px 14px 6px;background:#fffdf6;box-shadow:0 18px 40px #17324d40, inset 8px 0 0 #ffcd3c;padding:22px 20px;display:flex;flex-direction:column;color:#17324d}
+.cover .ct{font:800 26px/1.25 "Noto Serif TC",serif;margin-top:8px}
+.cover .cs{font-size:13px;color:#4f6a83;margin-top:6px}
+.cover svg{margin-top:auto}
+.cover .cp{font-size:12px;font-weight:700;letter-spacing:.1em;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:16px 0}
+.grid .box{margin:0}
+.stat{font-size:34px;font-weight:800;color:var(--accent);line-height:1.2}
+.wide{max-width:960px}
+@media print{.bar,.links,.pager{display:none}body{background:#fff;font-size:12pt}.box{break-inside:avoid}.hero{padding:20px}}
+.hero .subt{font:700 24px/1.3 "Noto Serif TC","Songti TC",serif;margin:0 0 10px}
+.cover .ct+.cs{font-size:16px;font-weight:700;color:#17324d}
+/* 字裡藏數：彬彬公益出版社固定藍色系 */
+.hero{background:linear-gradient(180deg,#9fd3f5 0%,#d9eefb 70%,#fbf8f2 100%)}
+.cover{box-shadow:0 18px 40px #17324d40, inset 8px 0 0 #5cc2ff}
+.toc .zi-n{font:800 20px/1 "Noto Serif TC","Songti TC","PMingLiU",serif}
+h1 .zi-big{display:inline-grid;place-items:center;width:1.6em;height:1.6em;margin-right:.35em;border:3px solid var(--accent);border-radius:8px;color:var(--accent);font-size:1.15em;vertical-align:middle}
+.box.trick{border-left:5px solid var(--sky);background:var(--soft)}
+.box.card p:first-child{margin-top:0}
+.box.card b{color:var(--accent);font-size:18px}
+figure{margin:18px 0;text-align:center}
+figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+figcaption{font-size:14px;color:var(--muted);text-align:left;margin-top:6px}
+.zi-chip{display:inline-grid;place-items:center;width:44px;height:44px;margin:4px 6px 4px 0;border-radius:10px;border:2px solid var(--accent);color:var(--accent);text-decoration:none;font:800 22px/1 "Noto Serif TC","Songti TC","PMingLiU",serif}
+.zi-chip:hover{background:var(--accent);color:#fff}
+.nowrap{white-space:nowrap}
+.hero .subt.nowrap{font-size:clamp(16px,5.2vw,24px)}
+.cover .cs.nowrap{font-size:clamp(11px,3.6vw,15px);letter-spacing:0}
+/* 敘述統計學的進化之旅：矩形圖、webR 方塊 */
+figure.rect .fig{border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px;overflow-x:auto}
+figure.rect svg{display:block;width:100%;height:auto;min-width:520px}
+table.num td{text-align:right;font-variant-numeric:tabular-nums}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.webr{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:14px;padding:14px 16px;margin:20px 0}
+.webr-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin-bottom:8px}
+.webr-s{color:var(--muted);font-size:13px}
+.webr textarea{width:100%;font:13.5px/1.55 ui-monospace,Consolas,monospace;background:var(--code);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical;tab-size:2}
+.webr-b{display:flex;gap:8px;margin:8px 0}
+.webr button{font:700 15px/1 inherit;border:0;border-radius:999px;padding:9px 18px;background:var(--accent);color:#fff;cursor:pointer}
+.webr button.alt{background:var(--card);color:var(--accent);border:1px solid var(--line)}
+.webr button:disabled{opacity:.5;cursor:wait}
+.webr-o{margin:8px 0 0;max-height:260px}
+.webr-p canvas{display:block;max-width:100%;height:auto;margin-top:10px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.webr .sl{display:flex;align-items:center;gap:10px;font-weight:700}
+.webr .sl input{flex:1;max-width:320px}
+td.ok{color:#2c7a3f;font-weight:700;white-space:nowrap} td.todo{color:#b54708;font-weight:700}
+.toc a.dim{opacity:.55;pointer-events:none}
+.box.trick b{color:var(--accent)}
+/* 族譜後代卡 */
+.heir{border:1px solid var(--line);border-top:6px solid var(--c);border-radius:16px;padding:14px 18px 6px;margin:22px 0;background:var(--card)}
+.heir-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.heir-h h3{margin:0;font-size:22px;color:var(--c)}
+.heir .gen{background:var(--c);color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px}
+.heir .yr{color:var(--muted);font-size:14px}
+.heir dl{margin:8px 0}
+.heir dt{font-weight:800;color:var(--c);margin-top:10px}
+.heir dd{margin:2px 0 0}
+.heir dd i{font-style:italic}
+h3.gen-title{font-size:20px;margin-top:30px;padding:6px 12px;border-left:6px solid var(--accent);background:var(--soft);border-radius:6px}
+/* 2026-12-17 新書名：副標 16 字，封面卡片內不換行也不溢出 */
+.cover .ct+.cs.nowrap{font-size:12.5px;letter-spacing:-.02em}
+.cover .ct{font-size:24px}
+.hero .cover{max-width:260px}
+/* 2026-12-17 使用者：主標「敘述統計學的進化之旅」任何地方都不換行 */
+.hero h1.nowrap{font-size:clamp(26px,8.4vw,44px)}
+.cover .ct.nowrap{font-size:21px;letter-spacing:-.01em}
+.bar{flex-wrap:wrap}
+@media (max-width:480px){.bar .brand{font-size:15px}}
+.bar .brand{flex:1 0 auto}
+/* 推論統計學的進化之旅：書皮圖與目錄頁 */
+.hero{color:#17324d}
+.hero .coverimg{width:100%;max-width:260px;height:auto;display:block;border-radius:6px;box-shadow:0 18px 40px #17324d40}
+@media (max-width:720px){.hero .coverimg{max-width:200px}}
+h1.nowrap{font-size:clamp(22px,7vw,32px)}
+.st{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:18px 0}
+.st-h{display:flex;gap:14px;align-items:center}
+.st-h .n{flex:none;width:44px;height:44px;border-radius:50%;background:#1d4f91;color:#fff;font-weight:800;font-size:20px;display:grid;place-items:center}
+.st h2{border:0;margin:0;padding:0}
+.st .q{color:var(--accent);font-weight:700;margin:0}
+.st dl{display:grid;grid-template-columns:4.5em 1fr;gap:6px 12px;margin:12px 0 0}
+.st dt{color:var(--muted);font-weight:700}
+.st dd{margin:0}
+@media (max-width:480px){.st dl{grid-template-columns:1fr;gap:0}.st dd{margin-bottom:8px}}
+/* 讓敘述統計學自說自話：統計量開場 */
+.say{position:relative;background:#e8f1fd;color:#17324d;border-radius:18px;padding:18px 22px 10px;margin:30px 0 26px}
+.say .who{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:#1d4f91;margin:0 0 6px}
+.say .face{flex:none;width:44px;height:44px;border-radius:50%;background:#1d4f91;color:#fff;display:grid;place-items:center;font:700 23px/1 Georgia,"Times New Roman",serif}
+.say p{margin:0 0 12px}
+.me{font-weight:800;color:var(--muted);font-size:14px;letter-spacing:.06em;margin:0 0 -6px}
+.next{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;color:var(--muted)}
+@media (prefers-color-scheme:dark){.say{background:#1b2b40;color:#e6e8eb}.say .who{color:#a9c8ff}}
+.fig svg{min-width:0!important;width:100%;height:auto}
+.title{white-space:nowrap;font-size:clamp(22px,6.6vw,40px)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin:28px 0 8px;font-weight:700}
+.pager .fwd{margin-left:auto}
+.toc{list-style:none;padding:0;margin:26px 0}
+.toc a{display:flex;gap:16px;padding:13px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.toc span{flex:none;width:4em;color:var(--muted)}
+.line b{display:block;color:#1d4f91;font-size:15px}
+@media (prefers-color-scheme:dark){.line b{color:#a9c8ff}}
+/* 一顆咖啡豆的時空旅行：大圖、年份地圖 */
+@media (min-width:1000px){figure.big{margin-left:-90px;margin-right:-90px}}
+.play .ctl{display:flex;gap:14px;align-items:center;padding:10px 4px 0}
+.play button{flex:none;border:0;border-radius:999px;background:#1d4f91;color:#fff;font:700 15px/1 inherit;font-family:inherit;padding:11px 16px;cursor:pointer}
+.play input{flex:1;accent-color:#1d4f91;height:32px}
+.play output{font-weight:800;font-variant-numeric:tabular-nums;color:#1f2a37}
+.play .top5{font-size:15px;color:#1f2a37;margin:4px 4px 2px;min-height:1.8em}
+.play .yr{font-size:22px;font-weight:800;fill:#1f2a37}
+.mt{font-size:9px}
+@media (max-width:640px){.mt{font-size:14px}.play .yr{font-size:26px}}
+.aside{border-left:4px solid #a35a26;padding:4px 0 4px 18px;margin:28px 0;color:var(--fg)}
+.terms dt{font-weight:800;margin-top:10px}.terms dd{margin:0}
+.coverimg{display:block;width:100%;max-width:300px;height:auto;border-radius:6px;box-shadow:0 18px 40px #17324d40;margin:0 auto 26px}
+.play .yrs{justify-content:center}.play .yrs button{background:#e8f1fd;color:#1d4f91}.play .yrs button.on{background:#1d4f91;color:#fff}
+.play .ctl span{color:#1f2a37;font-size:15px}
+@media (max-width:640px){figure.rect .fig{padding:4px}.fig svg text{font-size:16px}.fig svg .mt{font-size:15px}.fig svg .yr{font-size:26px}}
+/* 全書互動圖 */
+.play .yrs{flex-wrap:wrap;gap:8px}
+.play .many button{padding:9px 12px;font-size:14px}
+.play button.lite{background:#eef1f4;color:#667085}
+.play .top5{line-height:1.7}
+.toc a.now{font-weight:700}
+.pager a{text-decoration:none;font-weight:700}
+</style></head><body><header class="bar"><a class="brand" href="index.html">咖啡豆時空移動玩數字</a><nav><a href="index.html">目錄</a><a href="book/appendix.html">附錄</a></nav></header>
+<main class="wrap"><p class="kicker">審稿用</p><h1>查證清單</h1><p class="lead">這一頁給作者審稿用，不印在書裡。</p><h2>序　一杯咖啡的經緯度</h2><div class="scroll"><table><tr><th>書裡寫了什麼</th><th>出處</th><th>狀態</th></tr><tr><td>巴西 5–9 月採收</td><td><a href="https://coffeehunter.com/coffee-seasonality/">Mercanta 產季表</a>、<a href="https://www.coffeerambler.com/harvest-calendar">Coffee Rambler</a></td><td>已核對，各產區會有出入</td></tr><tr><td>衣索比亞、越南 10 月到隔年 1 月</td><td>同上兩個來源</td><td>已核對</td></tr><tr><td>哥倫比亞 9 月到隔年 1 月，另有 4–6 月</td><td>Mercanta 產季表，指中部與中南部</td><td>已核對</td></tr><tr><td>台灣 10 月到隔年 1 月</td><td><a href="https://kmweb.moa.gov.tw/theme_data.php?theme=production_map&amp;id=117">農業部 農業知識入口網 咖啡產地地圖</a>。海拔高的地方會更晚</td><td>已核對</td></tr><tr><td>五個地點的經緯度</td><td>各城鎮的概略位置，取到整數</td><td>計算</td></tr></table></div><h2>第一章　豆子的身世</h2><div class="scroll"><table><tr><th>書裡寫了什麼</th><th>出處</th><th>狀態</th></tr><tr><td>阿拉比卡起源 35 萬到 61 萬年前；約 3 萬年前分家；葉門十五、十六世紀開始栽培；約 1600 年七顆種子；1706 年阿姆斯特丹；1720 年波旁島只剩一棵；先前估計 1 萬到 100 萬年</td><td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11018527/">Salojärvi 等人（2024）</a>，Nature Genetics</td><td>已核對</td></tr><tr><td>爪哇 1690 年代；1706 年、1713 年；1718 年蘇利南，隔年法屬圭亞那，1727 年巴西；馬丁尼克 1720 年</td><td><a href="https://www.americanscientist.org/node/2254">The Rise of Coffee</a>，American Scientist，2008</td><td>已核對</td></tr><tr><td>印度 1695 年之說；爪哇 1696 年毀於洪水地震、1699 年成功；巴黎 1714 年；留尼旺 1715–17；馬丁尼克 1720 或 1723；巴西 1723 年種植失敗</td><td><a href="https://brewminate.com/a-history-of-coffee-propagation/">A History of Coffee Propagation</a></td><td>二手，原書待看</td></tr><tr><td>錫蘭 1870 年代出口近一億磅、葉鏽病、改種茶；1970 年巴西，80 公里隔離帶，18 個月內越過；美洲咖啡幾乎同一棵樹的後代</td><td><a href="https://apsnet.org/edcenter/pdlessons/Pages/CoffeeRust.aspx">美國植物病理學會教材</a></td><td>已核對</td></tr><tr><td>羅布斯塔在世紀之交由剛果經布魯塞爾到爪哇</td><td><a href="https://varieties.worldcoffeeresearch.org/robusta-2/history-of-robusta">World Coffee Research</a></td><td>已核對</td></tr><tr><td>印度 1670 年；爪哇 1696、1699 年；留尼旺 1708、1715、1718 年三次；1727 年巴西北部</td><td><a href="https://varieties.worldcoffeeresearch.org/arabica-2/history-of-arabica">World Coffee Research：History of Arabica</a></td><td>已核對</td></tr><tr><td>爪哇到巴西的距離</td><td>各站直線距離相加 20,203 公里，不是實際航程</td><td>計算</td></tr></table></div><h2>第二章　兩條線之間</h2><div class="scroll"><table><tr><th>書裡寫了什麼</th><th>出處</th><th>狀態</th></tr><tr><td>氣溫、最冷月、雨量</td><td><a href="https://cloud.google.com/storage/docs/public-datasets/era5">ERA5 再分析資料</a>（歐洲中期天氣預報中心、哥白尼氣候變遷服務），1990–2019 年平均，取自 WeatherBench2 公開副本。每 15 天取 1 天、每天 4 個時刻計算；1 度網格</td><td>計算</td></tr><tr><td>三道關卡的門檻</td><td>阿拉比卡適溫 18–21 度、羅布斯塔 22–26 度、年雨量 1,200–1,800 公釐：<a href="https://www.scielo.br/j/bjpp/a/xSBXnvrDDczyDbBtzspGs3v/?lang=en">DaMatta 等人（2007）</a>；17–22 度與最冷月低溫：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8791496">Grüter 等人（2022）</a>。本書把兩種咖啡併在一起、門檻放寬，是示範，不是正式的適種評估</td><td>作者可調整</td></tr><tr><td>78 個產國、73 個在回歸線之間</td><td>每國用一個代表點判斷，墨西哥等國有一部分國土在回歸線之內</td><td>計算</td></tr><tr><td>哥倫比亞剖面</td><td>ERA5 氣溫依每公里 6.5 度換算到實際高度；高度取自 AWS Terrain Tiles</td><td>計算</td></tr><tr><td>美國的咖啡主要在夏威夷；中國大陸的咖啡絕大部分在雲南</td><td>常識性敘述；FAOSTAT 的美國數字不含波多黎各</td><td>待補出處</td></tr><tr><td>每平方公里產量</td><td>FAOSTAT 2024 年產量除以 Natural Earth 國土面積</td><td>計算</td></tr><tr><td>咖啡帶占地球表面四成多</td><td>sin 25° = 0.423</td><td>計算</td></tr><tr><td>非洲約 14 個格陵蘭</td><td>3,037 萬 ÷ 217 萬平方公里</td><td>計算</td></tr><tr><td>義大利進口六十幾萬公噸生豆</td><td>FAOSTAT 貿易，2024 年 654,896 公噸</td><td>已核對</td></tr></table></div><h2>第三章　六十年換位子</h2><div class="scroll"><table><tr><th>書裡寫了什麼</th><th>出處</th><th>狀態</th></tr><tr><td>全章的產量、面積、名次、占比、平均位置</td><td><a href="https://www.fao.org/faostat/en/#data/QCL">FAOSTAT 作物與畜產品</a>，2025 年 12 月版，1961–2024 年，項目「Coffee, green」。由原始檔直接計算</td><td>已核對</td></tr><tr><td>尼加拉瓜 2024 年產量</td><td>原始檔缺值，但全球總量有算進去；用全球總量減其他各國補上（151,737 公噸，前一年 143,337）</td><td>推算，書中未單獨提到</td></tr><tr><td>早年部分數字是估計值</td><td>FAOSTAT 標記為估計或推算的約占三成；越南 1963–64、1967–69、1972–74、1986–88 等年是估計值</td><td>已知限制</td></tr><tr><td>東德 1977 年混合咖啡；1980 年與越南簽約；邦美蜀附近一萬公頃；豆子有沒有到東德說法不一</td><td><a href="https://tjadanneben.de/en/guide/vietnam-coffee-east-germany/">Vietnamese coffee and East Germany</a>，文中引 Kloiber《Brewing Socialism》（2022）與 Schwenkel</td><td>二手，原書待看</td></tr><tr><td>越南經濟改革、農戶使用權、移民上山、1994 年巴西霜害、1999–2001 年價格崩跌與農戶負債</td><td><a href="https://research.dial.uclouvain.be/bitstreams/db4a7aa7-38a4-4448-807c-fb2c7a7159a9/download">Meyfroidt、Vu、Hoang（2013）</a>，Global Environmental Change</td><td>已核對</td></tr><tr><td>咖啡的好處沒有平均落到各族群</td><td><a href="https://vtechworks.lib.vt.edu/items/59f7c1c6-c613-40a4-ac5e-cb23fa8acd82/full">Doutriaux、Geisler、Shively（2008）</a>，Rural Sociology 73(4)，528–554</td><td>看過摘要，全文待看</td></tr><tr><td>有些人失去原來耕種的地</td><td>同上兩篇：Meyfroidt 等人提到少數民族的地被徵收、轉賣給移民</td><td>已核對</td></tr><tr><td>安哥拉 1975 年獨立後內戰，2002 年結束，咖啡崩落</td><td><a href="https://unctad.org/news/angola-eyes-former-coffee-glory-more-sustainable-growth">聯合國貿易和發展會議，2020 年 5 月 6 日</a></td><td>已核對</td></tr><tr><td>1997 年 5 月每公斤 7.32 美元，2001 年 10 月 1.02 美元</td><td><a href="https://www.taipeitimes.com/News/bizfocus/archives/2001/10/31/0000109560">Taipei Times 轉載紐約時報，2001 年 10 月 31 日</a>，生豆期貨</td><td>已核對</td></tr><tr><td>1975 年 7 月巴西重霜</td><td><a href="https://cnabrasil.org.br/noticias/geada-negra-50-anos-do-evento-climatico-que-modificou-o-agro-do-parana">巴西農牧業聯合會</a>，7 月 18 日，巴拉那州</td><td>已核對</td></tr><tr><td>美國人口中心一路往西</td><td><a href="https://www.census.gov/programs-surveys/sis/resources/visualizations/center-pop.html">美國普查局</a>，1790 年起</td><td>已核對</td></tr><tr><td>中非、幾內亞的產量有疑問</td><td>FAOSTAT 中非 2017 年 9,990 公噸，2024 年 324,923 公噸；美國農業部近年為 0。拿掉這兩國，2024 年平均位置的經度 6.2 變 6.0，方向不變。第九章有寫</td><td>已知限制</td></tr><tr><td>平均位置的算法</td><td>各國用一個點代表：最大陸塊的中心；美國用夏威夷，中國大陸用雲南。印尼的點因此落在婆羅洲，不在主要產地蘇門答臘。換個代表點，數字會差一些，往東的方向不變</td><td>作法說明</td></tr></table></div><h2>第四章　一夜黑霜</h2><div class="scroll"><table><tr><th>書裡寫了什麼</th><th>出處</th><th>狀態</th></tr><tr><td>每小時氣溫、三個城市的溫度、九成土地在冰點以下</td><td>ERA5 再分析（歐洲中期天氣預報中心、哥白尼氣候變遷服務），0.25 度網格，取自 Google Cloud 公開副本。清晨 6 時巴拉那州網格有 89% 低於 0 度。圖上數字取整數；1979 年以前觀測較少，圖上凌晨 3 時有一次資料銜接的小跳動</td><td>計算</td></tr><tr><td>1,020 萬袋變 3,800 袋、占全國 48%、九億五千萬棵、水窪結冰、帕伊瓦與多內拉斯的回憶、黑霜的成因</td><td><a href="https://cnabrasil.org.br/noticias/geada-negra-50-anos-do-evento-climatico-que-modificou-o-agro-do-parana">巴西農牧業聯合會</a>，2025 年</td><td>已核對</td></tr><tr><td>九億棵、二十萬人失業（隆德里納市長 José Richa）</td><td><a href="https://sites.uel.br/ndph/wp-content/uploads/2022/08/A-GEADA-NEGRA-DE-1975-MARCOS-NAS-MEMORIAS-PELA-IMPRENSA-E-ESTUDO-DE-CASO-EM-LONDRINA-E-REGIAO-NORTE-DO-PARANA.pdf">隆德里納州立大學歷史資料中心</a></td><td>已核對</td></tr><tr><td>巴西 1975、1976 年產量</td><td>FAOSTAT。巴西的統計年度與採收期的關係，本書以採收期解釋</td><td>已核對</td></tr><tr><td>每月價格、1977 年 4 月 7.00 美元</td><td><a href="https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/world-bank-commodities-price-data-the-pink-sheet">世界銀行 Pink Sheet 每月價格</a></td><td>已核對</td></tr><tr><td>零售價 1.23、1.57、約 2 美元；安哥拉戰爭、瓜地馬拉地震、哥倫比亞天氣；產國惜售</td><td><a href="https://fordlibrarymuseum.gov/sites/default/files/pdf_documents/library/document/0205/1672701.pdf">福特總統圖書館，1976 年 5 月 10 日與 13 日備忘錄</a></td><td>已核對</td></tr><tr><td>巴拉那州目前約占巴西產量 1%</td><td><a href="https://www.parana.pr.gov.br/Audio/Ha-50-anos-geada-negra-marcava-fim-de-um-ciclo-e-diversificacao-da-economia-do-Parana">巴拉那州政府，2025 年 7 月 18 日</a></td><td>已核對</td></tr><tr><td>霜前咖啡田面積</td><td>各來源從 61 萬到 180 萬公頃都有，差距太大，書中沒有寫</td><td>刻意不寫</td></tr></table></div><h2>第五章　價格的心跳</h2><div class="scroll"><table><tr><th>書裡寫了什麼</th><th>出處</th><th>狀態</th></tr><tr><td>每月價格與所有漲跌次數</td><td><a href="https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/world-bank-commodities-price-data-the-pink-sheet">世界銀行 Pink Sheet</a>，2026 年 12 月 2 日更新。阿拉比卡為其他溫和型現貨價。價格只到小數兩位，早年價格低，漲跌百分比會比較粗</td><td>已核對</td></tr><tr><td>扣掉物價的算法</td><td><a href="https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/world-bank-commodities-price-data-the-pink-sheet">世界銀行 Pink Sheet</a> 年度檔的當年價與 2010 年固定價，兩者的比值就是物價；世界銀行用的是工業國出口製造品的價格指數，不是一般消費者物價。用美國消費者物價換算，1977 年 4 月會更高，結論不變</td><td>計算</td></tr><tr><td>每月檔的授權</td><td>年度與每月價格都在<a href="https://datacatalog.worldbank.org/search/dataset/0038238/commodity-prices-history-and-projections">世界銀行資料目錄</a>的同一個資料集，標示 CC BY 4.0，但沒有單獨點名每月檔</td><td>建議發行前再確認</td></tr><tr><td>1975、1986、1989、1994 年的原因</td><td><a href="https://dailycoffeenews.com/2014/10/06/a-brief-history-of-coffee-price-volatility-in-the-modern-era-1963-2013">Daily Coffee News，2014</a>；<a href="https://en.wikipedia.org/wiki/International_Coffee_Agreement">國際咖啡協定（維基百科）</a>：1989 年 7 月 4 日停止出口配額</td><td>已核對，協定部分為二手</td></tr><tr><td>1994 年 6、7 月兩場霜</td><td><a href="https://csmonitor.com/1994/0819/19081.html">基督科學箴言報，1994 年 8 月 19 日</a></td><td>已核對</td></tr><tr><td>2011 年哥倫比亞多雨、減產</td><td><a href="https://www.cbsnews.com/news/coffee-prices-highest-in-34-years">CBS News，2011 年 4 月 25 日</a></td><td>已核對</td></tr><tr><td>2025 年 2 月創新高</td><td><a href="https://perfectdailygrind.com/2025/02/coffee-prices-record-highs-roasters/">Perfect Daily Grind，2025 年 2 月 13 日</a></td><td>已核對</td></tr></table></div><h2>第六章　鄰居會像鄰居嗎</h2><div class="scroll"><table><tr><th>書裡寫了什麼</th><th>出處</th><th>狀態</th></tr><tr><td>市鎮產量、種咖啡的市鎮數、各州占比</td><td><a href="https://sidra.ibge.gov.br/tabela/1613">巴西地理統計局 市鎮農業生產調查，表 1613</a>，1974–2025 年，品項「Café (em grão) Total」</td><td>已核對</td></tr><tr><td>巴西統計局資料的再利用條款</td><td>巴西 <a href="https://planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm">2016 年第 8.777 號法令</a>第 4 條（2019 年第 9.903 號法令修訂）：聯邦行政機關公布的資料，公部門和社會都可自由使用。資料頁本身沒有另寫授權名稱，附錄已註明出處與依據</td><td>已核對法令條文</td></tr><tr><td>帕特羅西尼奧比肯亞多</td><td>64,225 公噸；FAOSTAT 肯亞 2024 年 49,500 公噸</td><td>已核對</td></tr><tr><td>真實 68.8%，洗牌最多 12.3%</td><td>密度＝產量除以市鎮面積；前一成的門檻是每平方公里 8.5 公噸；有共同邊界或共同頂點就算鄰居。另以常用的空間自相關指標檢查，結果 0.67，洗牌 199 次最大 0.04</td><td>計算</td></tr><tr><td>2001 年以前記帶殼果實、2002 年起記生豆</td><td>巴西統計局該表註解；另可由 FAOSTAT 1974、1975 年數字恰為其一半驗證</td><td>已核對</td></tr><tr><td>新貝倫的高密度</td><td>6,210 公噸、151 平方公里，是否為填報錯誤無法判斷，書中已寫明</td><td>存疑</td></tr><tr><td>「近的比遠的更有關係」</td><td>地理學家托布勒（Tobler，1970）</td><td>常識性敘述</td></tr><tr><td>鄰居相像的理由</td><td>地形、機器、運銷、模仿，是一般性解釋，不是本書資料算出來的</td><td>作者可調整</td></tr></table></div><h2>第七章　豆子往哪裡去</h2><div class="scroll"><table><tr><th>書裡寫了什麼</th><th>出處</th><th>狀態</th></tr><tr><td>各地進口來源、名次、距離</td><td><a href="https://www.fao.org/faostat/en/#data/TM">FAOSTAT 詳細貿易矩陣</a>（2025 年 12 月 23 日版），2024 年，買方申報的生豆進口量。2024 年有 117 個地方申報，比前一年少，全球總量因此偏低，書中不用它算總量</td><td>計算</td></tr><tr><td>世界進口 766 萬公噸</td><td><a href="https://www.fao.org/faostat/en/#data/TCL">FAOSTAT 農產品貿易</a>，2024 年 7,658,773 公噸，含少數轉口再計一次的數量，「三顆有兩顆」是約略說法</td><td>已核對</td></tr><tr><td>平均距離</td><td>只算 FAOSTAT 列為產國的來源；歐洲轉口不算。國家用代表點，巴西的點在內陸，實際產區較靠東南，換點後數字會變，台灣仍在最遠的一群</td><td>計算</td></tr><tr><td>德國再出口</td><td>同上資料，2024 年出口生豆 321,425、熟豆 258,672 公噸</td><td>已核對</td></tr><tr><td>瑞士買賣單價</td><td>金額除以重量：生豆 12.44 億美元、216,372 公噸；熟豆 39.14 億美元、111,185 公噸</td><td>計算</td></tr><tr><td>漢堡與不來梅是歐洲咖啡碼頭；義大利的配方用羅布斯塔</td><td>常識性敘述</td><td>待補出處</td></tr><tr><td>兩本帳</td><td><a href="https://www.fao.org/faostat/en/#data/TM">FAOSTAT 詳細貿易矩陣</a>（2025 年 12 月 23 日版），2023 年（2024 年越南等國尚未申報出口）</td><td>計算</td></tr><tr><td>瑞士 1988 年以前的貿易統計口徑不同</td><td>圖從 1990 年畫起</td><td>刻意避開</td></tr></table></div><h2>第八章　往山上搬家</h2><div class="scroll"><table><tr><th>書裡寫了什麼</th><th>出處</th><th>狀態</th></tr><tr><td>各國每年氣溫變化</td><td><a href="https://www.fao.org/faostat/en/#data/ET">FAOSTAT 陸地氣溫變化</a>，原始資料為 NASA GISTEMP，和 1951–1980 年平均相比。衣索比亞 1993 年以前沒有單獨資料，所以色帶圖沒有放</td><td>已核對</td></tr><tr><td>升溫互動地圖</td><td>現在的氣溫：ERA5，1990–2019 年平均，依高度換算（每公里 6.5 度）到約 5 公里網格；高度：AWS Terrain Tiles。17–22 度是 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8791496">Grüter 等人（2022）</a>，PLOS ONE，CC BY 4.0 的「高度適合」年均溫範圍。每格加同樣度數，沒有考慮雨量、土壤、土地使用</td><td>計算，書中已說明不是預測</td></tr><tr><td>巴西東南部、衣索比亞、哥倫比亞的面積</td><td>範圍是矩形，會包含鄰國的一小部分；衣索比亞北部高原溫度適合但偏乾，也算在內</td><td>已知限制</td></tr><tr><td>每升溫 1 度約等於下降 150 公尺</td><td>1000 ÷ 6.5 = 154</td><td>計算</td></tr><tr><td>最適合減少 54–60%，普通適合減少 31–41%；巴西南部、東非、中國南方可能變適合</td><td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8791496">Grüter 等人（2022）</a>，PLOS ONE，CC BY 4.0</td><td>已核對</td></tr><tr><td>減少約一半</td><td><a href="https://ideas.repec.org/a/spr/climat/v129y2015i1p89-101.html">Bunn 等人（2015）</a>，Climatic Change</td><td>看過摘要</td></tr><tr><td>衣索比亞最多 59%</td><td><a href="https://eos.org/articles/ethiopias-coffee-growing-areas-may-be-headed-for-the-hills">Eos</a> 報導 Moat 等人（2017）</td><td>二手，原文待看</td></tr><tr><td>遮陰樹、耐熱品種、改種羅布斯塔</td><td>常見的調適做法，一般性敘述</td><td>待補出處</td></tr></table></div><h2>第九章　台灣這一杯</h2><div class="scroll"><table><tr><th>書裡寫了什麼</th><th>出處</th><th>狀態</th></tr><tr><td>縣市種植面積與產量，2012–2024 年</td><td><a href="https://kmweb.moa.gov.tw/">農業部 農業知識入口網 咖啡主題館 產量年報</a>，農業部農糧署資料，2026 年 12 月 24 日查；網站開放宣告為 CC BY 4.0</td><td>已核對</td></tr><tr><td>2025 年全部是 0</td><td>同上。判斷為尚未填入，是本書的推論</td><td>發行前再查一次</td></tr><tr><td>1884 年三峽、1902 年恆春、1942 年一千公頃、1950 年代斗六、九二一後復興、2016 年超過一千公頃</td><td><a href="https://kmweb.moa.gov.tw/subject/subject.php?id=45295">農業試驗所 台灣咖啡沿革</a></td><td>已核對。原文寫 1942 年「已達 1,000 公頃之多」；另有資料寫 1881 年</td></tr><tr><td>聯合國檔案 1983–2014 年都是 0</td><td>FAOSTAT 作物與畜產品，台灣。1983–1996 年標記為官方數字，1997–2014 年標記為推算；農業部縣市合計 2012 年已有 813 公噸。2024 年 951 公噸，與農業部的 905 也不同</td><td>已核對</td></tr><tr><td>2003 年古坑咖啡節</td><td>雲林縣舉辦的台灣咖啡節，二手資料</td><td>建議再核對</td></tr><tr><td>自己種的約占 1.9%</td><td>905 ÷（905＋生豆進口 38,927＋熟豆進口 6,162×1.19）；FAOSTAT 貿易，2024 年。沒有扣掉出口</td><td>計算</td></tr><tr><td>中非 32 萬公噸與 0</td><td>FAOSTAT 2025 年 12 月版；美國農業部 PSD 資料庫 2024 年度</td><td>已核對，原因未知</td></tr><tr><td>拿掉中非與幾內亞，2024 年平均位置只差一點</td><td>經度 6.2 變 6.0、緯度 3.4 變 3.2</td><td>計算</td></tr><tr><td>種得更多、收得沒有更多的原因</td><td>書中刻意不猜；若您知道產地的情況可以補</td><td>作者可補</td></tr></table></div><h2>尾聲　把時間疊在地圖上</h2><div class="scroll"><table><tr><th>書裡寫了什麼</th><th>出處</th><th>狀態</th></tr><tr><td>時空盒子</td><td>FAOSTAT 產量，歷年最高產量超過 22 萬公噸的國家，每三年一層，另加 2024 年；1976 年剛好是其中一層</td><td>計算</td></tr><tr><td>三維畫法的來源</td><td>地理學家黑格斯特蘭（Hägerstrand，1970）的時空地理學，書中正文沒有提，附錄名詞有介紹</td><td>常識性敘述</td></tr></table></div></main>
+<footer class="foot">吳榮彬 著・彬彬公益出版社<br>初稿・2026 年 12 月 24 日<br>資料：FAO、世界銀行、ERA5、IBGE、農業部，詳見<a href="book/appendix.html#src">附錄</a>；底圖：Natural Earth</footer></body></html>

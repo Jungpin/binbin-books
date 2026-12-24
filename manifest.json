@@ -40,6 +40,11 @@
   "zip_bytes": 497865
  },
  {
+  "id": "kafei",
+  "title": "咖啡豆時空移動玩數字",
+  "zip_bytes": 2155183
+ },
+ {
   "id": "wenjuan",
   "title": "怎麼辦當大家都不懂問卷數據分析",
   "zip_bytes": 1811397
@@ -98,5 +103,10 @@
   "id": "jiegou",
   "title": "字的結構學辭典",
   "zip_bytes": 2354858
+ },
+ {
+  "id": "cafe-br",
+  "title": "O café que mudou de endereço",
+  "zip_bytes": 2113005
  }
 ]

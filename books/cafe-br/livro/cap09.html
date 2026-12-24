@@ -1,0 +1,215 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Primeiro lugar, fatia menor | O café que mudou de endereço</title>
+<style>:root{--bg:#fbf8f2;--fg:#1f2a37;--muted:#667085;--card:#fff;--line:#e7e1d6;--accent:#1d5fd1;--sky:#5cc2ff;--sun:#ffcd3c;--coral:#ff6b5a;--grass:#4fae3a;--soft:#f3efe6;--code:#f4f1ea}
+@media (prefers-color-scheme:dark){:root{--bg:#14171c;--fg:#e6e8eb;--muted:#9aa4b2;--card:#1c2128;--line:#2d343e;--accent:#84adff;--soft:#20262e;--code:#20262e}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.8 -apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+a{color:var(--accent)}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:10px 20px;background:var(--card);border-bottom:1px solid var(--line)}
+.bar .brand{font-weight:800;text-decoration:none;color:var(--fg);flex:1;white-space:nowrap}
+.bar nav{display:flex;gap:14px;font-size:15px;flex-wrap:wrap}
+.bar nav a{text-decoration:none;color:var(--muted)}
+.bar nav a:hover{color:var(--accent)}
+.wrap{max-width:780px;margin:0 auto;padding:28px 20px 56px}
+h1{font-size:32px;line-height:1.3;margin:4px 0 12px;font-family:Georgia,"Noto Serif",serif}
+h2{font-size:22px;line-height:1.4;margin:40px 0 10px;padding-top:12px;border-top:1px solid var(--line)}
+.box h2{border:0;margin-top:0;padding-top:0}
+.box>h3:first-child{margin-top:0}
+h3{font-size:18px;margin:18px 0 6px}
+.kicker{color:var(--coral);font-weight:800;letter-spacing:.08em;margin:0;font-size:14px}
+.lead{font-size:19px;color:var(--fg);opacity:.9}
+.sub{color:var(--muted);font-size:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:18px 0}
+.box.cox{border-left:5px solid var(--sun)}
+.box.goals{border-left:5px solid var(--sky)}
+.ask{font-weight:700;margin-bottom:0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0;background:var(--card)}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600}
+.scroll{overflow-x:auto}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:14px;line-height:1.55}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+blockquote{margin:10px 0;padding:6px 14px;border-left:4px solid var(--line);color:var(--muted)}
+ol,ul{padding-left:1.5em} li{margin:4px 0}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.btn{display:inline-block;font-weight:700;font-size:16px;text-decoration:none;border-radius:999px;padding:9px 18px;background:var(--accent);color:#fff}
+.btn.alt{background:var(--card);color:var(--accent);border:1px solid var(--line)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line)}
+.toc{list-style:none;padding:0;margin:0}
+.toc a{display:flex;gap:14px;align-items:center;padding:10px 12px;border-radius:12px;text-decoration:none;color:var(--fg)}
+.toc a:hover{background:var(--card)}
+.toc .n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--sky);color:#fff;font-weight:800;display:grid;place-items:center}
+.toc small{display:block;color:var(--muted);font-size:13px}
+.foot{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40px;border-top:1px solid var(--line)}
+/* cover */
+.hero{background:linear-gradient(180deg,#5cc2ff 0%,#c9ecff 70%,#fbf8f2 100%);color:#17324d;padding:56px 20px 40px}
+@media (prefers-color-scheme:dark){.hero{background:linear-gradient(180deg,#1b4f7a 0%,#14171c 100%);color:#e6e8eb}}
+.hero .in{max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 260px;gap:32px;align-items:center}
+@media (max-width:720px){.hero .in{grid-template-columns:1fr}.hero .cover{max-width:220px}}
+.hero h1{font-size:44px;margin:6px 0}
+.hero .pub{font-weight:800;letter-spacing:.1em;font-size:14px}
+.cover{aspect-ratio:3/4;border-radius:6px 14px 14px 6px;background:#fffdf6;box-shadow:0 18px 40px #17324d40, inset 8px 0 0 #ffcd3c;padding:22px 20px;display:flex;flex-direction:column;color:#17324d}
+.cover .ct{font:800 26px/1.25 Georgia,serif;margin-top:8px}
+.cover .cs{font-size:13px;color:#4f6a83;margin-top:6px}
+.cover svg{margin-top:auto}
+.cover .cp{font-size:12px;font-weight:700;letter-spacing:.1em;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:16px 0}
+.grid .box{margin:0}
+.stat{font-size:34px;font-weight:800;color:var(--accent);line-height:1.2}
+.wide{max-width:960px}
+@media print{.bar,.links,.pager{display:none}body{background:#fff;font-size:12pt}.box{break-inside:avoid}.hero{padding:20px}}
+.hero .subt{font:700 24px/1.3 Georgia,serif;margin:0 0 10px}
+.cover .ct+.cs{font-size:16px;font-weight:700;color:#17324d}
+/* 字裡藏數：彬彬公益出版社固定藍色系 */
+.hero{background:linear-gradient(180deg,#9fd3f5 0%,#d9eefb 70%,#fbf8f2 100%)}
+.cover{box-shadow:0 18px 40px #17324d40, inset 8px 0 0 #5cc2ff}
+.toc .zi-n{font:800 20px/1 Georgia,"Noto Serif",serif}
+h1 .zi-big{display:inline-grid;place-items:center;width:1.6em;height:1.6em;margin-right:.35em;border:3px solid var(--accent);border-radius:8px;color:var(--accent);font-size:1.15em;vertical-align:middle}
+.box.trick{border-left:5px solid var(--sky);background:var(--soft)}
+.box.card p:first-child{margin-top:0}
+.box.card b{color:var(--accent);font-size:18px}
+figure{margin:18px 0;text-align:center}
+figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+figcaption{font-size:14px;color:var(--muted);text-align:left;margin-top:6px}
+.zi-chip{display:inline-grid;place-items:center;width:44px;height:44px;margin:4px 6px 4px 0;border-radius:10px;border:2px solid var(--accent);color:var(--accent);text-decoration:none;font:800 22px/1 Georgia,"Noto Serif",serif}
+.zi-chip:hover{background:var(--accent);color:#fff}
+.nowrap{white-space:nowrap}
+.hero .subt.nowrap{font-size:clamp(16px,5.2vw,24px)}
+.cover .cs.nowrap{font-size:clamp(11px,3.6vw,15px);letter-spacing:0}
+/* 敘述統計學的進化之旅：矩形圖、webR 方塊 */
+figure.rect .fig{border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px;overflow-x:auto}
+figure.rect svg{display:block;width:100%;height:auto;min-width:520px}
+table.num td{text-align:right;font-variant-numeric:tabular-nums}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.webr{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:14px;padding:14px 16px;margin:20px 0}
+.webr-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin-bottom:8px}
+.webr-s{color:var(--muted);font-size:13px}
+.webr textarea{width:100%;font:13.5px/1.55 ui-monospace,Consolas,monospace;background:var(--code);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical;tab-size:2}
+.webr-b{display:flex;gap:8px;margin:8px 0}
+.webr button{font:700 15px/1 inherit;border:0;border-radius:999px;padding:9px 18px;background:var(--accent);color:#fff;cursor:pointer}
+.webr button.alt{background:var(--card);color:var(--accent);border:1px solid var(--line)}
+.webr button:disabled{opacity:.5;cursor:wait}
+.webr-o{margin:8px 0 0;max-height:260px}
+.webr-p canvas{display:block;max-width:100%;height:auto;margin-top:10px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.webr .sl{display:flex;align-items:center;gap:10px;font-weight:700}
+.webr .sl input{flex:1;max-width:320px}
+td.ok{color:#2c7a3f;font-weight:700;white-space:nowrap} td.todo{color:#b54708;font-weight:700}
+.toc a.dim{opacity:.55;pointer-events:none}
+.box.trick b{color:var(--accent)}
+/* 族譜後代卡 */
+.heir{border:1px solid var(--line);border-top:6px solid var(--c);border-radius:16px;padding:14px 18px 6px;margin:22px 0;background:var(--card)}
+.heir-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.heir-h h3{margin:0;font-size:22px;color:var(--c)}
+.heir .gen{background:var(--c);color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px}
+.heir .yr{color:var(--muted);font-size:14px}
+.heir dl{margin:8px 0}
+.heir dt{font-weight:800;color:var(--c);margin-top:10px}
+.heir dd{margin:2px 0 0}
+.heir dd i{font-style:italic}
+h3.gen-title{font-size:20px;margin-top:30px;padding:6px 12px;border-left:6px solid var(--accent);background:var(--soft);border-radius:6px}
+/* 2026-12-17 新書名：副標 16 字，封面卡片內不換行也不溢出 */
+.cover .ct+.cs.nowrap{font-size:12.5px;letter-spacing:-.02em}
+.cover .ct{font-size:24px}
+.hero .cover{max-width:260px}
+/* 2026-12-17 使用者：主標「敘述統計學的進化之旅」任何地方都不換行 */
+.hero h1.nowrap{font-size:clamp(26px,8.4vw,44px)}
+.cover .ct.nowrap{font-size:21px;letter-spacing:-.01em}
+.bar{flex-wrap:wrap}
+@media (max-width:480px){.bar .brand{font-size:15px}}
+.bar .brand{flex:1 0 auto}
+/* 推論統計學的進化之旅：書皮圖與目錄頁 */
+.hero{color:#17324d}
+.hero .coverimg{width:100%;max-width:260px;height:auto;display:block;border-radius:6px;box-shadow:0 18px 40px #17324d40}
+@media (max-width:720px){.hero .coverimg{max-width:200px}}
+h1.nowrap{font-size:clamp(22px,7vw,32px)}
+.st{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:18px 0}
+.st-h{display:flex;gap:14px;align-items:center}
+.st-h .n{flex:none;width:44px;height:44px;border-radius:50%;background:#1d4f91;color:#fff;font-weight:800;font-size:20px;display:grid;place-items:center}
+.st h2{border:0;margin:0;padding:0}
+.st .q{color:var(--accent);font-weight:700;margin:0}
+.st dl{display:grid;grid-template-columns:4.5em 1fr;gap:6px 12px;margin:12px 0 0}
+.st dt{color:var(--muted);font-weight:700}
+.st dd{margin:0}
+@media (max-width:480px){.st dl{grid-template-columns:1fr;gap:0}.st dd{margin-bottom:8px}}
+/* 讓敘述統計學自說自話：統計量開場 */
+.say{position:relative;background:#e8f1fd;color:#17324d;border-radius:18px;padding:18px 22px 10px;margin:30px 0 26px}
+.say .who{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:#1d4f91;margin:0 0 6px}
+.say .face{flex:none;width:44px;height:44px;border-radius:50%;background:#1d4f91;color:#fff;display:grid;place-items:center;font:700 23px/1 Georgia,"Times New Roman",serif}
+.say p{margin:0 0 12px}
+.me{font-weight:800;color:var(--muted);font-size:14px;letter-spacing:.06em;margin:0 0 -6px}
+.next{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;color:var(--muted)}
+@media (prefers-color-scheme:dark){.say{background:#1b2b40;color:#e6e8eb}.say .who{color:#a9c8ff}}
+.fig svg{min-width:0!important;width:100%;height:auto}
+.title{white-space:nowrap;font-size:clamp(22px,6.6vw,40px)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin:28px 0 8px;font-weight:700}
+.pager .fwd{margin-left:auto}
+.toc{list-style:none;padding:0;margin:26px 0}
+.toc a{display:flex;gap:16px;padding:13px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.toc span{flex:none;width:4em;color:var(--muted)}
+.line b{display:block;color:#1d4f91;font-size:15px}
+@media (prefers-color-scheme:dark){.line b{color:#a9c8ff}}
+/* 一顆咖啡豆的時空旅行：大圖、年份地圖 */
+@media (min-width:1000px){figure.big{margin-left:-90px;margin-right:-90px}}
+.play .ctl{display:flex;gap:14px;align-items:center;padding:10px 4px 0}
+.play button{flex:none;border:0;border-radius:999px;background:#1d4f91;color:#fff;font:700 15px/1 inherit;font-family:inherit;padding:11px 16px;cursor:pointer}
+.play input{flex:1;accent-color:#1d4f91;height:32px}
+.play output{font-weight:800;font-variant-numeric:tabular-nums;color:#1f2a37}
+.play .top5{font-size:15px;color:#1f2a37;margin:4px 4px 2px;min-height:1.8em}
+.play .yr{font-size:22px;font-weight:800;fill:#1f2a37}
+.mt{font-size:9px}
+@media (max-width:640px){.mt{font-size:14px}.play .yr{font-size:26px}}
+.aside{border-left:4px solid #a35a26;padding:4px 0 4px 18px;margin:28px 0;color:var(--fg)}
+.terms dt{font-weight:800;margin-top:10px}.terms dd{margin:0}
+.coverimg{display:block;width:100%;max-width:300px;height:auto;border-radius:6px;box-shadow:0 18px 40px #17324d40;margin:0 auto 26px}
+.play .yrs{justify-content:center}.play .yrs button{background:#e8f1fd;color:#1d4f91}.play .yrs button.on{background:#1d4f91;color:#fff}
+.play .ctl span{color:#1f2a37;font-size:15px}
+@media (max-width:640px){figure.rect .fig{padding:4px}.fig svg text{font-size:16px}.fig svg .mt{font-size:15px}.fig svg .yr{font-size:26px}}
+/* 全書互動圖 */
+.play .yrs{flex-wrap:wrap;gap:8px}
+.play .many button{padding:9px 12px;font-size:14px}
+.play button.lite{background:#eef1f4;color:#667085}
+.play .top5{line-height:1.7}
+.toc a.now{font-weight:700}
+.pager a{text-decoration:none;font-weight:700}
+/* edição brasileira */
+.play input[type=search]{font:inherit;font-size:16px;height:auto;padding:10px 16px;border:1px solid #c9d1da;border-radius:999px;background:#fff;color:#1f2a37;width:100%}
+.toc span{width:6em}
+h1{text-wrap:balance}
+.play select{font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:1px solid #c9d1da;background:#fff;color:#1f2a37;max-width:62vw}
+.play label{color:#1f2a37}
+@media (max-width:520px){.bar .brand{flex:1 1 100%;font-size:15px}.pager{flex-direction:column}.pager .fwd{margin-left:0;text-align:right}}
+</style></head><body><header class="bar"><a class="brand" href="../index.html">O café que mudou de endereço</a><nav><a href="../index.html">Sumário</a><a href="../livro/apendice.html">Apêndice</a></nav></header>
+<main class="wrap"><p class="kicker">Capítulo 9</p><h1>Primeiro lugar, fatia menor</h1>
+<p class="lead">Desde 1961, quando começa a série da FAO, o Brasil colheu mais café do que qualquer outro país em todos os anos. Menos um.</p>
+<p>Você já sabe qual. Em 1976, depois da geada, a Colômbia ficou em primeiro. No ano seguinte o Brasil voltou, e de lá não saiu mais.</p>
+<p>Agora veja o bolo.</p>
+<figure class="rect big"><div class="fig"><div class="play" id="bolo"><svg viewBox="0 0 520 362" role="img" aria-label="O bolo do café mundial e a fatia do Brasil" font-family="-apple-system,Segoe UI,Roboto,Noto Sans,Helvetica,Arial,sans-serif" fill="#1f2a37"><rect width="520" height="362" rx="14" fill="#ffffff"/><circle class="w" cx="260" cy="180" fill="#dde3e9"/><path class="f" fill="#a35a26"/><text x="260.0" y="350.0" font-size="13" text-anchor="middle" fill="#667085" font-weight="400">o tamanho do bolo é a colheita do mundo inteiro</text></svg><div class="ctl"><button type="button" class="pl">▶ Tocar</button><input type="range" min="0" max="63" value="0" aria-label="Ano"><output>1961</output></div><p class="top5" aria-live="polite"></p></div><script>(function(){var b=document.getElementById("bolo"),q=function(s){return b.querySelector(s)},qa=function(s){return [].slice.call(b.querySelectorAll(s))},p=q(".top5"),nf=function(v,d){return Number(v).toLocaleString("pt-BR",{minimumFractionDigits:d||0,maximumFractionDigits:d||0})};var D=[[2.23,4.53],[2.19,4.58],[1.65,4.15],[1.04,3.77],[2.29,4.98],[1.2,4.05],[1.51,4.33],[1.06,3.94],[1.28,4.27],[0.75,3.85],[1.55,4.66],[1.5,4.57],[0.87,4.19],[1.62,4.77],[1.27,4.6],[0.38,3.52],[0.98,4.4],[1.27,4.73],[1.33,4.97],[1.06,4.84],[2.03,6.08],[0.96,4.94],[1.67,5.58],[1.42,5.22],[1.91,5.82],[1.04,5.24],[2.2,6.39],[1.35,5.65],[1.53,5.91],[1.46,6.06],[1.52,6.06],[1.29,6.09],[1.28,5.55],[1.31,5.72],[0.93,5.53],[1.37,6.2],[1.23,6.07],[1.69,6.63],[1.63,6.79],[1.9,7.5],[1.82,7.38],[2.61,7.93],[1.99,7.04],[2.47,7.86],[2.14,7.39],[2.57,8.15],[2.25,8.13],[2.8,8.49],[2.44,7.78],[2.91,8.46],[2.7,8.44],[3.04,8.97],[2.96,8.84],[2.8,8.8],[2.65,9.06],[3.02,9.55],[2.68,9.59],[3.55,10.83],[3.01,10.56],[3.71,11.24],[2.99,10.57],[3.18,10.99],[3.35,11.09],[3.39,11.28]];function draw(){var i=+r.value,e=D[i],f=e[0]/e[1],R=165*Math.sqrt(e[1]/11.28),t=2*Math.PI*f;o.textContent=1961+i;q(".w").setAttribute("r",R);
+q(".f").setAttribute("d","M260,180L260,"+(180-R)+"A"+R+","+R+" 0 "+(f>.5?1:0)+" 1 "+(260+R*Math.sin(t))+","+(180-R*Math.cos(t))+"Z");
+p.innerHTML="Mundo: "+nf(e[1],1)+" milhões de toneladas. Brasil: "+nf(e[0],1)+". Fatia: <b>"+nf(100*f)+"%</b>"}
+var r=q("input"),o=q("output"),k=q(".pl"),h=null;function stop(){clearInterval(h);h=null;k.textContent="▶ Tocar"}
+r.addEventListener("input",function(){stop();draw()});k.onclick=function(){if(h){stop();return}if(+r.value>=+r.max)r.value=r.min;draw();k.textContent="❚❚ Pausar";h=setInterval(function(){if(+r.value>=+r.max){stop();return}r.value=+r.value+1;draw()},260)};draw()})();</script></div><figcaption><b>Figura 9.1</b> O café do mundo, ano a ano. A fatia marrom é a brasileira.</figcaption></figure>
+<p>Em 1961, a fatia era de 49%: metade do café do planeta. Em 2024, 30%. Parece derrota. Mas o bolo também mudou: ficou 2,5 vezes maior. Em toneladas, o Brasil colheu 52% a mais do que em 1961.</p>
+<p>Colher mais e pesar menos: as duas coisas aconteceram juntas. Fatia e bolo são contas diferentes, e quem mostra só uma delas conta meia história.</p>
+
+<h2>Quem comeu o resto</h2>
+<p>No capítulo 1, deixamos os brasileiros queimando café para segurar o preço. Quem segura o preço sozinho segura para todo mundo. Cada saca que o Brasil tirava do mercado deixava espaço para a saca de outro, e plantar café na Colômbia, na América Central ou na África virou bom negócio. Os estudiosos chamam isso de política do guarda-chuva: o Brasil segurava o cabo, e os concorrentes trabalhavam no seco.</p>
+<p>Depois da guerra veio a vez da África. E, a partir do fim dos anos 1980, a do Vietnã.</p>
+<figure class="rect"><div class="fig"><svg viewBox="0 0 520 250" role="img" aria-label="Produção de café do Brasil, do Vietnã e da Colômbia, em milhões de toneladas" font-family="-apple-system,Segoe UI,Roboto,Noto Sans,Helvetica,Arial,sans-serif" fill="#1f2a37"><rect width="520" height="250" rx="14" fill="#ffffff"/><line x1="44.0" y1="220.0" x2="414.0" y2="220.0" stroke="#dfe3ea" stroke-width="1" stroke-dasharray=""/><text x="38.0" y="224.0" font-size="12" text-anchor="end" fill="#667085" font-weight="400">0</text><line x1="44.0" y1="170.0" x2="414.0" y2="170.0" stroke="#dfe3ea" stroke-width="1" stroke-dasharray=""/><text x="38.0" y="174.0" font-size="12" text-anchor="end" fill="#667085" font-weight="400">1</text><line x1="44.0" y1="120.0" x2="414.0" y2="120.0" stroke="#dfe3ea" stroke-width="1" stroke-dasharray=""/><text x="38.0" y="124.0" font-size="12" text-anchor="end" fill="#667085" font-weight="400">2</text><line x1="44.0" y1="70.0" x2="414.0" y2="70.0" stroke="#dfe3ea" stroke-width="1" stroke-dasharray=""/><text x="38.0" y="74.0" font-size="12" text-anchor="end" fill="#667085" font-weight="400">3</text><line x1="44.0" y1="20.0" x2="414.0" y2="20.0" stroke="#dfe3ea" stroke-width="1" stroke-dasharray=""/><text x="38.0" y="24.0" font-size="12" text-anchor="end" fill="#667085" font-weight="400">4</text><text x="44.0" y="240.0" font-size="12" text-anchor="middle" fill="#667085" font-weight="400">1961</text><text x="155.6" y="240.0" font-size="12" text-anchor="middle" fill="#667085" font-weight="400">1980</text><text x="273.0" y="240.0" font-size="12" text-anchor="middle" fill="#667085" font-weight="400">2000</text><text x="390.5" y="240.0" font-size="12" text-anchor="middle" fill="#667085" font-weight="400">2020</text><polyline points="44.0,108.6 49.9,110.5 55.7,137.5 61.6,167.9 67.5,105.3 73.4,159.9 79.2,144.6 85.1,167.1 91.0,155.8 96.9,182.3 102.7,142.4 108.6,145.2 114.5,176.4 120.3,139.2 126.2,156.4 132.1,201.2 138.0,171.2 143.8,156.6 149.7,153.4 155.6,166.9 161.5,118.4 167.3,172.1 173.2,136.4 179.1,149.0 185.0,124.5 190.8,167.9 196.7,109.9 202.6,152.6 208.4,143.4 214.3,146.8 220.2,144.0 226.1,155.3 231.9,156.1 237.8,154.6 243.7,173.5 249.6,151.5 255.4,158.6 261.3,135.5 267.2,138.4 273.0,124.8 278.9,129.0 284.8,89.5 290.7,120.6 296.5,96.7 302.4,113.0 308.3,91.3 314.2,107.5 320.0,80.2 325.9,98.0 331.8,74.6 337.7,85.0 343.5,68.1 349.4,71.8 355.3,79.8 361.1,87.6 367.0,68.8 372.9,85.8 378.8,42.4 384.6,69.4 390.5,34.7 396.4,70.7 402.3,61.0 408.1,52.6 414.0,50.6" fill="none" stroke="#a35a26" stroke-width="3" stroke-dasharray="" stroke-linejoin="round"/><text x="420.0" y="55.6" font-size="14" text-anchor="start" fill="#a35a26" font-weight="700">Brasil</text><polyline points="44.0,219.8 49.9,219.8 55.7,219.8 61.6,219.7 67.5,219.6 73.4,219.7 79.2,219.7 85.1,219.7 91.0,219.7 96.9,219.6 102.7,219.7 108.6,219.7 114.5,219.7 120.3,219.7 126.2,219.7 132.1,219.5 138.0,219.7 143.8,219.7 149.7,219.7 155.6,219.6 161.5,219.7 167.3,219.7 173.2,219.7 179.1,219.8 185.0,219.4 190.8,218.8 196.7,218.6 202.6,217.9 208.4,218.0 214.3,215.4 220.2,215.0 226.1,214.0 231.9,213.2 237.8,211.0 243.7,209.1 249.6,204.0 255.4,199.0 261.3,199.5 267.2,192.3 273.0,179.9 278.9,178.0 284.8,185.0 290.7,180.3 296.5,174.3 302.4,178.4 308.3,170.7 314.2,157.4 320.0,167.2 325.9,167.1 331.8,164.7 337.7,156.2 343.5,157.0 349.4,153.7 355.3,149.7 361.1,147.4 367.0,147.0 372.9,142.9 378.8,139.2 384.6,135.7 390.5,131.8 396.4,127.7 402.3,122.3 408.1,122.2 414.0,119.2" fill="none" stroke="#1d4f91" stroke-width="3" stroke-dasharray="" stroke-linejoin="round"/><text x="420.0" y="124.2" font-size="14" text-anchor="start" fill="#1d4f91" font-weight="700">Vietnã</text><polyline points="44.0,197.5 49.9,195.9 55.7,197.5 61.6,196.6 67.5,195.4 73.4,195.4 79.2,197.2 85.1,196.0 91.0,196.3 96.9,194.7 102.7,196.6 108.6,198.4 114.5,193.6 120.3,196.5 126.2,194.3 132.1,195.8 138.0,188.0 143.8,185.8 149.7,184.3 155.6,183.8 161.5,180.9 167.3,181.3 173.2,181.6 179.1,179.6 185.0,187.8 190.8,184.3 196.7,187.4 202.6,184.6 208.4,186.8 214.3,177.8 220.2,171.5 226.1,165.0 231.9,179.1 237.8,183.9 243.7,178.9 249.6,186.4 255.4,187.9 261.3,181.7 267.2,192.7 273.0,188.1 278.9,187.2 284.8,185.2 290.7,185.3 296.5,186.3 302.4,186.6 308.3,183.8 314.2,182.1 320.0,185.6 325.9,196.6 331.8,193.2 337.7,196.6 343.5,196.9 349.4,187.3 355.3,183.6 361.1,178.6 367.0,179.1 372.9,177.4 378.8,179.3 384.6,175.7 390.5,178.3 396.4,192.0 402.3,186.7 408.1,186.0 414.0,178.0" fill="none" stroke="#8b98a6" stroke-width="3" stroke-dasharray="" stroke-linejoin="round"/><text x="420.0" y="183.0" font-size="14" text-anchor="start" fill="#667085" font-weight="700">Colômbia</text></svg></div><figcaption><b>Figura 9.2</b> Produção anual em milhões de toneladas.</figcaption></figure>
+<p>Em 1990, o Vietnã colhia 92 mil toneladas. Em 2024, 2,0 milhões. Quase tudo canéfora, irrigada, em planaltos de terra vermelha. Multiplicou por vinte e dois em pouco mais de uma geração. Quando a gente ouve “o Brasil perdeu mercado”, convém lembrar que do outro lado há gente que ganhou, e que essa gente também acorda cedo.</p>
+
+<h2>Menos chão, mais café</h2>
+<p>Há uma mudança que o bolo não mostra. Ela aconteceu no chão.</p>
+<figure class="rect"><div class="fig"><svg viewBox="0 0 520 314" role="img" aria-label="Área e rendimento do café brasileiro em 1961 e 2024" font-family="-apple-system,Segoe UI,Roboto,Noto Sans,Helvetica,Arial,sans-serif" fill="#1f2a37"><rect width="520" height="314" rx="14" fill="#ffffff"/><rect x="30.0" y="202.0" width="228.0" height="60.0" rx="3" fill="#8b98a6" fill-opacity="1"/><text x="144.0" y="192.0" font-size="15" text-anchor="middle" fill="#1f2a37" font-weight="700">2,2 milhões de t</text><text x="144.0" y="282.0" font-size="13" text-anchor="middle" fill="#1f2a37" font-weight="400">4,4 milhões de ha</text><text x="144.0" y="302.0" font-size="15" text-anchor="middle" fill="#1f2a37" font-weight="700">1961</text><text x="144.0" y="237.0" font-size="13" text-anchor="middle" fill="#fff" font-weight="700">508 kg/ha</text><rect x="300.0" y="56.4" width="101.1" height="205.6" rx="3" fill="#a35a26" fill-opacity="1"/><text x="350.5" y="46.4" font-size="15" text-anchor="middle" fill="#1f2a37" font-weight="700">3,4 milhões de t</text><text x="350.5" y="282.0" font-size="13" text-anchor="middle" fill="#1f2a37" font-weight="400">1,9 milhões de ha</text><text x="350.5" y="302.0" font-size="15" text-anchor="middle" fill="#1f2a37" font-weight="700">2024</text><text x="350.5" y="164.2" font-size="13" text-anchor="middle" fill="#fff" font-weight="700">1.743 kg/ha</text><line x1="20.0" y1="262.0" x2="500.0" y2="262.0" stroke="#1f2a37" stroke-width="1" stroke-dasharray=""/></svg></div><figcaption><b>Figura 9.3</b> A largura é a área colhida, a altura é quanto cada hectare rendeu. O tamanho do retângulo é a colheita.</figcaption></figure>
+<p>Em 1961, os cafezais brasileiros ocupavam 4,4 milhões de hectares. Em 2024, 1,9 milhões, menos da metade. E a colheita subiu. Cada hectare rende hoje 3,4 vezes o que rendia.</p>
+<p>O retângulo deitado virou retângulo em pé. Mudas melhores, pés mais juntos, adubo, poda, irrigação, e muita gente estudando a mesma planta por muito tempo. Mais de dois milhões de hectares deixaram de ser cafezal. Não viraram mata por milagre: alguns viraram soja, pasto, cidade. Mas a xícara de hoje pede menos chão do que a do seu avô.</p>
+
+<h2>Escolha o começo e escolha a manchete</h2>
+<p>Este é o truque mais velho do mundo, e não precisa de nenhum número falso. Arraste o ano inicial.</p>
+<figure class="rect big"><div class="fig"><div class="play" id="inicio"><svg viewBox="0 0 520 262" role="img" aria-label="Fatia do Brasil no café do mundo, com ano inicial à escolha" font-family="-apple-system,Segoe UI,Roboto,Noto Sans,Helvetica,Arial,sans-serif" fill="#1f2a37"><rect width="520" height="262" rx="14" fill="#ffffff"/><line x1="44.0" y1="232.0" x2="500.0" y2="232.0" stroke="#dfe3ea" stroke-width="1" stroke-dasharray=""/><text x="38.0" y="236.0" font-size="12" text-anchor="end" fill="#667085" font-weight="400">0%</text><line x1="44.0" y1="155.6" x2="500.0" y2="155.6" stroke="#dfe3ea" stroke-width="1" stroke-dasharray=""/><text x="38.0" y="159.6" font-size="12" text-anchor="end" fill="#667085" font-weight="400">20%</text><line x1="44.0" y1="79.3" x2="500.0" y2="79.3" stroke="#dfe3ea" stroke-width="1" stroke-dasharray=""/><text x="38.0" y="83.3" font-size="12" text-anchor="end" fill="#667085" font-weight="400">40%</text><text x="109.1" y="252.0" font-size="12" text-anchor="middle" fill="#667085" font-weight="400">1970</text><text x="181.5" y="252.0" font-size="12" text-anchor="middle" fill="#667085" font-weight="400">1980</text><text x="253.9" y="252.0" font-size="12" text-anchor="middle" fill="#667085" font-weight="400">1990</text><text x="326.3" y="252.0" font-size="12" text-anchor="middle" fill="#667085" font-weight="400">2000</text><text x="398.7" y="252.0" font-size="12" text-anchor="middle" fill="#667085" font-weight="400">2010</text><text x="471.0" y="252.0" font-size="12" text-anchor="middle" fill="#667085" font-weight="400">2020</text><polyline points="44.0,44.1 51.2,49.6 58.5,80.2 65.7,126.4 73.0,56.2 80.2,118.7 87.4,99.2 94.7,129.4 101.9,117.3 109.1,157.1 116.4,105.0 123.6,107.1 130.9,152.4 138.1,102.7 145.3,126.5 152.6,191.2 159.8,147.3 167.0,129.6 174.3,129.7 181.5,148.3 188.8,104.4 196.0,158.0 203.2,117.7 210.5,128.1 217.7,106.8 225.0,156.1 232.2,100.3 239.4,140.8 246.7,133.0 253.9,139.8 261.1,136.3 268.4,150.8 275.6,144.1 282.9,144.8 290.1,167.8 297.3,147.6 304.6,154.8 311.8,134.7 319.0,140.2 326.3,135.1 333.5,137.9 340.8,106.3 348.0,124.2 355.2,112.3 362.5,121.5 369.7,111.4 377.0,126.4 384.2,106.2 391.4,112.2 398.7,100.8 405.9,109.8 413.1,102.7 420.4,103.9 427.6,110.3 434.9,120.4 442.1,111.1 449.3,125.1 456.6,106.7 463.8,123.1 471.0,106.1 478.3,124.2 485.5,121.5 492.8,116.7 500.0,117.4" fill="none" stroke="#c9d1da" stroke-width="2.6" stroke-dasharray="" stroke-linejoin="round"/><polyline class="v" fill="none" stroke="#a35a26" stroke-width="3.6" stroke-linejoin="round"/><circle class="c" r="7" fill="#1f2a37" stroke="#fff" stroke-width="2"/></svg><div class="ctl"><span>Começar em</span><input type="range" min="0" max="58" value="0" aria-label="Ano inicial"><output>1961</output></div><p class="top5" aria-live="polite"></p></div><script>(function(){var b=document.getElementById("inicio"),q=function(s){return b.querySelector(s)},qa=function(s){return [].slice.call(b.querySelectorAll(s))},p=q(".top5"),nf=function(v,d){return Number(v).toLocaleString("pt-BR",{minimumFractionDigits:d||0,maximumFractionDigits:d||0})};var D=[[44.0,44.1,49.2],[51.2,49.6,47.8],[58.5,80.2,39.8],[65.7,126.4,27.6],[73.0,56.2,46.1],[80.2,118.7,29.7],[87.4,99.2,34.8],[94.7,129.4,26.9],[101.9,117.3,30.0],[109.1,157.1,19.6],[116.4,105.0,33.3],[123.6,107.1,32.7],[130.9,152.4,20.9],[138.1,102.7,33.9],[145.3,126.5,27.6],[152.6,191.2,10.7],[159.8,147.3,22.2],[167.0,129.6,26.8],[174.3,129.7,26.8],[181.5,148.3,21.9],[188.8,104.4,33.4],[196.0,158.0,19.4],[203.2,117.7,29.9],[210.5,128.1,27.2],[217.7,106.8,32.8],[225.0,156.1,19.9],[232.2,100.3,34.5],[239.4,140.8,23.9],[246.7,133.0,25.9],[253.9,139.8,24.2],[261.1,136.3,25.1],[268.4,150.8,21.3],[275.6,144.1,23.0],[282.9,144.8,22.8],[290.1,167.8,16.8],[297.3,147.6,22.1],[304.6,154.8,20.2],[311.8,134.7,25.5],[319.0,140.2,24.0],[326.3,135.1,25.4],[333.5,137.9,24.7],[340.8,106.3,32.9],[348.0,124.2,28.2],[355.2,112.3,31.4],[362.5,121.5,29.0],[369.7,111.4,31.6],[377.0,126.4,27.6],[384.2,106.2,32.9],[391.4,112.2,31.4],[398.7,100.8,34.4],[405.9,109.8,32.0],[413.1,102.7,33.9],[420.4,103.9,33.5],[427.6,110.3,31.9],[434.9,120.4,29.2],[442.1,111.1,31.7],[449.3,125.1,28.0],[456.6,106.7,32.8],[463.8,123.1,28.5],[471.0,106.1,33.0],[478.3,124.2,28.2],[485.5,121.5,28.9],[492.8,116.7,30.2],[500.0,117.4,30.0]],r=q("input"),o=q("output");function draw(){var i=+r.value,e=D[i],z=D[63],g=z[2]-e[2];o.textContent=1961+i;q(".v").setAttribute("points",D.slice(i).map(function(k){return k[0]+","+k[1]}).join(" "));q(".c").setAttribute("cx",e[0]);q(".c").setAttribute("cy",e[1]);
+p.innerHTML="De "+(1961+i)+" a 2024, a fatia foi de "+nf(e[2],1)+"% para "+nf(z[2],1)+"%.<br>Manchete: <b>“"+(Math.abs(g)<2?"Brasil mantém posição":g<0?"Brasil perde espaço no café mundial":g>12?"Brasil dispara no café mundial":"Brasil ganha espaço no café mundial")+"”</b>"}
+r.addEventListener("input",draw);draw()})();</script></div><figcaption><b>Figura 9.4</b> A mesma linha, o mesmo fim. Só muda o ano em que a história começa.</figcaption></figure>
+<p>Começando em 1961, o Brasil perdeu espaço. Começando em 1976, disparou. Começando em 1990, ganhou. As três manchetes saem dos mesmos dados oficiais.</p>
+<p>Qual é a certa? Depende da pergunta. O que não vale é escolher o começo pela manchete. Quando alguém disser “desde o ano tal”, faça uma pergunta só: <b>por que esse ano?</b> Se era um ano de geada, já sabemos onde está a mágica.</p>
+<p class="next">Até aqui olhamos para trás, com dados. Falta olhar para a frente, e para a frente não há dado nenhum. Só há contas.</p>
+<nav class="pager"><a href="cap08.html">← Para onde vai a saca</a><a class="fwd" href="cap10.html">Dois graus a mais →</a></nav></main>
+<footer class="foot">Jungpin Wu · Binbin, editora sem fins lucrativos (彬彬公益出版社)<br>Versão preliminar · dezembro de 2026<br>Dados: IBGE, FAO, Banco Mundial, ERA5 e INPI. Veja as <a href="../livro/apendice.html#src">fontes</a>.</footer></body></html>
