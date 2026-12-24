@@ -173,5 +173,20 @@
   "id": "cafe-br",
   "title": "O café que mudou de endereço",
   "zip_bytes": 2113005
+ },
+ {
+  "id": "math-nobody",
+  "title": "沒有人知道答案的數學",
+  "zip_bytes": 902164
+ },
+ {
+  "id": "math-number",
+  "title": "數字的祕密",
+  "zip_bytes": 812635
+ },
+ {
+  "id": "math-shape",
+  "title": "形狀的祕密",
+  "zip_bytes": 906151
  }
 ]
