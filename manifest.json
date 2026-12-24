@@ -105,6 +105,46 @@
   "zip_bytes": 369310
  },
  {
+  "id": "ww-crosstab-1",
+  "title": "列聯表分析（入門版）",
+  "zip_bytes": 325452
+ },
+ {
+  "id": "ww-crosstab-3",
+  "title": "列聯表分析（進階版）",
+  "zip_bytes": 344458
+ },
+ {
+  "id": "ww-anova-1",
+  "title": "變異數分析（入門版）",
+  "zip_bytes": 366405
+ },
+ {
+  "id": "ww-anova-3",
+  "title": "變異數分析（進階版）",
+  "zip_bytes": 360323
+ },
+ {
+  "id": "ww-corr-1",
+  "title": "相關分析（入門版）",
+  "zip_bytes": 276263
+ },
+ {
+  "id": "ww-corr-3",
+  "title": "相關分析（進階版）",
+  "zip_bytes": 303629
+ },
+ {
+  "id": "ww-reg-1",
+  "title": "簡單線性迴歸分析（入門版）",
+  "zip_bytes": 280085
+ },
+ {
+  "id": "ww-reg-3",
+  "title": "簡單線性迴歸分析（進階版）",
+  "zip_bytes": 296922
+ },
+ {
   "id": "youlechang",
   "title": "統計觀念遊樂場",
   "zip_bytes": 329695
