@@ -82,22 +82,22 @@
  {
   "id": "ww-crosstab",
   "title": "列聯表分析",
-  "zip_bytes": 353857
+  "zip_bytes": 354281
  },
  {
   "id": "ww-anova",
   "title": "變異數分析",
-  "zip_bytes": 369972
+  "zip_bytes": 370363
  },
  {
   "id": "ww-corr",
   "title": "相關分析",
-  "zip_bytes": 335853
+  "zip_bytes": 336293
  },
  {
   "id": "ww-reg",
   "title": "簡單線性迴歸分析",
-  "zip_bytes": 331129
+  "zip_bytes": 331562
  },
  {
   "id": "youlechang",
