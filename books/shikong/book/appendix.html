@@ -1,0 +1,1112 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>附錄 R 程式｜時空統計學的進化之旅</title>
+<link rel="stylesheet" href="../assets/book.css">
+</head><body>
+<header class="bar"><a class="brand" href="../index.html">🌀 時空統計學的進化之旅</a><nav><a href="../index.html#toc">目錄</a><a href="../verify.html">查證清單</a><a href="../book/appendix.html">附錄 R</a></nav></header>
+<main class="wrap"><p class="kicker">附錄</p><h1>想自己動手的人：R 程式</h1><p class="lead">正文只看圖。這裡收的是算出那些數字的 R 程式，跳過這一頁完全不影響閱讀。</p><p>每段程式都可以直接在瀏覽器裡執行：按「執行」，瀏覽器會從 webr.r-wasm.org 下載 R（第一次約需數十秒，需要網路），之後就在你的電腦上運算。程式框可以直接改，改壞了按「還原」。</p><p class="sub">正文的圖用同一批資料，為了排版另以 Python 繪製，配色與細節略有不同。</p><ol class="appx-toc"><li><a href="#a1_days">附錄 A1　拆把手以前</a>（對應圖 1-3）</li><li><a href="#a2_water">附錄 A2　兩家自來水公司</a>（對應圖 1-6）</li><li><a href="#a3_yeast">附錄 A3　戈塞的四百個方格</a>（對應圖 1-9）</li><li><a href="#a4_neighbour">附錄 A4　最近鄰距離</a>（對應圖 1-10）</li><li><a href="#a6_circle">附錄 A5　越畫越大的圓</a>（對應圖 1-11）</li><li><a href="#a7_knox">附錄 A6　諾克斯的一對一對</a>（對應圖 1-12）</li><li><a href="#a5_heat">附錄 A7　熱點圖</a>（對應圖 1-13）</li><li><a href="#b1_ratio">附錄 B1　人少的郡會亂跳</a>（對應圖 2-4）</li><li><a href="#b2_same">附錄 B2　明明都一樣</a>（對應圖 2-5）</li><li><a href="#b5_ecology">附錄 B3　生態謬誤</a>（對應圖 2-11）</li><li><a href="#b4_unit">附錄 B4　可變單元</a>（對應圖 2-12）</li><li><a href="#b3_shrink">附錄 B5　向整體借力</a>（對應圖 2-13）</li><li><a href="#c1_moran">附錄 C1　莫蘭指數與洗牌</a>（對應圖 3-5）</li><li><a href="#c2_worth">附錄 C2　一百個鄰居值幾個</a>（對應圖 3-6）</li><li><a href="#c3_volcano">附錄 C3　越遠越不像</a>（對應圖 3-9）</li><li><a href="#c5_local">附錄 C4　每個地方一條線</a>（對應圖 3-12）</li><li><a href="#c4_noise">附錄 C5　雜訊也會顯著</a>（對應圖 3-14）</li><li><a href="#d1_regress">附錄 D1　金礦的錯覺</a>（對應圖 4-3）</li><li><a href="#d2_three">附錄 D2　問最近的，還是問大家？</a>（對應圖 4-4）</li><li><a href="#d4_variogram">附錄 D3　變異圖</a>（對應圖 4-5）</li><li><a href="#d3_kriging">附錄 D4　最小的克里金法</a>（對應圖 4-7）</li><li><a href="#d5_cookie">附錄 D5　烤七批餅乾</a>（對應圖 4-16）</li><li><a href="#e1_flat">附錄 E1　把立方體壓扁</a>（對應圖 5-5）</li><li><a href="#e2_lead">附錄 E2　西邊的今天，東邊的明天</a>（對應圖 5-7）</li><li><a href="#e3_pattern">附錄 E3　拆出主要花樣</a>（對應圖 5-11）</li><li><a href="#e4_borrow">附錄 E4　向鄰居借時間</a>（對應圖 5-12）</li><li><a href="#e5_scan">附錄 E5　一根一根試柱子</a>（對應圖 5-16）</li><li><a href="#f1_naive">附錄 F1　最笨的預報</a>（對應圖 6-2）</li><li><a href="#f2_circle">附錄 F2　七成圈怎麼來</a>（對應圖 6-3）</li><li><a href="#f3_kalman">附錄 F3　一邊猜，一邊改</a>（對應圖 6-7）</li><li><a href="#f4_butterfly">附錄 F4　蝴蝶效應</a>（對應圖 6-8）</li><li><a href="#f6_brier">附錄 F5　替預報員打分數</a>（對應圖 6-10）</li><li><a href="#f5_strike">附錄 F6　我家碰到的機會</a>（對應圖 6-16）</li><li><a href="#g1_count">附錄 G1　從哪一年算起？</a>（對應圖 7-2）</li><li><a href="#g2_luck">附錄 G2　五千個假的臺灣</a>（對應圖 7-8）</li><li><a href="#g3_change">附錄 G3　切一刀</a>（對應圖 7-13）</li><li><a href="#g4_extreme">附錄 G4　一百年一次的風</a>（對應圖 7-16）</li><li><a href="#g5_two_worlds">附錄 G5　兩個世界</a>（對應圖 7-17）</li></ol><h2 class="gen-title">第一站　病例地圖</h2><h3 id="a1_days">附錄 A1　拆把手以前</h3><p>對應正文圖 1-3。九天的發病與死亡。從高峰到拆把手那天，發病少了 92%。</p><div class="webr" data-name="a1_days"><div class="webr-h"><b>動手跑 R：拆把手以前</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="25"># 1854 年 8 月 31 日起的每日人數 ----
+day &lt;- seq(from = as.Date(&quot;1854-08-31&quot;),
+           by = &quot;day&quot;,
+           length.out = 9)
+attacks &lt;- c(56, 143, 116, 54, 46, 36, 20, 28, 12)
+deaths &lt;- c(3, 70, 127, 76, 71, 45, 37, 32, 30)
+
+# 死亡用紅色直條，發病用黑線
+plot(x = day,
+     y = deaths,
+     type = &quot;h&quot;,
+     lwd = 16,
+     lend = &quot;butt&quot;,
+     col = &quot;#d9482b&quot;,
+     ylim = c(0, 150),
+     xlab = &quot;日期&quot;,
+     ylab = &quot;人數&quot;,
+     main = &quot;拆把手以前，疫情已經退了&quot;)
+lines(x = day, y = attacks, type = &quot;b&quot;, lwd = 3)
+
+# 高峰那天到拆把手那天，發病少了幾成
+round(x = 1 - attacks[9] / max(attacks), digits = 2)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="a2_water">附錄 A2　兩家自來水公司</h3><p>對應正文圖 1-6。用斯諾書上的戶數和死亡數重算，相差 8.4 倍。</p><div class="webr" data-name="a2_water"><div class="webr-h"><b>動手跑 R：兩家自來水公司</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="16"># 斯諾的自來水比較 ----
+water &lt;- data.frame(
+  company = c(&quot;薩瑟克與沃克斯霍爾&quot;, &quot;蘭貝斯&quot;, &quot;其他&quot;),
+  houses = c(40046, 26107, 256423),
+  deaths = c(1263, 98, 1422)
+)
+
+# 每一萬戶死幾人
+water$rate &lt;- water$deaths / water$houses * 10000
+water
+
+# 兩家公司差幾倍
+round(x = water$rate[1] / water$rate[2], digits = 1)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="a3_yeast">附錄 A3　戈塞的四百個方格</h3><p>對應正文圖 1-9。平均每格 0.6825 個，再算出純粹靠運氣該有的格數。</p><div class="webr" data-name="a3_yeast"><div class="webr-h"><b>動手跑 R：戈塞的四百個方格</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="21"># 戈塞的 400 個方格 ----
+yeast &lt;- 0:5
+squares &lt;- c(213, 128, 37, 18, 3, 1)
+mean_count &lt;- sum(yeast * squares) / sum(squares)
+mean_count
+
+# 如果只是隨便落下，每種格子該有幾格
+expected &lt;- dpois(x = yeast, lambda = mean_count) * 400
+round(x = expected, digits = 1)
+
+# 並排比較
+barplot(height = rbind(squares, expected),
+        beside = TRUE,
+        names.arg = yeast,
+        col = c(&quot;#0f9a8a&quot;, &quot;#1f2a37&quot;),
+        legend.text = c(&quot;實際&quot;, &quot;靠運氣&quot;),
+        xlab = &quot;一格裡有幾個酵母菌&quot;,
+        ylab = &quot;格數&quot;)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="a4_neighbour">附錄 A4　最近鄰距離</h3><p>對應正文圖 1-10。自己撒點、自己量。亂數和正文不同，所以比值略有出入。</p><div class="webr" data-name="a4_neighbour"><div class="webr-h"><b>動手跑 R：最近鄰距離</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="31"># 最近鄰距離：三種撒法 ----
+set.seed(7)
+point_count &lt;- 70
+
+find_ratio &lt;- function(x, y) {
+  distance &lt;- as.matrix(dist(cbind(x, y)))
+  diag(distance) &lt;- Inf
+  nearest &lt;- apply(X = distance, MARGIN = 1, FUN = min)
+  mean(nearest) / (0.5 / sqrt(length(x)))
+}
+
+# 完全隨便撒
+random_x &lt;- runif(point_count)
+random_y &lt;- runif(point_count)
+
+# 圍著七個中心撒
+center &lt;- sample(x = 7, size = point_count, replace = TRUE)
+group_x &lt;- runif(7)[center] + rnorm(point_count) * 0.03
+group_y &lt;- runif(7)[center] + rnorm(point_count) * 0.03
+
+# 小於 1 是聚集，接近 1 是隨便撒
+random_ratio &lt;- find_ratio(x = random_x, y = random_y)
+group_ratio &lt;- find_ratio(x = group_x, y = group_y)
+round(x = c(random_ratio, group_ratio), digits = 2)
+
+par(mfrow = c(1, 2))
+plot(x = random_x, y = random_y, pch = 19, main = &quot;隨便撒&quot;)
+plot(x = group_x, y = group_y, pch = 19, main = &quot;聚集&quot;)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="a6_circle">附錄 A5　越畫越大的圓</h3><p>對應正文圖 1-11。K 函數的精神。這裡用模擬的點，正文用斯諾的點。</p><div class="webr" data-name="a6_circle"><div class="webr-h"><b>動手跑 R：越畫越大的圓</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="43"># 圓越畫越大，數數看圈到幾個 ----
+set.seed(3)
+radius &lt;- seq(from = 0.02, to = 0.3, by = 0.02)
+point_count &lt;- 100
+
+count_inside &lt;- function(x, y) {
+  distance &lt;- dist(cbind(x, y))
+  inside &lt;- outer(X = distance, Y = radius, FUN = &quot;&lt;=&quot;)
+  colSums(inside) * 2 / length(x)
+}
+
+# 圍著十個中心撒的點
+center &lt;- sample(x = 10, size = point_count, replace = TRUE)
+real_x &lt;- runif(10)[center] + rnorm(point_count) * 0.04
+real_y &lt;- runif(10)[center] + rnorm(point_count) * 0.04
+real_line &lt;- count_inside(x = real_x, y = real_y)
+
+# 隨便撒 99 次，看運氣的範圍
+count_luck &lt;- function(run) {
+  luck_x &lt;- runif(point_count)
+  luck_y &lt;- runif(point_count)
+  count_inside(x = luck_x, y = luck_y)
+}
+luck &lt;- sapply(X = 1:99, FUN = count_luck)
+low &lt;- apply(X = luck, MARGIN = 1, FUN = min)
+high &lt;- apply(X = luck, MARGIN = 1, FUN = max)
+
+plot(x = radius,
+     y = real_line,
+     type = &quot;l&quot;,
+     lwd = 4,
+     col = &quot;#d9482b&quot;,
+     ylim = c(0, max(real_line, high)),
+     xlab = &quot;圓的半徑&quot;,
+     ylab = &quot;圓裡平均有幾個點&quot;,
+     main = &quot;紅線跑出灰色範圍，就是聚集&quot;)
+polygon(x = c(radius, rev(radius)),
+        y = c(low, rev(high)),
+        col = &quot;#a3adba&quot;,
+        border = NA)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="a7_knox">附錄 A6　諾克斯的一對一對</h3><p>對應正文圖 1-12。預期 0.83 對，靠運氣湊到 5 對以上的機會不到千分之二。</p><div class="webr" data-name="a7_knox"><div class="webr-h"><b>動手跑 R：諾克斯的一對一對</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="23"># 諾克斯的白血病資料 ----
+all_pairs &lt;- choose(n = 96, k = 2)
+near_place &lt;- 25
+near_time &lt;- 152
+
+# 兩件事沒關係的話，又近又同時的該有幾對
+expected &lt;- near_place * near_time / all_pairs
+round(x = expected, digits = 2)
+
+# 靠運氣就有 5 對以上的機會
+ppois(q = 4, lambda = expected, lower.tail = FALSE)
+
+# 不用公式：把時間隨便重排 1 萬次（簡化版）
+set.seed(1)
+luck &lt;- rhyper(nn = 10000,
+               m = near_time,
+               n = all_pairs - near_time,
+               k = near_place)
+table(luck)
+mean(luck &gt;= 5)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="a5_heat">附錄 A7　熱點圖</h3><p>對應正文圖 1-13。R 內建 quakes：斐濟附近 1,000 次地震。改一改半徑，地圖就變。</p><div class="webr" data-name="a5_heat"><div class="webr-h"><b>動手跑 R：熱點圖</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="26"># 熱點圖：斐濟附近的 1000 次地震（R 內建 quakes） ----
+# 把 radius 改成 0.3 或 3，看看地圖怎麼變
+radius &lt;- 1
+grid_x &lt;- seq(from = 165, to = 189, length.out = 80)
+grid_y &lt;- seq(from = -39, to = -10, length.out = 80)
+
+# 每個地震往四周暈開，全部加起來
+spread &lt;- function(a, b) {
+  dnorm(x = a - b, sd = radius)
+}
+spread_x &lt;- outer(X = grid_x, Y = quakes$long, FUN = spread)
+spread_y &lt;- outer(X = grid_y, Y = quakes$lat, FUN = spread)
+heat &lt;- spread_x %*% t(spread_y)
+heat_color &lt;- hcl.colors(n = 40, &quot;Reds&quot;, rev = TRUE)
+
+image(x = grid_x,
+      y = grid_y,
+      z = heat,
+      col = heat_color,
+      xlab = &quot;經度&quot;,
+      ylab = &quot;緯度&quot;,
+      main = &quot;地震熱點圖&quot;)
+points(x = quakes$long, y = quakes$lat, pch = &quot;.&quot;)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h2 class="gen-title">第二站　分區著色圖</h2><h3 id="b1_ratio">附錄 B1　人少的郡會亂跳</h3><p>對應正文圖 2-4。蘇格蘭 56 郡的真實資料，畫出漏斗圖。</p><div class="webr" data-name="b1_ratio"><div class="webr-h"><b>動手跑 R：人少的郡會亂跳</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="41"># 蘇格蘭 56 個郡的唇癌：實際人數與該有的人數 ----
+cases &lt;- scan(text = &quot;
+9 39 11 9 15 8 26 7 6 20 13 5 3
+8 17 9 2 7 9 7 16 31 11 7 19 15
+7 10 16 11 5 3 7 8 11 9 11 8 6
+4 10 8 2 6 19 3 2 3 28 6 1 1
+1 1 0 0&quot;,
+              quiet = TRUE)
+expected &lt;- scan(text = &quot;
+1.4 8.7 3 2.5 4.3 2.4 8.1 2.3 2 6.6 4.4 1.8 1.1
+3.3 7.8 4.6 1.1 4.2 5.5 4.4 10.5 22.7 8.8 5.6 15.5 12.5
+6 9 14.4 10.2 4.8 2.9 7 8.5 12.3 10.1 12.7 9.4 7.2
+5.3 18.8 15.8 4.3 14.6 50.7 8.2 5.6 9.3 88.7 19.6 3.4 3.6
+5.7 7 4.2 1.8&quot;,
+                 quiet = TRUE)
+
+# 倍數最高和最低的郡，該有的人數都很少
+ratio &lt;- cases / expected
+county &lt;- data.frame(cases, expected, ratio)
+county &lt;- county[order(ratio), ]
+edge &lt;- rbind(head(county, 5), tail(county, 5))
+round(x = edge, digits = 1)
+
+# 漏斗：只靠運氣，倍數會落在哪裡
+people &lt;- seq(from = 1, to = 100, by = 0.5)
+low &lt;- qpois(p = 0.025, lambda = people) / people
+high &lt;- qpois(p = 0.975, lambda = people) / people
+plot(x = expected,
+     y = ratio,
+     log = &quot;x&quot;,
+     pch = 19,
+     col = &quot;#d9482b&quot;,
+     xlab = &quot;該有幾個病人&quot;,
+     ylab = &quot;實際是該有的幾倍&quot;,
+     main = &quot;人越少，倍數越會亂跳&quot;)
+lines(x = people, y = low, col = &quot;#2e6fe0&quot;)
+lines(x = people, y = high, col = &quot;#2e6fe0&quot;)
+abline(h = 1, lty = 2)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="b2_same">附錄 B2　明明都一樣</h3><p>對應正文圖 2-5。風險完全相同的 56 郡，擲一萬次骰子。最紅的郡通常有 2.3 倍。</p><div class="webr" data-name="b2_same"><div class="webr-h"><b>動手跑 R：明明都一樣</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="28"># 假裝 56 個郡的風險完全相同 ----
+expected &lt;- scan(text = &quot;
+1.4 8.7 3 2.5 4.3 2.4 8.1 2.3 2 6.6 4.4 1.8 1.1
+3.3 7.8 4.6 1.1 4.2 5.5 4.4 10.5 22.7 8.8 5.6 15.5 12.5
+6 9 14.4 10.2 4.8 2.9 7 8.5 12.3 10.1 12.7 9.4 7.2
+5.3 18.8 15.8 4.3 14.6 50.7 8.2 5.6 9.3 88.7 19.6 3.4 3.6
+5.7 7 4.2 1.8&quot;,
+                 quiet = TRUE)
+
+# 只按人口擲骰子，做一萬次，記下最紅的那一郡
+set.seed(1)
+find_top &lt;- function(run) {
+  cases &lt;- rpois(n = length(expected), lambda = expected)
+  max(cases / expected)
+}
+top_ratio &lt;- sapply(X = 1:10000, FUN = find_top)
+median(top_ratio)
+
+hist(x = top_ratio,
+     breaks = 40,
+     col = &quot;#f8c9b0&quot;,
+     border = &quot;white&quot;,
+     xlab = &quot;最紅的郡是幾倍&quot;,
+     ylab = &quot;次數&quot;,
+     main = &quot;明明都一樣，還是有冠軍&quot;)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="b5_ecology">附錄 B3　生態謬誤</h3><p>對應正文圖 2-11。每一區裡都是負相關，用平均來算卻變成 0.99。這是模擬。</p><div class="webr" data-name="b5_ecology"><div class="webr-h"><b>動手跑 R：生態謬誤</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="28"># 生態謬誤：地區的方向和個人相反（模擬） ----
+set.seed(4)
+region &lt;- rep(1:6, each = 80)
+
+# 每一區裡，x 越大 y 越小；可是越富的區，兩個都高
+x &lt;- rnorm(480) + region
+y &lt;- -0.7 * (x - region) + rnorm(480, sd = 0.6) + region
+
+# 每一區自己算，都是負的
+one_region &lt;- function(i) {
+  cor(x[region == i], y[region == i])
+}
+round(x = sapply(X = 1:6, FUN = one_region), digits = 2)
+
+# 用六個區的平均來算，變成正的
+mean_x &lt;- tapply(X = x, INDEX = region, FUN = mean)
+mean_y &lt;- tapply(X = y, INDEX = region, FUN = mean)
+round(x = cor(mean_x, mean_y), digits = 2)
+
+plot(x = x,
+     y = y,
+     col = hcl.colors(n = 6, &quot;Dark 3&quot;)[region],
+     pch = 19,
+     main = &quot;每一群往下走，全部往上走&quot;)
+points(x = mean_x, y = mean_y, pch = 15, cex = 2)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="b4_unit">附錄 B4　可變單元</h3><p>對應正文圖 2-12。R 內建 state.x77。這裡用美國 50 州，正文用法國 85 省；隨便合併，不要求相鄰。</p><div class="webr" data-name="b4_unit"><div class="webr-h"><b>動手跑 R：可變單元</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="32"># 換一種分區，相關就變（R 內建 state.x77） ----
+# 1970 年代美國 50 州：不識字比例與平均壽命
+states &lt;- as.data.frame(state.x77)
+people &lt;- states$Population
+illiteracy &lt;- states$Illiteracy
+life &lt;- states$`Life Exp`
+
+# 50 州直接算
+round(x = cor(illiteracy, life), digits = 2)
+
+# 隨便合併成 8 區，做兩千次
+set.seed(2)
+merge_states &lt;- function(run) {
+  zone &lt;- sample(x = rep(1:8, length.out = 50))
+  weight &lt;- tapply(X = people, INDEX = zone, FUN = sum)
+  sum_a &lt;- tapply(people * illiteracy, zone, FUN = sum)
+  sum_b &lt;- tapply(people * life, zone, FUN = sum)
+  cor(sum_a / weight, sum_b / weight)
+}
+many &lt;- sapply(X = 1:2000, FUN = merge_states)
+round(x = range(many), digits = 2)
+
+hist(x = many,
+     breaks = 40,
+     col = &quot;#cbb9ea&quot;,
+     border = &quot;white&quot;,
+     xlab = &quot;合併成 8 區以後的相關&quot;,
+     ylab = &quot;次數&quot;,
+     main = &quot;同一批州，兩千種合併法&quot;)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="b3_shrink">附錄 B5　向整體借力</h3><p>對應正文圖 2-13。算出斯凱從 6.4 倍收縮到 4.0 倍，和正文相同。</p><div class="webr" data-name="b3_shrink"><div class="webr-h"><b>動手跑 R：向整體借力</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="47"># 人少的郡，向整體借力 ----
+cases &lt;- scan(text = &quot;
+9 39 11 9 15 8 26 7 6 20 13 5 3
+8 17 9 2 7 9 7 16 31 11 7 19 15
+7 10 16 11 5 3 7 8 11 9 11 8 6
+4 10 8 2 6 19 3 2 3 28 6 1 1
+1 1 0 0&quot;,
+              quiet = TRUE)
+expected &lt;- scan(text = &quot;
+1.4 8.7 3 2.5 4.3 2.4 8.1 2.3 2 6.6 4.4 1.8 1.1
+3.3 7.8 4.6 1.1 4.2 5.5 4.4 10.5 22.7 8.8 5.6 15.5 12.5
+6 9 14.4 10.2 4.8 2.9 7 8.5 12.3 10.1 12.7 9.4 7.2
+5.3 18.8 15.8 4.3 14.6 50.7 8.2 5.6 9.3 88.7 19.6 3.4 3.6
+5.7 7 4.2 1.8&quot;,
+                 quiet = TRUE)
+
+# 兩個參數：讓資料最有可能出現的那一組
+find_loss &lt;- function(guess) {
+  shape &lt;- exp(guess[1])
+  rate &lt;- exp(guess[2])
+  chance &lt;- dnbinom(x = cases,
+                    size = shape,
+                    prob = rate / (rate + expected),
+                    log = TRUE)
+  -sum(chance)
+}
+best &lt;- exp(optim(par = c(0, 0), fn = find_loss)$par)
+round(x = best, digits = 2)
+
+# 收縮：分子分母各加一點「整體的意見」
+ratio &lt;- cases / expected
+shrunk &lt;- (cases + best[1]) / (expected + best[2])
+result &lt;- data.frame(expected, ratio, shrunk)
+round(x = head(result), digits = 1)
+
+plot(x = ratio,
+     y = shrunk,
+     pch = 19,
+     cex = sqrt(expected) / 2,
+     col = &quot;#2e6fe080&quot;,
+     xlab = &quot;原來的倍數&quot;,
+     ylab = &quot;收縮以後&quot;,
+     main = &quot;圓越小，人越少，拉回來越多&quot;)
+abline(a = 0, b = 1, lty = 2)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h2 class="gen-title">第三站　空間自相關</h2><h3 id="c1_moran">附錄 C1　莫蘭指數與洗牌</h3><p>對應正文圖 3-5。25 個氣象站的真實雨量。算出 0.60，再洗牌五千次。</p><div class="webr" data-name="c1_moran"><div class="webr-h"><b>動手跑 R：莫蘭指數與洗牌</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="58"># 臺灣 25 個氣象站的一月雨量（1991–2020 平均） ----
+east &lt;- scan(text = &quot;
+121.43 121.52 121.52 121.54 121.8 122.07 121.6 121.85
+121.75 119.67 119.56 120.22 120.31 120.43 120.68 120.8
+120.9 120.95 121.01 120.75 121.37 121.55 120.9 121.15
+120.52&quot;,
+             quiet = TRUE)
+north &lt;- scan(text = &quot;
+25.17 25.18 25.03 25.16 25.15 25.63 23.98 24.6
+24.77 23.27 23.57 23 22.57 23.5 24.15 23.52
+22.35 23.48 24.83 22 23.1 22.03 23.88 22.75
+24.25&quot;,
+              quiet = TRUE)
+rain &lt;- scan(text = &quot;
+105.9 296.7 90.5 220 327.8 115.9 57.6 378.6 155.2
+21.8 20.9 20.7 19.1 27.5 36.6 86.8 42.5 83.7
+76.5 21.8 67.3 249.9 56.7 33.1 32&quot;,
+             quiet = TRUE)
+
+# 經緯度換成公里，再找每一站最近的四個鄰居
+place &lt;- cbind(east * 102, north * 111)
+distance &lt;- as.matrix(dist(place))
+diag(distance) &lt;- Inf
+find_near &lt;- function(row) order(row)[1:4]
+neighbour &lt;- apply(X = distance,
+                   MARGIN = 1,
+                   FUN = find_near)
+
+# 莫蘭指數：自己和鄰居平均，一起偏高或一起偏低
+find_moran &lt;- function(value) {
+  own &lt;- value - mean(value)
+  around &lt;- colMeans(matrix(own[neighbour], nrow = 4))
+  sum(own * around) / sum(own^2)
+}
+log_rain &lt;- log(rain)
+real &lt;- find_moran(value = log_rain)
+round(x = real, digits = 2)
+
+# 洗牌 5000 次
+set.seed(1)
+shuffle_once &lt;- function(run) {
+  find_moran(value = sample(log_rain))
+}
+luck &lt;- sapply(X = 1:5000, FUN = shuffle_once)
+mean(luck &gt;= real)
+
+hist(x = luck,
+     breaks = 40,
+     xlim = c(-0.5, 0.8),
+     col = &quot;#a3adba&quot;,
+     border = &quot;white&quot;,
+     xlab = &quot;莫蘭指數&quot;,
+     ylab = &quot;次數&quot;,
+     main = &quot;紅線是真正的一月&quot;)
+abline(v = real, col = &quot;#d9482b&quot;, lwd = 4)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="c2_worth">附錄 C2　一百個鄰居值幾個</h3><p>對應正文圖 3-6。相鄰相關 0.8 時，只值 11.6 個。</p><div class="webr" data-name="c2_worth"><div class="webr-h"><b>動手跑 R：一百個鄰居值幾個</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="23"># 一百個互相像的鄰居，值幾個獨立的站 ----
+station &lt;- 100
+gap &lt;- abs(outer(X = 1:station, Y = 1:station, FUN = &quot;-&quot;))
+
+find_worth &lt;- function(alike) {
+  station^2 / sum(alike^gap)
+}
+alike &lt;- c(0.01, 0.2, 0.5, 0.8, 0.9, 0.95)
+worth &lt;- sapply(X = alike, FUN = find_worth)
+data.frame(alike, worth = round(x = worth, digits = 1))
+
+plot(x = alike,
+     y = worth,
+     type = &quot;b&quot;,
+     lwd = 3,
+     pch = 19,
+     col = &quot;#d97a12&quot;,
+     xlab = &quot;相鄰兩站的相關&quot;,
+     ylab = &quot;相當於幾個獨立的站&quot;,
+     main = &quot;鄰居越像，證人越少&quot;)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="c3_volcano">附錄 C3　越遠越不像</h3><p>對應正文圖 3-9。R 內建 volcano。正文用蘇格蘭，這裡用一座真實的火山。</p><div class="webr" data-name="c3_volcano"><div class="webr-h"><b>動手跑 R：越遠越不像</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="26"># 越遠越不像：一座真實火山的高度（R 內建 volcano） ----
+# 紐西蘭奧克蘭的 Maunga Whau，每格 10 公尺
+height &lt;- volcano
+step &lt;- 1:40
+
+# 往右移 k 格，再和原來的地圖比一比
+find_alike &lt;- function(k) {
+  last &lt;- ncol(height)
+  cor(x = c(height[, 1:(last - k)]),
+      y = c(height[, (k + 1):last]))
+}
+alike &lt;- sapply(X = step, FUN = find_alike)
+round(x = alike[c(1, 10, 20, 40)], digits = 2)
+
+plot(x = step * 10,
+     y = alike,
+     type = &quot;b&quot;,
+     pch = 19,
+     col = &quot;#0f9a8a&quot;,
+     xlab = &quot;相距幾公尺&quot;,
+     ylab = &quot;相關係數&quot;,
+     main = &quot;越遠越不像&quot;)
+abline(h = 0, lty = 2)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="c5_local">附錄 C4　每個地方一條線</h3><p>對應正文圖 3-12。R 內建 state.x77。正文用法國，這裡用美國 50 州。</p><div class="webr" data-name="c5_local"><div class="webr-h"><b>動手跑 R：每個地方一條線</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="33"># 每個地方一條線（R 內建 state.x77、state.center） ----
+# 1970 年代美國各州：高中畢業比例與平均所得
+states &lt;- as.data.frame(state.x77)
+school &lt;- states$`HS Grad`
+income &lt;- states$Income
+place &lt;- cbind(state.center$x, state.center$y)
+distance &lt;- as.matrix(dist(place))
+
+# 全國一條線：多一個百分點，所得多幾元
+whole &lt;- lm(income ~ school)
+round(x = coef(whole)[2], digits = 1)
+
+# 每一州自己一條線，近的州聽多一點
+find_slope &lt;- function(i) {
+  weight &lt;- dnorm(x = distance[i, ], sd = 8)
+  fit &lt;- lm(income ~ school, weights = weight)
+  coef(fit)[2]
+}
+slope &lt;- sapply(X = 1:50, FUN = find_slope)
+round(x = range(slope), digits = 1)
+
+# 斜率越大，圓越大
+plot(x = place,
+     cex = pmax(slope, 1) / 20,
+     pch = 19,
+     col = &quot;#7f56c980&quot;,
+     xlab = &quot;經度&quot;,
+     ylab = &quot;緯度&quot;,
+     main = &quot;學歷和所得的關係，各州不同&quot;)
+text(x = place, labels = state.abb, cex = 0.6)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="c4_noise">附錄 C5　雜訊也會顯著</h3><p>對應正文圖 3-14。兩條互不相干、但鄰居互相像的線，誤判的比例遠超過 5%。</p><div class="webr" data-name="c4_noise"><div class="webr-h"><b>動手跑 R：雜訊也會顯著</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="32"># 兩條毫無關係的線，常常「顯著相關」（模擬） ----
+set.seed(8)
+place &lt;- 100
+
+# 亂走的線：下一點靠近上一點，所以鄰居互相像
+make_noise &lt;- function(run) {
+  cor.test(x = cumsum(rnorm(place)),
+           y = cumsum(rnorm(place)))$p.value
+}
+p_noise &lt;- sapply(X = 1:1000, FUN = make_noise)
+
+# 完全獨立的點，拿來對照
+make_free &lt;- function(run) {
+  cor.test(x = rnorm(place),
+           y = rnorm(place))$p.value
+}
+p_free &lt;- sapply(X = 1:1000, FUN = make_free)
+
+# 被誤判成「有關」的比例，應該是 5%
+false_rate &lt;- c(mean(p_free &lt; 0.05),
+                mean(p_noise &lt; 0.05))
+round(x = false_rate, digits = 2)
+
+barplot(height = false_rate,
+        names.arg = c(&quot;鄰居不相干&quot;, &quot;鄰居互相像&quot;),
+        col = c(&quot;#a3adba&quot;, &quot;#d97a12&quot;),
+        ylim = c(0, 1),
+        ylab = &quot;誤判的比例&quot;)
+abline(h = 0.05, lty = 2)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h2 class="gen-title">第四站　克里金法</h2><h3 id="d1_regress">附錄 D1　金礦的錯覺</h3><p>對應正文圖 4-3。模擬 2,000 塊礦石。挑出來的，總是沒有抽樣說的那麼好。</p><div class="webr" data-name="d1_regress"><div class="webr-h"><b>動手跑 R：金礦的錯覺</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="23"># 模擬 2000 塊礦石：真正的含金量，和有誤差的抽樣結果
+set.seed(1951)
+truth &lt;- exp(rnorm(n = 2000, mean = 1.5, sd = 0.5))
+sampling_error &lt;- exp(rnorm(n = 2000, mean = 0, sd = 0.5))
+sample_says &lt;- truth * sampling_error
+
+# 只挖抽樣說「8 克以上」的礦石
+worth_digging &lt;- sample_says &gt;= 8
+mean(sample_says[worth_digging])
+mean(truth[worth_digging])
+
+plot(x = sample_says,
+     y = truth,
+     col = ifelse(test = worth_digging,
+                  yes = &quot;#b88a00&quot;,
+                  no = &quot;#a3adba&quot;),
+     pch = 16,
+     xlab = &quot;抽樣說的含金量&quot;,
+     ylab = &quot;挖出來的含金量&quot;)
+abline(a = 0, b = 1, lty = &quot;dashed&quot;)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="d2_three">附錄 D2　問最近的，還是問大家？</h3><p>對應正文圖 4-4。一條線上的六個點。灰線問最近的，紅線讓大家一起說。</p><div class="webr" data-name="d2_three"><div class="webr-h"><b>動手跑 R：問最近的，還是問大家？</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="35"># 一條直線上量了六個點，猜中間沒量的地方
+place &lt;- c(1, 2, 4, 5, 8, 9)
+value &lt;- c(3, 4, 7, 6, 2, 3)
+want &lt;- seq(from = 0, to = 10, by = 0.05)
+
+# 辦法一：問最近的一點
+ask_nearest &lt;- function(x) {
+  value[which.min(abs(place - x))]
+}
+
+# 辦法二：越近的聲音越大
+ask_all &lt;- function(x) {
+  loudness &lt;- 1 / pmax(abs(place - x), 0.001)^2
+  sum(loudness * value) / sum(loudness)
+}
+
+plot(x = place,
+     y = value,
+     pch = 16,
+     cex = 1.6,
+     xlim = c(0, 10),
+     ylim = c(0, 9),
+     xlab = &quot;位置&quot;,
+     ylab = &quot;數值&quot;)
+lines(x = want,
+      y = sapply(X = want, FUN = ask_nearest),
+      col = &quot;#a3adba&quot;,
+      lwd = 2)
+lines(x = want,
+      y = sapply(X = want, FUN = ask_all),
+      col = &quot;#d9482b&quot;,
+      lwd = 3)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="d4_variogram">附錄 D3　變異圖</h3><p>對應正文圖 4-5。R 內建 volcano。正文用默茲河，這裡用一座真實的火山。</p><div class="webr" data-name="d4_variogram"><div class="webr-h"><b>動手跑 R：變異圖</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="27"># R 內建 volcano：紐西蘭毛加韋火山的高度，每格 10 公尺
+# 抽 200 個點，兩兩配對，看相距多遠、差別多大
+set.seed(1963)
+spot &lt;- expand.grid(row = 1:87, column = 1:61)
+picked &lt;- sample(x = nrow(spot), size = 200)
+height &lt;- volcano[as.matrix(spot[picked, ])]
+
+distance &lt;- 10 * as.vector(dist(spot[picked, ]))
+difference &lt;- as.vector(dist(height))^2 / 2
+
+# 每 25 公尺一組，算平均
+group &lt;- cut(x = distance,
+             breaks = seq(from = 0, to = 400, by = 25))
+far &lt;- tapply(X = distance, INDEX = group, FUN = mean)
+unlike &lt;- tapply(X = difference, INDEX = group, FUN = mean)
+
+plot(x = far,
+     y = unlike,
+     pch = 16,
+     cex = 1.4,
+     col = &quot;#a8480f&quot;,
+     ylim = c(0, max(unlike)),
+     xlab = &quot;兩點相距幾公尺&quot;,
+     ylab = &quot;差別有多大&quot;)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="d3_kriging">附錄 D4　最小的克里金法</h3><p>對應正文圖 4-7。只有六個點，也能同時交出猜測和把握。越靠近採樣點，帶子越瘦。</p><div class="webr" data-name="d3_kriging"><div class="webr-h"><b>動手跑 R：最小的克里金法</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="40"># 和上一段相同的六個點，這次用克里金法
+place &lt;- c(1, 2, 4, 5, 8, 9)
+value &lt;- c(3, 4, 7, 6, 2, 3)
+want &lt;- seq(from = 0, to = 10, by = 0.05)
+
+# 越近越像：相距 0 的相關是 1，越遠越小
+alike &lt;- function(a, b) {
+  gap &lt;- outer(X = a, Y = b, FUN = &quot;-&quot;)
+  exp(-abs(gap) / 3)
+}
+spread &lt;- var(value)
+
+# 解方程式，得到每個鄰居該說多少話（總和等於 1）
+left &lt;- rbind(cbind(alike(a = place, b = place), 1),
+              c(rep(1, times = 6), 0))
+right &lt;- rbind(alike(a = place, b = want), 1)
+weight &lt;- solve(a = left, b = right)
+
+# 一張圖說猜多少，一條帶子說多有把握
+guess &lt;- colSums(weight[1:6, ] * value)
+error &lt;- spread * (1 - colSums(weight * right))
+error &lt;- sqrt(pmax(error, 0))
+band &lt;- c(guess + 2 * error, rev(guess - 2 * error))
+
+plot(x = place,
+     y = value,
+     type = &quot;n&quot;,
+     xlim = c(0, 10),
+     ylim = c(-2, 11),
+     xlab = &quot;位置&quot;,
+     ylab = &quot;數值&quot;)
+polygon(x = c(want, rev(want)),
+        y = band,
+        col = &quot;#cfe9e6&quot;,
+        border = NA)
+lines(x = want, y = guess, col = &quot;#0f9a8a&quot;, lwd = 3)
+points(x = place, y = value, pch = 16, cex = 1.6)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="d5_cookie">附錄 D5　烤七批餅乾</h3><p>對應正文圖 4-16。貝氏最佳化的精神。糖量從 1 和 9 開始試，看看它怎麼找到最好吃的地方。</p><div class="webr" data-name="d5_cookie"><div class="webr-h"><b>動手跑 R：烤七批餅乾</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="43"># 真正的美味分數（電腦假裝不知道）
+taste &lt;- function(sugar) {
+  5.6 + 2 * exp(-(sugar - 6.6)^2 / 1.6) +
+    1.1 * exp(-(sugar - 2.2)^2 / 1.2)
+}
+alike &lt;- function(a, b) {
+  exp(-outer(X = a, Y = b, FUN = &quot;-&quot;)^2 / 2.4)
+}
+sugar &lt;- seq(from = 0, to = 10, by = 0.05)
+tried &lt;- c(1, 9)
+
+# 每一批：先猜，再挑「最有希望進步」的配方去烤
+for (batch in 1:7) {
+  score &lt;- taste(tried) - 6
+  own &lt;- alike(a = tried, b = tried)
+  own &lt;- own + diag(x = 1e-6, nrow = length(tried))
+  link &lt;- alike(a = sugar, b = tried)
+  weight &lt;- t(solve(a = own, b = t(link)))
+  guess &lt;- as.vector(weight %*% score)
+  unsure &lt;- 1 - rowSums(weight * link)
+  unsure &lt;- sqrt(pmax(unsure, 1e-9))
+  step_up &lt;- (guess - max(score)) / unsure
+  hope &lt;- step_up * pnorm(step_up) + dnorm(step_up)
+  hope &lt;- unsure * hope
+  tried &lt;- c(tried, sugar[which.max(hope)])
+}
+
+tried
+tried[which.max(taste(tried))]
+plot(x = sugar,
+     y = taste(sugar),
+     type = &quot;l&quot;,
+     lwd = 2,
+     xlab = &quot;糖量&quot;,
+     ylab = &quot;美味分數&quot;)
+points(x = tried,
+       y = taste(tried),
+       pch = 16,
+       col = &quot;#d9482b&quot;,
+       cex = 1.5)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h2 class="gen-title">第五站　時空立方體</h2><h3 id="e1_flat">附錄 E1　把立方體壓扁</h3><p>對應正文圖 5-5。愛爾蘭 12 站 30 天的真實風速，畫成霍夫莫勒圖。</p><div class="webr" data-name="e1_flat"><div class="webr-h"><b>動手跑 R：把立方體壓扁</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="40"># 真實資料：愛爾蘭 12 站，1966 年 11 月 16 日起 30 天
+# 每 12 個數字是一天，由西到東，單位公尺／秒（四捨五入）
+wind &lt;- scan(text = &quot;
+13 14 10 12 15 9 11 21 10 12 14 11 9 10 5 7 12 5 6 16
+6 8 11 7 4 4 2 3 7 0 3 6 4 3 9 4 2 3 1 2
+4 0 1 5 1 2 5 2 7 5 3 4 5 1 2 6 2 2 5 2
+4 7 3 3 6 1 3 11 2 4 6 3 2 3 1 3 6 0 2 5
+3 2 7 4 4 6 0 4 2 0 0 6 0 1 3 3 3 6 2 4
+4 1 3 7 1 3 4 4 5 7 4 5 5 4 4 9 3 5 4 6
+5 8 5 6 5 4 6 10 3 6 4 8 8 10 6 7 9 5 6 14
+4 7 6 9 7 10 4 6 9 5 7 16 5 7 6 8 7 11 6 7
+9 6 7 12 4 7 7 10 10 11 7 10 11 7 8 15 7 8 7 11
+17 22 16 17 18 13 13 16 12 13 12 16 14 13 9 11 15 8 12 22
+11 12 12 14 6 7 3 6 7 4 5 13 4 4 6 7 3 8 2 4
+4 3 3 9 1 3 4 6 6 10 6 7 5 5 5 10 3 6 6 8
+5 8 3 6 6 3 4 11 3 4 3 6 6 10 6 6 5 5 5 11
+3 6 5 8 11 14 9 11 12 8 10 16 7 9 7 13 11 13 11 12
+11 9 10 12 9 6 8 12 9 9 6 10 11 6 7 10 7 5 7 8
+8 8 5 7 6 5 4 8 3 5 5 6 11 13 10 13 14 9 10 6
+9 6 8 10 6 8 4 6 8 5 6 6 6 3 8 7 6 7 3 5
+4 3 2 7 1 2 3 5 9 10 6 8 11 5 6 11 5 7 8 6&quot;,
+             quiet = TRUE)
+wind &lt;- matrix(wind, ncol = 12, byrow = TRUE)
+
+# 每天的全島平均，找出風最大的那一天
+daily &lt;- rowMeans(wind)
+first_day &lt;- as.Date(&quot;1966-11-16&quot;)
+first_day + which.max(daily) - 1
+
+# 左邊是最早的一天，上面是最西邊的站
+blue &lt;- colorRampPalette(c(&quot;#f4f8fd&quot;, &quot;#3f7fd0&quot;, &quot;#0a1740&quot;))
+image(x = 1:30,
+      y = 1:12,
+      z = wind[, 12:1],
+      col = blue(40),
+      xlab = &quot;第幾天&quot;,
+      ylab = &quot;東 → 西&quot;)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="e2_lead">附錄 E2　西邊的今天，東邊的明天</h3><p>對應正文圖 5-7。模擬一陣從西往東走的風，看兩個方向的相關差多少。</p><div class="webr" data-name="e2_lead"><div class="webr-h"><b>動手跑 R：西邊的今天，東邊的明天</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="17"># 模擬：一陣一陣的風，從西站走到東站，晚一天到
+set.seed(7)
+gust &lt;- arima.sim(model = list(ar = 0.6), n = 1001)
+west &lt;- gust[2:1001] + rnorm(n = 1000, sd = 0.5)
+east &lt;- gust[1:1000] + rnorm(n = 1000, sd = 0.5)
+
+today &lt;- 1:999
+tomorrow &lt;- 2:1000
+
+# 西邊的今天，預告東邊的明天
+cor(west[today], east[tomorrow])
+
+# 反過來就差多了
+cor(east[today], west[tomorrow])</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="e3_pattern">附錄 E3　拆出主要花樣</h3><p>對應正文圖 5-11。R 內建 nottem。正文拆風，這裡拆氣溫，第一個花樣就是四季。</p><div class="webr" data-name="e3_pattern"><div class="webr-h"><b>動手跑 R：拆出主要花樣</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="21"># R 內建 nottem：英國諾丁罕 1920–1939 年每月氣溫
+# 排成 12 個月 × 20 年的表，拆出主要花樣
+month_year &lt;- matrix(nottem, nrow = 12)
+centre &lt;- month_year - mean(month_year)
+parts &lt;- svd(centre)
+
+# 每個花樣占全部變化的百分比
+share &lt;- 100 * parts$d^2 / sum(parts$d^2)
+round(x = share[1:4], digits = 1)
+
+pattern &lt;- parts$u[, 1]
+pattern &lt;- pattern * sign(pattern[7])
+barplot(height = pattern,
+        names.arg = 1:12,
+        col = &quot;#0f9a8a&quot;,
+        border = NA,
+        xlab = &quot;月份&quot;,
+        main = &quot;花樣一：冬冷夏熱&quot;)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="e4_borrow">附錄 E4　向鄰居借時間</h3><p>對應正文圖 5-12。模擬。新站只有 20 天，借了老站的紀錄，誤差明顯變小。</p><div class="webr" data-name="e4_borrow"><div class="webr-h"><b>動手跑 R：向鄰居借時間</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="20"># 模擬：老站有 5000 天紀錄，新站只有 20 天
+set.seed(1989)
+shared &lt;- arima.sim(model = list(ar = 0.8), n = 5000)
+old &lt;- 6 + shared + rnorm(n = 5000, sd = 0.4)
+new &lt;- 8 + shared + rnorm(n = 5000, sd = 0.4)
+
+try_once &lt;- function(run) {
+  window &lt;- sample(x = 4980, size = 1) + 1:20
+  short &lt;- mean(new[window])
+  lucky &lt;- mean(old[window]) - mean(old)
+  c(short, short - lucky)
+}
+result &lt;- sapply(X = 1:2000, FUN = try_once)
+
+# 通常差多少：只看 20 天，和向老站借紀錄
+error &lt;- result - mean(new)
+sqrt(rowMeans(error^2))</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="e5_scan">附錄 E5　一根一根試柱子</h3><p>對應正文圖 5-16。模擬。電腦試過各種寬度和高度，找出偷偷加上的疫情。</p><div class="webr" data-name="e5_scan"><div class="webr-h"><b>動手跑 R：一根一根試柱子</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="40"># 模擬：10 個地區、28 天，平常每區每天平均 2 個病例
+set.seed(2005)
+cases &lt;- matrix(rpois(n = 280, lambda = 2), nrow = 10)
+
+# 第 4、5 區，最後三天，偷偷加上病例
+cases[4:5, 26:28] &lt;- cases[4:5, 26:28] + 4
+
+# 各種寬度和高度的柱子，都要包含最後一天
+# 分數：實際比預期多出幾個標準差
+scan_top &lt;- function(table) {
+  best &lt;- c(score = 0, from = 0, to = 0, days = 0)
+  for (from in 1:10) {
+    for (to in from:min(from + 2, 10)) {
+      for (days in 1:7) {
+        recent &lt;- (29 - days):28
+        seen &lt;- sum(table[from:to, recent])
+        usual &lt;- 2 * (to - from + 1) * days
+        score &lt;- (seen - usual) / sqrt(usual)
+        if (score &gt; best[&quot;score&quot;]) {
+          best &lt;- c(score, from, to, days)
+          names(best) &lt;- c(&quot;score&quot;, &quot;from&quot;, &quot;to&quot;, &quot;days&quot;)
+        }
+      }
+    }
+  }
+  best
+}
+found &lt;- scan_top(table = cases)
+round(x = found, digits = 1)
+
+# 沒有疫情時，最高分通常到多少？
+quiet_once &lt;- function(run) {
+  quiet &lt;- matrix(rpois(n = 280, lambda = 2), nrow = 10)
+  scan_top(table = quiet)[&quot;score&quot;]
+}
+luck &lt;- sapply(X = 1:200, FUN = quiet_once)
+mean(luck &gt;= found[&quot;score&quot;])</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h2 class="gen-title">第六站　時空預測</h2><h3 id="f1_naive">附錄 F1　最笨的預報</h3><p>對應正文圖 6-2。卡努颱風的真實路徑。這裡一天猜一次，猜明天；正文猜兩天後。</p><div class="webr" data-name="f1_naive"><div class="webr-h"><b>動手跑 R：最笨的預報</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="63"># 真實資料：2023 年卡努颱風，7 月 28 日到 8 月 10 日
+# 每天世界標準時 0 時的緯度和經度（日本氣象廳）
+north &lt;- c(12.8,
+           15.6,
+           18.4,
+           22.0,
+           24.6,
+           25.7,
+           26.6,
+           27.0,
+           27.7,
+           27.8,
+           27.8,
+           28.9,
+           30.9,
+           34.8)
+east &lt;- c(136.3,
+          134.1,
+          132.9,
+          132.0,
+          129.4,
+          126.9,
+          124.7,
+          124.5,
+          126.8,
+          129.5,
+          131.2,
+          131.0,
+          129.3,
+          128.7)
+
+# 最笨的預報：昨天怎麼走，明天就怎麼走
+today &lt;- 2:13
+guess_north &lt;- 2 * north[today] - north[today - 1]
+guess_east &lt;- 2 * east[today] - east[today - 1]
+
+# 和真正的位置差幾公里
+down &lt;- north[today + 1] - guess_north
+side &lt;- east[today + 1] - guess_east
+side &lt;- side * cos(north[today] * pi / 180)
+miss &lt;- 111.2 * sqrt(down^2 + side^2)
+round(miss)
+
+plot(x = east,
+     y = north,
+     type = &quot;b&quot;,
+     pch = 16,
+     lwd = 3,
+     xlab = &quot;東經&quot;,
+     ylab = &quot;北緯&quot;)
+points(x = guess_east,
+       y = guess_north,
+       pch = 16,
+       col = &quot;#d9482b&quot;)
+segments(x0 = east[today],
+         y0 = north[today],
+         x1 = guess_east,
+         y1 = guess_north,
+         col = &quot;#d9482b&quot;,
+         lty = &quot;dashed&quot;)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="f2_circle">附錄 F2　七成圈怎麼來</h3><p>對應正文圖 6-3。模擬 400 次誤差，排隊取第 70% 那一個，再拿明年來考試。</p><div class="webr" data-name="f2_circle"><div class="webr-h"><b>動手跑 R：七成圈怎麼來</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="26"># 模擬過去五年的 400 次預報：東西、南北各有誤差
+set.seed(70)
+side &lt;- rnorm(n = 400, sd = 60)
+down &lt;- rnorm(n = 400, sd = 60)
+miss &lt;- sqrt(side^2 + down^2)
+
+# 排在第 70% 的誤差，就是圈的半徑
+radius &lt;- quantile(x = miss, probs = 0.7)
+round(radius)
+
+# 拿到明年考試：真的有七成落在圈裡嗎？
+new_side &lt;- rnorm(n = 100, sd = 60)
+new_down &lt;- rnorm(n = 100, sd = 60)
+mean(sqrt(new_side^2 + new_down^2) &lt;= radius)
+
+hist(x = miss,
+     breaks = 30,
+     col = &quot;#f3ae5c&quot;,
+     border = &quot;white&quot;,
+     xlab = &quot;差幾公里&quot;,
+     ylab = &quot;次數&quot;,
+     main = &quot;紅線就是圈的半徑&quot;)
+abline(v = radius, col = &quot;#d9482b&quot;, lwd = 4)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="f3_kalman">附錄 F3　一邊猜，一邊改</h3><p>對應正文圖 6-7。一條線上的卡爾曼濾波。黑線是真相，橘點是觀測，紅線是濾波後。</p><div class="webr" data-name="f3_kalman"><div class="webr-h"><b>動手跑 R：一邊猜，一邊改</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="35"># 模擬：一個東西慢慢往前走，每次觀測都有誤差
+set.seed(1960)
+truth &lt;- cumsum(rnorm(n = 60, mean = 1, sd = 0.6))
+seen &lt;- truth + rnorm(n = 60, sd = 4)
+
+guess &lt;- seen[1]
+unsure &lt;- 16
+filtered &lt;- guess
+
+for (step in 2:60) {
+  # 往前猜一步：多走 1，不確定變大一點
+  guess &lt;- guess + 1
+  unsure &lt;- unsure + 0.36
+
+  # 看一眼新觀測，誰比較準就多信誰
+  trust &lt;- unsure / (unsure + 16)
+  guess &lt;- guess + trust * (seen[step] - guess)
+  unsure &lt;- (1 - trust) * unsure
+  filtered[step] &lt;- guess
+}
+
+# 平均差多少：直接看觀測，和濾波以後
+mean(abs(seen - truth))
+mean(abs(filtered - truth))
+
+plot(x = seen,
+     pch = 16,
+     col = &quot;#d97a12&quot;,
+     xlab = &quot;時間&quot;,
+     ylab = &quot;位置&quot;)
+lines(x = truth, lwd = 3)
+lines(x = filtered, lwd = 3, col = &quot;#d9482b&quot;)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="f4_butterfly">附錄 F4　蝴蝶效應</h3><p>對應正文圖 6-8。羅倫茲的三條公式。改一改起點的小數，看看能撐多久。</p><div class="webr" data-name="f4_butterfly"><div class="webr-h"><b>動手跑 R：蝴蝶效應</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="33"># 羅倫茲 1963 年的三條公式，一小步一小步往前算
+run_weather &lt;- function(start, steps) {
+  state &lt;- start
+  history &lt;- numeric(steps)
+  for (step in 1:steps) {
+    x &lt;- state[1]
+    y &lt;- state[2]
+    z &lt;- state[3]
+    move &lt;- c(10 * (y - x),
+              x * (28 - z) - y,
+              x * y - 8 * z / 3)
+    state &lt;- state + 0.005 * move
+    history[step] &lt;- state[1]
+  }
+  history
+}
+
+first &lt;- run_weather(start = c(1, 1, 20), steps = 5000)
+second &lt;- run_weather(start = c(1.001, 1, 20), steps = 5000)
+
+plot(x = first,
+     type = &quot;l&quot;,
+     lwd = 2,
+     col = &quot;#2e6fe0&quot;,
+     xlab = &quot;時間&quot;,
+     ylab = &quot;天氣&quot;)
+lines(x = second, lwd = 2, col = &quot;#d97a12&quot;)
+
+# 第一次差到 3 以上，是第幾步？
+which(abs(first - second) &gt; 3)[1]</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="f6_brier">附錄 F5　替預報員打分數</h3><p>對應正文圖 6-10。老實說出機率的人，分數最低，也就是最好。</p><div class="webr" data-name="f6_brier"><div class="webr-h"><b>動手跑 R：替預報員打分數</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="19"># 模擬 1000 天：老天爺心裡有一個機率，再決定下不下雨
+set.seed(1950)
+real_chance &lt;- sample(x = c(0.05, 0.2, 0.5, 0.9),
+                      size = 1000,
+                      replace = TRUE)
+rained &lt;- rbinom(n = 1000, size = 1, prob = real_chance)
+
+# 布萊爾分數：說的機率和結果的差，平方再平均
+give_score &lt;- function(said) {
+  mean((said - rained)^2)
+}
+
+# 老實人、每天說平均的人、天天說死的人
+give_score(said = real_chance)
+give_score(said = mean(rained))
+give_score(said = as.numeric(real_chance &gt;= 0.5))</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="f5_strike">附錄 F6　我家碰到的機會</h3><p>對應正文圖 6-16。放出一千個可能的颱風，數一數有幾個到過我家附近。</p><div class="webr" data-name="f5_strike"><div class="webr-h"><b>動手跑 R：我家碰到的機會</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="24"># 模擬 1000 個可能的颱風：每天往西 300 公里、往北 100 公里
+# 每一個都帶著自己的誤差
+set.seed(2024)
+drift_west &lt;- rnorm(n = 1000, mean = 300, sd = 60)
+drift_north &lt;- rnorm(n = 1000, mean = 100, sd = 60)
+
+# 我家在颱風現在位置的西邊 700 公里、北邊 300 公里
+home_west &lt;- 700
+home_north &lt;- 300
+closest &lt;- rep(Inf, times = 1000)
+
+# 三天之內，每兩小時看一次離我家多近
+for (day in seq(from = 0, to = 3, by = 1 / 12)) {
+  gap_west &lt;- day * drift_west - home_west
+  gap_north &lt;- day * drift_north - home_north
+  gap &lt;- sqrt(gap_west^2 + gap_north^2)
+  closest &lt;- pmin(closest, gap)
+}
+
+# 中心到過 200 公里以內的，占多少？
+mean(closest &lt; 200)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h2 class="gen-title">第七站　颱風轉台了嗎？</h2><h3 id="g1_count">附錄 G1　從哪一年算起？</h3><p>對應正文圖 7-2。真實的 69 年紀錄。改一改年份，看平均怎麼變。</p><div class="webr" data-name="g1_count"><div class="webr-h"><b>動手跑 R：從哪一年算起？</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="27"># 真實資料：1958 到 2026 年，每年侵襲臺灣的颱風個數
+# 資料：中央氣象署颱風資料庫
+hits &lt;- scan(text = &quot;
+2 6 5 6 5 2 0 3 4 4 3 4 1 4 1 2 3 3 1 3 3 2 3 5 3
+2 5 5 4 4 1 1 5 3 3 1 6 4 3 2 5 2 5 7 2 3 5 4 4 5
+4 3 3 1 3 5 2 2 3 2 1 3 1 1 1 4 3 4 2&quot;,
+             quiet = TRUE)
+year &lt;- 1958:2026
+
+# 換一個起點，平均就換一個故事
+mean(hits[year &gt;= 1970 &amp; year &lt;= 1979])
+mean(hits[year &gt;= 2000 &amp; year &lt;= 2009])
+mean(hits[year &gt;= 2014 &amp; year &lt;= 2022])
+mean(hits[year &gt;= 2023])
+
+lately &lt;- year &gt;= 2014 &amp; year &lt;= 2022
+shade &lt;- ifelse(test = lately,
+                yes = &quot;#d9482b&quot;,
+                no = &quot;#7da7dc&quot;)
+barplot(height = hits,
+        names.arg = year,
+        col = shade,
+        border = NA,
+        ylab = &quot;侵臺颱風個數&quot;)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="g2_luck">附錄 G2　五千個假的臺灣</h3><p>對應正文圖 7-8。正文造了四萬個，這裡造五千個，答案差不多。</p><div class="webr" data-name="g2_luck"><div class="webr-h"><b>動手跑 R：五千個假的臺灣</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="37"># 真實資料：1958 到 2026 年，每年侵襲臺灣的颱風個數
+# 資料：中央氣象署颱風資料庫
+hits &lt;- scan(text = &quot;
+2 6 5 6 5 2 0 3 4 4 3 4 1 4 1 2 3 3 1 3 3 2 3 5 3
+2 5 5 4 4 1 1 5 3 3 1 6 4 3 2 5 2 5 7 2 3 5 4 4 5
+4 3 3 1 3 5 2 2 3 2 1 3 1 1 1 4 3 4 2&quot;,
+             quiet = TRUE)
+year &lt;- 1958:2026
+
+# 任何連續九年的總和，最少是多少？
+quietest &lt;- function(count) {
+  running &lt;- cumsum(c(0, count))
+  min(diff(running, lag = 9))
+}
+real &lt;- quietest(count = hits)
+real
+
+# 五千個假的臺灣：每年平均都一樣，純粹抽籤
+set.seed(2014)
+make_taiwan &lt;- function(run) {
+  quietest(count = rpois(n = 69, lambda = mean(hits)))
+}
+fake &lt;- sapply(X = 1:5000, FUN = make_taiwan)
+
+# 有多少個假臺灣，跟真的一樣冷清，或更冷清？
+mean(fake &lt;= real)
+hist(x = fake,
+     breaks = 20,
+     col = &quot;#a9cbee&quot;,
+     border = &quot;white&quot;,
+     xlab = &quot;最冷清的九年有幾個颱風&quot;,
+     ylab = &quot;次數&quot;,
+     main = &quot;紅線是真實的臺灣&quot;)
+abline(v = real, col = &quot;#d9482b&quot;, lwd = 4)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="g3_change">附錄 G3　切一刀</h3><p>對應正文圖 7-13。同一份資料，從 1958 年看起和從 2000 年看起，結論不同。</p><div class="webr" data-name="g3_change"><div class="webr-h"><b>動手跑 R：切一刀</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="33"># 真實資料：1958 到 2026 年，每年侵襲臺灣的颱風個數
+# 資料：中央氣象署颱風資料庫
+hits &lt;- scan(text = &quot;
+2 6 5 6 5 2 0 3 4 4 3 4 1 4 1 2 3 3 1 3 3 2 3 5 3
+2 5 5 4 4 1 1 5 3 3 1 6 4 3 2 5 2 5 7 2 3 5 4 4 5
+4 3 3 1 3 5 2 2 3 2 1 3 1 1 1 4 3 4 2&quot;,
+             quiet = TRUE)
+year &lt;- 1958:2026
+
+# 培提特的辦法：每一年都切切看，前後差最多的是哪一刀
+find_cut &lt;- function(count) {
+  size &lt;- length(count)
+  higher &lt;- sign(outer(X = count, Y = count, FUN = &quot;-&quot;))
+  cut_here &lt;- function(k) {
+    sum(higher[1:k, (k + 1):size])
+  }
+  gap &lt;- abs(sapply(X = 1:(size - 1), FUN = cut_here))
+  chance &lt;- 2 * exp(-6 * max(gap)^2 / (size^3 + size^2))
+  c(place = which.max(gap), chance = min(chance, 1))
+}
+
+# 從 1958 年看起
+whole &lt;- find_cut(count = hits)
+year[whole[&quot;place&quot;]]
+round(x = whole[&quot;chance&quot;], digits = 2)
+
+# 只從 2000 年看起
+recent &lt;- find_cut(count = hits[year &gt;= 2000])
+1999 + recent[[&quot;place&quot;]]
+round(x = recent[&quot;chance&quot;], digits = 2)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="g4_extreme">附錄 G4　一百年一次的風</h3><p>對應正文圖 7-16。這裡用最簡單的岡貝爾分布，正文用比較有彈性的模型，所以猜的數字不同。模型一換，答案就換，這正是要小心的地方。</p><div class="webr" data-name="g4_extreme"><div class="webr-h"><b>動手跑 R：一百年一次的風</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="21"># 真實資料：1977–2025 年，中心在臺灣 200 公里內的颱風
+# 每年最大的風速，公尺／秒（日本氣象廳估計；2022 年沒有）
+wind &lt;- scan(text = &quot;
+56.6 41.2 54.0 51.4 36.0 51.4 56.6 41.2 43.7 43.7
+41.2 33.4 41.2 41.2 48.9 30.9 41.2 48.9 43.7 48.9
+38.6 46.3 36.0 56.6 38.6 25.7 41.2 41.2 48.9 54.0
+54.0 56.6 38.6 48.9 33.4 41.2 51.4 36.0 56.6 59.2
+41.2 43.7 38.6 36.0 56.6 54.0 54.0 41.2&quot;,
+             quiet = TRUE)
+
+# 岡貝爾分布：由平均和標準差算出位置與寬度
+width &lt;- sd(wind) * sqrt(6) / pi
+centre &lt;- mean(wind) - 0.5772 * width
+
+# 平均幾年碰到一次，風有多大？
+years &lt;- c(2, 10, 50, 100)
+level &lt;- centre - width * log(-log(1 - 1 / years))
+data.frame(years, level = round(level))</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3 id="g5_two_worlds">附錄 G5　兩個世界</h3><p>對應正文圖 7-17。示意。平均只移動一點點，極端的事就多很多。</p><div class="webr" data-name="g5_two_worlds"><div class="webr-h"><b>動手跑 R：兩個世界</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" rows="18"># 示意：兩個世界的三天雨量，差別只有一點點
+set.seed(2003)
+make_rain &lt;- function(centre, width) {
+  centre - width * log(-log(runif(n = 100000)))
+}
+without &lt;- make_rain(centre = 230, width = 52)
+now &lt;- make_rain(centre = 254, width = 57)
+
+# 超過 420 毫米的大雨，機會各是多少？
+mean(without &gt; 420)
+mean(now &gt; 420)
+
+# 平均只多一成，極端的事卻多了一倍
+mean(now) / mean(without)
+mean(now &gt; 420) / mean(without &gt; 420)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div></main>
+<footer class="foot">彬彬公益出版社・<span class="nowrap">《時空統計學的進化之旅》</span>初稿（2026 年 12 月）・文字 CC BY-NC-SA 4.0，程式 MIT</footer><script>
+// 《敘述統計學的進化之旅》webR 執行器：按下「執行」才下載並啟動 R（webR 0.6.0）
+const WEBR_URL = 'https://webr.r-wasm.org/v0.6.0/webr.mjs';
+let webR = null, booting = null;
+
+async function boot(say) {
+  if (webR) return webR;
+  if (!booting) {
+    booting = (async () => {
+      say('第一次啟動 R，正在下載（約數十 MB，只需一次）…');
+      const { WebR, ChannelType } = await import(WEBR_URL);
+      const w = new WebR({ channelType: ChannelType.PostMessage });
+      await w.init();
+      webR = w;
+      return w;
+    })();
+  }
+  return booting;
+}
+
+async function runR(code, outEl, plotEl, say) {
+  const w = await boot(say);
+  say('R 執行中…');
+  const shelter = await new w.Shelter();
+  try {
+    const width = Math.min(900, Math.max(480, plotEl.clientWidth || 720));
+    const cap = await shelter.captureR(code, {
+      withAutoprint: true, captureStreams: true, captureConditions: false,
+      captureGraphics: { width, height: Math.round(width * 0.62) },
+    });
+    const text = cap.output.map(o => (o.type === 'stderr' ? '⚠ ' : '') + o.data).join('\n');
+    outEl.textContent = text; outEl.hidden = !text;
+    plotEl.innerHTML = '';
+    for (const img of cap.images) {
+      const c = document.createElement('canvas');
+      c.width = img.width; c.height = img.height;
+      c.getContext('2d').drawImage(img, 0, 0);
+      plotEl.appendChild(c);
+    }
+    say('完成。可以改程式再按一次。');
+  } catch (e) {
+    outEl.hidden = false; outEl.textContent = '錯誤：' + (e.message || e);
+    say('出錯了，看看下方訊息，或按「還原」。');
+  } finally {
+    await shelter.purge();
+  }
+}
+
+for (const box of document.querySelectorAll('.webr')) {
+  const status = box.querySelector('.webr-s');
+  const say = t => { status.textContent = t; };
+  const out = box.querySelector('.webr-o');
+  const plots = box.querySelector('.webr-p');
+  const ta = box.querySelector('textarea');
+  if (ta) {
+    const original = ta.value;
+    const run = box.querySelector('.run');
+    run.addEventListener('click', async () => {
+      run.disabled = true;
+      try { await runR(ta.value, out, plots, say); } catch (e) { say('R 無法啟動：' + (e.message || e) + '（需要網路）'); }
+      run.disabled = false;
+    });
+    box.querySelector('.reset').addEventListener('click', () => { ta.value = original; });
+  }
+  const sl = box.querySelector('input[type=range]');
+  if (sl) {
+    const o = box.querySelector('output');
+    const draw = async () => {
+      o.textContent = sl.value;
+      const code = `set.seed(1)
+y <- c(rnorm(150, 160, 6), rnorm(150, 175, 6))
+h <- ${Number(sl.value)}
+hist(y, breaks = seq(floor(min(y)), ceiling(max(y)) + h, by = h),
+     col = "#9fc3ee", border = "white",
+     main = paste0("組寬 ", h, " 公分"), xlab = "身高（公分）", ylab = "人數")`;
+      try { await runR(code, out, plots, say); } catch (e) { say('R 無法啟動：' + (e.message || e) + '（需要網路）'); }
+    };
+    sl.addEventListener('input', () => { o.textContent = sl.value; });
+    sl.addEventListener('change', draw);
+    say('拖動滑桿後放開，R 就會重畫');
+  }
+}
+
+</script></body></html>
