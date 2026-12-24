@@ -82,67 +82,67 @@
  {
   "id": "ww-crosstab",
   "title": "列聯表分析",
-  "zip_bytes": 354283
+  "zip_bytes": 354289
+ },
+ {
+  "id": "ww-crosstab-1",
+  "title": "列聯表分析（入門版）",
+  "zip_bytes": 325678
+ },
+ {
+  "id": "ww-crosstab-3",
+  "title": "列聯表分析（進階版）",
+  "zip_bytes": 344935
  },
  {
   "id": "ww-anova",
   "title": "變異數分析",
-  "zip_bytes": 370366
+  "zip_bytes": 371473
+ },
+ {
+  "id": "ww-anova-1",
+  "title": "變異數分析（入門版）",
+  "zip_bytes": 367069
+ },
+ {
+  "id": "ww-anova-3",
+  "title": "變異數分析（進階版）",
+  "zip_bytes": 360989
  },
  {
   "id": "ww-corr",
   "title": "相關分析",
-  "zip_bytes": 336297
+  "zip_bytes": 336644
+ },
+ {
+  "id": "ww-corr-1",
+  "title": "相關分析（入門版）",
+  "zip_bytes": 276688
+ },
+ {
+  "id": "ww-corr-3",
+  "title": "相關分析（進階版）",
+  "zip_bytes": 303920
  },
  {
   "id": "ww-reg",
   "title": "簡單線性迴歸分析",
-  "zip_bytes": 331567
+  "zip_bytes": 331061
+ },
+ {
+  "id": "ww-reg-1",
+  "title": "簡單線性迴歸分析（入門版）",
+  "zip_bytes": 280301
+ },
+ {
+  "id": "ww-reg-3",
+  "title": "簡單線性迴歸分析（進階版）",
+  "zip_bytes": 297412
  },
  {
   "id": "mindiao",
   "title": "怎麼辦當大家都不懂民調",
   "zip_bytes": 369310
- },
- {
-  "id": "ww-crosstab-1",
-  "title": "列聯表分析（入門版）",
-  "zip_bytes": 325452
- },
- {
-  "id": "ww-crosstab-3",
-  "title": "列聯表分析（進階版）",
-  "zip_bytes": 344458
- },
- {
-  "id": "ww-anova-1",
-  "title": "變異數分析（入門版）",
-  "zip_bytes": 366405
- },
- {
-  "id": "ww-anova-3",
-  "title": "變異數分析（進階版）",
-  "zip_bytes": 360323
- },
- {
-  "id": "ww-corr-1",
-  "title": "相關分析（入門版）",
-  "zip_bytes": 276263
- },
- {
-  "id": "ww-corr-3",
-  "title": "相關分析（進階版）",
-  "zip_bytes": 303629
- },
- {
-  "id": "ww-reg-1",
-  "title": "簡單線性迴歸分析（入門版）",
-  "zip_bytes": 280085
- },
- {
-  "id": "ww-reg-3",
-  "title": "簡單線性迴歸分析（進階版）",
-  "zip_bytes": 296922
  },
  {
   "id": "youlechang",
