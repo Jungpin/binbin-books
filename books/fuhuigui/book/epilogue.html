@@ -1,0 +1,210 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>該聽誰的？｜眾說紛紜的複迴歸分析</title>
+<style>:root{--bg:#fbf8f2;--fg:#1f2a37;--muted:#667085;--card:#fff;--line:#e7e1d6;--accent:#1d5fd1;--sky:#5cc2ff;--sun:#ffcd3c;--coral:#ff6b5a;--grass:#4fae3a;--soft:#f3efe6;--code:#f4f1ea}
+@media (prefers-color-scheme:dark){:root{--bg:#14171c;--fg:#e6e8eb;--muted:#9aa4b2;--card:#1c2128;--line:#2d343e;--accent:#84adff;--soft:#20262e;--code:#20262e}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.8 -apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+a{color:var(--accent)}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:10px 20px;background:var(--card);border-bottom:1px solid var(--line)}
+.bar .brand{font-weight:800;text-decoration:none;color:var(--fg);flex:1;white-space:nowrap}
+.bar nav{display:flex;gap:14px;font-size:15px;flex-wrap:wrap}
+.bar nav a{text-decoration:none;color:var(--muted)}
+.bar nav a:hover{color:var(--accent)}
+.wrap{max-width:780px;margin:0 auto;padding:28px 20px 56px}
+h1{font-size:32px;line-height:1.3;margin:4px 0 12px;font-family:"Noto Serif TC","Songti TC","PMingLiU",serif}
+h2{font-size:22px;line-height:1.4;margin:40px 0 10px;padding-top:12px;border-top:1px solid var(--line)}
+.box h2{border:0;margin-top:0;padding-top:0}
+.box>h3:first-child{margin-top:0}
+h3{font-size:18px;margin:18px 0 6px}
+.kicker{color:var(--coral);font-weight:800;letter-spacing:.08em;margin:0;font-size:14px}
+.lead{font-size:19px;color:var(--fg);opacity:.9}
+.sub{color:var(--muted);font-size:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:18px 0}
+.box.cox{border-left:5px solid var(--sun)}
+.box.goals{border-left:5px solid var(--sky)}
+.ask{font-weight:700;margin-bottom:0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0;background:var(--card)}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600}
+.scroll{overflow-x:auto}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:14px;line-height:1.55}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+blockquote{margin:10px 0;padding:6px 14px;border-left:4px solid var(--line);color:var(--muted)}
+ol,ul{padding-left:1.5em} li{margin:4px 0}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.btn{display:inline-block;font-weight:700;font-size:16px;text-decoration:none;border-radius:999px;padding:9px 18px;background:var(--accent);color:#fff}
+.btn.alt{background:var(--card);color:var(--accent);border:1px solid var(--line)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line)}
+.toc{list-style:none;padding:0;margin:0}
+.toc a{display:flex;gap:14px;align-items:center;padding:10px 12px;border-radius:12px;text-decoration:none;color:var(--fg)}
+.toc a:hover{background:var(--card)}
+.toc .n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--sky);color:#fff;font-weight:800;display:grid;place-items:center}
+.toc small{display:block;color:var(--muted);font-size:13px}
+.foot{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40px;border-top:1px solid var(--line)}
+/* cover */
+.hero{background:linear-gradient(180deg,#5cc2ff 0%,#c9ecff 70%,#fbf8f2 100%);color:#17324d;padding:56px 20px 40px}
+@media (prefers-color-scheme:dark){.hero{background:linear-gradient(180deg,#1b4f7a 0%,#14171c 100%);color:#e6e8eb}}
+.hero .in{max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 260px;gap:32px;align-items:center}
+@media (max-width:720px){.hero .in{grid-template-columns:1fr}.hero .cover{max-width:220px}}
+.hero h1{font-size:44px;margin:6px 0}
+.hero .pub{font-weight:800;letter-spacing:.1em;font-size:14px}
+.cover{aspect-ratio:3/4;border-radius:6px 14px 14px 6px;background:#fffdf6;box-shadow:0 18px 40px #17324d40, inset 8px 0 0 #ffcd3c;padding:22px 20px;display:flex;flex-direction:column;color:#17324d}
+.cover .ct{font:800 26px/1.25 "Noto Serif TC",serif;margin-top:8px}
+.cover .cs{font-size:13px;color:#4f6a83;margin-top:6px}
+.cover svg{margin-top:auto}
+.cover .cp{font-size:12px;font-weight:700;letter-spacing:.1em;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:16px 0}
+.grid .box{margin:0}
+.stat{font-size:34px;font-weight:800;color:var(--accent);line-height:1.2}
+.wide{max-width:960px}
+@media print{.bar,.links,.pager{display:none}body{background:#fff;font-size:12pt}.box{break-inside:avoid}.hero{padding:20px}}
+.hero .subt{font:700 24px/1.3 "Noto Serif TC","Songti TC",serif;margin:0 0 10px}
+.cover .ct+.cs{font-size:16px;font-weight:700;color:#17324d}
+/* 字裡藏數：彬彬公益出版社固定藍色系 */
+.hero{background:linear-gradient(180deg,#9fd3f5 0%,#d9eefb 70%,#fbf8f2 100%)}
+.cover{box-shadow:0 18px 40px #17324d40, inset 8px 0 0 #5cc2ff}
+.toc .zi-n{font:800 20px/1 "Noto Serif TC","Songti TC","PMingLiU",serif}
+h1 .zi-big{display:inline-grid;place-items:center;width:1.6em;height:1.6em;margin-right:.35em;border:3px solid var(--accent);border-radius:8px;color:var(--accent);font-size:1.15em;vertical-align:middle}
+.box.trick{border-left:5px solid var(--sky);background:var(--soft)}
+.box.card p:first-child{margin-top:0}
+.box.card b{color:var(--accent);font-size:18px}
+figure{margin:18px 0;text-align:center}
+figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+figcaption{font-size:14px;color:var(--muted);text-align:left;margin-top:6px}
+.zi-chip{display:inline-grid;place-items:center;width:44px;height:44px;margin:4px 6px 4px 0;border-radius:10px;border:2px solid var(--accent);color:var(--accent);text-decoration:none;font:800 22px/1 "Noto Serif TC","Songti TC","PMingLiU",serif}
+.zi-chip:hover{background:var(--accent);color:#fff}
+.nowrap{white-space:nowrap}
+.hero .subt.nowrap{font-size:clamp(16px,5.2vw,24px)}
+.cover .cs.nowrap{font-size:clamp(11px,3.6vw,15px);letter-spacing:0}
+/* 敘述統計學的進化之旅：矩形圖、webR 方塊 */
+figure.rect .fig{border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px;overflow-x:auto}
+figure.rect svg{display:block;width:100%;height:auto;min-width:520px}
+table.num td{text-align:right;font-variant-numeric:tabular-nums}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.webr{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:14px;padding:14px 16px;margin:20px 0}
+.webr-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin-bottom:8px}
+.webr-s{color:var(--muted);font-size:13px}
+.webr textarea{width:100%;font:13.5px/1.55 ui-monospace,Consolas,monospace;background:var(--code);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical;tab-size:2}
+.webr-b{display:flex;gap:8px;margin:8px 0}
+.webr button{font:700 15px/1 inherit;border:0;border-radius:999px;padding:9px 18px;background:var(--accent);color:#fff;cursor:pointer}
+.webr button.alt{background:var(--card);color:var(--accent);border:1px solid var(--line)}
+.webr button:disabled{opacity:.5;cursor:wait}
+.webr-o{margin:8px 0 0;max-height:260px}
+.webr-p canvas{display:block;max-width:100%;height:auto;margin-top:10px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.webr .sl{display:flex;align-items:center;gap:10px;font-weight:700}
+.webr .sl input{flex:1;max-width:320px}
+td.ok{color:#2c7a3f;font-weight:700;white-space:nowrap} td.todo{color:#b54708;font-weight:700}
+.toc a.dim{opacity:.55;pointer-events:none}
+.box.trick b{color:var(--accent)}
+/* 族譜後代卡 */
+.heir{border:1px solid var(--line);border-top:6px solid var(--c);border-radius:16px;padding:14px 18px 6px;margin:22px 0;background:var(--card)}
+.heir-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.heir-h h3{margin:0;font-size:22px;color:var(--c)}
+.heir .gen{background:var(--c);color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px}
+.heir .yr{color:var(--muted);font-size:14px}
+.heir dl{margin:8px 0}
+.heir dt{font-weight:800;color:var(--c);margin-top:10px}
+.heir dd{margin:2px 0 0}
+.heir dd i{font-style:italic}
+h3.gen-title{font-size:20px;margin-top:30px;padding:6px 12px;border-left:6px solid var(--accent);background:var(--soft);border-radius:6px}
+/* 2026-12-17 新書名：副標 16 字，封面卡片內不換行也不溢出 */
+.cover .ct+.cs.nowrap{font-size:12.5px;letter-spacing:-.02em}
+.cover .ct{font-size:24px}
+.hero .cover{max-width:260px}
+/* 2026-12-17 使用者：主標「敘述統計學的進化之旅」任何地方都不換行 */
+.hero h1.nowrap{font-size:clamp(26px,8.4vw,44px)}
+.cover .ct.nowrap{font-size:21px;letter-spacing:-.01em}
+.bar{flex-wrap:wrap}
+@media (max-width:480px){.bar .brand{font-size:15px}}
+.bar .brand{flex:1 0 auto}
+/* 推論統計學的進化之旅：書皮圖與目錄頁 */
+.hero{color:#17324d}
+.hero .coverimg{width:100%;max-width:260px;height:auto;display:block;border-radius:6px;box-shadow:0 18px 40px #17324d40}
+@media (max-width:720px){.hero .coverimg{max-width:200px}}
+h1.nowrap{font-size:clamp(22px,7vw,32px)}
+.st{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:18px 0}
+.st-h{display:flex;gap:14px;align-items:center}
+.st-h .n{flex:none;width:44px;height:44px;border-radius:50%;background:#1d4f91;color:#fff;font-weight:800;font-size:20px;display:grid;place-items:center}
+.st h2{border:0;margin:0;padding:0}
+.st .q{color:var(--accent);font-weight:700;margin:0}
+.st dl{display:grid;grid-template-columns:4.5em 1fr;gap:6px 12px;margin:12px 0 0}
+.st dt{color:var(--muted);font-weight:700}
+.st dd{margin:0}
+@media (max-width:480px){.st dl{grid-template-columns:1fr;gap:0}.st dd{margin-bottom:8px}}
+/* 讓敘述統計學自說自話：統計量開場 */
+.say{position:relative;background:#e8f1fd;color:#17324d;border-radius:18px;padding:18px 22px 10px;margin:30px 0 26px}
+.say .who{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:#1d4f91;margin:0 0 6px}
+.say .face{flex:none;width:44px;height:44px;border-radius:50%;background:#1d4f91;color:#fff;display:grid;place-items:center;font:700 23px/1 Georgia,"Times New Roman",serif}
+.say p{margin:0 0 12px}
+.me{font-weight:800;color:var(--muted);font-size:14px;letter-spacing:.06em;margin:0 0 -6px}
+.next{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;color:var(--muted)}
+@media (prefers-color-scheme:dark){.say{background:#1b2b40;color:#e6e8eb}.say .who{color:#a9c8ff}}
+.fig svg{min-width:0!important;width:100%;height:auto}
+.title{white-space:nowrap;font-size:clamp(22px,6.6vw,40px)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin:28px 0 8px;font-weight:700}
+.pager .fwd{margin-left:auto}
+.toc{list-style:none;padding:0;margin:26px 0}
+.toc a{display:flex;gap:16px;padding:13px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.toc span{flex:none;width:4em;color:var(--muted)}
+.line b{display:block;color:#1d4f91;font-size:15px}
+@media (prefers-color-scheme:dark){.line b{color:#a9c8ff}}
+/* 眾說紛紜的複迴歸分析：變數名牌、名片、小表格 */
+.say .who small.kind{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-top:1px}
+.vcard{border:2px solid #1d4f91;border-radius:14px;background:var(--card);padding:12px 18px;margin:22px 0}
+.vcard .vh{margin:0 0 6px;font-size:14px;font-weight:800;color:#1d4f91}
+.vcard dl{display:grid;grid-template-columns:5em 1fr;gap:4px 10px;margin:0}
+.vcard dt{color:var(--muted)}
+.vcard dd{margin:0}
+.vtab{width:100%;border-collapse:collapse;margin:22px 0 6px;background:var(--card);font-size:16px}
+.vtab th,.vtab td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:right}
+.vtab th,.vtab td{white-space:nowrap}
+.vtab td:first-child{white-space:normal}
+section[id]{scroll-margin-top:60px}
+.vtab th:first-child,.vtab td:first-child{text-align:left}
+.vtab thead th{color:#1d4f91;border-bottom:2px solid #1d4f91;vertical-align:bottom}
+.vcap{font-size:14px;color:var(--muted);margin:0 0 22px}
+@media (max-width:480px){.vtab{font-size:14px}.vtab th,.vtab td{padding:8px 5px}}
+@media (prefers-color-scheme:dark){.vcard{border-color:#a9c8ff}.vcard .vh,.vtab thead th{color:#a9c8ff}.vtab thead th{border-color:#a9c8ff}}
+.vtab.left th,.vtab.left td{text-align:left;white-space:normal}
+.vtab.left td:first-child{white-space:nowrap}
+.vtab.wordy td:first-child{white-space:normal}
+.wrap ol:not(.toc) li{margin:8px 0}
+.coverimg{display:block;width:100%;max-width:300px;height:auto;margin:28px auto;border-radius:6px;box-shadow:0 14px 34px #17324d40}
+</style></head><body>
+<header class="bar"><a class="brand" href="../index.html">眾說紛紜的複迴歸分析</a><nav><a href="../index.html">目錄</a></nav></header>
+<main class="wrap"><p class="kicker">尾聲</p><h1>該聽誰的？</h1>
+<p>十個變數都回去了。椅子還沒有收，桌上留著 32 輛車的名單。</p>
+<p>該聽誰的？我想了很久，答案是：先看你要問什麼。</p>
+
+<h2>三種問題，三種聽法</h2>
+<p><b>你只想猜得準。</b>有一輛新車，你想知道它一公升大概可以跑幾公里。那就聽整組人的，不必計較功勞歸誰。只是人不要請太多，請完以後，記得拿沒看過的車子來考。</p>
+<p><b>你想知道誰跟結果有關。</b>那就要看在場的有誰。同一個變數，旁邊換了人，說的話就不一樣。報告的時候，不能只說它講了什麼，也要說那天請了誰。</p>
+<p><b>你想知道改變它會怎麼樣。</b>把車子變輕，真的會省油嗎？多給學校經費，成績真的會變好嗎？這是最難的一種。光是把資料找來開會，開 1,023 場也回答不了，因為沒有來的人，你永遠問不到。要回答這種問題，得回到資料是怎麼來的，最好能夠親手做實驗。</p>
+<p>很多爭吵，是因為問的是第三種問題，用的卻是第一種答案。</p>
+
+<h2>一百多年前的一個註腳</h2>
+<p>複迴歸剛開始被拿來研究社會問題，就碰上了這件事。</p>
+<p>1899 年，英國統計學家尤爾想弄清楚，英國的貧窮人口為什麼有增有減。他請了三個變數坐在一起：政府發救濟的方式、老年人口的比例、人口的多寡。算完以後，他寫下結論，說貧窮的變化有多少是「由於」救濟方式的改變。</p>
+<p>然後，他在註腳裡補了一句話，大意是：嚴格地說，「由於」應該讀成「與它有關」。</p>
+<p>我很喜歡這個註腳。正文裡，他和我們一樣，忍不住想說出原因。寫到最後，他還是老老實實停下來，把話收回去一點。</p>
+<p>一百多年過去，算得比他快的電腦，到處都是。肯補這一句話的人，還是不多。</p>
+
+<h2>下次再聽到的時候</h2>
+<p>以後你在新聞裡，會繼續聽到「排除其他因素之後」這句話。可以在心裡問它三個問題：</p>
+<ol>
+<li>你想回答的，是哪一種問題？</li>
+<li>你請了誰？還有誰沒有被請來？</li>
+<li>換個座位、換一批資料，你還會這樣說嗎？</li>
+</ol>
+<p>三個都答得出來的，值得坐下來慢慢聽。</p>
+
+<h2>關燈以前</h2>
+<p>我把名單收起來的時候，又找了一次 Accord。當然還是沒有。</p>
+<p>那條線是 32 輛 1973、74 年的車子畫出來的。我的 Accord 是 1996 年的，中間隔了二十多年，引擎早就不一樣了。如果有人拿這條線來猜我的車一公升跑幾公里，我會請他先靠邊停車。</p>
+<p>這些變數說的話，只對坐在這間屋子裡的車子負責。走出這扇門，就要重新問過。</p>
+<p>車重是最後一個走的。它在門口回頭問我：</p>
+<section class="say"><p class="who"><span class="face">重</span>「車重」說</p><p>說真的，你到底相不相信我？</p></section>
+<p class="me">我接著說</p>
+<p>相信啊。只是下次來，記得帶別人一起來。</p>
+<nav class="pager"><a href="ch08.html">← 第八章</a><a class="fwd" href="appendix.html">附錄 →</a></nav></main>
+<footer class="foot">吳榮彬 著・彬彬公益出版社<br>初稿・2026 年 12 月 24 日。資料出處見附錄。</footer></body></html>

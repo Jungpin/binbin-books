@@ -1,0 +1,214 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>我什麼都不懂，也有貢獻｜眾說紛紜的複迴歸分析</title>
+<style>:root{--bg:#fbf8f2;--fg:#1f2a37;--muted:#667085;--card:#fff;--line:#e7e1d6;--accent:#1d5fd1;--sky:#5cc2ff;--sun:#ffcd3c;--coral:#ff6b5a;--grass:#4fae3a;--soft:#f3efe6;--code:#f4f1ea}
+@media (prefers-color-scheme:dark){:root{--bg:#14171c;--fg:#e6e8eb;--muted:#9aa4b2;--card:#1c2128;--line:#2d343e;--accent:#84adff;--soft:#20262e;--code:#20262e}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.8 -apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+a{color:var(--accent)}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:10px 20px;background:var(--card);border-bottom:1px solid var(--line)}
+.bar .brand{font-weight:800;text-decoration:none;color:var(--fg);flex:1;white-space:nowrap}
+.bar nav{display:flex;gap:14px;font-size:15px;flex-wrap:wrap}
+.bar nav a{text-decoration:none;color:var(--muted)}
+.bar nav a:hover{color:var(--accent)}
+.wrap{max-width:780px;margin:0 auto;padding:28px 20px 56px}
+h1{font-size:32px;line-height:1.3;margin:4px 0 12px;font-family:"Noto Serif TC","Songti TC","PMingLiU",serif}
+h2{font-size:22px;line-height:1.4;margin:40px 0 10px;padding-top:12px;border-top:1px solid var(--line)}
+.box h2{border:0;margin-top:0;padding-top:0}
+.box>h3:first-child{margin-top:0}
+h3{font-size:18px;margin:18px 0 6px}
+.kicker{color:var(--coral);font-weight:800;letter-spacing:.08em;margin:0;font-size:14px}
+.lead{font-size:19px;color:var(--fg);opacity:.9}
+.sub{color:var(--muted);font-size:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:18px 0}
+.box.cox{border-left:5px solid var(--sun)}
+.box.goals{border-left:5px solid var(--sky)}
+.ask{font-weight:700;margin-bottom:0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0;background:var(--card)}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600}
+.scroll{overflow-x:auto}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:14px;line-height:1.55}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+blockquote{margin:10px 0;padding:6px 14px;border-left:4px solid var(--line);color:var(--muted)}
+ol,ul{padding-left:1.5em} li{margin:4px 0}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.btn{display:inline-block;font-weight:700;font-size:16px;text-decoration:none;border-radius:999px;padding:9px 18px;background:var(--accent);color:#fff}
+.btn.alt{background:var(--card);color:var(--accent);border:1px solid var(--line)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line)}
+.toc{list-style:none;padding:0;margin:0}
+.toc a{display:flex;gap:14px;align-items:center;padding:10px 12px;border-radius:12px;text-decoration:none;color:var(--fg)}
+.toc a:hover{background:var(--card)}
+.toc .n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--sky);color:#fff;font-weight:800;display:grid;place-items:center}
+.toc small{display:block;color:var(--muted);font-size:13px}
+.foot{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40px;border-top:1px solid var(--line)}
+/* cover */
+.hero{background:linear-gradient(180deg,#5cc2ff 0%,#c9ecff 70%,#fbf8f2 100%);color:#17324d;padding:56px 20px 40px}
+@media (prefers-color-scheme:dark){.hero{background:linear-gradient(180deg,#1b4f7a 0%,#14171c 100%);color:#e6e8eb}}
+.hero .in{max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 260px;gap:32px;align-items:center}
+@media (max-width:720px){.hero .in{grid-template-columns:1fr}.hero .cover{max-width:220px}}
+.hero h1{font-size:44px;margin:6px 0}
+.hero .pub{font-weight:800;letter-spacing:.1em;font-size:14px}
+.cover{aspect-ratio:3/4;border-radius:6px 14px 14px 6px;background:#fffdf6;box-shadow:0 18px 40px #17324d40, inset 8px 0 0 #ffcd3c;padding:22px 20px;display:flex;flex-direction:column;color:#17324d}
+.cover .ct{font:800 26px/1.25 "Noto Serif TC",serif;margin-top:8px}
+.cover .cs{font-size:13px;color:#4f6a83;margin-top:6px}
+.cover svg{margin-top:auto}
+.cover .cp{font-size:12px;font-weight:700;letter-spacing:.1em;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:16px 0}
+.grid .box{margin:0}
+.stat{font-size:34px;font-weight:800;color:var(--accent);line-height:1.2}
+.wide{max-width:960px}
+@media print{.bar,.links,.pager{display:none}body{background:#fff;font-size:12pt}.box{break-inside:avoid}.hero{padding:20px}}
+.hero .subt{font:700 24px/1.3 "Noto Serif TC","Songti TC",serif;margin:0 0 10px}
+.cover .ct+.cs{font-size:16px;font-weight:700;color:#17324d}
+/* 字裡藏數：彬彬公益出版社固定藍色系 */
+.hero{background:linear-gradient(180deg,#9fd3f5 0%,#d9eefb 70%,#fbf8f2 100%)}
+.cover{box-shadow:0 18px 40px #17324d40, inset 8px 0 0 #5cc2ff}
+.toc .zi-n{font:800 20px/1 "Noto Serif TC","Songti TC","PMingLiU",serif}
+h1 .zi-big{display:inline-grid;place-items:center;width:1.6em;height:1.6em;margin-right:.35em;border:3px solid var(--accent);border-radius:8px;color:var(--accent);font-size:1.15em;vertical-align:middle}
+.box.trick{border-left:5px solid var(--sky);background:var(--soft)}
+.box.card p:first-child{margin-top:0}
+.box.card b{color:var(--accent);font-size:18px}
+figure{margin:18px 0;text-align:center}
+figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+figcaption{font-size:14px;color:var(--muted);text-align:left;margin-top:6px}
+.zi-chip{display:inline-grid;place-items:center;width:44px;height:44px;margin:4px 6px 4px 0;border-radius:10px;border:2px solid var(--accent);color:var(--accent);text-decoration:none;font:800 22px/1 "Noto Serif TC","Songti TC","PMingLiU",serif}
+.zi-chip:hover{background:var(--accent);color:#fff}
+.nowrap{white-space:nowrap}
+.hero .subt.nowrap{font-size:clamp(16px,5.2vw,24px)}
+.cover .cs.nowrap{font-size:clamp(11px,3.6vw,15px);letter-spacing:0}
+/* 敘述統計學的進化之旅：矩形圖、webR 方塊 */
+figure.rect .fig{border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px;overflow-x:auto}
+figure.rect svg{display:block;width:100%;height:auto;min-width:520px}
+table.num td{text-align:right;font-variant-numeric:tabular-nums}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.webr{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:14px;padding:14px 16px;margin:20px 0}
+.webr-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin-bottom:8px}
+.webr-s{color:var(--muted);font-size:13px}
+.webr textarea{width:100%;font:13.5px/1.55 ui-monospace,Consolas,monospace;background:var(--code);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical;tab-size:2}
+.webr-b{display:flex;gap:8px;margin:8px 0}
+.webr button{font:700 15px/1 inherit;border:0;border-radius:999px;padding:9px 18px;background:var(--accent);color:#fff;cursor:pointer}
+.webr button.alt{background:var(--card);color:var(--accent);border:1px solid var(--line)}
+.webr button:disabled{opacity:.5;cursor:wait}
+.webr-o{margin:8px 0 0;max-height:260px}
+.webr-p canvas{display:block;max-width:100%;height:auto;margin-top:10px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.webr .sl{display:flex;align-items:center;gap:10px;font-weight:700}
+.webr .sl input{flex:1;max-width:320px}
+td.ok{color:#2c7a3f;font-weight:700;white-space:nowrap} td.todo{color:#b54708;font-weight:700}
+.toc a.dim{opacity:.55;pointer-events:none}
+.box.trick b{color:var(--accent)}
+/* 族譜後代卡 */
+.heir{border:1px solid var(--line);border-top:6px solid var(--c);border-radius:16px;padding:14px 18px 6px;margin:22px 0;background:var(--card)}
+.heir-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.heir-h h3{margin:0;font-size:22px;color:var(--c)}
+.heir .gen{background:var(--c);color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px}
+.heir .yr{color:var(--muted);font-size:14px}
+.heir dl{margin:8px 0}
+.heir dt{font-weight:800;color:var(--c);margin-top:10px}
+.heir dd{margin:2px 0 0}
+.heir dd i{font-style:italic}
+h3.gen-title{font-size:20px;margin-top:30px;padding:6px 12px;border-left:6px solid var(--accent);background:var(--soft);border-radius:6px}
+/* 2026-12-17 新書名：副標 16 字，封面卡片內不換行也不溢出 */
+.cover .ct+.cs.nowrap{font-size:12.5px;letter-spacing:-.02em}
+.cover .ct{font-size:24px}
+.hero .cover{max-width:260px}
+/* 2026-12-17 使用者：主標「敘述統計學的進化之旅」任何地方都不換行 */
+.hero h1.nowrap{font-size:clamp(26px,8.4vw,44px)}
+.cover .ct.nowrap{font-size:21px;letter-spacing:-.01em}
+.bar{flex-wrap:wrap}
+@media (max-width:480px){.bar .brand{font-size:15px}}
+.bar .brand{flex:1 0 auto}
+/* 推論統計學的進化之旅：書皮圖與目錄頁 */
+.hero{color:#17324d}
+.hero .coverimg{width:100%;max-width:260px;height:auto;display:block;border-radius:6px;box-shadow:0 18px 40px #17324d40}
+@media (max-width:720px){.hero .coverimg{max-width:200px}}
+h1.nowrap{font-size:clamp(22px,7vw,32px)}
+.st{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:18px 0}
+.st-h{display:flex;gap:14px;align-items:center}
+.st-h .n{flex:none;width:44px;height:44px;border-radius:50%;background:#1d4f91;color:#fff;font-weight:800;font-size:20px;display:grid;place-items:center}
+.st h2{border:0;margin:0;padding:0}
+.st .q{color:var(--accent);font-weight:700;margin:0}
+.st dl{display:grid;grid-template-columns:4.5em 1fr;gap:6px 12px;margin:12px 0 0}
+.st dt{color:var(--muted);font-weight:700}
+.st dd{margin:0}
+@media (max-width:480px){.st dl{grid-template-columns:1fr;gap:0}.st dd{margin-bottom:8px}}
+/* 讓敘述統計學自說自話：統計量開場 */
+.say{position:relative;background:#e8f1fd;color:#17324d;border-radius:18px;padding:18px 22px 10px;margin:30px 0 26px}
+.say .who{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:#1d4f91;margin:0 0 6px}
+.say .face{flex:none;width:44px;height:44px;border-radius:50%;background:#1d4f91;color:#fff;display:grid;place-items:center;font:700 23px/1 Georgia,"Times New Roman",serif}
+.say p{margin:0 0 12px}
+.me{font-weight:800;color:var(--muted);font-size:14px;letter-spacing:.06em;margin:0 0 -6px}
+.next{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;color:var(--muted)}
+@media (prefers-color-scheme:dark){.say{background:#1b2b40;color:#e6e8eb}.say .who{color:#a9c8ff}}
+.fig svg{min-width:0!important;width:100%;height:auto}
+.title{white-space:nowrap;font-size:clamp(22px,6.6vw,40px)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin:28px 0 8px;font-weight:700}
+.pager .fwd{margin-left:auto}
+.toc{list-style:none;padding:0;margin:26px 0}
+.toc a{display:flex;gap:16px;padding:13px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.toc span{flex:none;width:4em;color:var(--muted)}
+.line b{display:block;color:#1d4f91;font-size:15px}
+@media (prefers-color-scheme:dark){.line b{color:#a9c8ff}}
+/* 眾說紛紜的複迴歸分析：變數名牌、名片、小表格 */
+.say .who small.kind{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-top:1px}
+.vcard{border:2px solid #1d4f91;border-radius:14px;background:var(--card);padding:12px 18px;margin:22px 0}
+.vcard .vh{margin:0 0 6px;font-size:14px;font-weight:800;color:#1d4f91}
+.vcard dl{display:grid;grid-template-columns:5em 1fr;gap:4px 10px;margin:0}
+.vcard dt{color:var(--muted)}
+.vcard dd{margin:0}
+.vtab{width:100%;border-collapse:collapse;margin:22px 0 6px;background:var(--card);font-size:16px}
+.vtab th,.vtab td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:right}
+.vtab th,.vtab td{white-space:nowrap}
+.vtab td:first-child{white-space:normal}
+section[id]{scroll-margin-top:60px}
+.vtab th:first-child,.vtab td:first-child{text-align:left}
+.vtab thead th{color:#1d4f91;border-bottom:2px solid #1d4f91;vertical-align:bottom}
+.vcap{font-size:14px;color:var(--muted);margin:0 0 22px}
+@media (max-width:480px){.vtab{font-size:14px}.vtab th,.vtab td{padding:8px 5px}}
+@media (prefers-color-scheme:dark){.vcard{border-color:#a9c8ff}.vcard .vh,.vtab thead th{color:#a9c8ff}.vtab thead th{border-color:#a9c8ff}}
+.vtab.left th,.vtab.left td{text-align:left;white-space:normal}
+.vtab.left td:first-child{white-space:nowrap}
+.vtab.wordy td:first-child{white-space:normal}
+.wrap ol:not(.toc) li{margin:8px 0}
+.coverimg{display:block;width:100%;max-width:300px;height:auto;margin:28px auto;border-radius:6px;box-shadow:0 14px 34px #17324d40}
+</style></head><body>
+<header class="bar"><a class="brand" href="../index.html">眾說紛紜的複迴歸分析</a><nav><a href="../index.html">目錄</a></nav></header>
+<main class="wrap"><p class="kicker">第七章・「亂數」說</p><h1>我什麼都不懂，也有貢獻</h1>
+<section class="say"><p class="who"><span class="face">亂</span>「亂數」說</p><p>嗨，我是亂數。我沒有看過車子，也不知道什麼叫一公升。</p><p>我的數字，是電腦隨手抽出來的。抽到什麼，我就說什麼。</p><p>可是只要讓我上台，你們的成績就會變好。不信的話，試試看。</p></section>
+<p class="me">我接著說</p>
+<aside class="vcard"><p class="vh">自我介紹</p><dl><dt>名字</dt><dd><b>亂數</b></dd><dt>身分</dt><dd>數值變數，沒有單位</dd><dt>記錄什麼</dt><dd>什麼都沒有記錄，數字是電腦隨手抽的</dd><dt>例如</dt><dd>Honda Civic 的「亂數」：抽到什麼就是什麼</dd></dl></aside>
+<p>我第一次聽到有人這麼誠實。好，就讓它試。</p>
+<p>車重先坐好。它一個人可以說明 75% 的差異。接著我請電腦抽 5 個亂數變數進來，再請 10 個、15 個，一直加上去。為了避免剛好抽到運氣好的，每一種我都重做 2,000 次，再取平均。</p>
+<figure class="rect"><div class="fig"><svg viewBox="0 0 520 386" role="img" aria-label="亂數請得越多，說明的比例越高，三十個就到百分之百" font-family="-apple-system,Noto Sans TC,PingFang TC,Microsoft JhengHei,sans-serif" fill="#1f2a37"><rect width="520" height="386" rx="14" fill="#ffffff"/><line x1="52.0" y1="330.0" x2="500.0" y2="330.0" stroke="#1f2a37" stroke-width="1.5" stroke-dasharray=""/><line x1="52.0" y1="40.0" x2="52.0" y2="330.0" stroke="#1f2a37" stroke-width="1.5" stroke-dasharray=""/><line x1="66.0" y1="330.0" x2="66.0" y2="335.0" stroke="#1f2a37" stroke-width="1.5" stroke-dasharray=""/><text x="66.0" y="351.0" font-size="13" font-weight="400" fill="#1f2a37" text-anchor="middle">0</text><line x1="136.0" y1="330.0" x2="136.0" y2="335.0" stroke="#1f2a37" stroke-width="1.5" stroke-dasharray=""/><text x="136.0" y="351.0" font-size="13" font-weight="400" fill="#1f2a37" text-anchor="middle">5</text><line x1="206.0" y1="330.0" x2="206.0" y2="335.0" stroke="#1f2a37" stroke-width="1.5" stroke-dasharray=""/><text x="206.0" y="351.0" font-size="13" font-weight="400" fill="#1f2a37" text-anchor="middle">10</text><line x1="276.0" y1="330.0" x2="276.0" y2="335.0" stroke="#1f2a37" stroke-width="1.5" stroke-dasharray=""/><text x="276.0" y="351.0" font-size="13" font-weight="400" fill="#1f2a37" text-anchor="middle">15</text><line x1="346.0" y1="330.0" x2="346.0" y2="335.0" stroke="#1f2a37" stroke-width="1.5" stroke-dasharray=""/><text x="346.0" y="351.0" font-size="13" font-weight="400" fill="#1f2a37" text-anchor="middle">20</text><line x1="416.0" y1="330.0" x2="416.0" y2="335.0" stroke="#1f2a37" stroke-width="1.5" stroke-dasharray=""/><text x="416.0" y="351.0" font-size="13" font-weight="400" fill="#1f2a37" text-anchor="middle">25</text><line x1="486.0" y1="330.0" x2="486.0" y2="335.0" stroke="#1f2a37" stroke-width="1.5" stroke-dasharray=""/><text x="486.0" y="351.0" font-size="13" font-weight="400" fill="#1f2a37" text-anchor="middle">30</text><line x1="52.0" y1="330.0" x2="500.0" y2="330.0" stroke="#dfe3ea" stroke-width="1" stroke-dasharray="2 3"/><text x="44.0" y="335.0" font-size="13" font-weight="400" fill="#1f2a37" text-anchor="end">60</text><line x1="52.0" y1="264.1" x2="500.0" y2="264.1" stroke="#dfe3ea" stroke-width="1" stroke-dasharray="2 3"/><text x="44.0" y="269.1" font-size="13" font-weight="400" fill="#1f2a37" text-anchor="end">70</text><line x1="52.0" y1="198.2" x2="500.0" y2="198.2" stroke="#dfe3ea" stroke-width="1" stroke-dasharray="2 3"/><text x="44.0" y="203.2" font-size="13" font-weight="400" fill="#1f2a37" text-anchor="end">80</text><line x1="52.0" y1="132.3" x2="500.0" y2="132.3" stroke="#dfe3ea" stroke-width="1" stroke-dasharray="2 3"/><text x="44.0" y="137.3" font-size="13" font-weight="400" fill="#1f2a37" text-anchor="end">90</text><line x1="52.0" y1="66.4" x2="500.0" y2="66.4" stroke="#dfe3ea" stroke-width="1" stroke-dasharray="2 3"/><text x="44.0" y="71.4" font-size="13" font-weight="400" fill="#1f2a37" text-anchor="end">100</text><text x="276.0" y="373.0" font-size="14" font-weight="400" fill="#667085" text-anchor="middle">陪車重上台的亂數有幾個</text><text x="16.0" y="24.0" font-size="14" font-weight="400" fill="#667085" text-anchor="start">說明了多少差異（%）</text><line x1="66.0" y1="229.3" x2="136.0" y2="202.5" stroke="#e8791a" stroke-width="3.5" stroke-dasharray=""/><line x1="136.0" y1="202.5" x2="206.0" y2="175.3" stroke="#e8791a" stroke-width="3.5" stroke-dasharray=""/><line x1="206.0" y1="175.3" x2="276.0" y2="147.7" stroke="#e8791a" stroke-width="3.5" stroke-dasharray=""/><line x1="276.0" y1="147.7" x2="346.0" y2="120.0" stroke="#e8791a" stroke-width="3.5" stroke-dasharray=""/><line x1="346.0" y1="120.0" x2="416.0" y2="93.8" stroke="#e8791a" stroke-width="3.5" stroke-dasharray=""/><line x1="416.0" y1="93.8" x2="486.0" y2="66.4" stroke="#e8791a" stroke-width="3.5" stroke-dasharray=""/><circle cx="66.0" cy="229.3" r="6" fill="#e8791a" fill-opacity="1.0" stroke="#fff"/><circle cx="136.0" cy="202.5" r="6" fill="#e8791a" fill-opacity="1.0" stroke="#fff"/><circle cx="206.0" cy="175.3" r="6" fill="#e8791a" fill-opacity="1.0" stroke="#fff"/><circle cx="276.0" cy="147.7" r="6" fill="#e8791a" fill-opacity="1.0" stroke="#fff"/><circle cx="346.0" cy="120.0" r="6" fill="#e8791a" fill-opacity="1.0" stroke="#fff"/><circle cx="416.0" cy="93.8" r="6" fill="#e8791a" fill-opacity="1.0" stroke="#fff"/><circle cx="486.0" cy="66.4" r="6" fill="#e8791a" fill-opacity="1.0" stroke="#fff"/><text x="70.0" y="213.3" font-size="17" font-weight="700" fill="#e8791a" text-anchor="start" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">75%</text><text x="346.0" y="148.0" font-size="17" font-weight="700" fill="#e8791a" text-anchor="middle" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">92%</text><text x="486.0" y="94.4" font-size="17" font-weight="700" fill="#e8791a" text-anchor="middle" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">100%</text></svg></div><figcaption>圖 7-1　每個點是 2,000 次重做的平均。</figcaption></figure>
+<p>它沒有吹牛。20 個亂數陪車重上台，說明的比例從 75% 升到 92%。第五章那十個真正的變數全部到齊，也才 87%。</p>
+<p>請到第 30 個，就變成 100%。</p>
+<figure class="rect"><div class="fig"><svg viewBox="0 0 520 318" role="img" aria-label="加入三十個亂數以後，每一輛車都猜得一點不差" font-family="-apple-system,Noto Sans TC,PingFang TC,Microsoft JhengHei,sans-serif" fill="#1f2a37"><rect width="520" height="318" rx="14" fill="#ffffff"/><text x="132.0" y="26.0" font-size="15" font-weight="700" fill="#1d4f91" text-anchor="middle">只有車重</text><text x="132.0" y="49.0" font-size="14" font-weight="400" fill="#1f2a37" text-anchor="middle">平均猜錯 1.0 公里</text><rect x="24" y="66" width="216" height="216" fill="none" stroke="#c9d3e0"/><line x1="24.0" y1="282.0" x2="240.0" y2="66.0" stroke="#b9c6d8" stroke-width="2" stroke-dasharray=""/><circle cx="148.2" cy="175.3" r="5" fill="#1d4f91" fill-opacity="0.8" stroke="#fff"/><circle cx="137.7" cy="175.3" r="5" fill="#1d4f91" fill-opacity="0.8" stroke="#fff"/><circle cx="160.4" cy="161.5" r="5" fill="#1d4f91" fill-opacity="0.8" stroke="#fff"/><circle cx="123.8" cy="172.2" r="5" fill="#1d4f91" fill-opacity="0.8" stroke="#fff"/><circle cx="114.6" cy="192.9" r="5" fill="#1d4f91" fill-opacity="0.8" stroke="#fff"/><circle cx="113.8" cy="197.5" r="5" fill="#1d4f91" fill-opacity="0.8" stroke="#fff"/><circle cx="109.3" cy="226.6" r="5" fill="#1d4f91" fill-opacity="0.8" stroke="#fff"/><circle cx="124.9" cy="149.3" r="5" fill="#1d4f91" fill-opacity="0.8" stroke="#fff"/><circle cx="126.5" cy="161.5" r="5" fill="#1d4f91" fill-opacity="0.8" stroke="#fff"/><circle cx="114.6" cy="189.1" r="5" fill="#1d4f91" fill-opacity="0.8" stroke="#fff"/><circle cx="114.6" cy="199.8" r="5" fill="#1d4f91" fill-opacity="0.8" stroke="#fff"/><circle cx="88.9" cy="210.5" r="5" fill="#1d4f91" fill-opacity="0.8" stroke="#fff"/><circle cx="102.8" cy="203.6" r="5" fill="#1d4f91" fill-opacity="0.8" stroke="#fff"/><circle cx="100.7" cy="219.7" r="5" fill="#1d4f91" fill-opacity="0.8" stroke="#fff"/><circle cx="40.6" cy="256.4" r="5" fill="#1d4f91" fill-opacity="0.8" stroke="#fff"/><circle cx="33.5" cy="256.4" r="5" fill="#1d4f91" fill-opacity="0.8" stroke="#fff"/><circle cx="36.7" cy="223.5" r="5" fill="#1d4f91" fill-opacity="0.8" stroke="#fff"/><circle cx="165.3" cy="88.1" r="5" fill="#1d4f91" fill-opacity="0.8" stroke="#fff"/><circle cx="189.3" cy="103.4" r="5" fill="#1d4f91" fill-opacity="0.8" stroke="#fff"/><circle cx="180.3" cy="76.6" r="5" fill="#1d4f91" fill-opacity="0.8" stroke="#fff"/><circle cx="154.5" cy="171.5" r="5" fill="#1d4f91" fill-opacity="0.8" stroke="#fff"/><circle cx="111.4" cy="217.4" r="5" fill="#1d4f91" fill-opacity="0.8" stroke="#fff"/><circle cx="114.8" cy="219.7" r="5" fill="#1d4f91" fill-opacity="0.8" stroke="#fff"/><circle cx="98.3" cy="234.2" r="5" fill="#1d4f91" fill-opacity="0.8" stroke="#fff"/><circle cx="98.1" cy="189.1" r="5" fill="#1d4f91" fill-opacity="0.8" stroke="#fff"/><circle cx="176.2" cy="127.1" r="5" fill="#1d4f91" fill-opacity="0.8" stroke="#fff"/><circle cx="167.8" cy="137.0" r="5" fill="#1d4f91" fill-opacity="0.8" stroke="#fff"/><circle cx="193.4" cy="103.4" r="5" fill="#1d4f91" fill-opacity="0.8" stroke="#fff"/><circle cx="125.7" cy="215.1" r="5" fill="#1d4f91" fill-opacity="0.8" stroke="#fff"/><circle cx="142.0" cy="185.2" r="5" fill="#1d4f91" fill-opacity="0.8" stroke="#fff"/><circle cx="109.3" cy="221.2" r="5" fill="#1d4f91" fill-opacity="0.8" stroke="#fff"/><circle cx="141.6" cy="172.2" r="5" fill="#1d4f91" fill-opacity="0.8" stroke="#fff"/><text x="132.0" y="304.0" font-size="13" font-weight="400" fill="#667085" text-anchor="middle">猜的公里數</text><text x="388.0" y="26.0" font-size="15" font-weight="700" fill="#e8791a" text-anchor="middle">車重加 30 個亂數</text><text x="388.0" y="49.0" font-size="14" font-weight="400" fill="#1f2a37" text-anchor="middle">平均猜錯 0 公里</text><rect x="280" y="66" width="216" height="216" fill="none" stroke="#c9d3e0"/><line x1="280.0" y1="282.0" x2="496.0" y2="66.0" stroke="#b9c6d8" stroke-width="2" stroke-dasharray=""/><circle cx="386.7" cy="175.3" r="5" fill="#e8791a" fill-opacity="0.8" stroke="#fff"/><circle cx="386.7" cy="175.3" r="5" fill="#e8791a" fill-opacity="0.8" stroke="#fff"/><circle cx="400.5" cy="161.5" r="5" fill="#e8791a" fill-opacity="0.8" stroke="#fff"/><circle cx="389.8" cy="172.2" r="5" fill="#e8791a" fill-opacity="0.8" stroke="#fff"/><circle cx="369.1" cy="192.9" r="5" fill="#e8791a" fill-opacity="0.8" stroke="#fff"/><circle cx="364.5" cy="197.5" r="5" fill="#e8791a" fill-opacity="0.8" stroke="#fff"/><circle cx="335.4" cy="226.6" r="5" fill="#e8791a" fill-opacity="0.8" stroke="#fff"/><circle cx="412.7" cy="149.3" r="5" fill="#e8791a" fill-opacity="0.8" stroke="#fff"/><circle cx="400.5" cy="161.5" r="5" fill="#e8791a" fill-opacity="0.8" stroke="#fff"/><circle cx="372.9" cy="189.1" r="5" fill="#e8791a" fill-opacity="0.8" stroke="#fff"/><circle cx="362.2" cy="199.8" r="5" fill="#e8791a" fill-opacity="0.8" stroke="#fff"/><circle cx="351.5" cy="210.5" r="5" fill="#e8791a" fill-opacity="0.8" stroke="#fff"/><circle cx="358.4" cy="203.6" r="5" fill="#e8791a" fill-opacity="0.8" stroke="#fff"/><circle cx="342.3" cy="219.7" r="5" fill="#e8791a" fill-opacity="0.8" stroke="#fff"/><circle cx="305.6" cy="256.4" r="5" fill="#e8791a" fill-opacity="0.8" stroke="#fff"/><circle cx="305.6" cy="256.4" r="5" fill="#e8791a" fill-opacity="0.8" stroke="#fff"/><circle cx="338.5" cy="223.5" r="5" fill="#e8791a" fill-opacity="0.8" stroke="#fff"/><circle cx="473.9" cy="88.1" r="5" fill="#e8791a" fill-opacity="0.8" stroke="#fff"/><circle cx="458.6" cy="103.4" r="5" fill="#e8791a" fill-opacity="0.8" stroke="#fff"/><circle cx="485.4" cy="76.6" r="5" fill="#e8791a" fill-opacity="0.8" stroke="#fff"/><circle cx="390.5" cy="171.5" r="5" fill="#e8791a" fill-opacity="0.8" stroke="#fff"/><circle cx="344.6" cy="217.4" r="5" fill="#e8791a" fill-opacity="0.8" stroke="#fff"/><circle cx="342.3" cy="219.7" r="5" fill="#e8791a" fill-opacity="0.8" stroke="#fff"/><circle cx="327.8" cy="234.2" r="5" fill="#e8791a" fill-opacity="0.8" stroke="#fff"/><circle cx="372.9" cy="189.1" r="5" fill="#e8791a" fill-opacity="0.8" stroke="#fff"/><circle cx="434.9" cy="127.1" r="5" fill="#e8791a" fill-opacity="0.8" stroke="#fff"/><circle cx="425.0" cy="137.0" r="5" fill="#e8791a" fill-opacity="0.8" stroke="#fff"/><circle cx="458.6" cy="103.4" r="5" fill="#e8791a" fill-opacity="0.8" stroke="#fff"/><circle cx="346.9" cy="215.1" r="5" fill="#e8791a" fill-opacity="0.8" stroke="#fff"/><circle cx="376.8" cy="185.2" r="5" fill="#e8791a" fill-opacity="0.8" stroke="#fff"/><circle cx="340.8" cy="221.2" r="5" fill="#e8791a" fill-opacity="0.8" stroke="#fff"/><circle cx="389.8" cy="172.2" r="5" fill="#e8791a" fill-opacity="0.8" stroke="#fff"/><text x="388.0" y="304.0" font-size="13" font-weight="400" fill="#667085" text-anchor="middle">猜的公里數</text></svg></div><figcaption>圖 7-2　一個點是一輛車。點落在斜線上，就是猜得一點不差。</figcaption></figure>
+<p>32 輛車，每一輛都猜得一點不差。三十個什麼都不懂的人，破了懸案。</p>
+<section class="say"><p class="who"><span class="face">亂</span>「亂數」說</p><p>不客氣。需要我簽名嗎？</p></section>
+
+<h2>它是怎麼辦到的？</h2>
+<p class="me">我接著說</p>
+<p>想像你在幫 32 個人做衣服。只准用一個尺寸，總有人穿不下。每多給你一個可以調的地方，你就能多照顧一個人。等到可以調的地方跟人數一樣多，每一件都會剛剛好，連肚子上的那顆痣都有留位置。</p>
+<p>亂數沒有告訴我們車子的任何事。它只是多給了我們一個可以調的地方，讓那條線彎過去遷就每一輛車。</p>
+<p>這也說明了，為什麼每多請一個變數，不管它懂不懂，說明的比例都不會變少。這個比例，統計學叫做 <b>R²</b>。看到有人拿很高的 R² 出來，可以先問一句：你請了幾個人？</p>
+
+<h2>換一輛沒看過的車</h2>
+<p>衣服做得再合身，換一個人來穿，就露出馬腳了。</p>
+<p>我把一輛車藏起來，用其他 31 輛去算，再回頭猜藏起來的那一輛。32 輛輪流藏，看平均猜錯多少。</p>
+<figure class="rect"><div class="fig"><svg viewBox="0 0 520 386" role="img" aria-label="看過的車越猜越準，沒看過的車越猜越差" font-family="-apple-system,Noto Sans TC,PingFang TC,Microsoft JhengHei,sans-serif" fill="#1f2a37"><rect width="520" height="386" rx="14" fill="#ffffff"/><line x1="52.0" y1="330.0" x2="500.0" y2="330.0" stroke="#1f2a37" stroke-width="1.5" stroke-dasharray=""/><line x1="52.0" y1="40.0" x2="52.0" y2="330.0" stroke="#1f2a37" stroke-width="1.5" stroke-dasharray=""/><line x1="68.6" y1="330.0" x2="68.6" y2="335.0" stroke="#1f2a37" stroke-width="1.5" stroke-dasharray=""/><text x="68.6" y="351.0" font-size="13" font-weight="400" fill="#1f2a37" text-anchor="middle">0</text><line x1="151.6" y1="330.0" x2="151.6" y2="335.0" stroke="#1f2a37" stroke-width="1.5" stroke-dasharray=""/><text x="151.6" y="351.0" font-size="13" font-weight="400" fill="#1f2a37" text-anchor="middle">5</text><line x1="234.5" y1="330.0" x2="234.5" y2="335.0" stroke="#1f2a37" stroke-width="1.5" stroke-dasharray=""/><text x="234.5" y="351.0" font-size="13" font-weight="400" fill="#1f2a37" text-anchor="middle">10</text><line x1="317.5" y1="330.0" x2="317.5" y2="335.0" stroke="#1f2a37" stroke-width="1.5" stroke-dasharray=""/><text x="317.5" y="351.0" font-size="13" font-weight="400" fill="#1f2a37" text-anchor="middle">15</text><line x1="400.4" y1="330.0" x2="400.4" y2="335.0" stroke="#1f2a37" stroke-width="1.5" stroke-dasharray=""/><text x="400.4" y="351.0" font-size="13" font-weight="400" fill="#1f2a37" text-anchor="middle">20</text><line x1="483.4" y1="330.0" x2="483.4" y2="335.0" stroke="#1f2a37" stroke-width="1.5" stroke-dasharray=""/><text x="483.4" y="351.0" font-size="13" font-weight="400" fill="#1f2a37" text-anchor="middle">25</text><line x1="52.0" y1="330.0" x2="500.0" y2="330.0" stroke="#dfe3ea" stroke-width="1" stroke-dasharray="2 3"/><text x="44.0" y="335.0" font-size="13" font-weight="400" fill="#1f2a37" text-anchor="end">0</text><line x1="52.0" y1="244.7" x2="500.0" y2="244.7" stroke="#dfe3ea" stroke-width="1" stroke-dasharray="2 3"/><text x="44.0" y="249.7" font-size="13" font-weight="400" fill="#1f2a37" text-anchor="end">1</text><line x1="52.0" y1="159.4" x2="500.0" y2="159.4" stroke="#dfe3ea" stroke-width="1" stroke-dasharray="2 3"/><text x="44.0" y="164.4" font-size="13" font-weight="400" fill="#1f2a37" text-anchor="end">2</text><line x1="52.0" y1="74.1" x2="500.0" y2="74.1" stroke="#dfe3ea" stroke-width="1" stroke-dasharray="2 3"/><text x="44.0" y="79.1" font-size="13" font-weight="400" fill="#1f2a37" text-anchor="end">3</text><text x="276.0" y="373.0" font-size="14" font-weight="400" fill="#667085" text-anchor="middle">陪車重上台的亂數有幾個</text><text x="16.0" y="24.0" font-size="14" font-weight="400" fill="#667085" text-anchor="start">平均猜錯幾公里</text><line x1="68.6" y1="245.1" x2="151.6" y2="252.1" stroke="#1f8a3b" stroke-width="3.5" stroke-dasharray=""/><line x1="151.6" y1="252.1" x2="234.5" y2="260.3" stroke="#1f8a3b" stroke-width="3.5" stroke-dasharray=""/><line x1="234.5" y1="260.3" x2="317.5" y2="269.8" stroke="#1f8a3b" stroke-width="3.5" stroke-dasharray=""/><line x1="317.5" y1="269.8" x2="400.4" y2="281.5" stroke="#1f8a3b" stroke-width="3.5" stroke-dasharray=""/><line x1="400.4" y1="281.5" x2="483.4" y2="296.1" stroke="#1f8a3b" stroke-width="3.5" stroke-dasharray=""/><circle cx="68.6" cy="245.1" r="6" fill="#1f8a3b" fill-opacity="1.0" stroke="#fff"/><circle cx="151.6" cy="252.1" r="6" fill="#1f8a3b" fill-opacity="1.0" stroke="#fff"/><circle cx="234.5" cy="260.3" r="6" fill="#1f8a3b" fill-opacity="1.0" stroke="#fff"/><circle cx="317.5" cy="269.8" r="6" fill="#1f8a3b" fill-opacity="1.0" stroke="#fff"/><circle cx="400.4" cy="281.5" r="6" fill="#1f8a3b" fill-opacity="1.0" stroke="#fff"/><circle cx="483.4" cy="296.1" r="6" fill="#1f8a3b" fill-opacity="1.0" stroke="#fff"/><line x1="68.6" y1="238.7" x2="151.6" y2="228.9" stroke="#e5484d" stroke-width="3.5" stroke-dasharray=""/><line x1="151.6" y1="228.9" x2="234.5" y2="215.8" stroke="#e5484d" stroke-width="3.5" stroke-dasharray=""/><line x1="234.5" y1="215.8" x2="317.5" y2="196.5" stroke="#e5484d" stroke-width="3.5" stroke-dasharray=""/><line x1="317.5" y1="196.5" x2="400.4" y2="162.7" stroke="#e5484d" stroke-width="3.5" stroke-dasharray=""/><line x1="400.4" y1="162.7" x2="483.4" y2="66.9" stroke="#e5484d" stroke-width="3.5" stroke-dasharray=""/><circle cx="68.6" cy="238.7" r="6" fill="#e5484d" fill-opacity="1.0" stroke="#fff"/><circle cx="151.6" cy="228.9" r="6" fill="#e5484d" fill-opacity="1.0" stroke="#fff"/><circle cx="234.5" cy="215.8" r="6" fill="#e5484d" fill-opacity="1.0" stroke="#fff"/><circle cx="317.5" cy="196.5" r="6" fill="#e5484d" fill-opacity="1.0" stroke="#fff"/><circle cx="400.4" cy="162.7" r="6" fill="#e5484d" fill-opacity="1.0" stroke="#fff"/><circle cx="483.4" cy="66.9" r="6" fill="#e5484d" fill-opacity="1.0" stroke="#fff"/><text x="267.7" y="142.4" font-size="16" font-weight="700" fill="#e5484d" text-anchor="middle" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">猜沒看過的車</text><text x="217.9" y="294.2" font-size="16" font-weight="700" fill="#1f8a3b" text-anchor="middle" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">猜看過的車</text></svg></div><figcaption>圖 7-3　綠線是猜看過的車，紅線是猜藏起來的車。</figcaption></figure>
+<p>看過的車，越猜越準，從 1.0 公里一路降到 0.4 公里。沒看過的車，越猜越離譜，從 1.1 公里升到 3.1 公里。</p>
+<p>還記得第一章說過，什麼都不知道，每輛都猜平均數，也才錯 2.0 公里嗎？請了 25 個亂數以後，猜得比閉著眼睛還要差。</p>
+<section class="say"><p class="who"><span class="face">亂</span>「亂數」說</p><p>沒看過的車？我連看過的車都沒看過啊。</p><p>你自己要請我上台的。</p></section>
+
+<h2>請客要付錢</h2>
+<p class="me">我接著說</p>
+<p>有一個簡單的辦法：每多請一個變數，就先扣一點分數。它帶來的消息如果值得，補得回來。補不回來，就表示不該請。</p>
+<figure class="rect"><div class="fig"><svg viewBox="0 0 520 386" role="img" aria-label="加上處罰以後，亂數再多也不會讓分數變高" font-family="-apple-system,Noto Sans TC,PingFang TC,Microsoft JhengHei,sans-serif" fill="#1f2a37"><rect width="520" height="386" rx="14" fill="#ffffff"/><line x1="52.0" y1="330.0" x2="500.0" y2="330.0" stroke="#1f2a37" stroke-width="1.5" stroke-dasharray=""/><line x1="52.0" y1="40.0" x2="52.0" y2="330.0" stroke="#1f2a37" stroke-width="1.5" stroke-dasharray=""/><line x1="68.6" y1="330.0" x2="68.6" y2="335.0" stroke="#1f2a37" stroke-width="1.5" stroke-dasharray=""/><text x="68.6" y="351.0" font-size="13" font-weight="400" fill="#1f2a37" text-anchor="middle">0</text><line x1="151.6" y1="330.0" x2="151.6" y2="335.0" stroke="#1f2a37" stroke-width="1.5" stroke-dasharray=""/><text x="151.6" y="351.0" font-size="13" font-weight="400" fill="#1f2a37" text-anchor="middle">5</text><line x1="234.5" y1="330.0" x2="234.5" y2="335.0" stroke="#1f2a37" stroke-width="1.5" stroke-dasharray=""/><text x="234.5" y="351.0" font-size="13" font-weight="400" fill="#1f2a37" text-anchor="middle">10</text><line x1="317.5" y1="330.0" x2="317.5" y2="335.0" stroke="#1f2a37" stroke-width="1.5" stroke-dasharray=""/><text x="317.5" y="351.0" font-size="13" font-weight="400" fill="#1f2a37" text-anchor="middle">15</text><line x1="400.4" y1="330.0" x2="400.4" y2="335.0" stroke="#1f2a37" stroke-width="1.5" stroke-dasharray=""/><text x="400.4" y="351.0" font-size="13" font-weight="400" fill="#1f2a37" text-anchor="middle">20</text><line x1="483.4" y1="330.0" x2="483.4" y2="335.0" stroke="#1f2a37" stroke-width="1.5" stroke-dasharray=""/><text x="483.4" y="351.0" font-size="13" font-weight="400" fill="#1f2a37" text-anchor="middle">25</text><line x1="52.0" y1="330.0" x2="500.0" y2="330.0" stroke="#dfe3ea" stroke-width="1" stroke-dasharray="2 3"/><text x="44.0" y="335.0" font-size="13" font-weight="400" fill="#1f2a37" text-anchor="end">60</text><line x1="52.0" y1="264.1" x2="500.0" y2="264.1" stroke="#dfe3ea" stroke-width="1" stroke-dasharray="2 3"/><text x="44.0" y="269.1" font-size="13" font-weight="400" fill="#1f2a37" text-anchor="end">70</text><line x1="52.0" y1="198.2" x2="500.0" y2="198.2" stroke="#dfe3ea" stroke-width="1" stroke-dasharray="2 3"/><text x="44.0" y="203.2" font-size="13" font-weight="400" fill="#1f2a37" text-anchor="end">80</text><line x1="52.0" y1="132.3" x2="500.0" y2="132.3" stroke="#dfe3ea" stroke-width="1" stroke-dasharray="2 3"/><text x="44.0" y="137.3" font-size="13" font-weight="400" fill="#1f2a37" text-anchor="end">90</text><line x1="52.0" y1="66.4" x2="500.0" y2="66.4" stroke="#dfe3ea" stroke-width="1" stroke-dasharray="2 3"/><text x="44.0" y="71.4" font-size="13" font-weight="400" fill="#1f2a37" text-anchor="end">100</text><text x="276.0" y="373.0" font-size="14" font-weight="400" fill="#667085" text-anchor="middle">陪車重上台的亂數有幾個</text><text x="16.0" y="24.0" font-size="14" font-weight="400" fill="#667085" text-anchor="start">說明了多少差異（%）</text><line x1="68.6" y1="229.3" x2="151.6" y2="202.5" stroke="#f0b37e" stroke-width="3.5" stroke-dasharray=""/><line x1="151.6" y1="202.5" x2="234.5" y2="175.3" stroke="#f0b37e" stroke-width="3.5" stroke-dasharray=""/><line x1="234.5" y1="175.3" x2="317.5" y2="147.7" stroke="#f0b37e" stroke-width="3.5" stroke-dasharray=""/><line x1="317.5" y1="147.7" x2="400.4" y2="120.0" stroke="#f0b37e" stroke-width="3.5" stroke-dasharray=""/><line x1="400.4" y1="120.0" x2="483.4" y2="93.8" stroke="#f0b37e" stroke-width="3.5" stroke-dasharray=""/><circle cx="68.6" cy="229.3" r="6" fill="#f0b37e" fill-opacity="1.0" stroke="#fff"/><circle cx="151.6" cy="202.5" r="6" fill="#f0b37e" fill-opacity="1.0" stroke="#fff"/><circle cx="234.5" cy="175.3" r="6" fill="#f0b37e" fill-opacity="1.0" stroke="#fff"/><circle cx="317.5" cy="147.7" r="6" fill="#f0b37e" fill-opacity="1.0" stroke="#fff"/><circle cx="400.4" cy="120.0" r="6" fill="#f0b37e" fill-opacity="1.0" stroke="#fff"/><circle cx="483.4" cy="93.8" r="6" fill="#f0b37e" fill-opacity="1.0" stroke="#fff"/><line x1="68.6" y1="234.7" x2="151.6" y2="235.1" stroke="#1d4f91" stroke-width="3.5" stroke-dasharray=""/><line x1="151.6" y1="235.1" x2="234.5" y2="235.3" stroke="#1d4f91" stroke-width="3.5" stroke-dasharray=""/><line x1="234.5" y1="235.3" x2="317.5" y2="234.5" stroke="#1d4f91" stroke-width="3.5" stroke-dasharray=""/><line x1="317.5" y1="234.5" x2="400.4" y2="232.7" stroke="#1d4f91" stroke-width="3.5" stroke-dasharray=""/><line x1="400.4" y1="232.7" x2="483.4" y2="236.2" stroke="#1d4f91" stroke-width="3.5" stroke-dasharray=""/><circle cx="68.6" cy="234.7" r="6" fill="#1d4f91" fill-opacity="1.0" stroke="#fff"/><circle cx="151.6" cy="235.1" r="6" fill="#1d4f91" fill-opacity="1.0" stroke="#fff"/><circle cx="234.5" cy="235.3" r="6" fill="#1d4f91" fill-opacity="1.0" stroke="#fff"/><circle cx="317.5" cy="234.5" r="6" fill="#1d4f91" fill-opacity="1.0" stroke="#fff"/><circle cx="400.4" cy="232.7" r="6" fill="#1d4f91" fill-opacity="1.0" stroke="#fff"/><circle cx="483.4" cy="236.2" r="6" fill="#1d4f91" fill-opacity="1.0" stroke="#fff"/><text x="201.3" y="132.3" font-size="16" font-weight="700" fill="#c8691a" text-anchor="middle" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">沒有罰</text><text x="350.7" y="270.7" font-size="16" font-weight="700" fill="#1d4f91" text-anchor="middle" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">多請一個就罰一次</text></svg></div><figcaption>圖 7-4　橘線是原來的比例，藍線是扣過分數的。</figcaption></figure>
+<p>扣過以後，車重一個人是 74%，請再多亂數進來，平均起來還是 74% 上下，再也騙不到分數。這個扣過分的比例，叫做<b>調整後的 R²</b>。</p>
+<p>它是平均起來不會上當。單獨某一次，運氣好的亂數還是有可能混進來。所以最可靠的，還是找沒看過的車子來考它。</p>
+<section class="say"><p class="who"><span class="face">亂</span>「亂數」說</p><p>好啦，我走了。</p><p>不過你怎麼知道，前面那十位裡面，沒有像我這樣的？</p></section>
+<p class="me">我接著說</p>
+<p>它走了以後，房間裡很安靜。十個變數互相看了一眼。</p>
+<p>要回答這個問題，只剩下一個辦法。每一種組合，我們都來開一次會。</p>
+<p class="next">下一章：「十個變數」說「1,023 場公聽會」</p>
+<nav class="pager"><a href="ch06.html">← 第六章</a><a class="fwd" href="ch08.html">第八章 →</a></nav></main>
+<footer class="foot">吳榮彬 著・彬彬公益出版社<br>初稿・2026 年 12 月 24 日。資料出處見附錄。</footer></body></html>

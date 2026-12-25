@@ -1,0 +1,515 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>名詞、程式與出處｜眾說紛紜的複迴歸分析</title>
+<style>:root{--bg:#fbf8f2;--fg:#1f2a37;--muted:#667085;--card:#fff;--line:#e7e1d6;--accent:#1d5fd1;--sky:#5cc2ff;--sun:#ffcd3c;--coral:#ff6b5a;--grass:#4fae3a;--soft:#f3efe6;--code:#f4f1ea}
+@media (prefers-color-scheme:dark){:root{--bg:#14171c;--fg:#e6e8eb;--muted:#9aa4b2;--card:#1c2128;--line:#2d343e;--accent:#84adff;--soft:#20262e;--code:#20262e}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.8 -apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+a{color:var(--accent)}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:10px 20px;background:var(--card);border-bottom:1px solid var(--line)}
+.bar .brand{font-weight:800;text-decoration:none;color:var(--fg);flex:1;white-space:nowrap}
+.bar nav{display:flex;gap:14px;font-size:15px;flex-wrap:wrap}
+.bar nav a{text-decoration:none;color:var(--muted)}
+.bar nav a:hover{color:var(--accent)}
+.wrap{max-width:780px;margin:0 auto;padding:28px 20px 56px}
+h1{font-size:32px;line-height:1.3;margin:4px 0 12px;font-family:"Noto Serif TC","Songti TC","PMingLiU",serif}
+h2{font-size:22px;line-height:1.4;margin:40px 0 10px;padding-top:12px;border-top:1px solid var(--line)}
+.box h2{border:0;margin-top:0;padding-top:0}
+.box>h3:first-child{margin-top:0}
+h3{font-size:18px;margin:18px 0 6px}
+.kicker{color:var(--coral);font-weight:800;letter-spacing:.08em;margin:0;font-size:14px}
+.lead{font-size:19px;color:var(--fg);opacity:.9}
+.sub{color:var(--muted);font-size:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:18px 0}
+.box.cox{border-left:5px solid var(--sun)}
+.box.goals{border-left:5px solid var(--sky)}
+.ask{font-weight:700;margin-bottom:0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0;background:var(--card)}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600}
+.scroll{overflow-x:auto}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:14px;line-height:1.55}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+blockquote{margin:10px 0;padding:6px 14px;border-left:4px solid var(--line);color:var(--muted)}
+ol,ul{padding-left:1.5em} li{margin:4px 0}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.btn{display:inline-block;font-weight:700;font-size:16px;text-decoration:none;border-radius:999px;padding:9px 18px;background:var(--accent);color:#fff}
+.btn.alt{background:var(--card);color:var(--accent);border:1px solid var(--line)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line)}
+.toc{list-style:none;padding:0;margin:0}
+.toc a{display:flex;gap:14px;align-items:center;padding:10px 12px;border-radius:12px;text-decoration:none;color:var(--fg)}
+.toc a:hover{background:var(--card)}
+.toc .n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--sky);color:#fff;font-weight:800;display:grid;place-items:center}
+.toc small{display:block;color:var(--muted);font-size:13px}
+.foot{text-align:center;color:var(--muted);font-size:13px;padding:24px 20px 40px;border-top:1px solid var(--line)}
+/* cover */
+.hero{background:linear-gradient(180deg,#5cc2ff 0%,#c9ecff 70%,#fbf8f2 100%);color:#17324d;padding:56px 20px 40px}
+@media (prefers-color-scheme:dark){.hero{background:linear-gradient(180deg,#1b4f7a 0%,#14171c 100%);color:#e6e8eb}}
+.hero .in{max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 260px;gap:32px;align-items:center}
+@media (max-width:720px){.hero .in{grid-template-columns:1fr}.hero .cover{max-width:220px}}
+.hero h1{font-size:44px;margin:6px 0}
+.hero .pub{font-weight:800;letter-spacing:.1em;font-size:14px}
+.cover{aspect-ratio:3/4;border-radius:6px 14px 14px 6px;background:#fffdf6;box-shadow:0 18px 40px #17324d40, inset 8px 0 0 #ffcd3c;padding:22px 20px;display:flex;flex-direction:column;color:#17324d}
+.cover .ct{font:800 26px/1.25 "Noto Serif TC",serif;margin-top:8px}
+.cover .cs{font-size:13px;color:#4f6a83;margin-top:6px}
+.cover svg{margin-top:auto}
+.cover .cp{font-size:12px;font-weight:700;letter-spacing:.1em;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:16px 0}
+.grid .box{margin:0}
+.stat{font-size:34px;font-weight:800;color:var(--accent);line-height:1.2}
+.wide{max-width:960px}
+@media print{.bar,.links,.pager{display:none}body{background:#fff;font-size:12pt}.box{break-inside:avoid}.hero{padding:20px}}
+.hero .subt{font:700 24px/1.3 "Noto Serif TC","Songti TC",serif;margin:0 0 10px}
+.cover .ct+.cs{font-size:16px;font-weight:700;color:#17324d}
+/* 字裡藏數：彬彬公益出版社固定藍色系 */
+.hero{background:linear-gradient(180deg,#9fd3f5 0%,#d9eefb 70%,#fbf8f2 100%)}
+.cover{box-shadow:0 18px 40px #17324d40, inset 8px 0 0 #5cc2ff}
+.toc .zi-n{font:800 20px/1 "Noto Serif TC","Songti TC","PMingLiU",serif}
+h1 .zi-big{display:inline-grid;place-items:center;width:1.6em;height:1.6em;margin-right:.35em;border:3px solid var(--accent);border-radius:8px;color:var(--accent);font-size:1.15em;vertical-align:middle}
+.box.trick{border-left:5px solid var(--sky);background:var(--soft)}
+.box.card p:first-child{margin-top:0}
+.box.card b{color:var(--accent);font-size:18px}
+figure{margin:18px 0;text-align:center}
+figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+figcaption{font-size:14px;color:var(--muted);text-align:left;margin-top:6px}
+.zi-chip{display:inline-grid;place-items:center;width:44px;height:44px;margin:4px 6px 4px 0;border-radius:10px;border:2px solid var(--accent);color:var(--accent);text-decoration:none;font:800 22px/1 "Noto Serif TC","Songti TC","PMingLiU",serif}
+.zi-chip:hover{background:var(--accent);color:#fff}
+.nowrap{white-space:nowrap}
+.hero .subt.nowrap{font-size:clamp(16px,5.2vw,24px)}
+.cover .cs.nowrap{font-size:clamp(11px,3.6vw,15px);letter-spacing:0}
+/* 敘述統計學的進化之旅：矩形圖、webR 方塊 */
+figure.rect .fig{border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px;overflow-x:auto}
+figure.rect svg{display:block;width:100%;height:auto;min-width:520px}
+table.num td{text-align:right;font-variant-numeric:tabular-nums}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.webr{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:14px;padding:14px 16px;margin:20px 0}
+.webr-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin-bottom:8px}
+.webr-s{color:var(--muted);font-size:13px}
+.webr textarea{width:100%;font:13.5px/1.55 ui-monospace,Consolas,monospace;background:var(--code);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical;tab-size:2}
+.webr-b{display:flex;gap:8px;margin:8px 0}
+.webr button{font:700 15px/1 inherit;border:0;border-radius:999px;padding:9px 18px;background:var(--accent);color:#fff;cursor:pointer}
+.webr button.alt{background:var(--card);color:var(--accent);border:1px solid var(--line)}
+.webr button:disabled{opacity:.5;cursor:wait}
+.webr-o{margin:8px 0 0;max-height:260px}
+.webr-p canvas{display:block;max-width:100%;height:auto;margin-top:10px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.webr .sl{display:flex;align-items:center;gap:10px;font-weight:700}
+.webr .sl input{flex:1;max-width:320px}
+td.ok{color:#2c7a3f;font-weight:700;white-space:nowrap} td.todo{color:#b54708;font-weight:700}
+.toc a.dim{opacity:.55;pointer-events:none}
+.box.trick b{color:var(--accent)}
+/* 族譜後代卡 */
+.heir{border:1px solid var(--line);border-top:6px solid var(--c);border-radius:16px;padding:14px 18px 6px;margin:22px 0;background:var(--card)}
+.heir-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.heir-h h3{margin:0;font-size:22px;color:var(--c)}
+.heir .gen{background:var(--c);color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px}
+.heir .yr{color:var(--muted);font-size:14px}
+.heir dl{margin:8px 0}
+.heir dt{font-weight:800;color:var(--c);margin-top:10px}
+.heir dd{margin:2px 0 0}
+.heir dd i{font-style:italic}
+h3.gen-title{font-size:20px;margin-top:30px;padding:6px 12px;border-left:6px solid var(--accent);background:var(--soft);border-radius:6px}
+/* 2026-12-17 新書名：副標 16 字，封面卡片內不換行也不溢出 */
+.cover .ct+.cs.nowrap{font-size:12.5px;letter-spacing:-.02em}
+.cover .ct{font-size:24px}
+.hero .cover{max-width:260px}
+/* 2026-12-17 使用者：主標「敘述統計學的進化之旅」任何地方都不換行 */
+.hero h1.nowrap{font-size:clamp(26px,8.4vw,44px)}
+.cover .ct.nowrap{font-size:21px;letter-spacing:-.01em}
+.bar{flex-wrap:wrap}
+@media (max-width:480px){.bar .brand{font-size:15px}}
+.bar .brand{flex:1 0 auto}
+/* 推論統計學的進化之旅：書皮圖與目錄頁 */
+.hero{color:#17324d}
+.hero .coverimg{width:100%;max-width:260px;height:auto;display:block;border-radius:6px;box-shadow:0 18px 40px #17324d40}
+@media (max-width:720px){.hero .coverimg{max-width:200px}}
+h1.nowrap{font-size:clamp(22px,7vw,32px)}
+.st{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:18px 0}
+.st-h{display:flex;gap:14px;align-items:center}
+.st-h .n{flex:none;width:44px;height:44px;border-radius:50%;background:#1d4f91;color:#fff;font-weight:800;font-size:20px;display:grid;place-items:center}
+.st h2{border:0;margin:0;padding:0}
+.st .q{color:var(--accent);font-weight:700;margin:0}
+.st dl{display:grid;grid-template-columns:4.5em 1fr;gap:6px 12px;margin:12px 0 0}
+.st dt{color:var(--muted);font-weight:700}
+.st dd{margin:0}
+@media (max-width:480px){.st dl{grid-template-columns:1fr;gap:0}.st dd{margin-bottom:8px}}
+/* 讓敘述統計學自說自話：統計量開場 */
+.say{position:relative;background:#e8f1fd;color:#17324d;border-radius:18px;padding:18px 22px 10px;margin:30px 0 26px}
+.say .who{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:#1d4f91;margin:0 0 6px}
+.say .face{flex:none;width:44px;height:44px;border-radius:50%;background:#1d4f91;color:#fff;display:grid;place-items:center;font:700 23px/1 Georgia,"Times New Roman",serif}
+.say p{margin:0 0 12px}
+.me{font-weight:800;color:var(--muted);font-size:14px;letter-spacing:.06em;margin:0 0 -6px}
+.next{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;color:var(--muted)}
+@media (prefers-color-scheme:dark){.say{background:#1b2b40;color:#e6e8eb}.say .who{color:#a9c8ff}}
+.fig svg{min-width:0!important;width:100%;height:auto}
+.title{white-space:nowrap;font-size:clamp(22px,6.6vw,40px)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin:28px 0 8px;font-weight:700}
+.pager .fwd{margin-left:auto}
+.toc{list-style:none;padding:0;margin:26px 0}
+.toc a{display:flex;gap:16px;padding:13px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.toc span{flex:none;width:4em;color:var(--muted)}
+.line b{display:block;color:#1d4f91;font-size:15px}
+@media (prefers-color-scheme:dark){.line b{color:#a9c8ff}}
+/* 眾說紛紜的複迴歸分析：變數名牌、名片、小表格 */
+.say .who small.kind{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-top:1px}
+.vcard{border:2px solid #1d4f91;border-radius:14px;background:var(--card);padding:12px 18px;margin:22px 0}
+.vcard .vh{margin:0 0 6px;font-size:14px;font-weight:800;color:#1d4f91}
+.vcard dl{display:grid;grid-template-columns:5em 1fr;gap:4px 10px;margin:0}
+.vcard dt{color:var(--muted)}
+.vcard dd{margin:0}
+.vtab{width:100%;border-collapse:collapse;margin:22px 0 6px;background:var(--card);font-size:16px}
+.vtab th,.vtab td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:right}
+.vtab th,.vtab td{white-space:nowrap}
+.vtab td:first-child{white-space:normal}
+section[id]{scroll-margin-top:60px}
+.vtab th:first-child,.vtab td:first-child{text-align:left}
+.vtab thead th{color:#1d4f91;border-bottom:2px solid #1d4f91;vertical-align:bottom}
+.vcap{font-size:14px;color:var(--muted);margin:0 0 22px}
+@media (max-width:480px){.vtab{font-size:14px}.vtab th,.vtab td{padding:8px 5px}}
+@media (prefers-color-scheme:dark){.vcard{border-color:#a9c8ff}.vcard .vh,.vtab thead th{color:#a9c8ff}.vtab thead th{border-color:#a9c8ff}}
+.vtab.left th,.vtab.left td{text-align:left;white-space:normal}
+.vtab.left td:first-child{white-space:nowrap}
+.vtab.wordy td:first-child{white-space:normal}
+.wrap ol:not(.toc) li{margin:8px 0}
+.coverimg{display:block;width:100%;max-width:300px;height:auto;margin:28px auto;border-radius:6px;box-shadow:0 14px 34px #17324d40}
+</style></head><body>
+<header class="bar"><a class="brand" href="../index.html">眾說紛紜的複迴歸分析</a><nav><a href="../index.html">目錄</a></nav></header>
+<main class="wrap"><p class="kicker">附錄</p><h1>名詞、程式與出處</h1><p class="lead">正文只講故事和看圖。名詞、程式和出處都收在這裡，跳過這一頁也不影響閱讀。</p><h2>名詞對照</h2><p>課本上的名字，和書裡的說法放在一起。</p><table class="vtab left wordy"><thead><tr><th>課本上的名字</th><th>書裡的意思</th><th>出現在</th></tr></thead><tbody><tr><td><b>變數</b></td><td>會跟著對象變來變去的紀錄，例如每輛車的重量</td><td>第一章</td></tr><tr><td><b>類別變數</b></td><td>答案是分類而不是數量，例如是不是手排。放進迴歸時，「是」記成 1，「不是」記成 0</td><td>第二章</td></tr><tr><td><b>依變數（反應變數）</b></td><td>想弄明白的那一個。本書是一公升跑幾公里</td><td>第一章</td></tr><tr><td><b>自變數（解釋變數）</b></td><td>上台作證的那些。本書是車子的十個變數</td><td>第一章</td></tr><tr><td><b>簡單迴歸</b></td><td>只請一個自變數</td><td>第一章</td></tr><tr><td><b>複迴歸（多元迴歸）</b></td><td>同時請好幾個自變數</td><td>第二章</td></tr><tr><td><b>迴歸係數</b></td><td>變數說的那個數字，例如每多一公噸少跑 5.0 公里</td><td>全書</td></tr><tr><td><b>偏迴歸係數</b></td><td>別人都說過以後，它還剩下的話。「其他條件不變」說的就是它</td><td>第三章</td></tr><tr><td><b>殘差</b></td><td>猜錯的距離，實際減掉猜的</td><td>第一章</td></tr><tr><td><b>附加變數圖</b></td><td>把兩邊都扣掉別人的份，再畫在一起的圖</td><td>第三章</td></tr><tr><td><b>干擾因素（混淆變數）</b></td><td>跟兩邊都有關係、沒請進來就會誤導人的變數，例如應考比例</td><td>第二、四章</td></tr><tr><td><b>辛普森悖論</b></td><td>合起來看是一個方向，分組看是另一個方向</td><td>第四章</td></tr><tr><td><b>共線性</b></td><td>自變數彼此太像，分不清是誰的功勞</td><td>第五章</td></tr><tr><td><b>信賴區間</b></td><td>圖裡的橫槓或直線。本書都用 95%</td><td>第五、六章</td></tr><tr><td><b>抑制效果</b></td><td>兩股力量抵消，少請一個人就看不見</td><td>第六章</td></tr><tr><td><b>R²（決定係數）</b></td><td>說明了多少差異</td><td>第五、七章</td></tr><tr><td><b>調整後的 R²</b></td><td>每多請一個變數就扣一點分數的 R²</td><td>第七章</td></tr><tr><td><b>過度配適</b></td><td>看過的猜得很準，沒看過的猜得很差</td><td>第七章</td></tr><tr><td><b>留一交叉驗證</b></td><td>輪流藏起一筆，用其他的來猜它</td><td>第七、八章</td></tr></tbody></table><h2>R 程式</h2><p>32 輛車的資料，R 打開就有，名字叫 mtcars。按「執行」，瀏覽器會下載 R，第一次需要網路，大約等幾十秒，之後就在你自己的電腦上運算。程式可以直接改，改壞了按「還原」。</p><p>正文的圖為了排版，另外用 Python 繪製，數字相同，樣子略有不同。</p><h3>第一章　只請車重</h3><div class="webr" data-name="a1_weight"><div class="webr-h"><b>動手跑 R：只請車重</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" aria-label="只請車重" rows="26"># 32 輛車，換算成公里、公升、公噸
+cars_metric &lt;- data.frame(km = mtcars$mpg * 0.425144,
+                          ton = mtcars$wt * 0.45359237,
+                          hp = mtcars$hp,
+                          litre = mtcars$disp * 0.0163871,
+                          cyl = mtcars$cyl,
+                          manual = mtcars$am,
+                          sec = mtcars$qsec,
+                          engine = mtcars$vs,
+                          axle = mtcars$drat,
+                          gear = mtcars$gear,
+                          carb = mtcars$carb,
+                          row.names = rownames(mtcars))
+
+# 只請車重
+model_ton &lt;- lm(formula = km ~ ton, data = cars_metric)
+coef(model_ton)
+
+# 每輛都猜平均數，和看車重來猜，平均猜錯幾公里
+mean(abs(cars_metric$km - mean(cars_metric$km)))
+mean(abs(resid(model_ton)))
+
+plot(x = cars_metric$ton,
+     y = cars_metric$km,
+     pch = 19,
+     col = &quot;#2e6fe0&quot;,
+     xlab = &quot;車重（公噸）&quot;,
+     ylab = &quot;一公升跑幾公里&quot;)
+abline(reg = model_ton, col = &quot;#1d4f91&quot;, lwd = 3)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3>第二章　手排與車重</h3><div class="webr" data-name="a2_manual"><div class="webr-h"><b>動手跑 R：手排與車重</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" aria-label="手排與車重" rows="26"># 32 輛車，換算成公里、公升、公噸
+cars_metric &lt;- data.frame(km = mtcars$mpg * 0.425144,
+                          ton = mtcars$wt * 0.45359237,
+                          hp = mtcars$hp,
+                          litre = mtcars$disp * 0.0163871,
+                          cyl = mtcars$cyl,
+                          manual = mtcars$am,
+                          sec = mtcars$qsec,
+                          engine = mtcars$vs,
+                          axle = mtcars$drat,
+                          gear = mtcars$gear,
+                          carb = mtcars$carb,
+                          row.names = rownames(mtcars))
+
+# 兩組各自的平均
+aggregate(cbind(km, ton) ~ manual,
+          data = cars_metric,
+          FUN = mean)
+
+# 手排自己一個人說
+coef(lm(formula = km ~ manual, data = cars_metric))
+
+# 車重坐到旁邊
+coef(lm(formula = km ~ ton + manual, data = cars_metric))</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3>第三章　其他條件不變是怎麼算的</h3><div class="webr" data-name="a3_power"><div class="webr-h"><b>動手跑 R：其他條件不變是怎麼算的</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" aria-label="其他條件不變是怎麼算的" rows="26"># 32 輛車，換算成公里、公升、公噸
+cars_metric &lt;- data.frame(km = mtcars$mpg * 0.425144,
+                          ton = mtcars$wt * 0.45359237,
+                          hp = mtcars$hp,
+                          litre = mtcars$disp * 0.0163871,
+                          cyl = mtcars$cyl,
+                          manual = mtcars$am,
+                          sec = mtcars$qsec,
+                          engine = mtcars$vs,
+                          axle = mtcars$drat,
+                          gear = mtcars$gear,
+                          carb = mtcars$carb,
+                          row.names = rownames(mtcars))
+
+# 車重和馬力一起問
+model_two &lt;- lm(formula = km ~ ton + hp, data = cars_metric)
+coef(model_two)
+
+# 先請車重把話說完，留下剩餘的部分
+extra_hp &lt;- resid(lm(formula = hp ~ ton,
+                     data = cars_metric))
+extra_km &lt;- resid(lm(formula = km ~ ton,
+                     data = cars_metric))
+
+# 斜率和上面馬力的係數一模一樣
+coef(lm(extra_km ~ extra_hp))[&quot;extra_hp&quot;]
+
+plot(x = extra_hp,
+     y = extra_km,
+     pch = 19,
+     col = &quot;#e8791a&quot;,
+     xlab = &quot;比同重量的車多幾匹馬力&quot;,
+     ylab = &quot;比同重量的車多跑幾公里&quot;)
+abline(reg = lm(extra_km ~ extra_hp), lwd = 3)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3>第四章　五十州的教育經費</h3><div class="webr" data-name="a4_states"><div class="webr-h"><b>動手跑 R：五十州的教育經費</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" aria-label="五十州的教育經費" rows="26"># 美國 50 州，1994–95 學年，依州名字母順序
+# 每位學生的教育經費（千美元）
+spend &lt;- scan(text = &quot;
+  4.405 8.963 4.778 4.459 4.992 5.443 8.817 7.03
+  5.718 5.193 6.078 4.21 6.136 5.826 5.483 5.817
+  5.217 4.761 6.428 7.245 7.287 6.994 6 4.08
+  5.383 5.692 5.935 5.16 5.859 9.774 4.586 9.623
+  5.077 4.775 6.162 4.845 6.436 7.109 7.469 4.797
+  4.775 4.388 5.222 3.656 6.75 5.327 5.906 6.107
+  6.93 6.16
+&quot;,
+              quiet = TRUE)
+
+# SAT 應考比例（%）
+taking &lt;- scan(text = &quot;
+  8 47 27 6 45 29 81 68
+  48 65 57 15 13 58 5 9
+  11 9 68 64 80 11 9 4
+  9 21 9 30 70 70 11 74
+  60 5 23 9 51 70 70 58
+  5 12 47 4 68 65 48 17
+  9 10
+&quot;,
+               quiet = TRUE)
+
+# SAT 平均總分
+sat_score &lt;- scan(text = &quot;
+  1029 934 944 1005 902 980 908 897
+  889 854 889 979 1048 882 1099 1060
+  999 1021 896 909 907 1033 1085 1036
+  1045 1009 1050 917 935 898 1015 892
+  865 1107 975 1027 947 880 888 844
+  1068 1040 893 1076 901 896 937 932
+  1073 1001
+&quot;,
+                  quiet = TRUE)
+
+# 只請教育經費
+coef(lm(sat_score ~ spend))
+
+# 請應考比例坐在旁邊
+coef(lm(sat_score ~ spend + taking))
+
+# 總帳 = 自己的帳 + 應考比例的帳
+more_taking &lt;- coef(lm(taking ~ spend))[&quot;spend&quot;]
+own &lt;- coef(lm(sat_score ~ spend + taking))
+own[&quot;spend&quot;] + more_taking * own[&quot;taking&quot;]</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3>第五章　十個變數一起說</h3><div class="webr" data-name="a5_twins"><div class="webr-h"><b>動手跑 R：十個變數一起說</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" aria-label="十個變數一起說" rows="26"># 32 輛車，換算成公里、公升、公噸
+cars_metric &lt;- data.frame(km = mtcars$mpg * 0.425144,
+                          ton = mtcars$wt * 0.45359237,
+                          hp = mtcars$hp,
+                          litre = mtcars$disp * 0.0163871,
+                          cyl = mtcars$cyl,
+                          manual = mtcars$am,
+                          sec = mtcars$qsec,
+                          engine = mtcars$vs,
+                          axle = mtcars$drat,
+                          gear = mtcars$gear,
+                          carb = mtcars$carb,
+                          row.names = rownames(mtcars))
+
+# 汽缸和排氣量有多像
+cor(x = cars_metric$cyl, y = cars_metric$litre)
+
+# 十個變數一起說
+model_ten &lt;- lm(formula = km ~ ., data = cars_metric)
+summary(model_ten)
+
+# 每次拿走一輛車，看汽缸怎麼說
+cyl_says &lt;- sapply(seq_len(nrow(cars_metric)),
+                   function(i) {
+  coef(lm(formula = km ~ .,
+          data = cars_metric[-i, ]))[&quot;cyl&quot;]
+})
+sum(cyl_says &gt; 0)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3>第六章　手排又回來了</h3><div class="webr" data-name="a6_return"><div class="webr-h"><b>動手跑 R：手排又回來了</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" aria-label="手排又回來了" rows="26"># 32 輛車，換算成公里、公升、公噸
+cars_metric &lt;- data.frame(km = mtcars$mpg * 0.425144,
+                          ton = mtcars$wt * 0.45359237,
+                          hp = mtcars$hp,
+                          litre = mtcars$disp * 0.0163871,
+                          cyl = mtcars$cyl,
+                          manual = mtcars$am,
+                          sec = mtcars$qsec,
+                          engine = mtcars$vs,
+                          axle = mtcars$drat,
+                          gear = mtcars$gear,
+                          carb = mtcars$carb,
+                          row.names = rownames(mtcars))
+
+# 車重、加速時間、手排一起問
+model_three &lt;- lm(formula = km ~ ton + sec + manual,
+                  data = cars_metric)
+coef(model_three)
+confint(model_three)[&quot;manual&quot;, ]
+
+# 每次拿走一輛車，幾次碰到零
+low_end &lt;- sapply(seq_len(nrow(cars_metric)),
+                  function(i) {
+  model_less &lt;- lm(formula = km ~ ton + sec + manual,
+                   data = cars_metric[-i, ])
+  confint(model_less)[&quot;manual&quot;, 1]
+})
+sum(low_end &lt; 0)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3>第七章　請亂數上台</h3><div class="webr" data-name="a7_random"><div class="webr-h"><b>動手跑 R：請亂數上台</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" aria-label="請亂數上台" rows="26"># 32 輛車，換算成公里、公升、公噸
+cars_metric &lt;- data.frame(km = mtcars$mpg * 0.425144,
+                          ton = mtcars$wt * 0.45359237,
+                          hp = mtcars$hp,
+                          litre = mtcars$disp * 0.0163871,
+                          cyl = mtcars$cyl,
+                          manual = mtcars$am,
+                          sec = mtcars$qsec,
+                          engine = mtcars$vs,
+                          axle = mtcars$drat,
+                          gear = mtcars$gear,
+                          carb = mtcars$carb,
+                          row.names = rownames(mtcars))
+
+# 車重加上亂數，看說明的比例怎麼變
+set.seed(2026)
+n_car &lt;- nrow(cars_metric)
+random_x &lt;- matrix(data = rnorm(n_car * 30), nrow = n_car)
+
+try_random &lt;- function(n_random) {
+  x &lt;- cbind(cars_metric$ton, random_x[, seq_len(n_random)])
+  model &lt;- lm(cars_metric$km ~ x)
+  error &lt;- resid(model)
+  result &lt;- summary(model)
+  c(n_random = n_random,
+    r2 = result$r.squared,
+    adjusted = result$adj.r.squared,
+    seen = mean(abs(error)),
+    unseen = mean(abs(error / (1 - hatvalues(model)))))
+}
+
+# 只抽一次，數字會和書裡的 2,000 次平均不同
+steps &lt;- seq(from = 0, to = 25, by = 5)
+round(x = t(sapply(steps, try_random)), digits = 2)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3>第八章　1,023 種組合</h3><div class="webr" data-name="a8_all"><div class="webr-h"><b>動手跑 R：1,023 種組合</b><span class="webr-s">按「執行」才會啟動 R</span></div><textarea spellcheck="false" aria-label="1,023 種組合" rows="26"># 32 輛車，換算成公里、公升、公噸
+cars_metric &lt;- data.frame(km = mtcars$mpg * 0.425144,
+                          ton = mtcars$wt * 0.45359237,
+                          hp = mtcars$hp,
+                          litre = mtcars$disp * 0.0163871,
+                          cyl = mtcars$cyl,
+                          manual = mtcars$am,
+                          sec = mtcars$qsec,
+                          engine = mtcars$vs,
+                          axle = mtcars$drat,
+                          gear = mtcars$gear,
+                          carb = mtcars$carb,
+                          row.names = rownames(mtcars))
+
+# 十個變數的所有組合，共 1,023 種
+x_names &lt;- setdiff(names(cars_metric), &quot;km&quot;)
+x_all &lt;- as.matrix(cars_metric[, x_names])
+km &lt;- cars_metric$km
+come &lt;- as.matrix(expand.grid(rep(list(0:1), 10)))[-1, ]
+says &lt;- matrix(data = NA,
+               nrow = nrow(come),
+               ncol = 10,
+               dimnames = list(NULL, x_names))
+for (i in seq_len(nrow(come))) {
+  who &lt;- which(come[i, ] == 1)
+  model &lt;- lm.fit(x = cbind(1, x_all[, who]), y = km)
+  says[i, who] &lt;- model$coefficients[-1]
+}
+
+# 每個變數說負的、說正的各幾場
+colSums(says &lt; 0, na.rm = TRUE)
+colSums(says &gt; 0, na.rm = TRUE)
+
+hist(x = says[, &quot;ton&quot;],
+     breaks = 24,
+     col = &quot;#e8791a&quot;,
+     border = &quot;white&quot;,
+     xlab = &quot;每多一公噸，多跑幾公里&quot;,
+     ylab = &quot;場數&quot;,
+     main = &quot;車重的 512 個說法&quot;)</textarea><div class="webr-b"><button class="run">▶ 執行</button><button class="reset alt">還原</button></div><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h2>資料出處與查證</h2><p>換算方式：1 英里／加侖等於 0.425 公里／公升，1,000 磅等於 0.4536 公噸，1 立方英寸等於 0.0164 公升。</p><table class="vtab left wordy"><thead><tr><th>書裡寫的</th><th>出處</th><th>狀態</th></tr></thead><tbody><tr><td>32 輛車的資料，取自 1974 年《Motor Trend》雜誌，車款為 1973–74 年</td><td><a href="https://search.r-project.org/CRAN/refmans/datasets/html/mtcars.html">R 說明文件 mtcars</a></td><td>已核對</td></tr><tr><td>同一份說明也提到，Mazda 的轉子引擎被記成六缸，Porsche 的水平對臥引擎被記成 V 型，賓士 240D 是柴油車。本書照原資料使用</td><td>同上，引 Henderson 與 Velleman，1981，Biometrics 37(2)，391–411</td><td>說明文件已核對，論文待看原件</td></tr><tr><td>Honda Accord 1976 年上市，晚於這份資料</td><td><a href="https://global.honda/en/heritage/episodes/1976accord.html">Honda 官方網站</a></td><td>依網頁標題，內文待看</td></tr><tr><td>五十州 1994–95 學年的教育經費、應考比例與 SAT 分數</td><td><a href="https://jse.amstat.org/datasets/sat.txt">Guber，1999，Journal of Statistics Education 資料說明</a></td><td>已核對</td></tr><tr><td>只有少數學生考 SAT 的州，考的多半是想申請外州名校的學生</td><td>Guber，1999，Getting What You Pay For</td><td>待看原件</td></tr><tr><td>尤爾 1899 年的貧窮研究，三個自變數與註腳 25</td><td><a href="https://statistics.berkeley.edu/sites/default/files/tech-reports/651.pdf">Freedman，加州大學柏克萊分校統計系技術報告 651</a></td><td>二手，尤爾原文待看</td></tr><tr><td>書中的迴歸數字</td><td>先用 Python 算，再用下面的 R 程式重算主要數字，兩邊相符。第七章的 2,000 次平均與第八章的平均猜錯公里數，只用 Python 算</td><td>已核對</td></tr></tbody></table><script>
+// 《敘述統計學的進化之旅》webR 執行器：按下「執行」才下載並啟動 R（webR 0.6.0）
+const WEBR_URL = 'https://webr.r-wasm.org/v0.6.0/webr.mjs';
+let webR = null, booting = null;
+
+async function boot(say) {
+  if (webR) return webR;
+  if (!booting) {
+    booting = (async () => {
+      say('第一次啟動 R，正在下載（約數十 MB，只需一次）…');
+      const { WebR, ChannelType } = await import(WEBR_URL);
+      const w = new WebR({ channelType: ChannelType.PostMessage });
+      await w.init();
+      webR = w;
+      return w;
+    })();
+  }
+  return booting;
+}
+
+async function runR(code, outEl, plotEl, say) {
+  const w = await boot(say);
+  say('R 執行中…');
+  const shelter = await new w.Shelter();
+  try {
+    const width = Math.min(900, Math.max(480, plotEl.clientWidth || 720));
+    const cap = await shelter.captureR(code, {
+      withAutoprint: true, captureStreams: true, captureConditions: false,
+      captureGraphics: { width, height: Math.round(width * 0.62) },
+    });
+    const text = cap.output.map(o => (o.type === 'stderr' ? '⚠ ' : '') + o.data).join('\n');
+    outEl.textContent = text; outEl.hidden = !text;
+    plotEl.innerHTML = '';
+    for (const img of cap.images) {
+      const c = document.createElement('canvas');
+      c.width = img.width; c.height = img.height;
+      c.getContext('2d').drawImage(img, 0, 0);
+      plotEl.appendChild(c);
+    }
+    say('完成。可以改程式再按一次。');
+  } catch (e) {
+    outEl.hidden = false; outEl.textContent = '錯誤：' + (e.message || e);
+    say('出錯了，看看下方訊息，或按「還原」。');
+  } finally {
+    await shelter.purge();
+  }
+}
+
+for (const box of document.querySelectorAll('.webr')) {
+  const status = box.querySelector('.webr-s');
+  const say = t => { status.textContent = t; };
+  const out = box.querySelector('.webr-o');
+  const plots = box.querySelector('.webr-p');
+  const ta = box.querySelector('textarea');
+  if (ta) {
+    const original = ta.value;
+    const run = box.querySelector('.run');
+    run.addEventListener('click', async () => {
+      run.disabled = true;
+      try { await runR(ta.value, out, plots, say); } catch (e) { say('R 無法啟動：' + (e.message || e) + '（需要網路）'); }
+      run.disabled = false;
+    });
+    box.querySelector('.reset').addEventListener('click', () => { ta.value = original; });
+  }
+  const sl = box.querySelector('input[type=range]');
+  if (sl) {
+    const o = box.querySelector('output');
+    const draw = async () => {
+      o.textContent = sl.value;
+      const code = `set.seed(1)
+y <- c(rnorm(150, 160, 6), rnorm(150, 175, 6))
+h <- ${Number(sl.value)}
+hist(y, breaks = seq(floor(min(y)), ceiling(max(y)) + h, by = h),
+     col = "#9fc3ee", border = "white",
+     main = paste0("組寬 ", h, " 公分"), xlab = "身高（公分）", ylab = "人數")`;
+      try { await runR(code, out, plots, say); } catch (e) { say('R 無法啟動：' + (e.message || e) + '（需要網路）'); }
+    };
+    sl.addEventListener('input', () => { o.textContent = sl.value; });
+    sl.addEventListener('change', draw);
+    say('拖動滑桿後放開，R 就會重畫');
+  }
+}
+
+</script><nav class="pager"><a href="epilogue.html">← 尾聲</a></nav></main>
+<footer class="foot">吳榮彬 著・彬彬公益出版社<br>初稿・2026 年 12 月 24 日。資料出處見附錄。</footer></body></html>

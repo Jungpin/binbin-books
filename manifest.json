@@ -50,6 +50,11 @@
   "zip_bytes": 2664969
  },
  {
+  "id": "fuhuigui",
+  "title": "眾說紛紜的複迴歸分析",
+  "zip_bytes": 527285
+ },
+ {
   "id": "huigui",
   "title": "迴歸分析的進化之旅",
   "zip_bytes": 705849
@@ -153,6 +158,11 @@
   "id": "mindiao",
   "title": "怎麼辦當大家都不懂民調",
   "zip_bytes": 369310
+ },
+ {
+  "id": "jiaocha",
+  "title": "怎麼辦當大家都不懂交叉分析",
+  "zip_bytes": 413823
  },
  {
   "id": "youlechang",
