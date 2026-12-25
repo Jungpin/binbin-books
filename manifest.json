@@ -223,5 +223,10 @@
   "id": "math-shape",
   "title": "形狀的祕密",
   "zip_bytes": 951551
+ },
+ {
+  "id": "math-game",
+  "title": "遊戲的祕密",
+  "zip_bytes": 920460
  }
 ]
