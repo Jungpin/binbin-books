@@ -65,6 +65,11 @@
   "zip_bytes": 705849
  },
  {
+  "id": "shiyan",
+  "title": "實驗設計的進化之旅",
+  "zip_bytes": 722808
+ },
+ {
   "id": "wenjuan",
   "title": "怎麼辦當大家都不懂問卷數據分析",
   "zip_bytes": 1814076
@@ -178,6 +183,11 @@
   "id": "baogao",
   "title": "怎麼辦當大家都不懂調查報告",
   "zip_bytes": 384494
+ },
+ {
+  "id": "xinwen",
+  "title": "怎麼辦當大家都不懂新聞報導",
+  "zip_bytes": 424066
  },
  {
   "id": "youlechang",
