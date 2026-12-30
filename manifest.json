@@ -270,6 +270,11 @@
   "zip_bytes": 579559
  },
  {
+  "id": "ce-fenpei",
+  "title": "機率分配",
+  "zip_bytes": 610691
+ },
+ {
   "id": "ce-chouyang",
   "title": "抽樣方法與抽樣分配",
   "zip_bytes": 864874
