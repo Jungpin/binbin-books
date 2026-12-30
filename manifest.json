@@ -255,6 +255,11 @@
   "zip_bytes": 920460
  },
  {
+  "id": "ce-guji",
+  "title": "統計估計",
+  "zip_bytes": 726668
+ },
+ {
   "id": "ce-jiashe",
   "title": "假設檢定",
   "zip_bytes": 693658
