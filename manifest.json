@@ -257,17 +257,17 @@
  {
   "id": "ce-chouyang",
   "title": "抽樣方法與抽樣分配",
-  "zip_bytes": 864861
+  "zip_bytes": 864874
  },
  {
   "id": "ce-guji",
   "title": "統計估計",
-  "zip_bytes": 726668
+  "zip_bytes": 726681
  },
  {
   "id": "ce-jiashe",
   "title": "假設檢定",
-  "zip_bytes": 693658
+  "zip_bytes": 693671
  },
  {
   "id": "ce-kafang",
@@ -277,7 +277,7 @@
  {
   "id": "ce-bianyishu",
   "title": "變異數分析",
-  "zip_bytes": 801146
+  "zip_bytes": 801158
  },
  {
   "id": "ce-xiangguan-huigui",
