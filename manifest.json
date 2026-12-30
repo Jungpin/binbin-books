@@ -255,6 +255,11 @@
   "zip_bytes": 920460
  },
  {
+  "id": "ce-jiashe",
+  "title": "假設檢定",
+  "zip_bytes": 693192
+ },
+ {
   "id": "ce-kafang",
   "title": "卡方檢定",
   "zip_bytes": 1056177
