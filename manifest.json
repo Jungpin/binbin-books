@@ -273,5 +273,10 @@
   "id": "ce-kafang",
   "title": "卡方檢定",
   "zip_bytes": 1064466
+ },
+ {
+  "id": "ce-bianyishu",
+  "title": "變異數分析",
+  "zip_bytes": 801146
  }
 ]
