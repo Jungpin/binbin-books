@@ -1,0 +1,459 @@
+<!DOCTYPE html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>008 卡方檢定微微書</title>
+<meta name="claude:search" content="初等考試統計學大意微微書第 008 本《卡方檢定》，可互動的考試用書。讀者由上往下寫三份考卷樣式的練習卷，共 38 題考古題和 12 題作者猜題，玩算到一半就能選、計算器高爾夫，最後限時十五分鐘上場。淺天藍配色，封面是一張畫好的答案卡。">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@400;700&family=LXGW+WenKai+TC&display=swap">
+<style>:root{color-scheme:light dark;--bg:light-dark(#fff,#17181b);--ink:light-dark(#24272c,#eceae6);--dim:light-dark(#5b6068,#a9a8a4);--red:light-dark(#1f6aa5,#8cc6f0);--hot:light-dark(#c9352a,#ff8a7a);--tint:light-dark(#edf6fc,#1b2731);--line:light-dark(#b9d6ea,#35516a);--lead:light-dark(#2f4a60,#cfdde8);--onlead:light-dark(#fff,#17181b);--ok:light-dark(#1f6f5c,#7fd0b8);--field:#d3eaf8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+.band{padding:clamp(36px,5vw,68px) max(5vw,16px)}.in{max-width:1080px;margin:auto}.tint{background:var(--tint)}
+h1{font-size:clamp(40px,8vw,72px);line-height:1.1;margin:0;font-weight:900}h2{font-size:clamp(27px,4.4vw,38px);line-height:1.25;margin:0 0 14px;font-weight:900;text-wrap:balance}h3{font-size:20px;line-height:1.4;margin:0 0 8px;font-weight:700}
+p{margin:0 0 14px;max-width:42em}a{color:var(--red)}
+.cover{background:var(--field);color:#173f5f}.cover .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,64px);align-items:center}.cover p{margin:0}.cover .sub{font-size:20px;margin:14px 0 26px}.cover .by{margin-top:26px;font-size:15px}
+.card{background:#fff;color:#2c6aa0;border-radius:4px;padding:18px 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 20px;font-size:13px;line-height:1}
+.card div{display:grid;grid-template-columns:22px repeat(4,1fr);align-items:center;gap:4px;padding:3px 0}.card b{font-weight:500;text-align:right;padding-right:4px}
+.card i{font-style:normal;border:1px solid #9cc4e0;border-radius:50%;height:15px;font-size:9px;display:grid;place-items:center}.card i.f{background:#2f4a60;border-color:#2f4a60;color:#2f4a60}.card small{grid-column:1/-1;font-size:13px;line-height:1.5;padding-top:8px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}nav div{display:flex;gap:4px;overflow-x:auto;max-width:1080px;margin:auto;padding:0 12px;scrollbar-width:none}nav a{flex:none;padding:12px 10px;color:var(--ink);text-decoration:none;font-size:15px}nav a:hover{color:var(--red)}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border:1.5px solid var(--lead);background:var(--bg);border-radius:6px;padding:6px 16px}button:hover{border-color:var(--red)}button:disabled{opacity:.45;cursor:default}button.pri,button[aria-pressed=true]{background:var(--lead);color:var(--onlead);border-color:var(--lead)}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+select{min-height:44px;border:1.5px solid var(--lead);background:var(--bg);border-radius:6px;padding:4px 10px;font-size:16px;max-width:100%}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);align-items:start}
+.routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--lead)}.routes>div{padding:18px 20px 18px 0;border-bottom:1px solid var(--line)}.routes b{display:block;font-size:34px;line-height:1.2;color:var(--red)}
+.big{font-size:44px;font-weight:900;line-height:1.1;color:var(--red)}.dim{color:var(--dim);font-size:15px}.msg{border-top:1px solid var(--line);padding-top:12px;margin-top:12px;min-height:3.2em}
+.bars{display:grid;gap:8px}.bars>div{display:grid;grid-template-columns:3.2em 1fr 7.5em;gap:10px;align-items:center;font-size:15px}.bar{height:24px;background:var(--tint);position:relative}.tint .bar{background:var(--bg)}.bar>span{display:block;height:100%;background:var(--lead)}.bar.hot>span{background:var(--red)}
+.gauge{position:relative;height:44px;background:var(--tint);margin:34px 0 8px;display:flex}.tint .gauge{background:var(--bg)}.gauge>span{height:100%;background:var(--lead);border-right:2px solid var(--bg);flex:none;transition:width .25s}.gauge>em{position:absolute;top:-28px;bottom:-6px;border-left:3px solid var(--hot);font-style:normal;font-size:14px;line-height:1.3;padding-left:5px;white-space:nowrap;color:var(--hot)}.gauge>em.l{border-left:0;border-right:3px solid var(--hot);padding:0 5px 0 0;transform:translateX(-100%)}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.3;font-size:.92em;margin:0 3px}.fr>span:first-child{border-bottom:1.4px solid currentColor;padding:0 4px}.fr>span:last-child{padding:0 4px}
+.scroll{overflow-x:auto;margin:12px 0}table{border-collapse:collapse;font-size:16px}td,th{border:1px solid var(--line);padding:6px 12px;text-align:center;font-weight:400}th{background:var(--tint)}.tint th{background:var(--bg)}
+.lock input{width:4.6em;min-height:44px;text-align:center;border:1.5px dashed var(--lead);background:var(--bg);border-radius:4px;font-size:16px}.lock td.auto{background:var(--lead);color:var(--onlead);font-weight:700}.lock td{padding:5px}
+.pact{list-style:none;margin:0;padding:0;border-top:2px solid var(--lead)}.pact li{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:4px 28px;padding:16px 0;border-bottom:1px solid var(--line)}.pact li>b{font-size:19px;line-height:1.45}.pact p{margin:0}
+.cells{display:flex;flex-wrap:wrap;gap:8px}.cells button{line-height:1.35;padding:8px 12px;text-align:left}.cells button.done{border-color:var(--red);background:var(--tint)}
+.opts{list-style:none;margin:14px 0;padding:0;display:grid;gap:4px}.opts button{width:100%;display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:center;text-align:left;border:0;background:none;padding:7px 4px;line-height:1.55}.opts button>b{width:28px;height:28px;border:1.6px solid var(--red);border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:500;color:var(--red)}.opts button:hover>b{background:var(--tint)}.opts .pick>b{background:var(--lead);border-color:var(--lead);color:var(--onlead)}.opts .right>b{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ok)}
+.mv{border-left:0;margin:18px 0}.mv button{display:block;width:100%;text-align:left;margin:8px 0;line-height:1.5}.mv .g2{border-color:var(--ok)}.mv p{margin:2px 0 12px;padding-left:18px;font-size:16px}
+.bx{border:1.4px solid var(--line);border-radius:6px;padding:0 16px 12px;margin:22px 0 0}.bx h3{display:inline-block;background:var(--bg);margin:-14px 0 0;padding:0 8px;font-size:16px;position:relative;top:-14px}.bx div{padding-left:1.4em;margin-top:-6px;line-height:2.1}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin:14px 0 22px}.strip button{padding:0;border-radius:22px;font-size:15px;border-color:var(--line)}.strip .ok{background:var(--lead);color:var(--onlead);border-color:var(--lead)}.strip .no{border:2.5px solid var(--red);color:var(--red)}.strip [aria-current=true]{outline:3px solid var(--red);outline-offset:2px}
+.tag{font-size:15px;color:var(--dim)}.tag b{color:var(--red);font-weight:700}
+.calc{background:light-dark(#dfe1e4,#2a2c31);border-radius:14px;padding:16px;max-width:380px}.lcd{background:#cfd8c6;color:#1c211a;border-radius:6px;padding:8px 12px;text-align:right;height:86px;overflow:hidden}.lcd small{display:block;font-size:14px;line-height:1.5;height:21px;overflow:hidden;direction:rtl;white-space:nowrap}.lcd small bdi{direction:ltr}.lcd b{font-size:32px;line-height:1.4;font-weight:500}
+.keys{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:12px}.keys button{padding:0;border:0;background:#fbfaf7;color:#24272c;border-radius:7px;font-size:18px;min-height:46px}.keys .fn{background:#4a4f58;color:#fff}.keys .ac{background:#2c6aa0;color:#fff}.keys button.lit{outline:3px solid var(--red)}
+.ks{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0;padding:0;line-height:1}.ks kbd{font:500 15px/1 inherit;font-family:inherit;border:1.2px solid var(--lead);border-radius:4px;padding:6px 7px;min-width:28px;text-align:center}
+.ks kbd.n{border-style:dashed;border-color:var(--dim)}
+details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;min-height:32px;font-weight:700}
+.sheet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}.sheet>div{border-top:2px solid var(--lead);padding:14px 0 20px}
+.hist{width:100%;height:220px;display:block}
+@media(max-width:760px){body{font-size:16.5px}.two,.sheet{grid-template-columns:minmax(0,1fr)}.cover .in{grid-template-columns:minmax(0,1fr)}.routes{grid-template-columns:minmax(0,1fr)}.pact li{grid-template-columns:minmax(0,1fr)}.card{gap:1px 10px;padding:12px 10px}.card div{grid-template-columns:18px repeat(4,1fr);gap:3px;padding:2px 0}.card b{padding-right:1px}td,th{padding:5px 8px;font-size:15px}.bars>div{grid-template-columns:3.6em 1fr 4.6em}#golf .calc{order:2;max-width:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{nav,.calc,button{display:none}}
+
+nav a[aria-current=true]{color:var(--red);font-weight:700;box-shadow:inset 0 -3px var(--red)}
+.lv{display:flex;flex-wrap:wrap;gap:6px 24px}
+.ctx{border-left:0;border-bottom:1px dashed var(--line);margin-bottom:14px}
+.paper{color-scheme:light;background:#fff;color:#111;border:1px solid var(--line);padding:clamp(18px,4vw,48px) clamp(14px,4.5vw,56px);margin:26px 0;font-family:"Times New Roman","PMingLiU","Noto Serif TC",serif;font-size:18px;line-height:1.75;scroll-margin-top:60px}
+.paper header{border-bottom:2px solid #111;margin-bottom:14px;padding-bottom:8px}.paper header h3{font-size:26px}.paper header p{margin:0}
+.pq{display:grid;grid-template-columns:2.2em minmax(0,1fr);padding:16px 0;scroll-margin-top:56px}.pq>.no{font-weight:400}.paper p{max-width:none;margin-bottom:8px}.paper table{font-size:17px}.paper td,.paper th{border-color:#111;background:none;padding:4px 14px}
+.src{font-size:15px;color:#555}.ghead{border-top:1px solid #111;margin-top:18px;padding-top:12px;font-weight:700}.pre{padding-bottom:0}
+.po{display:grid;gap:0 12px}.c4{grid-template-columns:repeat(4,minmax(0,1fr))}.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.po button{border:0;background:none;text-align:left;padding:4px 6px 4px 2px;display:flex;gap:6px;align-items:baseline;border-radius:4px;line-height:1.6}.po button:hover{background:#edf6fc}.po b{font-weight:400;flex:none;padding:0 3px;border-radius:12px}.po .pick b{background:#2f4a60;color:#fff}.po .right b{box-shadow:0 0 0 2px #fff,0 0 0 4px #1f6aa5}
+.work{font-family:"DFKai-SB","BiauKai","LXGW WenKai TC","標楷體",serif;color:#1d4f86;margin:14px 0 4px;font-size:19px;line-height:1.9}.work .st>div{padding-left:3em;line-height:2.1}.work .ans{font-weight:700}
+.paper details{border:0;font-size:16px;padding:4px 0}.paper summary{font-weight:400;color:#1f6aa5}.sm{font:15px/1.4 "Noto Sans TC","Microsoft JhengHei",sans-serif;border-color:#9cc4e0;color:#1f6aa5;margin-top:6px}
+.qbar{position:sticky;bottom:0;z-index:4;background:var(--bg);border-top:2px solid var(--lead);display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:8px 10px}.qbar .pn{margin-right:auto}
+@media(max-width:760px){.paper{font-size:17px;margin-inline:-6px}.pq{grid-template-columns:1.9em minmax(0,1fr)}.c4{grid-template-columns:repeat(2,minmax(0,1fr))}.c2{grid-template-columns:minmax(0,1fr)}.paper td,.paper th{padding:4px 6px;font-size:15px}.work .st>div{padding-left:1.5em}.qbar{font-size:15px;gap:6px}.qbar button{padding:4px 10px}}
+.po button[aria-pressed=true]{background:none;color:#111}.ghead{scroll-margin-top:56px}@media(max-width:760px){.qbar b{font-size:15px}.qbar button{padding:4px 8px;font-size:14px}#mbar .pn{font-size:14px}}
+</style></head><body><header class="band cover" id="top"><div class="in"><div>
+<p>初等考試統計學大意微微書　008</p><h1>卡方檢定</h1><p class="sub">九十秒一題，算到一半就能選</p>
+<p>互動教科書。38 題考古題、12 題作者猜題，全部附參考答案。</p>
+<p class="by">吳榮彬、克勞蒂　著<br>彬彬公益出版社　初稿</p></div>
+<div><div class="card" id="card" role="img" aria-label="112 年統計學大意的標準答案，畫成一張答案卡"></div></div></div></header>
+<nav aria-label="章節"><div><a href="#start">開始</a><a href="#lab">考題上考場</a><a href="#idea">關鍵觀念</a><a href="#pact">關鍵默契</a><a href="#half">算到一半</a><a href="#golf">計算器高爾夫</a><a href="#quiz">五十題</a><a href="#mock">上場</a><a href="#sheet">一張紙</a></div></nav>
+<main>
+<section class="band" id="start"><div class="in"><h2>由上往下讀就好</h2>
+<p>先看幾個好玩的問題，再學兩個省時間的方法，然後寫五十題考卷，最後計時上場。不用選，一路往下走。</p>
+<p>只有三分鐘的話，先讀<a href="#pact">六個默契</a>。考前再看<a href="#sheet">最後那張紙</a>。</p></div></section>
+
+<section class="band tint" id="lab"><div class="in"><h2>考題自己上考場：答案真的平均分配嗎？</h2>
+<p>不會寫的時候，猜哪一個字母比較好？這裡有民國 100 到 112 年，13 份「統計學大意」的標準答案。先選一個字母，全部猜它，看看每一年得幾分。</p>
+<div class="row" id="letters"></div><div class="two"><div><div class="bars" id="yr"></div></div><div><p id="yrmsg"></p><button id="showABCD">把 13 年的答案全部數一遍</button><div id="abcd" hidden></div></div></div>
+<div id="simbox" hidden style="margin-top:36px"><h3>5.63 算大還是算小？</h3><p>假設四個字母的機會真的完全相等，因此我們可以請電腦出很多份假的 518 題答案，每一次都算卡方值。</p>
+<div class="row"><button id="sim1">出 1 次</button><button id="sim100">出 100 次</button><button id="sim2000">出 2000 次</button></div><svg class="hist" id="hist" role="img" aria-label="模擬卡方值的分布"></svg><p id="simmsg" class="msg"></p></div></div></section>
+
+<section class="band" id="idea"><div class="in"><h2>三個關鍵觀念，用手指理解</h2><p>公式只有一條。看到的次數叫 <i>O</i>，虛無假設成立時應該有的次數叫 <i>E</i>：</p>
+<p style="font-size:24px"><i>χ</i>²＝Σ<span class="fr"><span>(<i>O</i>−<i>E</i>)²</span><span><i>E</i></span></span></p>
+<div class="two" style="margin-top:34px"><div><h3>落差：卡方值只會越加越大</h3><p>夜市四個攤位、200 位客人。請搬動客人，看看四格的貢獻怎麼變。</p><div id="stalls"></div></div><div><div class="gauge" id="sg"></div><p id="smsg" class="msg"></p><div class="row" id="mult"></div></div></div>
+<div class="two" style="margin-top:44px"><div><h3>期望次數：先假設沒事</h3><p>虛無假設說「無關」，因此每一列都應該照同樣的比例分。請點一格，看它的期望次數從哪裡來。</p><div class="scroll" id="etab"></div></div><div><p id="emsg" class="msg" style="margin-top:0"></p></div></div>
+<div class="two" style="margin-top:44px"><div><h3>自由度：您能自由填的格數</h3><p>合計已經固定。請在任何一格填數字，看看填到第幾格，其他格就被鎖住。</p><div class="row" id="dfsel"></div><div class="scroll lock" id="dft"></div></div><div><p id="dfmsg" class="msg" style="margin-top:0"></p><button id="dfclr">清掉重填</button></div></div></div></section>
+
+<section class="band tint" id="pact"><div class="in"><h2>出題人和考生的六個默契</h2><p>這六件事，題目往往不會明說。各條寫的年份，是把 38 題考古題逐題看過以後整理的。</p>
+<ol class="pact">
+<li><b>虛無假設永遠是「沒事」</b><p>無關、獨立、比例相同、符合某個分配，都是沒事。把它寫成「有關」的選項，102 年第 35 題、104 年第 37 題、109 年第 39 題都出現過；112 年第 37 題則是把「無關」寫成對立假設。看到就能先處理。</p></li>
+<li><b>只看右尾，α 不對半</b><p>卡方值大，才表示差得遠。105 年第 11 題有方向相反的選項，111 年第 20 題有用 α/2 的選項。</p></li>
+<li><b>自由度數組數，不數人數</b><p>一排資料是「組數−1」。列聯表是「(列數−1)(行數−1)」。題目裡的 1000 人、500 人，和自由度沒有關係。</p></li>
+<li><b>要自己估計的，再減 1</b><p>分配的母數沒有給，就要從資料估計，每估計一個多減 1。103 年第 35 題的 β、104 年第 28 題和 105 年第 15 題的 λ，都是這樣。</p></li>
+<li><b>「至少 5」說的是期望次數</b><p>不是觀察次數。112 年第 37 題的表裡有一個 4，那是觀察次數，期望次數是 10.8，照樣可以檢定。</p></li>
+<li><b>「不拒絕」不是「證明沒事」</b><p>選項常寫「沒有足夠證據」。這是統計學的說話方式：證據不夠，不等於證明了相反的事。</p></li></ol></div></section>
+
+<section class="band" id="half"><div class="in"><h2>算到一半就能選</h2>
+<p>卡方值只會越加越大，因此每算一格，就多知道一件事。有兩個工具可以用：</p>
+<div class="two"><div><h3>地板</h3><p>已經加起來的部分是地板，總和不會比它小。地板超過某個選項，那個選項就出局；地板超過臨界值，就一定拒絕。</p></div><div><h3>天花板</h3><p>最大的一格乘以格數是天花板，總和不會比它大。天花板低於某個選項，那個選項也出局。</p></div></div>
+<div class="row" id="hsel"></div><div class="two"><div id="hq"></div><div><h3>先算哪一格？</h3><div class="cells" id="hc"></div><div class="gauge" id="hg"></div><p id="hb"></p><div id="hr" class="msg"></div></div></div></div></section>
+
+<section class="band tint" id="golf"><div class="in"><h2>計算器高爾夫：按最少的鍵進洞</h2>
+<p>一洞就是一題。請用練習機算出答案，按一個鍵算一桿，看看能不能打平標準桿。</p>
+<div class="row" id="gsel"></div><div class="two"><div class="calc" id="calc"><div class="lcd"><small><bdi id="lx"></bdi></small><b id="ld">0</b></div><div class="keys" id="keys"></div></div>
+<div><div id="gq"></div><p><span class="big" id="gn">0</span> 桿　<span class="dim">標準桿 <span id="gp"></span></span></p><div class="row"><button id="demo">看標準桿怎麼打</button></div><div id="gm" class="msg"></div></div></div>
+<p class="dim" style="margin-top:20px">這是為本書寫的練習機，會先乘除、後加減，x² 是先按數字再按鍵。按法尚未用實機核對，您的計算器可能差一兩個鍵，請用考試要帶的那一台再打一次。准用的機型以考選部公告為準。</p>
+<div style="margin-top:40px"><h3>誤差從哪裡來？</h3><p>106 年第 37 題的六個期望次數都不是整數。如果您先把期望次數取位，再往下算，最後會差多少？</p><div class="row" id="rsel"></div><p id="rmsg" class="msg"></p></div>
+<div style="margin-top:32px"><h3>三條路，什麼時候走哪一條</h3><div class="sheet"><div><b>期望次數是整數：心算落差</b><p>落差平方在紙上寫好，計算器只做除和加。落差加起來要是 0，這是免費的檢查。</p></div><div><b>期望次數不是整數：先平方，最後減總數</b><p><i>χ</i>²＝Σ<span class="fr"><span><i>O</i>²</span><span><i>E</i></span></span>−<i>n</i>。不必算落差，按鍵可以一路按到底。</p></div>
+<div><b>只有兩列（或兩行）：一列公式</b><p>挑數字小的那一列 <i>a</i>，行合計是 <i>C</i>，列合計是 <i>A</i>：</p><p><i>χ</i>²＝（Σ<span class="fr"><span><i>a</i>²</span><span><i>C</i></span></span>−<span class="fr"><span><i>A</i>²</span><span><i>n</i></span></span>）÷<i>p</i>÷(1−<i>p</i>)，<i>p</i>＝<span class="fr"><span><i>A</i></span><span><i>n</i></span></span></p></div><div><b>2×2：四格落差一樣大</b><p>只要算一格的落差 <i>d</i>，四格都用同一個 <i>d</i>²。它也等於合併比例 Z 檢定的 <i>z</i>²。</p></div></div></div></div></section>
+
+<section class="band" id="quiz"><div class="in"><h2>五十題考卷</h2><p>從第 1 題往下寫，題目由簡單到難。要看上一題資料的題目，都排在同一組。</p><p class="lv" id="lv"></p><div id="papers"></div><div class="qbar" id="qbar"></div>
+<div id="diag" style="margin-top:36px"></div></div></section>
+
+<section class="band tint" id="mock"><div class="in"><h2>上場：十五分鐘，十題</h2><p>正式考試 60 分鐘 40 題，平均一題 90 秒。這裡發一份 10 題的考卷，用同樣的速度。交卷以後，計算過程會寫在每一題下面。</p><div id="mk"></div></div></section>
+
+<section class="band" id="sheet"><div class="in"><h2>一張紙帶走</h2><div class="sheet">
+<div><h3>三個公式</h3><p>統計量：Σ<span class="fr"><span>(<i>O</i>−<i>E</i>)²</span><span><i>E</i></span></span>，也等於 Σ<span class="fr"><span><i>O</i>²</span><span><i>E</i></span></span>−<i>n</i></p><p>列聯表的期望次數：<span class="fr"><span>列合計×行合計</span><span>總數</span></span></p><p>自由度：一排「組數−1−估計的母數個數」；列聯表「(列數−1)(行數−1)」</p></div>
+<div><h3>右尾臨界值</h3><div class="scroll"><table id="crit"></table></div></div>
+<div><h3>九十秒的順序</h3><p>一、選項裡有假設就先看假設。<br>二、數自由度，看臨界值。<br>三、看選項自己有沒有矛盾。<br>四、先算落差最大的一格。<br>五、夠了就選，剩下的時間留給下一題。</p></div>
+<div><h3>不在這一本的卡方</h3><p>檢定一個母體的變異數，也用卡方分配，例如 102 年第 36 題。它用兩尾的臨界值，和本書的右尾檢定不同，會放在 007《假設檢定》。</p></div></div>
+<details><summary>五十題參考答案</summary><div class="scroll"><table id="anst"></table></div></details>
+<details><summary>資料來源與說明</summary><p>考古題取自民國 100 至 112 年公務人員初等考試「統計學大意」試題與考選部公布的標準答案。題幹與選項照錄，版面依網頁調整；承上題的地方，補上前一題的資料。逐題看過 520 題後，以卡方統計量作適合度、獨立性檢定的有 38 題，101 年沒有這類題目。112 年第 24 題問的是兩部門比例的 Z 值 5.657，平方就是卡方值 32，歸在《假設檢定》。</p><p>答案統計用 518 題：101 年第 7 題依更正答案算 C，109 年第 4 題一律給分、第 36 題有兩個答案，所以不計。</p><p>難度是作者的判斷，不是統計答對率得來的。標示【作者猜題】的 12 題，是作者猜測未來可能的考法，不是考古題，也不保證會考。</p></details>
+<details><summary>授權</summary><p>文字和插圖採 CC BY-NC-SA 4.0，程式採 MIT 授權。考古題為依法令舉行之考試試題，依著作權法第九條，不得為著作權之標的。</p></details>
+<p class="dim">彬彬公益出版社　初等考試統計學大意微微書 008　初稿　民國 115 年 12 月</p></div></section>
+</main>
+<script>const F=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const X2='<i>χ</i>²',H0='<i>H</i><sub>0</sub>',H1='<i>H</i><sub>1</sub>';
+const KEYS={100:"DBABCDCDABACDABACCACACBACCADBCADBABABDCD",101:"DCBCCCCCCABBDDCBCADCACBDAABDDDADBABDACBB",102:"DCABCBBABCDCACDDCDACBBDCCDACDDBBAADADBCC",103:"CDACDDADCADDCDBCCBBCBBDBBDDBBBDDCCBADDBA",104:"BDABCCBCDCADADAACDDCBDAADCACBDBCBBADAADC",105:"CACBACACADBDCABDBBCCBCDDBBBCDDABBAACADDC",106:"CACBBADCCADBCACBACACCBCBBCACBACBACDBDDBB",107:"CCBABDBBDCACABBBCDBDCCDDDDCCCADCDBBBCCDB",108:"DBCADBABCDBCBDDBACDDCADCBCABDADCDAABBCAC",109:"CDA#DACACDBAAAADCCACCDCBCDDBCCBCDDA#DBCC",110:"DBCCBABACBACDAABDACCDBABBDABDABDCDADBCDD",111:"BBBCBDBDADABAACDCBDCABCDABCDCBCBBBACADBD",112:"BCCCACBCCACDBDBCBADBABAACCDCDBDCBABBCBAC"};
+const TYPES={exp:'期望次數',df:'自由度與臨界值',stat:'算統計量',con:'統計量加結論',say:'判斷敘述'};
+const ERR={df:'自由度',h0:'假設寫反',exp:'期望次數',stat:'算式沒走完或分母不對',end:'結論方向',tail:'尾端與顯著水準',idea:'觀念界線'};
+/* y 年 n 題號 L 難度 1低2中3高 t 類型 q 題幹 tb 表 o 選項 a 答案 m 下一步[文字,2最短/1可行/0繞路,回饋] s 解[標題,內容] w 錯選項[錯法,說明] k 按鍵 kv 螢幕 z 近路 */
+const Q=[
+{y:100,n:38,L:2,t:'exp',pre:'承上題，',q:'若吾人欲檢定膽固醇指數高低與是否有心臟冠狀動脈血管疾病有關，請問依據上表，在虛無假設成立的情況下，膽固醇指數為極高，而有心臟冠狀動脈血管疾病的病人之期望個數為若干?',
+ ctx:{n:'100 年第 37 題',q:'為研究膽固醇與心臟冠狀動脈血管疾病之間的關係，某人蒐集了 1000 筆資料並歸納得到以下之列聯表：',tb:[['是否有心臟冠狀動脈血管疾病','0–199（正常）','200–219（略高）','220–259（高）','260 以上（極高）'],['是','16','12','12','21'],['否','484','238','138','79']],q2:'請問給定膽固醇指數為高於正常範圍（0-199），而有心臟冠狀動脈血管疾病的條件機率估計值為：'},
+ o:['18.3','21','36.4','6.1'],a:'D',
+ m:[['只加「是」那一列和「極高」那一行',2,'兩個合計加上題目給的總數 1000，就夠了。'],['把八格的期望次數全部算出來',1,'答案會在裡面，不過其他七格這一題用不到。'],['直接看表上的 21',0,'21 是觀察次數。題目問的是虛無假設成立時應該有幾人。']],
+ s:[['找合計','「是」列合計 16＋12＋12＋21＝61，「極高」行合計 21＋79＝100，總數 1000。'],['算期望次數',`因為 ${H0} 說兩件事獨立，所以 E＝${F('61×100','1000')}＝6.1。`]],
+ w:{A:['exp','用列合計 61 和行合計 100 重算一次，就會得到 6.1。'],B:['exp','21 是表上看到的觀察次數，不是期望次數。'],C:['stat','36.4 是這一格對卡方值的貢獻 (21−6.1)²÷6.1，已經多走了一步。']},z:'61 除以 10 就是答案。因為「極高」剛好占 1000 人的十分之一。'},
+{y:100,n:39,L:2,prev:'100-38',t:'df',pre:'承上題，',q:'此檢定之檢定統計量應與下列那一種分配相比較以確認檢定之結果？',
+ o:['自由度為 8 之卡方分配（Chi-square distribution）','自由度為 8 之 t 分配（t distribution）','自由度為 3 之卡方分配（Chi-square distribution）','標準常態分配'],a:'C',
+ m:[['數列數和行數',2,'2 列 4 行，兩個數字就能定自由度。'],['先算卡方值',0,'這一題只問和哪個分配比，統計量是多少都不影響。']],
+ s:[['算自由度','因為是列聯表，所以自由度＝(2−1)(4−1)＝3，用卡方分配。']],
+ w:{A:['df','8 是格子數。合計固定以後，能自由填的只有 3 格。'],B:['idea','次數資料的列聯表用卡方分配，不用 t 分配。'],D:['idea','這個統計量是平方和，不會是負的，和標準常態分配的形狀不同。']}},
+{y:102,n:35,L:1,t:'say',q:'為了研究兩隨機變數 X 跟 Y 的是否獨立，收集了一組 1000 名大學生的數據，並且將它們整理成列聯表。進一步假設隨機變數 X 有四個水準（大一、大二、大三、大四），而隨機變數 Y 有兩個水準（是、否）。下列敘述何者錯誤？',
+ o:['題意中的列聯表是一種 4×2 或是 2×4 的兩維表格','列聯表的次數總和等於 1000','檢定用的分配是有 3 個自由度的卡方','虛無假設陳述兩變數不是獨立的'],a:'D',
+ m:[['先找哪個選項寫到虛無假設',2,'獨立性檢定的虛無假設一定是「獨立」。先看這一句，就能作答。'],['從 A 開始一個一個看',1,'也會到，只是要多讀三句。']],
+ s:[['看假設',`因為獨立性檢定的 ${H0} 是「兩變數獨立」，所以 D 寫反了，錯誤的是 D。`]],
+ w:{A:['idea','四個水準配兩個水準，就是 4×2，敘述正確。'],B:['idea','每個人只落在一格，所以總和是 1000，敘述正確。'],C:['df','(4−1)(2−1)＝3，敘述正確。']}},
+{y:102,n:37,L:2,t:'exp',q:'某高中規定學生必須選修第二外語。去年的修課紀錄顯示有 30%的學生選修日文，24%的學生選修韓文，26%的學生選修法文，以及 20%的學生選修西班牙文。今年在抽樣調查 300 位學生的修課情況後，所得資料如下：',
+ tb:[['第二外語','日文','韓文','法文','西班牙文'],['修課人數','83','68','85','64']],q2:'我們想要了解：今年學生在四種外語的修課比例和去年比較，是否有顯著的差異？於是進行適合度檢定（goodness of fit test）。如果今年學生修課比例維持和去年相同，那麼所抽樣的學生中預期會有多少學生選修日文？',
+ o:['10','30','83','90'],a:'D',
+ m:[['300 乘以 30%',2,'今年的人數配去年的比例，一步就到。'],['看表上的 83',0,'83 是今年看到的人數。題目問的是「比例沒變」時會有幾人。']],
+ s:[['算期望次數',`因為 ${H0} 說比例和去年相同，所以 E＝300×0.30＝90。`]],
+ w:{A:['exp','300×30% 是 90。'],B:['exp','30 是百分比，還要乘上 300 人。'],C:['exp','83 是觀察次數。']}},
+{y:102,n:38,L:2,prev:'102-37',t:'stat',pre:'承上題，',q:'依照樣本修課人數以及預期修課人數，計算所得卡方檢定統計量為：',
+ o:['0.5444','1.6615','6.6615','300'],a:'B',
+ m:[['先心算四個落差：−7、−4、7、4',2,'期望次數都是整數，落差可以心算，計算器只負責除和加。'],['用「平方除以期望，加起來減 300」',1,'答案一樣，但是要多按幾個鍵。期望次數不是整數時，這條路才划算。']],
+ s:[['期望次數','300 乘以四個比例，得到 90、72、78、60。'],['落差','83−90＝−7，68−72＝−4，85−78＝7，64−60＝4。四個加起來是 0，表示沒有算錯。'],['統計量',`${X2}＝${F('49','90')}＋${F('16','72')}＋${F('49','78')}＋${F('16','60')}＝1.6615。`]],
+ w:{A:['stat','0.5444 是日文那一格 49÷90，後面還有三格要加。'],C:['stat','四格都不到 1，加起來不會超過 4。'],D:['stat','300 是調查人數。']},k:'49 ÷ 90 + 16 ÷ 72 + 49 ÷ 78 + 16 ÷ 60 =',kv:1.6615,z:'四格都小於 1，總和一定小於 4，C 和 D 出局。日文一格已經是 0.5444，還要再加，A 也出局。'},
+{y:103,n:33,L:1,t:'df',q:'5 × 8 的列聯表，利用卡方獨立性檢定分析資料時，其拒絕域中的右尾卡方臨界值，是查多少自由度的卡方分配？',
+ o:['54','40','28','27'],a:'C',m:[['4 乘以 7',2,'列數減 1、行數減 1，再相乘。'],['5 乘以 8，再減 1',0,'這樣會得到 39。每一列、每一行的合計都固定了，被鎖住的不只一格。']],
+ s:[['算自由度','因為列聯表的自由度是 (列數−1)(行數−1)，所以是 4×7＝28。']],
+ w:{A:['df','兩個數字都要減 1，54 是各加了 1。'],B:['df','40 是格子數。'],D:['df','28 已經是答案，不必再減 1。']}},
+{y:103,n:34,L:1,t:'say',q:'列聯表之獨立性檢定中，<i>E<sub>i</sub></i>（第 i 格之期望次數）有那些限制條件？',
+ o:['必須小於行的個數','必須小於列的個數','必須皆大於（等於）5','無限制條件'],a:'C',m:[['想「5」這個數字',2,'期望次數至少 5，是試卷採用的條件。'],['想觀察次數有沒有小於 5',0,'要看的是期望次數，觀察次數沒有這個限制。']],
+ s:[['看條件','因為卡方分配是近似，期望次數太小時近似不準，所以要求每一格的期望次數至少是 5。']],
+ w:{A:['idea','期望次數是人數或件數，和有幾行沒有大小關係。'],B:['idea','期望次數是人數或件數，和有幾列沒有大小關係。'],D:['idea','太小的期望次數會讓卡方值偏大，所以要有條件。']}},
+{y:103,n:35,L:3,t:'df',q:'欲檢定賣場櫃臺等候時間的資料是否來自一參數 β 未知之指數分配，將 1000 筆資料以等機率分成 10 組，且檢定過程中並無併組之情況，則當以卡方統計量做分配的適合度檢定時，請問該統計量的近似卡方分配的自由度為何？',
+ o:['7','8','9','10'],a:'B',m:[['找「未知」兩個字',2,'β 未知，就要用資料估計，要多減 1。'],['看 1000 筆資料',0,'自由度看的是分成幾組，不看有幾筆資料。']],
+ s:[['算自由度','10 組，合計固定，先減 1。因為 β 未知，要從資料估計一個母數，所以再減 1。自由度＝10−1−1＝8。']],
+ w:{A:['df','指數分配只有一個母數 β，只多減 1。'],C:['df','9 是 β 已知時的自由度。題目說 β 未知。'],D:['df','10 是組數，合計固定要減 1，估計 β 再減 1。']}},
+{y:103,n:36,L:3,t:'exp',q:'某調查隨機抽出 200 位受訪者，其居住地與贊成與否的資料以雙向表呈現如下：',tb:[['','北部','中部','南部'],['贊成','35','20','35'],['反對','55','30','25']],q2:'欲檢定居住地與贊成與否是否相關，將採用獨立性檢定。請計算中部反對者的預期人數為多少？',
+ o:['27.5','31.5','42.75','47.25'],a:'A',m:[['先加中部那一行：50 人',2,'中部只有 50 人，占全部的四分之一。'],['算六格的期望次數',1,'下一題會用到，但是這一題只要一格。']],
+ s:[['找合計','反對列合計 55＋30＋25＝110，中部行合計 20＋30＝50，總數 200。'],['算期望次數',`因為 ${H0} 說居住地和意見獨立，所以 E＝${F('110×50','200')}＝27.5。`]],
+ w:{B:['exp','中部占四分之一，110 的四分之一是 27.5。'],C:['exp','中部一共 50 人，照反對比例 55% 來算，是 27.5 人。'],D:['exp','中部一共 50 人，照反對比例 55% 來算，是 27.5 人。']},z:'50 是 200 的四分之一，所以把 110 除以 4。'},
+{y:103,n:37,L:3,prev:'103-36',t:'stat',pre:'承上題，',q:'獨立性檢定的檢定統計量為何？',
+ o:['4.0515','4.6073','5.9718','6.173'],a:'D',m:[['只用「贊成」一列，走一列公式',2,'只有兩列時，算一列就夠，六格變三格。'],['算六格再相加',1,'一定會到，按鍵大約是兩倍。'],['先算南部，再算北部',1,'南部兩格合計約 4.31，加上北部約 5.67，已經超過 A 和 B，不過 C 和 D 還要算到中部。']],
+ s:[['找合計','贊成 90、反對 110；北部 90、中部 50、南部 60；總數 200。'],['只算贊成這一列',`${F('35²','90')}＋${F('20²','50')}＋${F('35²','60')}−${F('90²','200')}＝1.52778。`],['除以兩列的比例',`因為贊成占 0.45、反對占 0.55，所以 ${X2}＝1.52778÷0.45÷0.55＝6.173。`]],
+ w:{A:['stat','南部兩格加起來就有 4.31，已經比 4.0515 大。'],B:['stat','南部加北部是 5.67，已經比 4.6073 大。'],C:['stat','和 5.9718 很近，中部的 0.505 也要加進去，總和是 6.173。']},k:'35 x² ÷ 90 + 20 x² ÷ 50 + 35 x² ÷ 60 - 90 x² ÷ 200 = ÷ .45 ÷ .55 =',kv:6.1728},
+{y:104,n:27,L:2,t:'say',q:'關於使用卡方分配作獨立性檢定，下列敘述何者不恰當？',o:['可檢定兩母體兩變數間是否相互獨立','其自由度為（列個數-1）乘以（行個數-1）','計算各格子卡方貢獻值之分母應使用理論次數','各格子理論次數等於所對應之列總和乘以行總和除以樣本數'],a:'A',
+ m:[['先確認 B、C、D 三個公式',2,'三個都是固定公式，對過就剩 A。'],['先想 A 的「兩母體」是什麼意思',1,'也能作答：獨立性檢定是從一個母體抽樣，再看兩個變數。']],
+ s:[['核對公式','自由度是 (列數−1)(行數−1)，分母是理論次數（也就是期望次數），理論次數是列總和×行總和÷樣本數，所以 B、C、D 都恰當。'],['看抽樣方式','因為獨立性檢定是從一個母體抽一組樣本，同時記錄兩個變數，所以 A 的「兩母體」不恰當。']],
+ w:{B:['df','這是列聯表自由度的公式，敘述恰當。'],C:['stat','分母用理論次數，敘述恰當。'],D:['exp','這是期望次數的公式，敘述恰當。']}},
+{y:104,n:28,L:2,t:'df',q:'研究者想用適合度檢定法檢查下列資料是否符合卜瓦松分配的假設，若不考慮合併資料，則該檢定的自由度為何？',tb:[['觀察值','≤1','2','3','4','5','6','7','8','≥9'],['次數','12','12','14','20','24','24','18','14','8']],
+ o:['9','8','7','6'],a:'C',m:[['數組數，再找題目有沒有給 λ',2,'9 組，λ 沒有給，就要自己估計。'],['先算樣本平均數',0,'平均數是用來估計 λ 的，但這一題只問自由度，不必真的算。']],
+ s:[['數組數','從 ≤1 到 ≥9，一共 9 組。'],['算自由度','因為卜瓦松分配的 λ 沒有給，要從資料估計，所以自由度＝9−1−1＝7。']],
+ w:{A:['df','9 是組數。'],B:['df','8 只減了合計那一個。λ 沒有給，還要再減 1。'],D:['df','卜瓦松分配只有一個母數，只多減 1。']}},
+{y:104,n:32,L:3,t:'say',q:'某一位發展心理學者想了解在不同年齡（5 歲、8 歲、11 歲）的兒童，對於某種特定音樂的喜好是否有所不同，若以 <i>p<sub>ij</sub></i> 代表聯合機率（joint probability），<i>p<sub>j|i</sub></i> 代表第 j 行在第 i 列的條件機率（conditional probability）（如下表所示），則本研究的虛無假設為何？',
+ tb:[['年齡','喜歡','不喜歡'],['5 歲','<i>p</i><sub>11</sub>（<i>p</i><sub>1|1</sub>）','<i>p</i><sub>12</sub>（<i>p</i><sub>2|1</sub>）'],['8 歲','<i>p</i><sub>21</sub>（<i>p</i><sub>1|2</sub>）','<i>p</i><sub>22</sub>（<i>p</i><sub>2|2</sub>）'],['11 歲','<i>p</i><sub>31</sub>（<i>p</i><sub>1|3</sub>）','<i>p</i><sub>32</sub>（<i>p</i><sub>2|3</sub>）']],
+ o:['<i>p</i><sub>11</sub>＝<i>p</i><sub>21</sub>＝<i>p</i><sub>31</sub>，且 <i>p</i><sub>12</sub>＝<i>p</i><sub>22</sub>＝<i>p</i><sub>32</sub>','<i>p</i><sub>11</sub>＝<i>p</i><sub>12</sub>，<i>p</i><sub>21</sub>＝<i>p</i><sub>22</sub>，且 <i>p</i><sub>31</sub>＝<i>p</i><sub>32</sub>','<i>p</i><sub>1|1</sub>＝<i>p</i><sub>1|2</sub>＝<i>p</i><sub>1|3</sub>，且 <i>p</i><sub>2|1</sub>＝<i>p</i><sub>2|2</sub>＝<i>p</i><sub>2|3</sub>','<i>p</i><sub>1|1</sub>＝<i>p</i><sub>2|1</sub>，<i>p</i><sub>1|2</sub>＝<i>p</i><sub>2|2</sub>，且 <i>p</i><sub>1|3</sub>＝<i>p</i><sub>2|3</sub>'],a:'C',
+ m:[['先用中文把虛無假設說一遍',2,'「三個年齡，喜歡的比例都一樣。」再找哪個選項在比三個年齡。'],['直接比較符號',0,'下標很像，容易看花。先有一句中文，再對符號比較快。']],
+ s:[['用中文說','「喜好和年齡無關」就是 5 歲、8 歲、11 歲各自喜歡的比例相同。'],['換成符號','因為「各年齡之中喜歡的比例」是條件機率，所以是 <i>p</i><sub>1|1</sub>＝<i>p</i><sub>1|2</sub>＝<i>p</i><sub>1|3</sub>，不喜歡也相同。']],
+ w:{A:['h0','聯合機率會受各年齡的人數影響。年齡人數不同時，就算喜好相同，這些機率也不會相等。'],B:['h0','這是說每個年齡喜歡和不喜歡一樣多，不是在比較三個年齡。'],D:['h0','這是說每個年齡都是一半喜歡、一半不喜歡，不是在比較三個年齡。']}},
+{y:104,n:37,L:2,t:'say',q:'某個抽菸與 3 種疾病之關聯性的研究結果如下表，則下列檢定抽菸與疾病是否有關連的敘述何者錯誤？',tb:[['疾病','沒抽菸','有抽菸','總和'],['肺氣腫','20','60','80'],['心血管疾病','70','40','110'],['癌症','30','80','110'],['總和','120','180','300']],
+ o:[`${H0}：抽菸與疾病有關，${H1}：抽菸與疾病無關`,'（癌症，沒抽菸）的期望個數= 44','檢定統計量的值= 40.53','卡方檢定的自由度= 2'],a:'A',
+ m:[['先讀寫著假設的選項',2,'假設不用計算器，先看它最省時間。'],['先算 40.53 對不對',0,'這是四個選項裡最花時間的一個，留到最後。這一題根本不用算到它。']],
+ s:[['看假設',`因為 ${H0} 應該是「抽菸與疾病無關」，所以 A 寫反了，錯誤的是 A。`],['有時間再核對','癌症、沒抽菸的期望個數＝110×120÷300＝44；自由度＝(3−1)(2−1)＝2；統計量是 40.53。三個都正確。']],
+ w:{B:['exp','110×120÷300＝44，敘述正確。'],C:['stat','六格相加是 40.53，敘述正確。'],D:['df','(3−1)(2−1)＝2，敘述正確。']},z:'一個鍵都不用按。'},
+{y:105,n:10,L:1,t:'say',q:'為了研究某地區對加稅這項公共議題是否與居民的黨派不同而有差異，蒐集了 500 位居民的資料，將它們整理成列聯表。其中，黨派分為 A 黨、B 黨與無黨無派，對加稅議題分為贊成、反對與無法決定。下列敘述何者錯誤？',
+ o:['題意中的列聯表是一種 3 × 3 的二維表格','列聯表次數總和等於 500','虛無假設陳述是：對公共議題的贊成與否及無法決定的比例，在不同黨派間是相同的',`檢定用的分配是 3 個自由度的卡方分配（${X2}）`],a:'D',
+ m:[['先看假設，再看自由度',2,'這兩句最常動手腳，兩句看完就有答案。'],['先數表格大小',1,'也可以，3×3 接著就能算自由度。']],
+ s:[['算自由度','因為是 3×3 的列聯表，所以自由度＝(3−1)(3−1)＝4，D 寫 3 是錯的。']],
+ w:{A:['idea','三種黨派、三種意見，就是 3×3，敘述正確。'],B:['idea','每個人只落在一格，敘述正確。'],C:['h0','「比例在不同黨派間相同」就是沒有關係，這是正確的虛無假設。']}},
+{y:105,n:11,L:2,t:'df',q:'某工廠為了研究其產品的不合格率與不同的生產時段是否不一樣，將生產時段分為早上、下午及晚上，蒐集的資料如下：',tb:[['生產時段','早上','下午','晚上'],['合格','905','890','870'],['不合格','45','55','70']],q2:'在顯著水準為 0.025 下，檢定統計量的拒絕區為何？',
+ o:[`${X2} > 5.024`,`${X2} > 7.378`,`${X2} < 7.378`,`${X2} > 9.348`],a:'B',
+ m:[['算自由度，再查 0.025 那一行',2,'表裡的產品數量完全用不到。'],['先算統計量',0,'題目問的是拒絕區，不是統計量。']],
+ s:[['算自由度','2×3 的表，自由度＝(2−1)(3−1)＝2。'],['查臨界值',`因為卡方檢定只拒絕右尾，顯著水準 0.025 全部放在右邊，所以拒絕區是 ${X2}＞7.378。`]],
+ w:{A:['df','5.024 是自由度 1 的臨界值。'],C:['tail','卡方值越大，資料和虛無假設差得越遠，所以拒絕區在右邊。'],D:['df','9.348 是自由度 3 的臨界值。']}},
+{y:105,n:15,L:3,t:'df',q:'假設某路口在 30 週的觀測期間內，每週所發生的交通意外件數為：',tb:[['8','0','0','1','3','4','0','2','12','5'],['1','8','0','2','0','1','9','3','4','5'],['3','3','4','7','4','0','1','2','1','2']],plain:1,q2:'交通管理當局想用適合度檢定法，檢驗該資料是否符合波松（Poisson）分配的假設，若將每週發生交通意外件數大於等於 5 的部分合併，則該檢定的自由度為何？',
+ o:['3','4','5','6'],a:'B',m:[['列出組別：0、1、2、3、4、5 以上',2,'30 個數字都不用整理，組別由合併規則決定。'],['先數每一種件數出現幾次',0,'次數用來算統計量，這一題只問自由度。']],
+ s:[['數組數','0、1、2、3、4、5 以上，一共 6 組。'],['算自由度','因為 λ 沒有給，要從資料估計，所以自由度＝6−1−1＝4。']],
+ w:{A:['df','波松分配只有一個母數 λ，只多減 1。'],C:['df','5 只減了合計那一個。λ 沒有給，還要再減 1。'],D:['df','6 是組數。']}},
+{y:106,n:34,L:2,t:'df',q:'為了解職業婦女與家庭主婦每週看電視的時間是否有所不同，隨機抽查了 80 位職業婦女與 100 位家庭主婦，發現有 42 位職業婦女每週看電視的時間少於 30 小時，62 位家庭主婦每週看電視的時間大於 30 小時，若在 α = 0.05 下檢定職業婦女與家庭主婦看電視的時間是否獨立，此檢定的臨界值是：',
+ o:['1.645','2.58','3.84','5.02'],a:'C',m:[['畫出 2×2 的小表，數自由度',2,'兩種身分、兩種時間，自由度是 1。人數可以不管。'],['先算四格的期望次數',0,'臨界值只看自由度和顯著水準，和人數無關。']],
+ s:[['算自由度','身分兩類、時間兩類，自由度＝(2−1)(2−1)＝1。'],['查臨界值','因為 α＝0.05、自由度 1，所以臨界值是 3.84。它就是 1.96 的平方。']],
+ w:{A:['tail','1.645 是標準常態分配的臨界值，不是卡方分配的。'],B:['tail','2.58 是標準常態分配的臨界值，不是卡方分配的。'],D:['tail','5.02 是右尾 0.025 的臨界值。題目給的是 0.05。']},z:'1.96² ≈ 3.84。忘了卡方表的第一格，用這個背得起來。'},
+{y:106,n:35,L:1,t:'exp',q:'某香皂製造商詢問 150 位顧客是否喜歡新產品的味道，其中 40 位回答喜歡，60 位回答不喜歡，50 位回答沒意見。若想知道個人意見是否是均勻分配（Uniform Distribution）（按喜歡、不喜歡、沒意見），則每組的期望次數為：',
+ o:['0.333','0.5','1.5','50'],a:'D',m:[['150 除以 3',2,'均勻分配就是平均分給三組。']],
+ s:[['算期望次數',`因為 ${H0} 說三種意見一樣多，所以每組 E＝150÷3＝50。`]],
+ w:{A:['exp','0.333 是每組的機率，還要乘上 150 人。'],B:['exp','三組平均分，每組機率是三分之一，再乘上 150 人。'],C:['exp','150 人平均分給三組，是 50 人。']}},
+{y:106,n:36,L:1,t:'exp',q:'某工廠 450 位員工的職級與婚姻狀態的資料如下：',tb:[['職級','未婚','已婚','離婚','寡居'],['1','20','80','7','3'],['2','15','240','20','5'],['3','5','50','3','2']],q2:'請問在進行獨立性檢定中，職級 2 離婚的員工之期望值為何？',
+ o:['7.333','18.667','24.889','49.333'],a:'B',m:[['加職級 2 那一列、離婚那一行',2,'兩個合計，一乘一除。'],['先把每一列、每一行都加好',1,'比較保險，但是多加了五次。']],
+ s:[['找合計','職級 2：15＋240＋20＋5＝280。離婚：7＋20＋3＝30。總數 450。'],['算期望次數',`E＝${F('280×30','450')}＝18.667。`]],
+ w:{A:['exp','7.333 是職級 1 離婚的期望次數，列看錯了一列。'],C:['exp','24.889 是職級 2 未婚的期望次數，行看錯了一行。'],D:['exp','49.333 是職級 3 已婚的期望次數。']},k:'280 × 30 ÷ 450 =',kv:18.667},
+{y:106,n:37,L:3,t:'stat',q:'國內某航空公司對其客戶進行調查，目的是想了解在過去 12 個月中，客戶最常購買的是什麼類型的機票。調查結果如下表：',tb:[['機票類型','國內','國外'],['頭等艙','28','22'],['商務艙','95','121'],['經濟艙','500','130']],q2:'以 α =0.05 檢定飛行類型與機票類型的獨立性，則檢定統計量最接近何值？',
+ o:['83.142','90.142','77.136','99.636'],a:'D',m:[['只用「國外」一行，走一列公式',2,'只有兩行時，算一行就夠。國外的數字比較小，按鍵也少。'],['算六格再相加',1,'會到，但是六個期望次數都不是整數，要存很多中間值。'],['先算商務艙兩格',1,'商務艙兩格合計約 66.6，再加經濟艙兩格約 28.8，已經是 95.3，超過 A、B、C，也能選出 D。']],
+ s:[['找合計','頭等 50、商務 216、經濟 630；國內 623、國外 273；總數 896。'],['只算國外這一行',`${F('22²','50')}＋${F('121²','216')}＋${F('130²','630')}−${F('273²','896')}，再除以 ${F('273','896')} 和 ${F('623','896')}。`],['統計量',`${X2}＝99.636。`]],
+ w:{A:['stat','商務艙和經濟艙四格加起來約 95.3，已經比 83.142 大。'],B:['stat','商務艙和經濟艙四格加起來約 95.3，已經比 90.142 大。'],C:['stat','商務艙和經濟艙四格加起來約 95.3，已經比 77.136 大。']},k:'22 x² ÷ 50 + 121 x² ÷ 216 + 130 x² ÷ 630 - 273 x² ÷ 896 = × 896 x² ÷ 273 ÷ 623 =',kv:99.6357},
+{y:107,n:21,L:2,t:'stat',q:`欲檢定三家高科技公司所生產之產品在今年市面上的占有率是否相等，即 <i>p</i><sub>1</sub>＝<i>p</i><sub>2</sub>＝<i>p</i><sub>3</sub>＝${F('1','3')}，其中 <i>p</i><sub>1</sub>, <i>p</i><sub>2</sub>, <i>p</i><sub>3</sub> 分別為這三家公司之市占率。隨機取得 900 名產品用戶資料如下：`,tb:[['','第一家公司','第二家公司','第三家公司'],['用戶人數','275','275','350']],q2:'請問卡方（chi-squared）檢定統計量的值為：',
+ o:['3750','100','12.5',F('1','3')],a:'C',m:[['心算落差：−25、−25、50',2,'期望次數都是 300，落差平方加起來，最後只除一次。'],['275、275、350 各自平方',1,'也可以，但是數字大，要按計算器。']],
+ s:[['落差','因為三家相等時每家應有 300 人，所以落差是 −25、−25、50。'],['統計量',`${X2}＝${F('625＋625＋2500','300')}＝${F('3750','300')}＝12.5。`]],
+ w:{A:['stat','3750 是落差平方和，還要除以期望次數 300。'],B:['stat','落差平方和 3750 除以 300，是 12.5。'],D:['stat','三分之一是虛無假設的占有率。']},z:'第三家的落差是另外兩家的兩倍。25² 當作 1 份，三家就是 1＋1＋4＝6 份，6×625÷300＝12.5。'},
+{y:107,n:27,L:2,t:'say',q:'下表是調查廢除死刑這個議題的支持度是否無關性別所收集的資料：',tb:[['','贊成廢除死刑人數','反對廢除死刑人數'],['男性','30','70'],['女性','40','60']],q2:'在虛無假設為贊成或反對廢除死刑之比率是無關性別，則：',
+ o:['在虛無假設成立下，男性反對廢除死刑的預期數（expected value）為 60 人','在虛無假設成立下，檢定統計量分布為自由度為 2 的卡方分配（chi-squared distribution）',`卡方（chi-squared）檢定統計量的值為 ${F('200','91')}`,'在虛無假設成立下，女性贊成死刑的預期值與男性贊成死刑的預期值不同'],a:'C',
+ m:[['先查 A、B、D，不用計算器',2,'男女各 100 人，期望次數心算就有。三個都不成立，剩下 C。'],['直接算 C 的卡方值',1,`2×2 的公式：${F('200×(30×60−70×40)²','100×100×70×130')}，約分得到 ${F('200','91')}。`]],
+ s:[['期望次數','因為男女各 100 人，贊成合計 70、反對合計 130，所以男女的期望次數都是贊成 35、反對 65。A 和 D 不成立。'],['自由度','2×2 的表，自由度是 1，B 不成立。'],['統計量',`四格的落差都是 5，所以 ${X2}＝2×${F('25','35')}＋2×${F('25','65')}＝${F('200','91')}。`]],
+ w:{A:['exp','反對合計 130 人，男女各 100 人，所以男性反對的期望次數是 65。'],B:['df','2×2 的表，自由度是 (2−1)(2−1)＝1。'],D:['exp','男女人數相同，期望次數也相同。']}},
+{y:108,n:18,L:3,t:'con',q:'交通部進行一項調查，想了解過去 3 年內汽車事故比例是否與駕駛者的年齡有關。依據以下表格，在顯著水準 0.05 下, 以適合度檢定來確認汽車事故的比例是否與駕駛者的年齡有關。下列何者正確？',crit:'（χ²<sub>0.05</sub>(5) = 11.0705；χ²<sub>0.025</sub>(5) = 12.8325；χ²<sub>0.05</sub>(3) = 7.8147；χ²<sub>0.05</sub>(4) = 9.4877）',tb:[['年齡層','18-24','25-34','35-44','45-54','55-64','65 或以上'],['事故百分比','11','17','19','20','14','19']],
+ o:['卡方檢定統計量 = 2.14，沒有足夠證據支持不同年齡層的駕駛者有不同汽車事故比例','卡方檢定統計量 = 13.27，有足夠證據支持不同年齡層的駕駛者有不同汽車事故比例','卡方檢定統計量 = 3.68，沒有足夠證據支持不同年齡層的駕駛者有不同汽車事故比例','卡方檢定統計量 = 10.68，有足夠證據支持不同年齡層的駕駛者有不同汽車事故比例'],a:'C',
+ m:[['先看選項自己有沒有矛盾',2,'自由度 5 的臨界值是 11.07。D 的 10.68 沒有超過，卻說有足夠證據，先出局。'],['從第一個年齡層開始算',1,'會到，六格都算完是 3.68。']],
+ s:[['自由度與臨界值','6 組，自由度＝5，臨界值 11.0705。D 的 10.68 沒有超過臨界值，卻下拒絕的結論，不成立。'],['最大的一格','每組期望 100÷6＝16.67。18-24 歲差最多，(11−16.67)²÷16.67＝1.93。因為每一格都不超過 1.93，六格不超過 11.6，所以 B 的 13.27 不成立。'],['再加一格','45-54 歲是 0.67，兩格已經 2.59，超過 A 的 2.14，所以答案是 C。']],
+ w:{A:['stat','18-24 歲和 45-54 歲兩格加起來就有 2.59，已經比 2.14 大。'],B:['stat','最大的一格只有 1.93，六格加起來不會到 13.27。'],D:['end','10.68 沒有超過 11.07，不能說有足夠證據。']},
+ k:'11 x² + 17 x² + 19 x² + 20 x² + 14 x² + 19 x² = × 6 ÷ 100 - 100 =',kv:3.68,z:'題目沒有寫調查了多少人。3.68 是把百分比當成 100 人的次數算出來的。如果真的調查 1000 人，卡方值會變成 36.8，結論就相反。'},
+{y:108,n:34,L:3,t:'con',q:'下列次數分配表是投擲一顆骰子 2400 次的結果，例如數字 1 共出現 352 次。在顯著水準 0.05 下，是否能夠確認這是一顆公正的骰子？下列何者正確？',crit:'（χ²<sub>0.05</sub>(5) = 11.0705；χ²<sub>0.025</sub>(5) = 12.8325；χ²<sub>0.05</sub>(6) = 12.5916）',tb:[['結果','1','2','3','4','5','6'],['發生次數','352','418','434','480','341','375']],
+ o:['卡方檢定統計量 = 35.725 ，足夠證據確認這是一顆不公正的骰子','卡方檢定統計量 = 24.57 ，足夠證據確認這是一顆公正的骰子','卡方檢定統計量 = 9.764 ，沒有足夠證據推翻這是一顆公正的骰子','卡方檢定統計量 = 10.98 ，沒有足夠證據推翻這是一顆公正的骰子'],a:'A',
+ m:[['先算差最多的 4 點',2,'差 80，80²÷400＝16，已經超過 11.07。'],['從 1 點開始依序算',1,'1、2、3 點加起來是 9.46，還不能決定，要算到 4 點。']],
+ s:[['期望次數與臨界值','每面 2400÷6＝400，自由度 5，臨界值 11.0705。'],['算最大的一格',`4 點差 80，${F('80²','400')}＝16。因為卡方值只會越加越大，所以總和一定超過 11.0705，拒絕 ${H0}。C 和 D 不成立。`],['看結論',`因為拒絕 ${H0} 表示骰子不公正，所以 B 的「公正」說反了，答案是 A。`]],
+ w:{B:['end','24.57 超過臨界值，應該說不公正，數字和結論不合。'],C:['stat','4 點一格就有 16，總和不會是 9.764。'],D:['stat','4 點一格就有 16，總和不會是 10.98。']},k:'80 x² ÷ 400 =',kv:16,z:'六格只算一格。80² 是 6400，除以 400 是 16，心算就到。'},
+{y:109,n:39,L:3,t:'con',q:'所示為 200 位隨機選民樣本對一個法案調查之政黨與意見列連表。在 α＝5% 下，檢定法案意見與政黨隸屬關係：',tb:[['政黨','同意','不同意','沒意見'],['A','50','24','18'],['B','42','20','14'],['Others','10','16','6']],
+ o:[`無法否決 ${H0}：對法案意見與政黨隸屬有關，t 檢定統計值< t<sub>(9)</sub> = 1.8331`,`接受 ${H0}：對法案意見與政黨隸屬有關，卡方檢定統計值< χ²<sub>4−1−1, 0.05</sub> = 5.9915`,`無法否決 ${H0}：對法案意見與政黨隸屬無關，卡方檢定統計值< χ²<sub>4, 0.05</sub> = 9.488`,`接受 ${H0}：對法案意見與政黨隸屬無關，卡方檢定統計值< χ²<sub>6, 0.05</sub> = 12.5916`],a:'C',
+ m:[['先看假設，再看自由度',2,'A、B 的假設寫成「有關」，D 的自由度是 6。九格一格都不用算。'],['先算九格的卡方值',1,'算出來是 8.03，也能選到 C，但是要按很多鍵。']],
+ s:[['看假設',`因為 ${H0} 應該是「無關」，所以 A 和 B 不成立。`],['算自由度','3×3 的表，自由度＝(3−1)(3−1)＝4，臨界值 9.488。D 用 6，不成立，答案是 C。'],['有時間再核對','九格相加是 8.03，沒有超過 9.488，因此不拒絕虛無假設。']],
+ w:{A:['h0','假設寫反了，而且列聯表用卡方檢定，不用 t 檢定。'],B:['h0','假設寫反了，自由度也應該是 4。'],D:['df','3×3 的自由度是 2×2＝4，不是 6。']},z:'題目沒有直接問卡方值，四個選項都說「不拒絕」，只差在假設和自由度。'},
+{y:110,n:14,L:3,t:'say',q:'如果執行卡方適合度檢定（顯著水準為 α）時有許多細格（cell）的期望次數太少，會造成下列那一種影響？',
+ o:[`該檢定比較容易拒絕 ${H0}`,'該檢定的檢定力會變小','該檢定的檢定統計量自由度會變少','不會有任何的影響'],a:'A',m:[['想分母很小會怎樣',2,'每一格都要除以期望次數。分母很小，商就很大。'],['想自由度的公式',0,'自由度看組數。沒有併組，自由度就不變。']],
+ s:[['看分母',`因為每一格是 (O−E)²÷E，E 太小時商會變得很大，所以卡方值容易偏大，也就比較容易拒絕 ${H0}。`]],
+ w:{B:['idea',`標準答案是 A：分母太小，統計量偏大，方向是容易拒絕 ${H0}。`],C:['df','自由度由組數決定。真的把小格合併，自由度才會變少。'],D:['idea','所以試卷才會要求期望次數至少 5。']}},
+{y:110,n:23,L:1,t:'df',q:'資料中有收入（低、中、高）及年齡群（21 歲-30 歲、31 歲-40 歲、41 歲-50 歲、51 歲-60 歲）兩個變數。若要以卡方檢定（Chi-square）檢定收入與年齡群有無關聯性，其自由度為何？',
+ o:['6','7','8','12'],a:'A',m:[['數類別：3 種收入、4 個年齡群',2,'(3−1)(4−1)，心算就有。']],s:[['算自由度','收入 3 類、年齡 4 類，自由度＝(3−1)(4−1)＝6。']],
+ w:{B:['df','兩個變數都先減 1 再相乘：2×3＝6。'],C:['df','兩個變數都要減 1。2×4 只減了收入。'],D:['df','12 是格子數。']}},
+{y:110,n:24,L:3,t:'say',q:'下列那一個假設檢定的程序不適合採用卡方統計量來做檢定？',o:['檢定多組獨立的數值資料是否來自相同的機率分配','檢定 Spearman 的等級相關係數（coefficient of rank correlation）是否顯著','檢定“性別” 和“支持的政黨” 之間是否有關係','檢定迴歸分析的殘差項是否相互獨立'],a:'B',
+ m:[['先認出一定可以的：性別和政黨',2,'C 就是獨立性檢定。剩下的再看哪一個是「相關係數」。'],['回想每一種檢定的統計量',1,'有把握再用。沒把握時，先刪掉確定的。']],
+ s:[['刪掉 C','性別和政黨是列聯表的獨立性檢定，用卡方。'],['看等級相關係數','因為 Spearman 等級相關係數本身就是檢定統計量，通常查專用表，或改用 t 分配、常態分配近似，所以不用卡方統計量，答案是 B。'],['另外兩個','多組資料可以分組以後做齊一性檢定；殘差是否獨立，也有以卡方分配近似的檢定。']],
+ w:{A:['idea','把數值分組，就能比較各組的分配，可以用卡方。'],C:['idea','這是最典型的卡方獨立性檢定。'],D:['idea','殘差的獨立性，有以卡方分配近似的檢定方法。']}},
+{y:110,n:35,L:2,t:'stat',pre:'承上題，',q:'如果以卡方檢定（Chi-square）檢定性別與是否曾向父母撒謊有無關聯性，其檢定統計量為何？',ctx:{n:'110 年第 34 題',q:'一個青少年研究，調查 400 個男生及 400 個女生（男生及女生為獨立樣本），欲探討過去一年中，他們是否曾向父母撒謊。其中 240 個男生及 200 個女生曾向父母撒謊。若檢定 '+H0+'：男生跟女生曾向父母撒謊的比例沒有差異，結論為何？'},
+ o:['8.08','8.16','400','1,600'],a:'A',m:[['畫 2×2 小表，看四格的落差',2,'撒謊合計 440，男女各應有 220，四格的落差都是 20。'],['先算 z 值再平方',1,'可以，但是標準誤要用合併比例。用錯標準誤，會得到 8.16。']],
+ s:[['期望次數','曾撒謊合計 440、不曾撒謊合計 360。因為男女各 400 人，所以期望次數各是 220 和 180。'],['統計量',`四格的落差都是 20，${X2}＝2×${F('400','220')}＋2×${F('400','180')}＝8.08。`]],
+ w:{B:['stat','8.16 是兩個比例沒有合併，直接算標準誤，再把 z 平方的結果。卡方檢定對應的是合併比例。'],C:['stat','400 是落差 20 的平方，還沒有除以期望次數。'],D:['stat','1600 是四格落差平方的和，還沒有除以期望次數。']},k:'800 ÷ 220 + 800 ÷ 180 =',kv:8.0808},
+{y:111,n:6,L:3,t:'con',q:'抽樣調查 800 位某地區民眾的宗教信仰分布如下表：',tb:[['A 宗教','B 宗教','C 宗教'],['100','427','273']],q2:`在顯著水準 α＝0.05 下，檢定該地區居民宗教信仰比例結構是否如 ${H0} 所描述。${H0}：<i>p</i><sub>1</sub> = 0.12, <i>p</i><sub>2</sub> = 0.54, <i>p</i><sub>3</sub> = 0.34；${H1}：${H0} 不成立。其中 <i>p</i><sub>1</sub> 表示 A 宗教信徒所占的比例，<i>p</i><sub>2</sub> 表示 B 宗教信徒所占的比例，<i>p</i><sub>3</sub> 表示 C 宗教信徒所占的比例。請問檢定結果為何？`,
+ o:[`卡方檢定量為 6.228214，拒絕 ${H0}`,`卡方檢定量為 6.228214，不拒絕 ${H0}`,`卡方檢定量為 0.228214，拒絕 ${H0}`,`卡方檢定量為 0.228214，不拒絕 ${H0}`],a:'D',
+ m:[['先看落差有多大：4、−5、1',2,'期望次數是 96、432、272，落差這麼小，卡方值不可能到 6。'],['三格都算到小數第六位',1,'選項寫到小數第六位，其實只要分辨 6 和 0.2。']],
+ s:[['期望次數與落差','800 乘以三個比例，得到 96、432、272，落差是 4、−5、1。'],['估計大小',`第一格 ${F('16','96')} 約 0.17，第二格 ${F('25','432')} 約 0.06，第三格更小，所以是 0.228214。`],['結論',`自由度 2，臨界值 5.991。因為 0.228 沒有超過 5.991，所以不拒絕 ${H0}。`]],
+ w:{A:['stat','三格的落差只有 4、5、1，每一格都不到 0.2。'],B:['stat','三格的落差只有 4、5、1，而且 6.23 如果成立，會超過 5.991，應該拒絕。'],C:['end','0.228 遠小於臨界值 5.991，不能拒絕。']},k:'16 ÷ 96 + 25 ÷ 432 + 1 ÷ 272 =',kv:.2282},
+{y:111,n:13,L:3,t:'con',q:'欲檢定貸款信用狀況與所得水準是否相關，抽樣調查 102 位貸款人，以還款信用狀況與所得水準將他們歸類成下表：',tb:[['','所得水準高','所得水準中','所得水準低'],['信用狀況良好','18','22','12'],['信用狀況不良','16','20','14']],q2:'在顯著水準 α＝0.025 下，使用卡方檢定信用狀況與所得水準是否相關。下列何者為卡方檢定之結果？',
+ o:['卡方檢定量為 0.3276，檢定結果為信用狀況與所得水準不具顯著相關性','卡方檢定量為 0.3276，檢定結果為信用狀況與所得水準顯著相關','卡方檢定量為 10.8762，檢定結果為信用狀況與所得水準不具顯著相關性','卡方檢定量為 10.8762，檢定結果為信用狀況與所得水準顯著相關'],a:'A',
+ m:[['比較上下兩列的比例',2,'52 比 50，兩列幾乎一樣多，每一行也幾乎一樣，卡方值一定很小。'],['算六格再相加',1,'會得到 0.3276，但是選項只要分辨 0.3 和 10.9。']],
+ s:[['算一格就好','低所得、信用良好的期望次數＝52×26÷102＝13.25，落差 1.25，貢獻約 0.12。它是差得最多的一行，六格都不超過 0.13，總和不超過 0.8，所以是 0.3276。'],['結論','自由度 2，右尾 0.025 的臨界值是 7.378。因為 0.3276 沒有超過 7.378，所以不具顯著相關性。']],
+ w:{B:['end','0.3276 很小，不能說顯著相關。'],C:['stat','每一格都不超過 0.13，總和到不了 10.8762。而且 10.8762 超過 7.378，結論也不合。'],D:['stat','每一格都不超過 0.13，總和到不了 10.8762。']},k:'18 x² ÷ 34 + 22 x² ÷ 42 + 12 x² ÷ 26 - 52 x² ÷ 102 = × 102 x² ÷ 52 ÷ 50 =',kv:.3276},
+{y:111,n:20,L:2,t:'df',q:'在一個 2 × 3 的列聯表中，使用顯著水準 α＝0.05 進行卡方獨立性檢定。請問下列敘述何者正確？',
+ o:[`當所計算出之卡方統計檢定量大於 χ²<sub>0.05</sub>(6) 時，拒絕 ${H0} 的假設`,`當所計算出之卡方統計檢定量大於 χ²<sub>0.025</sub>(6) 時，拒絕 ${H0} 的假設`,`當所計算出之卡方統計檢定量大於 χ²<sub>0.05</sub>(2) 時，拒絕 ${H0} 的假設`,`當所計算出之卡方統計檢定量大於 χ²<sub>0.025</sub>(2) 時，拒絕 ${H0} 的假設`],a:'C',
+ m:[['先定自由度，再定 α 要不要對半',2,'自由度 2 刪掉兩個，α 不對半再刪一個。']],
+ s:[['算自由度','2×3 的表，自由度＝(2−1)(3−1)＝2。'],['看顯著水準','因為卡方檢定的拒絕域只在右尾，α 不對半分，所以用 χ²<sub>0.05</sub>(2)。']],
+ w:{A:['df','6 是格子數。自由度是 (2−1)(3−1)＝2。'],B:['df','6 是格子數，而且 α 不必對半。'],D:['tail','拒絕域只在右尾，α 不必對半。']}},
+{y:112,n:34,L:1,t:'exp',q:'下表是依據某產品包裝顏色及購買年齡層的銷售量資料。',tb:[['包裝顏色','20 歲以下','21－40 歲','40 歲以上'],['紅','12','2','6'],['黃','20','10','10'],['白','8','18','14']],q2:'如果包裝顏色及購買年齡層是獨立的，20 歲以下購買黃色產品的期望值為何？',
+ o:['16','20','24','80'],a:'A',m:[['加「黃」列和「20 歲以下」行',2,'兩個合計都是 40，總數 100。'],['看表上的 20',0,'20 是觀察次數，題目問的是獨立時的期望值。']],
+ s:[['找合計','黃 20＋10＋10＝40，20 歲以下 12＋20＋8＝40，總數 100。'],['算期望次數',`因為兩者獨立，所以 E＝${F('40×40','100')}＝16。`]],
+ w:{B:['exp','20 是表上的觀察次數。'],C:['exp','40×40÷100＝16。'],D:['exp','80 是兩個合計相加。要相乘，再除以總數 100。']}},
+{y:112,n:35,L:2,t:'stat',q:'擲一個六面骰子 120 次，結果如下：1 點 16 次、2 點 24 次、3 點 26 次、4 點 18 次、5 點 12 次、6 點 24 次。我們想檢定骰子是否公正，檢定統計量為何？',
+ o:['6.6','7.6','8.6','9.6'],a:'B',m:[['心算落差：−4、4、6、−2、−8、4',2,'平方加起來是 152，最後除以 20。'],['六個次數平方，加起來除以 20，再減 120',1,'也對，數字比較大，要用計算器。']],
+ s:[['落差','每面期望 20 次，落差是 −4、4、6、−2、−8、4，加起來是 0。'],['統計量',`${X2}＝${F('16＋16＋36＋4＋64＋16','20')}＝${F('152','20')}＝7.6。`]],
+ w:{A:['stat','落差平方和是 152，除以 20 是 7.6。可以檢查六個落差加起來是不是 0。'],C:['stat','落差平方和是 152，除以 20 是 7.6。可以檢查六個落差加起來是不是 0。'],D:['stat','落差平方和是 152，除以 20 是 7.6。可以檢查六個落差加起來是不是 0。']},k:'152 ÷ 20 =',kv:7.6,z:'期望次數都一樣時，先加再除，除法只做一次。'},
+{y:112,n:36,L:2,prev:'112-35',t:'con',pre:'承上題，',q:'在顯著水準 α＝0.05 下，結論為何？',crit:'χ²<sub>(1)</sub>＝3.84，χ²<sub>(2)</sub>＝5.99，χ²<sub>(3)</sub>＝7.81，χ²<sub>(4)</sub>＝9.49，χ²<sub>(5)</sub>＝11.07，χ²<sub>(6)</sub>＝12.59',
+ o:['拒絕虛無假設','不拒絕虛無假設','拒絕對立假設','不拒絕對立假設'],a:'B',m:[['刪掉「對立假設」兩個選項',2,'檢定的結論只談虛無假設。剩下 A 和 B，再比 11.07。'],['先找自由度 5 的臨界值',1,'也很快，比完再看選項的寫法。']],
+ s:[['臨界值','六面，自由度＝6−1＝5，臨界值 11.07。'],['結論','上一題算出 7.6。因為 7.6 沒有超過 11.07，所以不拒絕虛無假設。']],
+ w:{A:['df','7.6 沒有超過 11.07。如果自由度看成 2，才會超過 5.99。'],C:['end','結論只說拒絕或不拒絕虛無假設。'],D:['end','結論只說拒絕或不拒絕虛無假設。']}},
+{y:112,n:37,L:3,t:'say',q:'某校系想了解該系學生畢業流向選擇情形是否跟性別無關，今隨機抽取已畢業之系友，得到次數資料如下：',tb:[['','繼續升學','直接就業','自行創業'],['男生','15','75','20'],['女生','26','60','4']],q2:'下列敘述何者正確？',
+ o:['可用自由度為 6 的卡方分配來檢定','此檢定之對立假設為學生畢業後流向選擇情形跟性別無關','此檢定計算出之檢定統計量的值約為 13.42','此檢定因有一類別觀察次數只有 4 次，故無法執行假設檢定'],a:'C',
+ m:[['先查 A、B、D，不用計算器',2,'自由度、假設、期望次數的條件，三個都用看的。都不成立，就是 C。'],['直接算 13.42',1,'會到，但這是四個選項裡最花時間的一個。']],
+ s:[['刪掉三個','自由度是 (2−1)(3−1)＝2，A 不成立。「無關」是虛無假設，B 不成立。條件看的是期望次數，女生創業的期望次數＝90×24÷200＝10.8，大於 5，D 不成立。所以答案是 C。'],['有時間再核對',`用一列公式，${X2}＝13.42。`]],
+ w:{A:['df','6 是格子數，自由度是 2。'],B:['h0','「無關」是虛無假設，對立假設是「有關」。'],D:['exp','條件看期望次數，不看觀察次數。這一格的期望次數是 10.8。']},k:'26 x² ÷ 41 + 60 x² ÷ 135 + 4 x² ÷ 24 - 90 x² ÷ 200 = ÷ .45 ÷ .55 =',kv:13.4187},
+{y:112,n:38,L:3,t:'stat',q:'假設一機率密度函數為 f(1)＝0.12、f(2)＝0.4、f(3)＝0.38 及 f(4)＝0.1，今收集到一筆 1、2、3 及 4 的資料，其觀察到的次數資料分別為 3、15、22 及 10，試問如欲檢定此筆資料是否符合上述之機率密度函數，則計算出來的檢定統計量約為何？（計算至小數點第三位後四捨五入至第二位）',
+ o:['7.22','8.22','1.91','1.88'],a:'B',m:[['先算最後一格',2,'期望次數 5，看到 10，這一格就是 5。C 和 D 馬上出局。'],['依序算四格',1,'會得到 8.22，要用計算器算 9÷19。']],
+ s:[['期望次數','總數 3＋15＋22＋10＝50，期望次數是 6、20、19、5，落差是 −3、−5、3、5。'],['從大的加起',`第四格 ${F('25','5')}＝5，第一格 ${F('9','6')}＝1.5，第二格 ${F('25','20')}＝1.25。因為三格已經是 7.75，超過 7.22，所以答案是 8.22。`],['有時間再核對',`再加 ${F('9','19')}＝0.47，總和 8.22。`]],
+ w:{A:['stat','三格相加已經是 7.75，還要再加第三格。'],C:['stat','最後一格就有 5，總和不會是 1.91。'],D:['stat','最後一格就有 5，總和不會是 1.88。']},k:'9 ÷ 6 + 25 ÷ 20 + 9 ÷ 19 + 25 ÷ 5 =',kv:8.2237,z:'一個鍵都不用按：5＋1.5＋1.25＝7.75，只剩 8.22。'},
+/* 作者猜題 */
+{g:1,L:1,t:'df',q:'某市想知道早餐店類型（中式、西式、超商、自助）與五個行政區是否有關，以卡方獨立性檢定分析，自由度為何？',o:['20','19','12','9'],a:'C',m:[['3 乘以 4',2,'四種減 1，五區減 1，再相乘。'],['4 乘以 5',0,'20 是格子數。']],s:[['算自由度','4 種類型、5 個行政區，自由度＝(4−1)(5−1)＝12。']],w:{A:['df','20 是格子數。'],B:['df','只減 1 是一整排資料的算法。列聯表的每一列、每一行都有合計。'],D:['df','9 是 4＋5。要各減 1 再相乘。']}},
+{g:2,L:1,t:'exp',q:'某咖啡店記錄 200 杯咖啡的杯型與日期：',tb:[['','平日','假日','合計'],['大杯','50','70','120'],['小杯','50','30','80'],['合計','100','100','200']],q2:'若杯型與日期無關，假日賣出小杯的期望次數為何？',o:['30','40','50','60'],a:'B',m:[['80 的一半',2,'假日剛好占全部的一半。'],['看表上的 30',0,'30 是觀察次數。']],s:[['算期望次數',`因為杯型與日期無關，所以 E＝${F('80×100','200')}＝40。`]],w:{A:['exp','30 是觀察次數。'],C:['exp','50 是平日小杯的觀察次數，或是四格平均。各格的期望次數要看自己的合計。'],D:['exp','60 是大杯的期望次數。']}},
+{g:3,L:1,t:'say',q:'用卡方檢定研究「搭乘的交通工具」與「居住縣市」時，下列何者是虛無假設？',o:['交通工具與居住縣市有關','各縣市的人口數相同','每一種交通工具的搭乘人數相同','交通工具與居住縣市無關'],a:'D',m:[['找「無關」或「獨立」',2,'獨立性檢定的虛無假設都是這一句。']],s:[['看假設',`因為獨立性檢定的 ${H0} 是兩變數獨立，所以是「無關」。`]],w:{A:['h0','「有關」是對立假設。'],B:['h0','縣市人口可以不同。要檢定的是兩件事有沒有關係。'],C:['h0','這是一個變數的適合度檢定，不是兩個變數的關係。']}},
+{g:4,L:1,t:'say',q:'適合度檢定分成 6 組，算完發現最後兩組的期望次數是 3 和 2，常用的處理方式是？',o:['把這兩組合併，再算自由度','把這兩組的資料刪掉','把期望次數直接改成 5','不必處理，照原來的自由度查表'],a:'A',m:[['想「至少 5」怎麼做到',2,'3＋2 剛好是 5，合併就可以。']],s:[['併組','因為合併後期望次數是 3＋2＝5，符合至少 5 的條件，所以併成 5 組。'],['重算自由度','組數變成 5，自由度＝5−1＝4；如果有估計母數，還要再減。']],w:{B:['idea','刪掉資料，總數就變了，期望次數也不再正確。'],C:['exp','期望次數由虛無假設算出來，不能自己改。'],D:['idea','期望次數太小，卡方分配的近似會不準。']}},
+{g:5,L:2,t:'con',q:'夜市有四個攤位，某攤主說「客人選哪一攤的機會都一樣」。隨機觀察 200 位客人，四攤人數依序是 70、50、45、35。在顯著水準 0.05 下作適合度檢定，下列何者正確？',crit:'（χ² 右尾臨界值：自由度 3 為 7.815，自由度 4 為 9.488）',o:['統計量 3.25，自由度 3，不拒絕虛無假設','統計量 13，自由度 4，拒絕虛無假設','統計量 13，自由度 3，拒絕虛無假設','統計量 13，自由度 3，不拒絕虛無假設'],a:'C',
+ m:[['先算第一攤',2,'差 20，400÷50＝8，已經超過 7.815。'],['四攤都算完',1,'8＋0＋0.5＋4.5＝13，也很快。']],s:[['自由度','4 攤，自由度＝3，臨界值 7.815。B 不成立。'],['算最大的一格',`第一攤 ${F('20²','50')}＝8。因為已經超過 7.815，所以拒絕 ${H0}，A 和 D 不成立，答案是 C。`]],w:{A:['stat','3.25 是把落差平方和 650 除以總人數 200。分母應該是期望次數 50。'],B:['df','四攤的合計固定，自由度是 4−1＝3。'],D:['end','13 超過 7.815，應該拒絕。']},z:'8 已經超過 7.815，後面三攤都不用算。'},
+{g:6,L:2,t:'stat',q:'調查 500 人最常喝的手搖飲，四種飲料的比例是 28%、26%、24%、22%。檢定四種飲料受歡迎的程度是否相同，卡方檢定統計量為何？',o:['0.8','4','8','20'],a:'B',m:[['先把百分比換成人數',2,'140、130、120、110，每種期望 125 人。'],['用 28、26、24、22 直接算',0,'這樣等於只調查了 100 人，會得到 0.8。']],s:[['人數與落差','500 人換算成 140、130、120、110，期望次數 125，落差是 15、5、−5、−15。'],['統計量',`${X2}＝${F('225＋25＋25＋225','125')}＝${F('500','125')}＝4。`]],w:{A:['exp','0.8 是把百分比當人數。調查 500 人，要再乘以 5。'],C:['stat','落差平方和是 500，除以 125 是 4。'],D:['stat','落差平方和是 500，分母是期望次數 125。']},k:'500 ÷ 125 =',kv:4},
+{g:7,L:2,t:'stat',q:'同一份 2×2 的資料，用合併比例做兩母體比例的雙尾 Z 檢定，得到 z＝−2.5。如果改做卡方獨立性檢定（不作連續性校正），統計量為何？',o:['−2.5','2.5','5','6.25'],a:'D',m:[['把 z 平方',2,'自由度 1 的卡方，就是標準常態的平方。'],['想辦法還原表格',0,'題目沒有給表格，也不需要。']],s:[['平方',`因為 2×2 表的 ${X2} 等於 z²，所以是 (−2.5)²＝6.25。`]],w:{A:['idea','卡方值是平方和，不會是負的。'],B:['stat','拿掉負號還不夠，要平方。'],C:['stat','5 是乘以 2，要的是平方。']}},
+{g:8,L:2,t:'stat',q:'擲一顆骰子 60 次，六個點數出現次數的平方和是 680。檢定骰子是否公正，卡方檢定統計量為何？',o:['8','11.33','62','68'],a:'A',m:[['平方和除以 10，再減 60',2,'不知道每一面幾次，也算得出來。'],['猜出每一面的次數',0,'有很多種可能，不必猜。']],s:[['展開公式',`因為每面期望 10 次，所以 ${X2}＝${F('平方和','E')}−n＝${F('680','10')}−60＝8。`]],w:{B:['stat','11.33 是 680÷60。分母是每一面的期望次數 10。'],C:['stat','68−60＝8。'],D:['stat','68 還要減掉擲的次數 60。']}},
+{g:9,L:3,t:'con',q:'一份 2×3 的列聯表，算出卡方值 4.2。如果調查人數變成兩倍，而且每一格剛好都變成兩倍，在顯著水準 0.05 下，下列何者正確？',crit:'（自由度 2 的右尾臨界值是 5.991）',o:['卡方值還是 4.2，不拒絕虛無假設','卡方值變成 8.4，拒絕虛無假設','卡方值變成 16.8，拒絕虛無假設','卡方值變成 2.1，不拒絕虛無假設'],a:'B',m:[['看一格：O 和 E 都變兩倍',2,'分子變 4 倍，分母變 2 倍，商變 2 倍。'],['自己編一張表來試',1,'會看到同樣的結果，只是比較花時間。']],s:[['看一格',`${F('(2O−2E)²','2E')}＝2×${F('(O−E)²','E')}，每一格都變兩倍，所以卡方值＝4.2×2＝8.4。`],['結論','自由度沒有改變，還是 2。因為 8.4 超過 5.991，所以拒絕虛無假設。']],w:{A:['idea','比例相同，人數變多，證據會變強，卡方值會變大。'],C:['stat','分子變 4 倍，但是分母也變 2 倍。'],D:['stat','卡方值和人數成正比，會變大。']}},
+{g:10,L:3,t:'df',q:'某客服中心記錄 200 天，每天抽 4 通電話，看有幾通在一分鐘內接起。想檢定次數是否服從二項分配 B(4, p)，其中 p 未知。因為期望次數太小，把 0 通和 1 通合併成一組。自由度為何？',o:['4','3','2','1'],a:'C',m:[['先列出組別',2,'0 到 1、2、3、4，一共 4 組。再看 p 有沒有給。'],['看 200 天',0,'自由度看組數，不看天數。']],s:[['數組數','原來是 0、1、2、3、4，共 5 組，合併後是 4 組。'],['算自由度','因為 p 未知，要從資料估計，所以自由度＝4−1−1＝2。']],w:{A:['df','4 是合併後的組數。'],B:['df','p 未知，要再減 1。'],D:['df','二項分配的 4 已經知道，只估計 p 一個，只多減 1。']}},
+{g:11,L:3,t:'con',q:'某機關訪問內勤、外勤各 100 人對彈性上班的意見：',tb:[['','贊成','反對','沒意見'],['內勤','70','20','10'],['外勤','40','40','20']],q2:'在顯著水準 0.05 下檢定意見與工作類型是否有關，下列何者正確？',crit:'（自由度 2 的右尾臨界值是 5.991）',o:['統計量 9.09，拒絕虛無假設','統計量 9.09，不拒絕虛無假設','統計量 18.18，不拒絕虛無假設','統計量 18.18，拒絕虛無假設'],a:'D',
+ m:[['內外勤人數相同，算一列再乘以 2',2,'期望次數兩列一樣，落差大小也一樣。'],['六格都算',1,'會到，不過後三格和前三格一模一樣。']],s:[['期望次數','合計 110、60、30。因為內外勤各 100 人，所以每一列都是 55、30、15，落差是 15、−10、−5。'],['統計量',`一列是 ${F('225','55')}＋${F('100','30')}＋${F('25','15')}＝9.09，兩列就是 18.18。`],['結論','因為 18.18 超過 5.991，所以拒絕虛無假設。']],w:{A:['stat','9.09 只算了一列，另一列也要加。'],B:['stat','9.09 只算了一列，而且 9.09 也超過 5.991。'],C:['end','18.18 超過 5.991，應該拒絕。']},k:'225 ÷ 55 + 100 ÷ 30 + 25 ÷ 15 = × 2 =',kv:18.1818},
+{g:12,L:3,t:'say',q:'甲研究抽出 200 位市民，再記錄性別與是否投票；乙研究先指定男、女各抽 100 人，再記錄是否投票。兩份研究都用卡方檢定，下列何者正確？',o:['甲是獨立性檢定，乙是齊一性檢定，兩者期望次數與自由度的算法相同','甲是齊一性檢定，乙是獨立性檢定，兩者期望次數與自由度的算法相同','兩者都是適合度檢定，自由度都是 3','乙的列合計已經固定，自由度要再減 1'],a:'A',m:[['看哪一份研究先固定了人數',2,'乙先固定男、女各 100 人，是兩個母體比較比例。'],['先算自由度',1,'2×2 都是 1，可以刪掉 C 和 D，還要分辨 A 和 B。']],s:[['看抽樣方式','甲從一個母體抽樣，同時看兩個變數，是獨立性檢定。乙從男、女兩個母體分別抽樣，是齊一性檢定。'],['看算法','因為兩者的期望次數都是列合計×行合計÷總數，自由度都是 (2−1)(2−1)＝1，所以算法相同。']],w:{B:['idea','兩個名稱對調了。先固定各組人數的是齊一性檢定。'],C:['idea','這裡是兩個變數的列聯表，自由度是 1。'],D:['df','算自由度時，列合計和行合計本來就當作固定，不必再減。']}}
+];
+</script><script>{
+const $=i=>document.getElementById(i),el=(h)=>{const d=document.createElement('div');d.innerHTML=h;return d.firstElementChild},R=(x,d=2)=>{const s=x.toFixed(d);return s.includes('.')?s.replace(/0+$/,'').replace(/\.$/,''):s};
+let S={};try{S=JSON.parse(localStorage.getItem('bb-cq008')||'{}')}catch(e){}S.a=S.a||{};S.e=S.e||{};
+const save=()=>{try{localStorage.setItem('bb-cq008',JSON.stringify(S))}catch(e){}};
+Q.forEach(q=>{q.id=q.y?`${q.y}-${q.n}`:`g${q.g}`;q.src=q.y?`${q.y} 年第 ${q.n} 題`:`【作者猜題】第 ${q.g} 題`});
+const LV=['','低','中','高'];
+const btns=(box,arr,on,cur)=>{box.innerHTML='';arr.forEach(([v,t])=>{const b=document.createElement('button');b.innerHTML=t;b.setAttribute('aria-pressed',v===cur);b.onclick=()=>{[...box.children].forEach(x=>x.setAttribute('aria-pressed',x===b));on(v)};box.append(b)})};
+/* 封面 */
+$('card').innerHTML=[...KEYS[112]].map((k,i)=>[i,k]).sort((a,b)=>(a[0]%20-b[0]%20)||a[0]-b[0]).map(([i,k])=>`<div><b>${i+1}</b>${[...'ABCD'].map(c=>`<i class="${c===k?'f':''}">${c}</i>`).join('')}</div>`).join('')+'<small>這是 112 年的標準答案。A 有 8 個，C 有 14 個。</small>';
+/* 考題上考場 */
+const cnt={A:0,B:0,C:0,D:0};Object.values(KEYS).forEach(s=>[...s].forEach(c=>{if(c in cnt)cnt[c]++}));
+const nK=518,EK=nK/4,XK=Object.values(cnt).reduce((s,o)=>s+(o-EK)**2/EK,0);
+const letter=v=>{const r=Object.entries(KEYS).map(([y,s])=>[y,[...s].filter(c=>c===v).length*2.5]);
+$('yr').innerHTML=r.map(([y,p])=>`<div><span style="white-space:nowrap">${y} 年</span><div class="bar"><span style="width:${p}%"></span></div><span>${p} 分</span></div>`).join('');
+const m=r.map(x=>x[1]);$('yrmsg').innerHTML=`全部猜 ${v}，最少 ${Math.min(...m)} 分，最多 ${Math.max(...m)} 分，13 年平均 ${R(m.reduce((a,b)=>a+b)/13,1)} 分。四個字母機會相等時，平均會是 25 分。${v==='C'?'C 看起來比較好，不過這是考完才知道的。':'換一個字母再試試。'}`};
+btns($('letters'),[...'ABCD'].map(c=>[c,'全部猜 '+c]),letter,'C');letter('C');
+$('showABCD').onclick=()=>{$('abcd').hidden=$('simbox').hidden=false;$('showABCD').hidden=true;
+$('abcd').innerHTML='<div class="bars">'+[...'ABCD'].map(c=>`<div><span>${c}</span><div class="bar"><span style="width:${cnt[c]/1.6}%"></span></div><span>${cnt[c]} 題</span></div>`).join('')+`</div><p style="margin-top:14px">一共 ${nK} 題。假設答案均勻分配，因此每個字母應該有 ${EK} 題。落差是 −19.5、5.5、17.5、−3.5，</p><p>${X2}＝${F('19.5²＋5.5²＋17.5²＋3.5²','129.5')}＝<b>${R(XK)}</b></p>`;sim(1)};
+let sims=[];const one=()=>{const c=[0,0,0,0];for(let i=0;i<nK;i++)c[Math.random()*4|0]++;return c.reduce((s,o)=>s+(o-EK)**2/EK,0)};
+const sim=n=>{for(let i=0;i<n;i++)sims.push(one());hist();const g=sims.filter(x=>x>=XK).length/sims.length,h=sims.filter(x=>x>7.815).length/sims.length;
+$('simmsg').innerHTML=sims.length<100?`目前出了 ${sims.length} 次，最近一次的卡方值是 ${R(sims.at(-1))}。多出幾次，圖形才看得出來。`:`一共出了 ${sims.length} 次。機會完全相等時，仍然有 ${R(g*100,1)}% 的卡方值不小於 5.63，超過 7.815 的只有 ${R(h*100,1)}%。因為 5.63 沒有超過臨界值 7.815，所以不拒絕「均勻分配」。C 比較多，還不足以拿來押寶。`};
+const hist=()=>{const s=$('hist'),W=s.clientWidth||600,H=220,b=Array(32).fill(0);sims.forEach(x=>b[Math.min(31,x*2|0)]++);const m=Math.max(...b,4),x=v=>v/16*W;
+s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=b.map((v,i)=>`<rect x="${i*W/32+1}" width="${W/32-2}" y="${H-24-v/m*150}" height="${v/m*150}" fill="var(${i*.5>=7.5?'--red':'--lead'})"/>`).join('')+[[XK,'考題 5.63',44],[7.815,'臨界值 7.815',22]].map(([v,t,y])=>`<line x1="${x(v)}" x2="${x(v)}" y1="${y-14}" y2="${H-24}" stroke="var(${v>7?'--hot':'--red'})" stroke-width="2"/><text x="${x(v)+(v<7?-6:6)}" text-anchor="${v<7?'end':'start'}" y="${y}" fill="var(--ink)" font-size="15">${t}</text>`).join('')+[0,4,8,12].map(v=>`<text x="${x(v)+2}" y="${H-5}" fill="var(--dim)" font-size="14">${v}</text>`).join('')};
+new ResizeObserver(()=>hist()).observe($('hist'));
+[1,100,2000].forEach(n=>$('sim'+n).onclick=()=>sim(n));
+/* 量尺 */
+const gauge=(g,parts,max,line,lab)=>{const p=Math.min(line/max*100,100);g.innerHTML=parts.map(v=>`<span style="width:${Math.max(0,Math.min(v/max*100,100))}%"></span>`).join('')+`<em class="${p>55?'l':''}" style="left:${p}%">${lab}</em>`;g.style.overflowX='clip'};
+/* 夜市 */
+let st=[70,50,45,35],mul=1;const names=['蚵仔煎','臭豆腐','珍珠奶茶','地瓜球'];
+const stall=()=>{const n=200*mul,E=50*mul,c=st.map(o=>(o*mul-E)**2/E),x=c.reduce((a,b)=>a+b);
+$('stalls').innerHTML='<div class="bars">'+st.map((o,i)=>`<div style="grid-template-columns:5em 44px 1fr 44px"><span>${names[i]}</span><button data-i="${i}" data-d="-5" aria-label="${names[i]}減少" style="padding:0">−</button><div class="bar"><span style="width:${o/2}%"></span></div><button data-i="${i}" data-d="5" aria-label="${names[i]}增加" style="padding:0">＋</button></div>`).join('')+`</div><p class="dim" style="margin-top:8px">${st.map(o=>o*mul).join('、')} 人，合計 ${n} 人。增加的客人，從人最多的另一攤來；減少的客人，去人最少的另一攤。</p>`;
+$('stalls').querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,d=+b.dataset.d,o=st.map((v,j)=>[v,j]).filter(x=>x[1]!==i).sort((a,b)=>d>0?b[0]-a[0]:a[0]-b[0])[0][1];if(st[i]+d<0||st[o]-d<0)return;st[i]+=d;st[o]-=d;stall();$('stalls').querySelector(`[data-i="${i}"][data-d="${d}"]`).focus()});
+gauge($('sg'),c,Math.max(16,x*1.08),7.815,'臨界值 7.815');
+$('smsg').innerHTML=`${c.map(v=>R(v)).join('＋')}＝<b class="big" style="font-size:30px">${R(x)}</b><br>${x>7.815?`因為 ${R(x)} 超過 7.815，所以拒絕「四攤機會一樣」。`:`因為 ${R(x)} 沒有超過 7.815，所以不拒絕「四攤機會一樣」。`}${mul>1?`比例完全沒變，人數變成 ${mul} 倍，卡方值也變成 ${mul} 倍。`:''}`};
+btns($('mult'),[[1,'200 人'],[2,'比例不變，400 人'],[5,'比例不變，1000 人']],v=>{mul=v;stall()},1);stall();
+/* 期望 */
+const ET=[[35,20,35],[55,30,25]],er=['贊成','反對'],ec=['北部','中部','南部'],eR=[90,110],eC=[90,50,60];
+$('etab').innerHTML=`<table><tr><th></th>${ec.map(c=>`<th>${c}</th>`).join('')}<th>合計</th></tr>${ET.map((r,i)=>`<tr><th>${er[i]}</th>${r.map((v,j)=>`<td style="padding:3px"><button data-r="${i}" data-c="${j}" style="width:100%">${v}</button></td>`).join('')}<td>${eR[i]}</td></tr>`).join('')}<tr><th>合計</th>${eC.map(c=>`<td>${c}</td>`).join('')}<td>200</td></tr></table>`;
+const eshow=(i,j)=>{const E=eR[i]*eC[j]/200,d=ET[i][j]-E;$('etab').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===i&&+b.dataset.c===j));$('emsg').innerHTML=`${er[i]}的人占全部 ${F(eR[i],200)}＝${eR[i]/2}%。因為虛無假設說居住地和意見無關，所以${ec[j]}的 ${eC[j]} 人裡，也應該有 ${eR[i]/2}% ${er[i]}：<br><i>E</i>＝${F(`${eR[i]}×${eC[j]}`,200)}＝<b class="big" style="font-size:30px">${E}</b><br>看到 ${ET[i][j]} 人，落差 ${R(d)}，這一格貢獻 ${R(d*d/E,3)}。<br><span class="dim">資料是 103 年第 36 題。${E*10%10?'期望次數可以有小數，不必取成整數。':''}</span>`};
+$('etab').querySelectorAll('button').forEach(b=>b.onclick=()=>eshow(+b.dataset.r,+b.dataset.c));eshow(1,1);
+/* 自由度 */
+const DT={a:{n:'一排 4 組',R:[200],C:null},b:{n:'2×3 表',R:[90,110],C:[90,50,60]},c:{n:'3×3 表',R:[92,76,32],C:[102,60,38]}};let dk='b',dv={};
+const dsolve=()=>{const t=DT[dk],r=t.R.length,c=t.C?t.C.length:4,g=[...Array(r)].map((_,i)=>[...Array(c)].map((_,j)=>dv[i+'-'+j]??null)),au={};let ch=true;while(ch){ch=false;for(let i=0;i<r;i++){const m=g[i].map((v,j)=>v==null?j:-1).filter(j=>j>=0);if(m.length===1){g[i][m[0]]=t.R[i]-g[i].reduce((a,b)=>a+(b||0),0);au[i+'-'+m[0]]=1;ch=true}}if(t.C)for(let j=0;j<c;j++){const col=g.map(x=>x[j]),m=col.map((v,i)=>v==null?i:-1).filter(i=>i>=0);if(m.length===1){g[m[0]][j]=t.C[j]-col.reduce((a,b)=>a+(b||0),0);au[m[0]+'-'+j]=1;ch=true}}}return{t,r,c,g,au}};
+const ddraw=f=>{const{t,r,c,g,au}=dsolve();$('dft').innerHTML=`<table>${g.map((row,i)=>`<tr>${row.map((v,j)=>{const k=i+'-'+j;return au[k]?`<td class="auto">${v}</td>`:`<td><input id="df${k}" type="number" inputmode="numeric" aria-label="第 ${i+1} 列第 ${j+1} 行" value="${v??''}"></td>`}).join('')}<th>${t.R[i]}</th></tr>`).join('')}${t.C?`<tr>${t.C.map(x=>`<th>${x}</th>`).join('')}<th>${t.R.reduce((a,b)=>a+b)}</th></tr>`:''}</table>`;
+$('dft').querySelectorAll('input').forEach(x=>x.onchange=()=>{const k=x.id.slice(2);if(x.value==='')delete dv[k];else dv[k]=+x.value;ddraw()});
+const u=Object.keys(dv).length,a=Object.keys(au).length,full=u+a===r*c,neg=g.flat().some(v=>v<0);
+$('dfmsg').innerHTML=!u?'還沒有填。請先挑一格，填一個不超過合計的數字。':full?`您自由填了 <b class="big" style="font-size:30px">${u}</b> 格，其他 ${a} 格都被合計鎖住（深色）。${t.C?`${r} 列 ${c} 行，(${r}−1)(${c}−1)＝${(r-1)*(c-1)}，這就是自由度。`:`4 組，4−1＝3，這就是自由度。`}${neg?'<br>有一格變成負數了，換小一點的數字再試，自由度不會變。':''}`:`您填了 ${u} 格${a?`，有 ${a} 格已經被鎖住`:'，還沒有格子被鎖住'}。再填一格看看。`;if(f)f()};
+btns($('dfsel'),Object.entries(DT).map(([k,v])=>[k,v.n]),v=>{dk=v;dv={};ddraw()},'b');ddraw();$('dfclr').onclick=()=>{dv={};ddraw()};
+/* 題目表格 */
+const tab=q=>!q.tb?'':`<div class="scroll"><table>${q.tb.map((r,i)=>`<tr>${r.map((c,j)=>!q.plain&&(i===0||(j===0&&q.id!=='111-6'))?`<th>${c}</th>`:`<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const stem=q=>`<p>${q.pre||''}${q.q}</p>${q.crit&&!q.tb?`<p>${q.crit}</p>`:''}${q.note?`<p class="dim">${q.note}</p>`:''}${tab(q)}${q.crit&&q.tb?`<p>${q.crit}</p>`:''}${q.q2?`<p>${q.q2}</p>`:''}`;
+const byId=i=>Q.find(q=>q.id===i);
+/* 承上題：把上一題完整放在前面 */
+const before=q=>{const c=q.ctx,p=q.prev&&byId(q.prev);return c?`<div class="ctx"><p class="dim">上一題（${c.n}）：</p>${stem(c)}</div>`:p?`${before(p)}<div class="ctx"><p class="dim">上一題（${p.src}）：</p>${stem(p)}</div>`:''};
+const full=q=>before(q)+stem(q);
+const stepper=(box,n,name,on)=>{let i=0;const d=()=>{box.innerHTML=`<b>第 ${i+1} ${name}，共 ${n} ${name}</b><button ${i?'':'disabled'}>上一${name}</button><button class="pri" ${i<n-1?'':'disabled'}>下一${name}</button>`;const b=box.querySelectorAll('button');b[0].onclick=()=>{i--;d()};b[1].onclick=()=>{i++;d()};on(i)};d()};
+const opts=(q,cls,on)=>{const u=document.createElement('ul');u.className='opts';q.o.forEach((o,i)=>{const L='ABCD'[i],l=document.createElement('li'),b=document.createElement('button');b.className=cls(L);b.innerHTML=`<b>${L}</b><span>${o}</span>`;b.onclick=()=>on(L);l.append(b);u.append(l)});return u};
+const ksh=k=>`<div class="ks">${k.split(' ').map(x=>`<kbd class="${/^[\d.]/.test(x)?'n':''}">${x==='-'?'−':x}</kbd>`).join('')}</div>`;
+const klen=k=>k.split(' ').reduce((s,x)=>s+(/^[\d.]+$/.test(x)?x.length:1),0);
+/* 算到一半 */
+const HF=[{id:'g5',O:[70,50,45,35],P:[1,1,1,1],lab:['第一攤','第二攤','第三攤','第四攤'],crit:7.815,min:1,why:'第一攤是 8，地板已經超過臨界值，一定拒絕，A 和 D 出局。B 的自由度不對。所以一格就夠。'},
+{id:'108-34',O:[352,418,434,480,341,375],P:[1,1,1,1,1,1],lab:['1 點','2 點','3 點','4 點','5 點','6 點'],crit:11.0705,min:1,why:'4 點是 16，地板已經超過 11.07 和 C、D。B 的數字說拒絕，文字卻說公正，自己矛盾。所以一格就夠。'},
+{id:'108-18',O:[11,17,19,20,14,19],P:[1,1,1,1,1,1],lab:['18-24','25-34','35-44','45-54','55-64','65 以上'],crit:11.0705,min:2,why:'D 的 10.68 沒有超過臨界值，卻說有足夠證據，先出局。18-24 歲是 1.93，天花板 6×1.93＝11.56，低於 B 的 13.27。再加 45-54 歲，地板 2.59 超過 A 的 2.14。所以兩格就夠。'},
+{id:'112-38',O:[3,15,22,10],P:[.12,.4,.38,.1],lab:['f(1)','f(2)','f(3)','f(4)'],crit:7.815,min:3,why:'第四格是 5，C 和 D 出局。再加 1.5 和 1.25，地板 7.75 超過 A 的 7.22。所以三格就夠，而且都可以心算。'},
+{id:'111-6',O:[100,427,273],P:[.12,.54,.34],lab:['A 宗教','B 宗教','C 宗教'],crit:5.991,min:1,why:'三格的落差是 4、−5、1，A 宗教的期望次數最小，貢獻最大，是 0.17。天花板 3×0.17＝0.5，遠低於 6.23，也低於臨界值，所以是 0.228、不拒絕。一格就夠。'}];
+let H,hd,hp;const hstart=i=>{H=HF[i];hd=[];hp=null;const s=H.P.reduce((a,b)=>a+b),n=H.O.reduce((a,b)=>a+b);H.E=H.P.map(p=>p/s*n);H.c=H.O.map((o,j)=>(o-H.E[j])**2/H.E[j]);hdraw()};
+const hdraw=()=>{const q=byId(H.id);$('hq').innerHTML=`<p class="tag">${q.src}</p>${full(q)}`;$('hq').append(opts(q,L=>(hp===L?'pick ':'')+(hp&&q.a===L?'right':''),L=>{if(!hp){hp=L;hdraw()}}));
+$('hc').innerHTML=H.O.map((o,i)=>`<button data-i="${i}" class="${hd.includes(i)?'done':''}" ${hd.includes(i)||hp?'disabled style="opacity:1"':''}><b>${H.lab[i]}</b><br>看到 ${o}，期望 ${R(H.E[i])}${hd.includes(i)?`<br>貢獻 ${R(H.c[i])}`:''}</button>`).join('');
+$('hc').querySelectorAll('button').forEach(b=>b.onclick=()=>{hd.push(+b.dataset.i);hdraw()});
+const f=hd.reduce((s,i)=>s+H.c[i],0);gauge($('hg'),hd.map(i=>H.c[i]),H.crit*1.7,H.crit,'臨界值 '+H.crit);
+$('hb').innerHTML=hd.length?`地板 <b>${R(f)}</b>${f>H.crit?'，已經超過臨界值。':'。'}夠了就直接點選項。`:'地板 0。請先挑一格來算。';
+$('hr').innerHTML=!hp?'':`<b>${hp===q.a?(hd.length<=H.min?`答對了，而且只算 ${hd.length} 格。`:`答對了，您算了 ${hd.length} 格。其實 ${H.min} 格就能決定。`):`這一題的答案是 ${q.a}。`}</b><br>${hp!==q.a?q.w[hp][1]+'<br>':''}${H.why}<br><button id="hag" style="margin-top:10px">再走一次</button>`;if($('hag'))$('hag').onclick=()=>{hd=[];hp=null;hdraw()}};
+stepper($('hsel'),HF.length,'題',hstart);
+/* 計算器 */
+const mk=()=>({t:[],c:'',v:null,m:0,n:0,x:''});let C=mk();
+const evalT=t=>{const s=[t[0]];for(let i=1;i<t.length;i+=2){const o=t[i],b=t[i+1];if(o==='×')s.push(s.pop()*b);else if(o==='÷')s.push(s.pop()/b);else s.push(o==='-'?-b:b)}return s.reduce((a,b)=>a+b,0)};
+const fin=c=>{let t=[...c.t];const cur=c.c!==''?+c.c:c.v;if(cur!=null)t.push(cur);else t.pop();return t.length?evalT(t):0};
+const press=(c,k)=>{c.n++;if(/^[\d.]$/.test(k)){if(c.done){c.v=null;c.t=[];c.x='';c.done=0}if(c.sq){c.sq=0;c.v=null;c.c=''}if(k==='.'&&c.c.includes('.'))return;if(c.c.length<10)c.c+=k;return}
+const cur=()=>c.c!==''?+c.c:c.v;const sh=k==='-'?'−':k;
+if('+-×÷'.includes(k)){if(c.done){c.x=fmt(c.v);c.done=0}else if(c.c!=='')c.x+=c.c;let v=cur();c.c='';c.sq=0;if(v==null){if(c.t.length)c.t[c.t.length-1]=k;else c.t=[0,k];c.x=(c.x||'0').replace(/[+−×÷]$/,'')+sh}else{c.t.push(v,k);c.x+=sh}c.v=null;return}
+if(k==='x²'||k==='√'){const v=cur();if(v==null)return;if(c.done){c.x='';c.t=[];c.done=0}if(k==='x²')c.x+=(c.c!==''?c.c:c.sq?'':fmt(v))+'²';else c.x+='√'+(c.c!==''?c.c:fmt(v));c.v=k==='x²'?v*v:Math.sqrt(v);c.c='';c.sq=1;return}
+if(k==='='||k==='M+'){const r=fin(c);if(!c.done)c.x+=c.c;c.x+=(k==='='?'＝':' M+');if(k==='M+')c.m+=r;c.t=[];c.c='';c.v=r;c.done=1;c.sq=0;return}
+if(k==='MR'){if(c.done){c.t=[];c.x='';c.done=0}c.c='';c.v=c.m;c.x+='M';c.sq=1;return}
+if(k==='MC'){c.m=0;return}if(k==='C'){c.c='';return}};
+const fmt=v=>{if(v==null)return'0';if(!isFinite(v))return'E';const a=Math.abs(v);let s=+v.toPrecision(10);return String(s).replace('-','−')};
+const run=k=>{const c=mk();for(const x of k.split(' '))if(/^[\d.]+$/.test(x))[...x].forEach(d=>press(c,d));else press(c,x);return c};
+window.__calc={run,klen};
+const GH=[{id:'112-35',t:7.6,tol:.001,k:'152 ÷ 20 =',tip:'六個落差先心算：16＋16＋36＋4＋64＋16＝152。期望次數相同，除法只做一次。',al:'16 x² + 24 x² + 26 x² + 18 x² + 12 x² + 24 x² = ÷ 20 - 120 =',an:'六個次數各自平方'},
+{id:'102-38',t:1.6615,tol:.001,k:'49 ÷ 90 + 16 ÷ 72 + 49 ÷ 78 + 16 ÷ 60 =',tip:'期望次數 90、72、78、60 都是整數，落差 −7、−4、7、4 先心算好。',al:'83 x² ÷ 90 + 68 x² ÷ 72 + 85 x² ÷ 78 + 64 x² ÷ 60 - 300 =',an:'先平方，最後減 300'},
+{id:'103-37',t:6.1728,tol:.002,k:'35 x² ÷ 90 + 20 x² ÷ 50 + 35 x² ÷ 60 - 90 x² ÷ 200 = ÷ .45 ÷ .55 =',tip:'只算「贊成」一列。0.45 和 0.55 是兩列各占的比例。',al:'35 x² ÷ 40.5 + 20 x² ÷ 22.5 + 35 x² ÷ 27 + 55 x² ÷ 49.5 + 30 x² ÷ 27.5 + 25 x² ÷ 33 - 200 =',an:'六格都算，六個期望次數還要另外先算'},
+{id:'110-35',t:8.0808,tol:.002,k:'800 ÷ 220 + 800 ÷ 180 =',tip:'四格的落差都是 20，平方是 400。上下兩列一樣，所以 400 先乘以 2。',al:'240 x² ÷ 220 + 160 x² ÷ 180 + 200 x² ÷ 220 + 200 x² ÷ 180 - 800 =',an:'四格先平方，最後減 800'},
+{id:'106-37',t:99.6357,tol:.01,k:'22 x² ÷ 50 + 121 x² ÷ 216 + 130 x² ÷ 630 - 273 x² ÷ 896 = × 896 x² ÷ 273 ÷ 623 =',tip:'只算「國外」一行。最後乘以 896²，除以 273，再除以 623，就是除以兩個比例。',al:'28 x² ÷ 34.77 + 22 x² ÷ 15.23 + 95 x² ÷ 150.19 + 121 x² ÷ 65.81 + 500 x² ÷ 438.05 + 130 x² ÷ 191.95 - 896 =',an:'六格都算，六個期望次數還要另外先算'}];
+let G,gdone,demoT=0,gi=0;const gstart=i=>{gi=i;clearInterval(demoT);demoT=0;G=GH[i];gdone=0;C=mk();const q=byId(G.id);$('gq').innerHTML=`<p class="tag">${q.src}　答案是 ${q.o['ABCD'.indexOf(q.a)]}</p>${full(q)}`;$('gp').textContent=klen(G.k);$('gm').innerHTML='算出答案，按下＝，球就進洞。螢幕上的數字和答案夠接近就算數。';lcd()};
+const lcd=()=>{$('lx').textContent=(C.x+(C.done?'':C.c)).slice(-60);$('ld').textContent=C.c!==''?C.c:C.v!=null?fmt(C.v):'0';$('gn').textContent=C.n};
+const hole=k=>{if(gdone||(k!=='='&&k!=='M+'&&k!=='MR')||C.v==null||Math.abs(C.v-G.t)>G.tol)return;gdone=1;const p=klen(G.k),n=C.n;$('gm').innerHTML=`<b>${demoT?`標準桿 ${p} 桿進洞。`:n<p?`${n} 桿，比標準桿還少 ${p-n} 桿。您找到更短的路了。`:n===p?`${n} 桿，平標準桿。`:`${n} 桿進洞，標準桿是 ${p} 桿。`}</b><br>${G.tip}${ksh(G.k)}<p class="dim">另一條路：${G.an}，要 ${klen(G.al)} 桿。</p>`};
+const KS=['7','8','9','÷','AC','4','5','6','×','C','1','2','3','-','x²','0','.','=','+','√','MC','MR','M+'];
+KS.forEach(k=>{const b=document.createElement('button');b.textContent=k==='-'?'−':k;b.dataset.k=k;if(['x²','√','MC','MR','M+','C'].includes(k))b.className='fn';if(k==='AC')b.className='ac';b.onclick=()=>{if(demoT)return;hit(k)};$('keys').append(b)});
+const hit=k=>{if(k==='AC'){const m=C.m;C=mk();C.m=m;gdone=0;lcd();return}press(C,k);lcd();hole(k)};
+$('calc').tabIndex=0;$('calc').onkeydown=e=>{if(demoT)return;const k={'*':'×','/':'÷','Enter':'=','Escape':'AC','Backspace':'C'}[e.key]||e.key;if(KS.includes(k)){if(e.key==='Enter'&&e.target.tagName==='BUTTON')return;e.preventDefault();hit(k)}};
+$('demo').onclick=()=>{if(demoT)return;gstart(gi);const seq=G.k.split(' ').flatMap(x=>/^[\d.]+$/.test(x)?[...x]:[x]);let i=0;$('gm').textContent='示範中，請看練習機。';demoT=setInterval(()=>{const k=seq[i++];$('keys').querySelectorAll('button').forEach(b=>b.classList.toggle('lit',b.dataset.k===k));press(C,k);lcd();if(i===seq.length){hole(k);clearInterval(demoT);demoT=0;setTimeout(()=>$('keys').querySelectorAll('.lit').forEach(b=>b.classList.remove('lit')),500)}},280)};
+stepper($('gsel'),GH.length,'洞',gstart);
+/* 取位 */
+const rt=[[28,22],[95,121],[500,130]],rR=[50,216,630],rC=[623,273];
+btns($('rsel'),[[0,'取到整數'],[1,'取到小數第一位'],[2,'取到小數第二位'],[9,'不取位']],v=>rnd(v),0);
+const rnd=v=>{const ro=x=>+x.toFixed(v),T=99.63566;let a=0;rt.forEach((r,i)=>r.forEach((o,j)=>{const E=ro(rR[i]*rC[j]/896);a+=(o-E)**2/E}));
+$('rmsg').innerHTML=`期望次數${v===9?'不取位':`先取到${['整數','小數第一位','小數第二位'][v]}`}，最後得到 <b>${a.toFixed(3)}</b>。${v===9?'這就是正確值。因此中間值能留在計算器裡，就留在計算器裡。':`正確值是 99.636，差了 ${Math.abs(a-T).toFixed(3)}。`}${v===0?'選項之間差了 9 以上，所以仍然選得到 99.636。取位前先看選項的間隔，間隔大就不必算得很細。':''}`};rnd(0);
+/* 考卷 */
+const ord=[1,2,3].flatMap(L=>Q.filter(q=>q.L===L));
+const plain=t=>t.replace(/<[^>]+>/g,'').length;
+const pick=(q,cur,rev)=>{const m=Math.max(...q.o.map(plain)),u=document.createElement('div');u.className='po c'+(m<=9?4:m<=20?2:1);q.o.forEach((o,i)=>{const L='ABCD'[i],b=document.createElement('button');b.className=(cur===L?'pick ':'')+(rev&&q.a===L?'right':'');b.innerHTML=`<b>(${L})</b><span>${o}</span>`;b.dataset.l=L;b.setAttribute('aria-pressed',cur===L);u.append(b)});return u};
+const work=(q,an)=>{const good=q.m.find(m=>m[1]===2),oth=q.m.filter(m=>m!==good),NO='一二三四';return `<div class="work"><p><b>解：</b>${an?(an===q.a?'答對了。':`您選 (${an})。${q.w[an][1]}`):''}</p>${q.s.map(([h,t],i)=>`<div class="st"><b>（${NO[i]}）${h}</b><div>${t}</div></div>`).join('')}<p class="ans">答：(${q.a})</p></div><details><summary>怎麼寫比較快，其他選項錯在哪裡</summary><p><b>最短的路：</b>${good[0]}。${good[2]}</p>${oth.map(m=>`<p><b>${m[1]?'也走得到':'會繞路'}：</b>${m[0]}。${m[2]}</p>`).join('')}${q.z?`<p><b>更短的走法：</b>${q.z}</p>`:''}${q.k?`<p><b>計算器：</b>${klen(q.k)} 個鍵，螢幕約 ${q.kv}</p>${ksh(q.k)}`:''}${Object.entries(q.w).map(([k,v])=>`<p><b>(${k})</b>　${v[1]}</p>`).join('')}</details>`};
+/* 一份考卷：qs 題目、start 起始題號、o{ans,rev,on,foot} */
+const paper=(box,qs,start,o)=>{const grp={};qs.forEach((q,i)=>{const r=q.prev&&qs[i-1]&&qs[i-1].id===q.prev?grp[i-1].r:i;grp[i]={r};});const len=r=>Object.values(grp).filter(g=>g.r===r).length;
+qs.forEach((q,i)=>{const r=grp[i].r,n=len(r);if(r===i&&(n>1||q.ctx)){box.append(el(`<div class="ghead">${n>1?`第 ${start+i} 題至第 ${start+i+n-1} 題為題組`:`第 ${start+i} 題要看上一題的資料`}</div>`));if(q.ctx)box.append(el(`<div class="pq pre"><span></span><div>${stem(q.ctx)}<p class="dim">以上是 ${q.ctx.n}，不考卡方檢定，不必作答。資料請留著，下面會用到。</p></div></div>`))}
+const d=el(`<article class="pq" data-i="${start+i}"><b class="no">${start+i}</b><div></div></article>`),w=d.lastElementChild;const draw=()=>{const an=o.ans(q),rev=o.rev(q);w.innerHTML=`${stem(q)}<p class="src">${q.y?`（${q.src}）`:"【作者猜題】"}</p>`;const u=pick(q,an,rev);w.append(u);u.querySelectorAll('button').forEach(b=>b.onclick=()=>{o.on(q,b.dataset.l,draw)});if(rev){w.append(el(`<div>${work(q,an)}</div>`));}if(o.foot)o.foot(q,w,draw)};draw();d.top=r===i&&(n>1||q.ctx)?[...box.querySelectorAll('.ghead')].at(-1):d;box.append(d)})};
+const jump=(box,n)=>{const e=box.querySelector(`.pq[data-i="${n}"]`);if(e)e.top.scrollIntoView({block:'start'})};
+/* 目前在第幾題：最後一個上緣高過畫面三分之一的題目 */
+const where=box=>{let c=null;for(const e of box.querySelectorAll('.pq[data-i]')){if(e.top.getBoundingClientRect().top<innerHeight/3)c=+e.dataset.i;else break}return c||+box.querySelector('.pq[data-i]').dataset.i};
+const pager=(bar,box,n)=>{const c=where(box);bar.querySelector('.pn').textContent=`第 ${c} 題，共 ${n} 題`;const b=bar.querySelectorAll('.pg');b[0].disabled=c<=1;b[1].disabled=c>=n;b[0].onclick=()=>jump(box,c-1);b[1].onclick=()=>jump(box,c+1)};
+const PG='<span class="pn"></span><button class="pg">上一題</button><button class="pg">下一題</button>';
+const open={};
+const drawAll=()=>{const box=$('papers');box.innerHTML='';let st=1;[1,2,3].forEach(L=>{const qs=ord.filter(q=>q.L===L),p=el(`<div class="paper" id="paper${L}"><header><h3>卡方檢定　練習卷（${LV[L]}）</h3><p>第 ${st} 題至第 ${st+qs.length-1} 題，單選。可以使用電子計算器。</p><p>點選答案，計算過程就會寫在題目下面。</p></header></div>`);
+paper(p,qs,st,{ans:q=>S.a[q.id],rev:q=>S.a[q.id]||open[q.id],on:(q,l,draw)=>{if(S.a[q.id])return;S.a[q.id]=l;if(l!==q.a){const k=q.w[l][0];S.e[k]=(S.e[k]||0)+1}save();draw();diag()},foot:(q,w,draw)=>{const b=document.createElement('button');b.className='sm';if(S.a[q.id]||open[q.id]){b.textContent='擦掉重寫';b.onclick=()=>{delete S.a[q.id];delete open[q.id];save();draw();diag()}}else{b.textContent='不會寫，看計算過程';b.onclick=()=>{open[q.id]=1;draw()}}w.append(b)}});
+st+=qs.length;box.append(p)});let k=1;$('lv').innerHTML=[1,2,3].map(L=>{const n=ord.filter(q=>q.L===L).length,t=`<a href="#paper${L}">${LV[L]}：第 ${k} 至 ${k+n-1} 題</a>`;k+=n;return t}).join('');diag()};
+$('qbar').innerHTML=PG;
+const TO={df:'#idea',h0:'#pact',exp:'#idea',stat:'#golf',end:'#pact',tail:'#pact',idea:'#pact'};
+const diag=()=>{const a=Object.keys(S.a).length,r=Object.entries(S.a).filter(([k,v])=>byId(k)?.a===v).length,e=Object.entries(S.e).sort((x,y)=>y[1]-x[1]);
+$('diag').innerHTML=!a?'':`<h3>您的作答紀錄</h3><p>寫了 ${a} 題，答對 ${r} 題。${e.length?`最常遇到的是「${ERR[e[0][0]]}」，<a href="${TO[e[0][0]]}">回去看那一段</a>。`:'目前沒有錯題。'}</p>${e.length?`<div class="bars">${e.map(([k,n])=>`<div style="grid-template-columns:11em 1fr 3.5em"><span>${ERR[k]}</span><div class="bar hot"><span style="width:${n/e[0][1]*100}%"></span></div><span>${n} 次</span></div>`).join('')}</div>`:''}<p class="dim" style="margin-top:10px">紀錄只存在這個瀏覽器裡。<button id="clr" style="margin-left:8px">全部擦掉</button></p>`;if($('clr'))$('clr').onclick=()=>{S={a:{},e:{}};for(const k in open)delete open[k];save();drawAll();$('quiz').scrollIntoView()}};
+drawAll();
+/* 上場 */
+let M=null,mt=0;const units=()=>{const u=[];ord.forEach(q=>q.prev?u.at(-1).push(q):u.push([q]));return u};
+const draw10=()=>{for(;;){const u=units();for(let i=u.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[u[i],u[j]]=[u[j],u[i]]}const r=[];let n=0;for(const x of u)if(n+x.length<=10){r.push(x);n+=x.length}if(n===10)return r.flat().sort((a,b)=>ord.indexOf(a)-ord.indexOf(b))}};
+const mk0=()=>{$('mk').innerHTML='<button class="pri" id="mgo">發考卷，開始計時</button>';$('mgo').onclick=()=>{M={q:draw10(),a:{},t:Date.now()+9e5,f:0};mshow();clearInterval(mt);mt=setInterval(tick,500);$('mock').scrollIntoView()}};
+const tick=()=>{const s=Math.max(0,Math.ceil((M.t-Date.now())/1000));if($('mt'))$('mt').textContent=`剩 ${s/60|0}:${String(s%60).padStart(2,'0')}`;if(!s)mend()};
+const mend=()=>{clearInterval(mt);if(M.f)return;M.f=1;M.used=Math.min(900,Math.round((Date.now()-M.t+9e5)/1000));mshow();$('mock').scrollIntoView()};
+const mshow=()=>{const b=$('mk'),r=M.q.filter(q=>M.a[q.id]===q.a).length;b.innerHTML=(M.f?`<p><span class="big">${r}</span> 題答對，共 10 題，用了 ${M.used/60|0} 分 ${M.used%60} 秒。計算過程寫在每一題下面。</p>`:'')+`<div class="paper"><header><h3>卡方檢定　模擬卷</h3><p>第 1 題至第 10 題，單選。可以使用電子計算器。作答時間 15 分鐘。</p></header></div>`;
+paper(b.querySelector('.paper'),M.q,1,{ans:q=>M.a[q.id],rev:()=>M.f,on:(q,l,draw)=>{if(M.f)return;M.a[q.id]=l;draw();done()}});
+const bar=el(`<div class="qbar" id="mbar">${M.f?'':'<b id="mt"></b>'}${PG}<button class="pri" id="mend">${M.f?'再發一份':'交卷'}</button></div>`);b.append(bar);const done=()=>{if(!M.f)$('mend').textContent=`交卷（${Object.keys(M.a).length}／10）`};done();
+$('mend').onclick=()=>{if(M.f){mk0();$('mgo').click()}else mend()};if(!M.f)tick();onscr()};
+const onscr=()=>{pager($('qbar'),$('papers'),50);if($('mbar'))pager($('mbar'),$('mk'),10);let c='';for(const x of document.querySelectorAll('main>section'))if(x.getBoundingClientRect().top<innerHeight/3)c=x.id;document.querySelectorAll('nav a').forEach(x=>x.setAttribute('aria-current',x.hash==='#'+c))};
+let rq=0;addEventListener('scroll',()=>{if(!rq)rq=requestAnimationFrame(()=>{rq=0;onscr()})},{passive:true});mk0();onscr();
+/* 一張紙 */
+$('crit').innerHTML='<tr><th>自由度</th><th>α＝0.05</th><th>α＝0.025</th></tr>'+[[1,3.841,5.024],[2,5.991,7.378],[3,7.815,9.348],[4,9.488,11.143],[5,11.070,12.833],[6,12.592,14.449]].map(r=>`<tr><td>${r[0]}</td><td>${r[1].toFixed(3)}</td><td>${r[2].toFixed(3)}</td></tr>`).join('');
+$('anst').innerHTML='<tr><th>題號</th><th>出處</th><th>難度</th><th>考什麼</th><th>參考答案</th></tr>'+ord.map((q,i)=>`<tr><td>${i+1}</td><td>${q.y?q.src:"【作者猜題】"}</td><td>${LV[q.L]}</td><td>${TYPES[q.t]}</td><td>${q.a}</td></tr>`).join('');
+}
+</script></body></html>

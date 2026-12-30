@@ -253,5 +253,10 @@
   "id": "math-game",
   "title": "遊戲的祕密",
   "zip_bytes": 920460
+ },
+ {
+  "id": "ce-kafang",
+  "title": "卡方檢定",
+  "zip_bytes": 838174
  }
 ]
