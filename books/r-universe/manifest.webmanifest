@@ -1,0 +1,1 @@
+{"name": "翻翻R宇宙", "short_name": "翻翻R宇宙", "description": "你選套件，書就翻給你輕鬆讀", "lang": "zh-Hant", "start_url": "./", "display": "standalone", "background_color": "#f2f8fd", "theme_color": "#1f87d0", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"}], "scope": "./"}

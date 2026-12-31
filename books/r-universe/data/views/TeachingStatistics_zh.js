@@ -1,0 +1,1 @@
+(window.RV_DATA = window.RV_DATA || {})["TeachingStatistics_zh"] = {"cats": {"Teaching": ["上課教學", "用動畫、互動練習和模擬來講解統計觀念"], "Examination": ["考試與出題", "自動出題、產生考卷、批改答案"], "Packages associated with Statistics books": ["教科書的配套", "統計教科書附的資料和函式"]}, "groups": [["上課教學", ["Teaching"]], ["考試與出題", ["Examination"]], ["教科書的配套", ["Packages associated with Statistics books"]]]};

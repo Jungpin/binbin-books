@@ -1,0 +1,1 @@
+(window.RV_DATA = window.RV_DATA || {})["ModelDeployment_zh"] = {"cats": {"Deployment through different types of artifacts": ["匯出成檔案", "把模型存成別的程式也能用的格式"], "Deployment through cloud/server": ["放上雲端或伺服器", "讓別人透過網路使用模型"]}, "groups": [["匯出成檔案", ["Deployment through different types of artifacts"]], ["放上雲端或伺服器", ["Deployment through cloud/server"]]]};

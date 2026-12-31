@@ -1,0 +1,28 @@
+﻿《翻翻R宇宙》的授權（分開標示）
+
+一、GPL-3（全文在 licenses/GPL-3.txt）
+．data/zh/forecast.js：forecast 套件的中文版，包括中文標題、導讀、難易建議和範例整理版。
+  改寫自 forecast 9.1.0（GPL-3）的說明和範例，2026-12-31 改寫，
+  中文由 Claude 撰寫，待吳榮彬審閱。
+  原作者：Rob Hyndman、George Athanasopoulos、Christoph Bergmeir、Gabriel Caceres、
+  Leanne Chhay、Kirill Kuroptev、Maximilian Mücke、Mitchell O'Hara-Wild、
+  Fotios Petropoulos、Slava Razbash、Earo Wang、Farah Yasmeen，以及其他貢獻者。
+  著作權人：Rob Hyndman、Ross Ihaka、R Core Team。
+  原始出處：https://cran.r-project.org/package=forecast
+．rd.js：讀 R 說明檔的程式。
+
+二、MIT（全文在 licenses/MIT.txt）
+．其他程式：index.html、app.js、grade.js、style.css、manifest.webmanifest，
+  以及 data/views/ 裡 .js 檔的程式部分。
+
+三、CC BY-NC-SA 4.0（姓名標示、非商業性、相同方式分享；全文在 licenses/CC-BY-NC-SA-4.0.txt）
+．書皮、圖示、介紹文字、主題和用途的中文名稱與說明、中文搜尋詞。
+  引用時請寫：吳榮彬、Claude《翻翻R宇宙》，彬彬公益出版社。
+
+四、不屬於以上授權的內容
+．各套件的說明和範例：讀者翻開套件時，才由瀏覽器從 github.com/cran 取得，沒有放在這本書的檔案裡。
+  著作權屬於各套件的原作者，依各套件自己的授權使用。每個套件的介紹頁都列出作者和授權。
+．主題的套件名單和英文分類：取自 CRAN Task Views，屬於各主題的維護者。
+  維護者的名字列在書裡的「關於這本」。
+
+這本書不是任何套件的官方文件。
