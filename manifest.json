@@ -242,7 +242,7 @@
  {
   "id": "math-nobody",
   "title": "沒有人知道答案的數學",
-  "zip_bytes": 949575
+  "zip_bytes": 949826
  },
  {
   "id": "math-number",
@@ -258,6 +258,11 @@
   "id": "math-game",
   "title": "遊戲的祕密",
   "zip_bytes": 920460
+ },
+ {
+  "id": "math-route",
+  "title": "路線的祕密",
+  "zip_bytes": 837123
  },
  {
   "id": "ce-xushu",

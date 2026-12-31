@@ -182,7 +182,7 @@ textarea{display:block;width:100%;padding:0 14px;border:2px solid var(--ink);bor
 <p>規則是：兩個點如果剛好相隔一步，就不可以同一個顏色。</p>
 <p>圖裡的七個點，有線連著的，都剛好相隔一步。三種顏色夠用嗎？點一點，換顏色。</p></div></section>
 <section class="pg pap" id="color-play" aria-label="給全世界塗顏色：動手玩"><div class="bd"><h3 class="k">動手玩</h3><div class="toy"><div class="row k"><button id="c3" class="alt" aria-pressed="true">三種顏色</button><button id="c4" class="alt" aria-pressed="false">四種顏色</button></div><svg id="spin" viewBox="0 0 440 420" role="group" aria-label="七個可以換顏色的點"></svg><p class="say k" id="csay" aria-live="polite"></p></div></div></section>
-<section class="pg pap k" id="color-known" aria-label="給全世界塗顏色：已經知道的和還不知道的"><div class="bd"><h2>已經知道的</h2><p>塗滿整張大紙，七種顏色一定夠。2018 年，一位研究生物的科學家發現，四種顏色不夠。他把數學當興趣。</p><h2 class="q">還不知道的</h2><p>最少要幾種顏色？答案是五、六，還是七？</p></div></section>
+<section class="pg pap k" id="color-known" aria-label="給全世界塗顏色：已經知道的和還不知道的"><div class="bd"><h2>已經知道的</h2><p>塗滿整張大紙，七種顏色一定夠。2018 年，一位研究生物的科學家發現，四種顏色不夠。他把數學當興趣。</p><h2 class="q">還不知道的</h2><p>最少要幾種顏色？答案是五、六，還是七？2026 年，有人說已經證明五種顏色也不夠。數學家還在檢查這個證明對不對。</p></div></section>
 <section class="pg sky k" id="color-think" aria-label="給全世界塗顏色：換你想一想"><div class="bd"><h2>換你想一想</h2><p>三個點，兩兩都剛好相隔一步，會排成什麼形狀？四個點可以嗎？</p><div class="art" data-a="color"></div><p><button class="tonb">寫進筆記本</button></p></div></section>
 <section class="pg yel k" id="run" aria-label="孤單的跑者：故事"><div class="bd"><b class="no">8</b><h2>孤單的跑者</h2>
 <p>幾個小朋友在圓圓的跑道上，從同一個地方出發。每個人的速度都不一樣，而且一直跑，不會累。</p>
@@ -523,7 +523,7 @@ const SRC=[
 ['倒過來加','利克瑞爾數與 196','十進位裡未解。196 已算到十億位數，沒有出現迴文數。',A(W+'Lychrel_number','維基百科')],
 ['三顆不連線','無三點共線問題（1900）','未解。2 到 60 排都有放滿的答案，其中 47、49、51 與 53 到 60 排來自 2026 年的預印本。',A(W+'No-three-in-line_problem','維基百科')+'、'+A(X+'2602.07751','預印本')],
 ['藏著正方形','內接正方形問題（1911）','一般情形未解。凸曲線、分段平滑曲線與所有多邊形等已證明。本書的電腦找的是近似位置。',A(W+'Inscribed_square_problem','維基百科')],
-['塗顏色','哈德維格－納爾遜問題（1950）','未解。答案是 5、6 或 7。',A(W+'Hadwiger%E2%80%93Nelson_problem','維基百科')],
+['塗顏色','哈德維格－納爾遜問題（1950）','未解。答案是 5、6 或 7。2026 年 10 月 OpenAI 公開 AI 寫的證明，宣稱五種不夠，附 Lean 電腦驗證；12 月 31 日查核時未見同儕審查。',A(W+'Hadwiger%E2%80%93Nelson_problem','維基百科')+'、'+A('https://github.com/openai/math/blob/main/preprints/The-Euclidean-plane-is-not-five-colorable-September-23-2026/paper.pdf','稿件')+'、'+A('https://github.com/openai/math/blob/main/lean/docs/158.md','驗證說明')],
 ['孤單的跑者','孤獨跑者猜想（1967）','未解。維基百科列到 13 人；2026 年 9 月的預印本宣稱證明 14 與 15 人。',A(W+'Lonely_runner_conjecture','維基百科')+'、'+A(X+'2609.02604','預印本')+'、'+A('https://www.sjc.ox.ac.uk/discover/news/st-johns-undergraduate-advances-longstanding-mathematical-conjecture/','牛津大學聖約翰學院')]
 ].map(r=>`<dt>${r[0]}<small>${r[1]}</small></dt><dd>${r[2]} ${r[3]}</dd>`);
 $('srcA').innerHTML=SRC.slice(0,4).join('');$('srcB').innerHTML=SRC.slice(4).join('');
