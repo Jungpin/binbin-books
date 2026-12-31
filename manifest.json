@@ -10,6 +10,11 @@
   "zip_bytes": 676429
  },
  {
+  "id": "yangben",
+  "title": "從樣本到總數",
+  "zip_bytes": 437129
+ },
+ {
   "id": "zilicangshu",
   "title": "字裡藏數",
   "zip_bytes": 1110849
@@ -123,6 +128,11 @@
   "id": "buhuida",
   "title": "怎麼辦當大家都不回答問卷",
   "zip_bytes": 1150123
+ },
+ {
+  "id": "yuce",
+  "title": "怎麼辦當大家都以為預測很準",
+  "zip_bytes": 1419856
  },
  {
   "id": "celiang",
