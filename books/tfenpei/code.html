@@ -1,0 +1,328 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>附錄二　R 程式與結果｜t 分配來到人間</title><meta name="description" content="每一幕的程式，可以在網頁上執行"><link rel="stylesheet" href="katex/katex.min.css"><link rel="stylesheet" href="style.css"></head><body data-p="code" data-w="附錄二　R 程式與結果"><header class="ch"><div><p class="top"><a href="index.html">《t 分配來到人間》目錄</a><a href="notes.html">我的筆記本<span class="nbc"></span></a></p><h1><small>附錄二</small>R 程式與結果</h1></div></header><main><p class="lead">書中的數字都由這些程式算出。按「執行」會下載 R（第一次約數十 MB），直接在瀏覽器裡計算。不能連線時，可以把程式複製到自己的 R 裡，先安裝 HistData 套件。</p><p>下面列出的結果用 R 4.6 與 HistData 1.1.1 跑出。第五幕、第八幕抽樣次數多，要等一兩分鐘。</p><h2 id="r01">第一幕　阿布斯諾的受洗紀錄</h2><div class="webr"><textarea spellcheck="false" aria-label="R 程式" rows="14">library(HistData)
+
+total &lt;- Arbuthnot$Males + Arbuthnot$Females
+z &lt;- (Arbuthnot$Males - total / 2) / sqrt(total / 4)
+range(round(z, 2))
+sum(z > qnorm(0.975))
+
+# 82 年的男嬰比例是否相同
+ratio &lt;- sum(Arbuthnot$Males) / sum(total)
+error &lt;- Arbuthnot$Males - total * ratio
+chi2 &lt;- sum(error^2 / (total * ratio * (1 - ratio)))
+chi2
+pchisq(chi2, df = 81, lower.tail = FALSE)</textarea><p><button class="run go">執行</button> <button class="reset">還原</button> <span class="webr-s note" role="status"></span></p><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3>事先跑好的結果</h3><pre class="out">[1] 0.66 6.81
+[1] 70
+[1] 169.6902
+[1] 3.077242e-08</pre><h2 id="r02">第二幕　兩個版本的胸圍；平均數的標準差</h2><div class="webr"><textarea spellcheck="false" aria-label="R 程式" rows="31">library(HistData)
+
+# 母體是否為常態：卡方適合度檢定
+normal_fit &lt;- function(sizes) {
+  x &lt;- rep(sizes$chest, sizes$count)
+  limits &lt;- c(-Inf, 34.5:46.5, Inf)
+  seen &lt;- as.numeric(table(cut(x, breaks = limits)))
+  prob &lt;- diff(pnorm(limits, mean = mean(x), sd = sd(x)))
+  expected &lt;- length(x) * prob
+  chi2 &lt;- sum((seen - expected)^2 / expected)
+  free &lt;- length(seen) - 3
+  c(n = length(x),
+    mean = mean(x),
+    sd = sd(x),
+    chi2 = chi2,
+    p = pchisq(chi2, df = free, lower.tail = FALSE))
+}
+round(normal_fit(ChestSizes), 4)
+round(normal_fit(ChestStigler), 4)
+
+# 平均數的標準差：模擬值與 sigma / sqrt(n)
+repeat_count &lt;- 20000
+x &lt;- rep(ChestStigler$chest, ChestStigler$count)
+sigma &lt;- sqrt(mean((x - mean(x))^2))
+set.seed(1908)
+for (n in c(1, 4, 16, 64)) {
+  draws &lt;- sample(x, n * repeat_count, replace = TRUE)
+  means &lt;- colMeans(matrix(draws, nrow = n))
+  print(round(c(n, sd(means), sigma / sqrt(n)), 3))
+}</textarea><p><button class="run go">執行</button> <button class="reset">還原</button> <span class="webr-s note" role="status"></span></p><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3>事先跑好的結果</h3><pre class="out">        n      mean        sd      chi2         p 
+5738.0000   39.8318    2.0496   35.2452    0.0002 
+        n      mean        sd      chi2         p 
+5732.0000   39.8489    2.0734   14.2054    0.2218 
+[1] 1.000 2.060 2.073
+[1] 4.000 1.037 1.037
+[1] 16.000  0.518  0.518
+[1] 64.000  0.259  0.259</pre><h2 id="r03">第三幕　與常態的最大差距（精確計算）</h2><div class="webr"><textarea spellcheck="false" aria-label="R 程式" rows="34">library(HistData)
+
+# 標準化總和與常態的最大差距，用卷積精確計算
+max_gap &lt;- function(x, n) {
+  step &lt;- min(diff(sort(unique(x))))
+  place &lt;- round((x - min(x)) / step)
+  prob &lt;- tabulate(place + 1) / length(x)
+  size &lt;- n * (length(prob) - 1) + 1
+  padded &lt;- nextn(size)
+  prob &lt;- c(prob, numeric(padded - length(prob)))
+  power &lt;- fft(fft(prob)^n, inverse = TRUE)
+  sum_prob &lt;- pmax(0, Re(power)[1:size] / padded)
+  sigma &lt;- sqrt(mean((x - mean(x))^2))
+  total &lt;- (seq_len(size) - 1) * step + n * min(x)
+  z &lt;- (total - n * mean(x)) / (sigma * sqrt(n))
+  upper &lt;- cumsum(sum_prob)
+  lower &lt;- c(0, upper[-size])
+  max(abs(upper - pnorm(z)), abs(lower - pnorm(z)))
+}
+
+yeast_a &lt;- subset(Yeast, sample == "A")
+chest &lt;- rep(ChestStigler$chest, ChestStigler$count)
+yeast &lt;- rep(yeast_a$count, yeast_a$freq)
+populations &lt;- list(chest = chest,
+                    light = Michelson$velocity,
+                    cholera = Cholera$cholera_drate,
+                    crimea = Nightingale$Disease,
+                    yeast = yeast)
+sizes &lt;- c(1, 4, 10, 30, 100)
+for (name in names(populations)) {
+  gaps &lt;- sapply(sizes, max_gap, x = populations[[name]])
+  cat(name, round(gaps, 3), "\n")
+}</textarea><p><button class="run go">執行</button> <button class="reset">還原</button> <span class="webr-s note" role="status"></span></p><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3>事先跑好的結果</h3><pre class="out">chest 0.099 0.05 0.032 0.018 0.01 
+light 0.083 0.014 0.008 0.005 0.003 
+cholera 0.195 0.039 0.025 0.014 0.008 
+crimea 0.221 0.079 0.036 0.02 0.011 
+yeast 0.308 0.161 0.101 0.059 0.032</pre><h2 id="r04">第四幕　用 1.96 的涵蓋率；達爾文的玉米</h2><div class="webr"><textarea spellcheck="false" aria-label="R 程式" rows="16">library(HistData)
+
+# 用 1.96 代替 t 臨界值時，真正的涵蓋率
+n &lt;- c(2, 3, 4, 5, 10, 30, 100)
+limit &lt;- qnorm(0.975)
+coverage &lt;- 100 * (2 * pt(limit, df = n - 1) - 1)
+round(rbind(n, coverage), 1)
+
+# 達爾文的 15 對玉米
+difference &lt;- ZeaMays$diff
+std_error &lt;- sd(difference) / sqrt(length(difference))
+t_value &lt;- mean(difference) / std_error
+t_value
+2 * pnorm(-t_value)
+2 * pt(-t_value, df = length(difference) - 1)</textarea><p><button class="run go">執行</button> <button class="reset">還原</button> <span class="webr-s note" role="status"></span></p><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3>事先跑好的結果</h3><pre class="out">         [,1] [,2] [,3] [,4] [,5] [,6]  [,7]
+n           2  3.0  4.0  5.0 10.0   30 100.0
+coverage   70 81.1 85.5 87.8 91.8   94  94.7
+[1] 2.147987
+[1] 0.03171475
+[1] 0.04970294</pre><h2 id="r05">第五幕　十二組歷史數據的涵蓋率</h2><div class="webr"><textarea spellcheck="false" aria-label="R 程式" rows="56">library(HistData)
+
+repeat_count &lt;- 100000
+conf_level &lt;- 0.95
+upper_prob &lt;- (1 + conf_level) / 2
+
+yeast_a &lt;- subset(Yeast, sample == "A")
+patients &lt;- CushnyPeebles[1:10, ]
+christenings &lt;- Arbuthnot$Males + Arbuthnot$Females
+
+populations &lt;- list(height = MacdonellDF$height,
+                    finger = MacdonellDF$finger,
+                    chest = rep(ChestStigler$chest,
+                                ChestStigler$count),
+                    children = GaltonFamilies$childHeight,
+                    light = Michelson$velocity,
+                    earth = Cavendish$density2,
+                    births = Arbuthnot$Males / christenings,
+                    maize = ZeaMays$diff,
+                    cholera = Cholera$cholera_drate,
+                    yeast = rep(yeast_a$count,
+                                yeast_a$freq),
+                    sleep = patients$L_hyoscine -
+                      patients$L_hyoscyamine,
+                    crimea = Nightingale$Disease)
+
+# 偏態係數
+skewness &lt;- function(x) {
+  error &lt;- x - mean(x)
+  mean(error^3) / mean(error^2)^1.5
+}
+
+# 95% 信賴區間實際包含母體平均數的百分比
+coverage &lt;- function(x, n) {
+  draws &lt;- sample(x, n * repeat_count, replace = TRUE)
+  samples &lt;- matrix(draws, nrow = n)
+  sample_mean &lt;- colMeans(samples)
+  error &lt;- sweep(samples, 2, sample_mean)
+  std_error &lt;- sqrt(colSums(error^2) / (n - 1) / n)
+  gap &lt;- sample_mean - mean(x)
+  t_limit &lt;- qt(upper_prob, df = n - 1) * std_error
+  z_limit &lt;- qnorm(upper_prob) * std_error
+  100 * c(t = mean(abs(gap) &lt;= t_limit),
+          normal = mean(abs(gap) &lt;= z_limit),
+          below = mean(gap &lt; -t_limit),
+          above = mean(gap > t_limit))
+}
+
+set.seed(1908)
+round(sapply(populations, skewness), 2)
+for (n in c(4, 10, 30)) {
+  cat("n =", n, "\n")
+  result &lt;- t(sapply(populations, coverage, n = n))
+  print(round(result, 1))
+}</textarea><p><button class="run go">執行</button> <button class="reset">還原</button> <span class="webr-s note" role="status"></span></p><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3>事先跑好的結果</h3><pre class="out">  height   finger    chest children    light    earth   births    maize 
+    0.05     0.05     0.05     0.08    -0.02     0.03     0.62    -0.99 
+ cholera    yeast    sleep   crimea 
+    1.07     1.49     1.47     1.64 
+n = 4 
+            t normal below above
+height   94.8   85.6   2.8   2.4
+finger   95.3   85.7   2.5   2.3
+chest    95.2   84.8   2.7   2.1
+children 93.5   84.5   3.6   2.9
+light    95.7   86.0   2.5   1.8
+earth    93.8   85.0   3.3   2.9
+births   93.5   84.6   5.2   1.4
+maize    95.5   85.2   0.7   3.8
+cholera  88.1   77.8  11.2   0.7
+yeast    90.6   88.1   8.0   1.4
+sleep    87.3   75.8  12.6   0.1
+crimea   86.7   78.5  13.1   0.3
+n = 10 
+            t normal below above
+height   95.0   91.9   2.6   2.4
+finger   95.0   91.7   2.7   2.4
+chest    94.9   91.6   2.6   2.5
+children 94.8   91.8   2.8   2.3
+light    95.0   91.8   2.8   2.2
+earth    94.8   91.7   2.8   2.4
+births   94.0   90.9   4.7   1.3
+maize    91.9   88.1   0.7   7.4
+cholera  91.3   88.5   8.0   0.7
+yeast    89.9   89.3   9.5   0.6
+sleep    87.9   84.0  11.8   0.3
+crimea   87.6   84.6  12.0   0.4
+n = 30 
+            t normal below above
+height   95.0   94.0   2.6   2.4
+finger   94.9   94.0   2.6   2.5
+chest    95.1   94.0   2.5   2.4
+children 94.9   93.9   2.7   2.5
+light    94.9   93.9   2.6   2.5
+earth    94.9   94.0   2.6   2.5
+births   94.8   93.8   3.6   1.7
+maize    94.2   93.2   1.3   4.5
+cholera  94.0   93.1   4.7   1.3
+yeast    93.5   92.5   5.5   0.9
+sleep    93.0   92.1   6.1   0.8
+crimea   92.7   91.8   6.4   0.8</pre><h2 id="r06">第六幕　Helmert 矩陣；t 密度的核對</h2><div class="webr"><textarea spellcheck="false" aria-label="R 程式" rows="20"># 用四個數字核對步驟 2：Helmert 正交矩陣
+z &lt;- c(1, -1, 2, 0)
+helmert &lt;- rbind(c(1, 1, 1, 1) / sqrt(4),
+                 c(1, -1, 0, 0) / sqrt(2),
+                 c(1, 1, -2, 0) / sqrt(6),
+                 c(1, 1, 1, -3) / sqrt(12))
+round(helmert %*% t(helmert), 10)
+y &lt;- as.numeric(helmert %*% z)
+y
+c(sum(y[-1]^2), sum((z - mean(z))^2))
+
+# 步驟 4 的密度與 R 內建的 t 密度相減
+t_density &lt;- function(t, df) {
+  constant &lt;- gamma((df + 1) / 2) / gamma(df / 2)
+  body &lt;- (1 + t^2 / df)^(-(df + 1) / 2)
+  constant * body / sqrt(df * pi)
+}
+grid &lt;- seq(-5, 5, by = 0.01)
+max(abs(t_density(grid, df = 3) - dt(grid, df = 3)))</textarea><p><button class="run go">執行</button> <button class="reset">還原</button> <span class="webr-s note" role="status"></span></p><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3>事先跑好的結果</h3><pre class="out">     [,1] [,2] [,3] [,4]
+[1,]    1    0    0    0
+[2,]    0    1    0    0
+[3,]    0    0    1    0
+[4,]    0    0    0    1
+[1]  1.0000000  1.4142136 -1.6329932  0.5773503
+[1] 5 5
+[1] 1.665335e-16</pre><h2 id="r07">第七幕　安眠藥</h2><div class="webr"><textarea spellcheck="false" aria-label="R 程式" rows="20">library(HistData)
+
+patients &lt;- CushnyPeebles[1:10, ]
+first &lt;- patients$L_hyoscyamine - patients$Control
+second &lt;- patients$L_hyoscine - patients$Control
+difference &lt;- second - first
+difference
+
+# Student 的 z：標準差的除數是 n
+s &lt;- sqrt(mean((difference - mean(difference))^2))
+z &lt;- mean(difference) / s
+t_value &lt;- z * sqrt(length(difference) - 1)
+c(z, t_value)
+pt(t_value, df = length(difference) - 1)
+
+# 成對檢定與兩獨立樣本檢定的 p 值
+t.test(difference)$p.value
+t.test(first, second, var.equal = TRUE)$p.value
+cor(first, second)</textarea><p><button class="run go">執行</button> <button class="reset">還原</button> <span class="webr-s note" role="status"></span></p><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3>事先跑好的結果</h3><pre class="out"> [1] 1.2 2.4 1.3 1.3 0.0 1.0 1.8 0.8 4.6 1.4
+[1] 1.354043 4.062128
+[1] 0.9985836
+[1] 0.00283289
+[1] 0.07918671
+[1] 0.7951702</pre><h2 id="r08">第八幕　酵母菌兩側的誤差</h2><div class="webr"><textarea spellcheck="false" aria-label="R 程式" rows="27">library(HistData)
+
+repeat_count &lt;- 50000
+yeast_a &lt;- subset(Yeast, sample == "A")
+x &lt;- rep(yeast_a$count, yeast_a$freq)
+
+# 95% 區間的涵蓋率，以及左右兩側的誤差
+tails &lt;- function(n) {
+  below &lt;- 0
+  above &lt;- 0
+  limit &lt;- qt(0.975, df = n - 1)
+  for (i in seq_len(repeat_count)) {
+    y &lt;- sample(x, n, replace = TRUE)
+    gap &lt;- mean(y) - mean(x)
+    width &lt;- limit * sd(y) / sqrt(n)
+    below &lt;- below + (gap &lt; -width)
+    above &lt;- above + (gap > width)
+  }
+  100 * c(below, above) / repeat_count
+}
+
+set.seed(1908)
+for (n in c(4, 10, 30, 100, 300)) {
+  result &lt;- tails(n)
+  cat(n, round(c(100 - sum(result), result), 1), "\n")
+}</textarea><p><button class="run go">執行</button> <button class="reset">還原</button> <span class="webr-s note" role="status"></span></p><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3>事先跑好的結果</h3><pre class="out">4 90.5 7.9 1.6 
+10 90.1 9.3 0.6 
+30 93.3 5.7 1 
+100 94.6 4 1.5 
+300 94.8 3.4 1.8</pre><h2 id="r09">第九幕　柯西分配的平均</h2><div class="webr"><textarea spellcheck="false" aria-label="R 程式" rows="9"># 平均數的四分位距：常態會縮小，柯西不會
+repeat_count &lt;- 5000
+set.seed(1908)
+for (n in c(1, 30, 1000)) {
+  normal &lt;- replicate(repeat_count, mean(rnorm(n)))
+  cauchy &lt;- replicate(repeat_count, mean(rcauchy(n)))
+  cat(n, round(c(IQR(normal), IQR(cauchy)), 3), "\n")
+}</textarea><p><button class="run go">執行</button> <button class="reset">還原</button> <span class="webr-s note" role="status"></span></p><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3>事先跑好的結果</h3><pre class="out">1 1.318 1.946 
+30 0.249 1.93 
+1000 0.043 2.032</pre><h2 id="r10">第十幕　邁克生的光速</h2><div class="webr"><textarea spellcheck="false" aria-label="R 程式" rows="23">library(HistData)
+
+speed &lt;- Michelson$velocity
+true_speed &lt;- 734.5
+n &lt;- length(speed)
+std_error &lt;- sd(speed) / sqrt(n)
+c(mean(speed), std_error)
+(mean(speed) - true_speed) / std_error
+t.test(speed)$conf.int
+
+# 五批實驗的平均數，以及變異數分析
+batch &lt;- factor(rep(1:5, each = 20))
+tapply(speed, batch, mean)
+anova(lm(speed ~ batch))$"Pr(>F)"[1]
+
+# 前後相鄰兩次的相關
+acf(speed, plot = FALSE)$acf[2]
+
+# 取前十個自相關，估計標準誤要放大多少
+rho &lt;- acf(speed, lag.max = 10, plot = FALSE)$acf[-1]
+inflation &lt;- 1 + 2 * sum((1 - 1:10 / n) * rho)
+c(inflation, std_error * sqrt(inflation))</textarea><p><button class="run go">執行</button> <button class="reset">還原</button> <span class="webr-s note" role="status"></span></p><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3>事先跑好的結果</h3><pre class="out">[1] 852.400000   7.901055
+[1] 14.92206
+[1] 836.7226 868.0774
+attr(,"conf.level")
+[1] 0.95
+    1     2     3     4     5 
+909.0 856.0 845.0 820.5 831.5 
+[1] 0.003114446
+[1] 0.5351997
+[1]  3.473642 14.725756</pre><h2 id="r11">第十一幕　RANDU 的 15 個平面</h2><div class="webr"><textarea spellcheck="false" aria-label="R 程式" rows="5"># RANDU：連續三個數滿足同一個線性關係
+plane &lt;- 9 * randu$x - 6 * randu$y + randu$z
+max(abs(plane - round(plane))) &lt; 1e-4
+table(round(plane))</textarea><p><button class="run go">執行</button> <button class="reset">還原</button> <span class="webr-s note" role="status"></span></p><pre class="webr-o" hidden></pre><div class="webr-p"></div></div><h3>事先跑好的結果</h3><pre class="out">[1] TRUE
+
+-5 -4 -3 -2 -1  0  1  2  3  4  5  6  7  8  9 
+ 1 13 13 35 22 43 34 38 54 37 38 30 22 15  5</pre><nav class="pn"><a href="tools.html">上一篇<b>附錄一　數學工具箱</b></a><a href="sources.html">下一篇<b>附錄三　出處與查證狀態</b></a></nav></main><script src="webr-run.js"></script><footer>《t 分配來到人間》初稿，2026 年 12 月 31 日。作者：Claude（Anthropic 的 AI）。審稿人：吳榮彬，審稿中。彬彬公益出版社。</footer><script src="notes.js"></script></body></html>

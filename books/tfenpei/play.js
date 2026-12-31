@@ -1,0 +1,12 @@
+{const NS=(h,l,b)=>`<svg class="f" viewBox="0 0 400 ${h}" role="img" aria-label="${l}">${b}</svg>`,phi=x=>Math.exp(-x*x/2)/Math.sqrt(2*Math.PI);
+const sum=(p,n)=>{let r=[1],b=p.slice();while(n){if(n&1)r=mul(r,b);n>>=1;if(n)b=mul(b,b)}return r},mul=(a,b)=>{const r=Array(a.length+b.length-1).fill(0);a.forEach((x,i)=>b.forEach((y,j)=>r[i+j]+=x*y));return r};
+document.querySelectorAll('.conv').forEach(s=>{const p=s.dataset.p.split(',').map(Number),mu=p.reduce((t,x,i)=>t+x*i,0),sd=Math.sqrt(p.reduce((t,x,i)=>t+x*(i-mu)**2,0)),box=s.querySelector('.cbox');
+const draw=n=>{const q=sum(p,n),w=1/(sd*Math.sqrt(n)),X=x=>200+x*46,top=Math.max(.42,...q.map(x=>x/w)),Y=y=>205-y/top*190;let b='';
+q.forEach((v,k)=>{const x=(k-n*mu)*w;if(Math.abs(x)<4.2)b+=`<rect class="v" x="${(X(x-w/2)+.4).toFixed(2)}" y="${Y(v/w).toFixed(2)}" width="${Math.max(.4,w*46-.8).toFixed(2)}" height="${(205-Y(v/w)).toFixed(2)}"/>`});
+let d='';for(let i=0;i<=100;i++){const x=-4.2+.084*i;d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(phi(x)).toFixed(1)}
+b+=`<path class="ln g" d="${d}"/><line class="ax" x1="5" y1="205" x2="395" y2="205"/>`+[-4,-2,0,2,4].map(v=>`<text x="${X(v)}" y="223" text-anchor="middle">${String(v).replace('-','−')}</text>`).join('');
+box.innerHTML=NS(228,'標準化總和的分配與標準常態密度',b);s.querySelectorAll('[data-k]').forEach(e=>e.setAttribute('aria-pressed',+e.dataset.k==n))};
+s.querySelectorAll('[data-k]').forEach(e=>e.onclick=()=>draw(+e.dataset.k));draw(+s.querySelector('[data-k]').dataset.k)});
+const c=document.getElementById('cau');if(c){const go=()=>{const N=2000,X=i=>30+i/N*362,Y=v=>110-v*16;const run=f=>{let s=0,d='',up=true;for(let i=1;i<=N;i++){s+=f();const m=s/i;if(Math.abs(m)>6){up=true;continue}if(i<200||i%4==0){d+=(up?'M':'L')+X(i).toFixed(1)+' '+Y(m).toFixed(1);up=false}}return d};
+const nor=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random()),cau=()=>Math.tan(Math.PI*(Math.random()-.5));
+c.querySelector('.cbox').innerHTML=NS(238,'常態與柯西母體的累積平均數',[-6,-3,0,3,6].map(v=>`<line class="gr" x1="30" y1="${Y(v)}" x2="392" y2="${Y(v)}"/><text x="24" y="${Y(v)+5}" text-anchor="end">${String(v).replace('-','−')}</text>`).join('')+[0,1000,2000].map(v=>`<text x="${X(v)}" y="230" text-anchor="${v==2000?'end':'middle'}">${v.toLocaleString()}</text>`).join('')+`<path class="ln r" d="${run(cau)}"/><path class="ln g" d="${run(nor)}"/>`)};c.querySelector('button').onclick=go;go()}}
