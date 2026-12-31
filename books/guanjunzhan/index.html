@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>重返冠軍戰:用數據還原世界大賽實況</title>
+<meta name="claude:search" content="A replay game of past baseball championship games from 2000 to 2025, in Traditional Chinese. The viewer picks a season and a game, and each plate appearance is redrawn on an illustrated 3D ballpark from Retrosheet play-by-play. It has a highlights mode, a win-probability timeline, run expectancy, a guessing mode and synthesized announcers. Similar to a baseball game tracker.">
+<meta name="description" content="選一場往年的世界大賽,用逐打席紀錄重播實況。點了才下載,看完就清除。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css"></head><body class="nogame">
+<header class="band blue"><div class="wrap top"><div><h1>重返冠軍戰</h1><p id="subt">用數據還原世界大賽實況</p></div><p id="now"></p><button id="quit">清除並選別場</button></div>
+<div class="wrap" id="picker"><label for="yr"><span>哪一年</span><select id="yr"></select></label><div id="games"></div></div>
+<div class="wrap scroll" id="lineband"><table id="line" aria-label="各局比分"></table></div></header>
+<main>
+<section class="blue band stagewrap"><div class="wrap seg" id="mode" role="group" aria-label="觀看方式"><b>觀看方式</b><div><button data-m="0" aria-pressed="true">臨場<small>每球都播,留時間感受</small></button><button data-m="1" aria-pressed="false">精華<small>只細看關鍵打席</small></button></div></div>
+<div class="wrap seg" id="speed" role="group" aria-label="轉播速度"><b>轉播速度</b><input type="hidden" id="spd" value="1"><div><button data-v="0.5" aria-pressed="false">慢<small>0.5 倍</small><small class="mn"></small></button><button data-v="1" aria-pressed="true">標準<small>1 倍</small><small class="mn"></small></button><button data-v="1.5" aria-pressed="false">稍快<small>1.5 倍</small><small class="mn"></small></button><button data-v="2" aria-pressed="false">快<small>2 倍</small><small class="mn"></small></button><button data-v="4" aria-pressed="false">最快<small>4 倍</small><small class="mn"></small></button></div></div><p class="wrap" id="hlt"></p><div class="wrap stage">
+ <div id="view"><canvas id="cv" role="img" aria-label="球場重播畫面"></canvas>
+  <div id="bug"></div><div id="fast" hidden></div><div id="tag" hidden></div><div id="ban" aria-live="polite"></div>
+  <div id="guess" hidden></div><div id="load"><div><p>正在載入場次清單</p></div></div></div>
+ <aside id="side"><div id="match"></div><div id="nums"></div><h2>這個打席</h2><ol id="log"></ol></aside>
+ </div>
+ <div class="wrap"><p id="cap" hidden></p></div>
+ <div class="wrap ctl"><button id="pa0" aria-label="上一打席">上一打席</button><button id="p0" aria-label="上一球">上一球</button><button id="play" class="main">播放</button><button id="p1" aria-label="下一球">下一球</button><button id="pa1" aria-label="下一打席">下一打席</button>
+ <button id="cr" aria-pressed="true">現場聲音:開</button><button id="gm" aria-pressed="false">預測模式</button><button id="vo" aria-pressed="false">轉播聲音:關</button><p id="nopitch" hidden>這場沒有逐球紀錄,每個打席只播結果。</p><p id="vst" role="status"></p></div></section>
+<div id="credit"><div class="wrap"><p lang="en">The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at 20 Sunset Rd., Newark, DE 19711.</p></div></div>
+<section class="band needs"><div class="wrap"><h2 id="wpt">勝率走勢</h2><p class="sub">拖曳或點一下就能跳到那個打席。精華模式會用紅圈標出關鍵打席。</p>
+ <div id="wp"><svg aria-hidden="true"></svg><input id="seek" type="range" min="0" value="0" aria-label="跳到打席"></div></div></section>
+<section class="band tint needs"><div class="wrap two"><div><h2>扭轉勝負的打席</h2><p class="sub" id="keysub">依主隊勝率變動排序,點一下重播。</p><ol id="keys"></ol></div>
+ <div><h2>誰創造了得分期望值</h2><p class="sub">RE24:每個打席前後的得分期望值差,加上打席中得到的分數。</p><div class="cols"><div><h3>打者</h3><div id="reb"></div></div><div><h3>投手(少失分為正)</h3><div id="rep"></div></div></div></div></div></section>
+<section class="band"><div class="wrap two"><div><h2>哪些是紀錄,哪些是示意</h2>
+<p><b>真實紀錄:</b>每個打席的結果、好壞球順序、誰上場、誰得分、誰出局、誰傳給誰,以及擊球類型和大致落點。</p>
+<p><b>示意畫面:</b>球路、球速、進壘位置、飛行路線、野手與跑者的跑動。紀錄裡沒有這些,畫面依擊球類型和落點區域畫出。球場也是一般尺寸,不是那座球場的實際樣貌。</p>
+<h2>手機不留比賽資料</h2><p>點了比賽才下載那一季的紀錄,而且只放在記憶體。選別場、按「清除並選別場」或離開頁面,資料就清掉。</p></div>
+<div><h2>數字怎麼來的</h2><p>得分期望值、勝率和關鍵指數,都是用同一年例行賽的 Retrosheet 逐打席紀錄算出。勝率假設兩隊實力相同,所以開賽時是 50%。</p><p>精華模式把這些打席算作關鍵:關鍵指數(LI)2.5 以上、勝率變動 10 個百分點以上、有得分,或勝率變動在全場前 8 名。</p><p>現場的觀眾聲、擊球聲和歡呼都是程式即時合成,不是球場錄音,會依局面緊張程度和勝率變化起伏。</p><p>轉播聲音是電腦合成語音,台詞由程式依紀錄產生,不是真實轉播,也沒有模仿任何轉播員。本頁與美國職棒大聯盟及各球隊無關。</p><p>鍵盤操作:空白鍵播放或暫停,左右鍵換球,上下鍵換打席。</p></div></div></section>
+</main>
+<script src="engine.js"></script><script src="names.js"></script><script src="booth.js"></script><script src="crowd.js"></script><script src="app.js"></script>
+</body></html>
